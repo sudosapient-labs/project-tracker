@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+__MACOSX/
+*.log
+.env
+.env.*
+!.env.example
+# local database, uploads and the default backups next to them
+data/
+backups/
+test-results/
+playwright-report/
+# local Railway CLI state (the project link); .railway/railway.ts, if Railway's infrastructure as
+# code is adopted, is committed
+.railway/*
+!.railway/railway.ts
