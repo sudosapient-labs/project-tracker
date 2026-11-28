@@ -167,14 +167,14 @@ A.confirmDisable2fa = async () => {
 
 /* ---------- email and account ---------- */
 A.requestEmailChange = async () => {
-  const em = ($('#em-new')?.value || '').trim(),
+  const em = ($('#em-new')?.value || S.ui.emailDraft || '').trim(),
     pw = $('#em-pw')?.value || '';
+  S.ui.emailDraft = em;
   const e = (S.ui.errors = {});
   if (!EMAIL_RE.test(em)) e.emNew = 'Enter a valid email, like name@company.com';
   if (!pw) e.emPw = 'Enter your current password';
   if (Object.keys(e).length) {
     render();
-    if ($('#em-new')) $('#em-new').value = em;
     return;
   }
   try {
@@ -185,7 +185,6 @@ A.requestEmailChange = async () => {
   } catch (err) {
     S.ui.errors = { [err.field === 'password' ? 'emPw' : 'emNew']: err.message };
     render();
-    if ($('#em-new')) $('#em-new').value = em;
   }
 };
 A.deleteAccount = async () => {

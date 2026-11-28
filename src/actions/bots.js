@@ -52,7 +52,9 @@ A.createBot = async () => {
 };
 
 A.openBot = el => {
-  S.ui.botOpen = S.ui.botOpen === el.dataset.id ? null : el.dataset.id;
+  const id = el.dataset.id;
+  if (S.ui.botOpen && S.ui.botOpen !== id) S.ui.botEditName = undefined;
+  S.ui.botOpen = S.ui.botOpen === id ? null : id;
   S.ui.errors = {};
   render();
 };
@@ -69,6 +71,7 @@ A.saveBot = async el => {
     put(
       await busy('bot-save', () => patch(`/api/bots/${encodeURIComponent(id)}`, { name, role: $('#bot-edit-role').value, projects: checked('bot-edit-proj') })),
     );
+    S.ui.botEditName = undefined;
     render();
     toast('Bot saved');
   } catch (err) {

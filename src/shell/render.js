@@ -101,6 +101,9 @@ export const layers = {
   linkEntry: (/** @type {boolean} */ _samePage) => pageEntry(),
   replacing: () => {},
 };
+/* Run before the route changes, while the page's fields are still on screen (a date picked, a
+   composer or settings form being typed in). back.js fills this in. */
+export const navHooks = { beforeGo() {} };
 /* Every history entry the app writes for a page has a state like this (a layer's: `{ layer: n }`,
    see actions/back.js), with an id of its own. One without a state was made by a link (a
    notification or URL Android hands the open app, a hash typed or pasted): the popstate it fires is
@@ -143,6 +146,7 @@ addEventListener('popstate', () => {
 });
 
 export function go(route, params = {}, opt = {}) {
+  navHooks.beforeGo();
   if (route === 'project' && !params.tab) params.tab = 'board';
   if (!opt.back) S.ui.history.push({ route: S.ui.route, params: S.ui.params });
   const same = S.ui.route === route && JSON.stringify(S.ui.params) === JSON.stringify(params);

@@ -38,6 +38,24 @@ test('create a project and tasks, and everything survives a reload', async ({ pa
   expect(await errors()).toEqual([]);
 });
 
+test('a new task keeps a subtask that was typed but not Entered, and names an empty title', async ({ page }) => {
+  const errors = watchErrors(page);
+  await signIn(page, OWNER);
+  await openProject(page, 'Analytical Engine');
+  await page.locator('[data-a="newTask"]').first().click();
+  await page.fill('#f-desc', 'Still needs a name');
+  await page.click('#f-submit');
+  await expect(page.locator('#f-title-err')).toContainText('Give the task a name');
+  await expect(page.locator('#f-desc')).toHaveValue('Still needs a name');
+  await page.fill('#f-title', 'Cut the teeth');
+  await page.fill('#f-sub', 'Index the blank');
+  await page.click('#f-submit');
+  await toastWith(page, 'Created');
+  await row(page, 'Cut the teeth').locator('[data-a="openTask"]').first().click();
+  await expect(drawer(page).locator('.subt', { hasText: 'Index the blank' })).toBeVisible();
+  expect(await errors()).toEqual([]);
+});
+
 test('edit a task in the drawer: title, subtasks, comments, completion', async ({ page }) => {
   const errors = watchErrors(page);
   await signIn(page, OWNER);

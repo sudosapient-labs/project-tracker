@@ -327,6 +327,37 @@ test('a new task and the inline composer keep what was typed through Back, and s
   expect(await errors()).toEqual([]);
 });
 
+test('an invite and a new team keep what was typed through Back', async ({ page }) => {
+  const errors = watchErrors(page);
+  await signInPhone(page);
+  await visit(page, 'members');
+  await page.locator('[data-a="invite"]').first().tap();
+  await page.fill('#inv-emails', 'kit@example.com');
+  await page.goBack();
+  await expect(page.locator('.modal')).toHaveCount(0);
+  await page.locator('[data-a="invite"]').first().tap();
+  await expect(page.locator('#inv-emails')).toHaveValue('kit@example.com');
+  await page.locator('.modal [data-a="closeModal"]').first().tap();
+  await page.locator('[data-a="invite"]').first().tap();
+  await expect(page.locator('#inv-emails')).toHaveValue('');
+  await page.locator('.modal [data-a="closeModal"]').first().tap();
+
+  await visit(page, 'teams');
+  await page.locator('.ph [data-a="newTeam"]').tap();
+  await page.fill('#tm-name', 'Millwrights');
+  await page.fill('#tm-desc', 'The engine shop');
+  await page.goBack();
+  await expect(page.locator('.modal')).toHaveCount(0);
+  await page.locator('.ph [data-a="newTeam"]').tap();
+  await expect(page.locator('#tm-name')).toHaveValue('Millwrights');
+  await expect(page.locator('#tm-desc')).toHaveValue('The engine shop');
+  await page.locator('.modal [data-a="closeModal"]').first().tap();
+  await page.locator('.ph [data-a="newTeam"]').tap();
+  await expect(page.locator('#tm-name')).toHaveValue('');
+  await page.locator('.modal [data-a="closeModal"]').first().tap();
+  expect(await errors()).toEqual([]);
+});
+
 test('a task opened from a link: after a tap, Back closes it and stays in the app', async ({ page, context }) => {
   await signInPhone(page);
   await visit(page, `project/${key}/list`);
