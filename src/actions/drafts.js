@@ -38,15 +38,25 @@ export function formOf(m) {
 export function formTyped(f) {
   if (!f) return false;
   if (f.opened) return fields(f) !== fields(f.opened) || (f.files?.length ?? 0) > 0;
-  return !!(f.title?.trim() || f.name?.trim() || f.desc?.trim() || f.emails?.trim() || f.subtasks?.length || f.files?.length || f.members?.length);
+  return !!(
+    f.title?.trim() ||
+    f.name?.trim() ||
+    f.desc?.trim() ||
+    f.emails?.trim() ||
+    f.pendingSub?.trim() ||
+    f.subtasks?.length ||
+    f.files?.length ||
+    f.members?.length
+  );
 }
 
 function takePendingSub(f, root) {
   const sub = root?.querySelector('#f-sub');
-  const v = sub?.value?.trim();
+  const v = (sub?.value || f?.pendingSub || '').trim();
+  if (sub) sub.value = '';
+  if (f) f.pendingSub = '';
   if (!f || !v) return;
   f.subtasks = [...(f.subtasks || []), { id: uid('s'), title: v, done: false }];
-  sub.value = '';
 }
 
 /* Read the topmost window's fields into its form, including a subtask name that wasn't Entered yet. */
@@ -105,7 +115,7 @@ export function keepModal(m = S.ui.modals[S.ui.modals.length - 1]) {
 /* Keep the inline composer's text, before it closes. */
 export function keepComposer() {
   const c = S.ui.composer,
-    v = $('#composer-in')?.value;
+    v = $('#composer-in')?.value ?? c?.text;
   if (!c) return;
   const k = `composer:${c.ctx}:${c.group}`;
   if (v?.trim()) kept()[k] = v;

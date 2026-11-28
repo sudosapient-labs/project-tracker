@@ -29,6 +29,12 @@ test('create a project and tasks, and everything survives a reload', async ({ pa
   await page.fill('#composer-in', 'Punch the cards');
   await page.press('#composer-in', 'Enter');
   await page.press('#composer-in', 'Escape');
+  await page.locator('.tab[data-tab="board"]').click();
+  await page.locator('.addcard[data-a="startComposer"]').first().click();
+  await page.locator('[data-a="commitComposer"]').click();
+  await expect(page.locator('#composer-err')).toContainText('Give the task a name');
+  await page.locator('[data-a="cancelComposer"]').click();
+  await page.locator('.tab[data-tab="list"]').click();
   await synced(page);
 
   await page.reload();
@@ -49,6 +55,9 @@ test('a new task keeps a subtask that was typed but not Entered, and names an em
   await expect(page.locator('#f-desc')).toHaveValue('Still needs a name');
   await page.fill('#f-title', 'Cut the teeth');
   await page.fill('#f-sub', 'Index the blank');
+  await page.locator('.modal [data-a="pop"][data-pop="priority"]').click();
+  await expect(page.locator('#f-sub')).toHaveValue('Index the blank');
+  await page.keyboard.press('Escape');
   await page.click('#f-submit');
   await toastWith(page, 'Created');
   await row(page, 'Cut the teeth').locator('[data-a="openTask"]').first().click();
@@ -70,6 +79,8 @@ test('edit a task in the drawer: title, subtasks, comments, completion', async (
   await page.fill('#d-sub', 'Anticipating carriage');
   await page.press('#d-sub', 'Enter');
   await drawer(page).locator('.subt', { hasText: 'Carry mechanism' }).locator('input[type="checkbox"]').check();
+  await drawer(page).locator('[data-a="postComment"]').click();
+  await expect(page.locator('#d-cmt-err')).toContainText('Write a comment');
   await page.fill('#d-cmt', 'Babbage suggests base ten.');
   await drawer(page).locator('[data-a="postComment"]').click();
   await expect(drawer(page)).toContainText('Babbage suggests base ten.');

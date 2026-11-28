@@ -177,7 +177,7 @@ export function settingsBody(sec, title) {
         `
       <form data-submit="saveWorkspace">
       <div class="sblock" style="margin-top:0"><div class="row" style="gap:14px;margin-bottom:18px">${wsLogo(d.ws, 52)}<div><div class="label" style="margin-bottom:6px">Workspace icon</div><div class="swatches">${['#2F2E2A', '#5A67D8', '#3B82C4', '#23918A', '#C54B78', '#C48A1E'].map(c => `<button type="button" class="sw ${d.ws.c === c ? 'on' : ''}" style="--c:${c};width:22px;height:22px" data-a="wsColor" data-v="${c}" aria-label="Color ${c}"></button>`).join('')}</div></div></div>
-      <div class="col" style="gap:14px;max-width:440px"><div class="field"><label class="label" for="ws-name">Workspace name</label><input class="input" id="ws-name" data-in="wsForm" data-f="name" data-hold value="${esc(S.ui.wsForm?.name ?? d.ws.name)}"></div>
+      <div class="col" style="gap:14px;max-width:440px"><div class="field"><label class="label" for="ws-name">Workspace name</label><input class="input ${S.ui.errors.wsname ? 'is-error' : ''}" id="ws-name" data-in="wsForm" data-f="name" data-hold value="${esc(S.ui.wsForm?.name ?? d.ws.name)}" aria-invalid="${!!S.ui.errors.wsname}" aria-describedby="ws-name-err">${S.ui.errors.wsname ? `<span class="err" id="ws-name-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.wsname)}</span>` : ''}</div>
       <div><button class="btn btn-primary" data-a="saveWorkspace" id="ws-save">Save changes</button></div></div></div></form>
       <div class="sblock">${srow(
         'Workspace time zone',

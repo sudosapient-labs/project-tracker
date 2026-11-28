@@ -294,12 +294,18 @@ test('a new task and the inline composer keep what was typed through Back, and s
   await page.locator('.toolbar [data-a="newTask"]').first().tap();
   await page.fill('#f-title', 'Half a gear');
   await page.fill('#f-desc', 'Teeth still to cut');
+  await page.fill('#f-sub', 'Index the blank');
+  await page.locator('.modal [data-a="pop"][data-pop="status"]').tap();
+  await expect(page.locator('#f-sub')).toHaveValue('Index the blank');
+  await page.goBack();
+  await expect(popup(page)).toHaveCount(0);
   await page.goBack();
   await expect(page.locator('.modal')).toHaveCount(0);
   expect(await tasks()).toBe(before);
   await page.locator('.toolbar [data-a="newTask"]').first().tap();
   await expect(page.locator('#f-title')).toHaveValue('Half a gear');
   await expect(page.locator('#f-desc')).toHaveValue('Teeth still to cut');
+  await expect(page.locator('.modal .subt', { hasText: 'Index the blank' })).toBeVisible();
   // Closed with its X on purpose, it's gone.
   await page.locator('.modal [data-a="closeModal"]').first().tap();
   await page.locator('.toolbar [data-a="newTask"]').first().tap();
