@@ -1,11 +1,12 @@
 /* ---------- What's typed survives a close nobody chose ----------
-   A window that closes without its own buttons (Back on a phone, a link opening over it, going to
-   another page) keeps what was typed in it: a new task or project, a task, project or team being
-   edited, an invite, a saved view, the inline composer's task name. Opening the same window again
-   (New task, Edit on the same task, Add task in the same group) brings it back, as a comment's draft
-   comes back in S.ui.drafts. Its X, Cancel or Escape discards it, and saving uses it up. Signing out
-   reloads the page, so nothing is kept for the next person. Settings fields that wait for Save
-   (profile, workspace name) are written into S.ui before the section is left, so they come back too.
+   A window that closes without its own buttons (Back on a phone, a click on the dimmed area around
+   it, a link opening over it, going to another page) keeps what was typed in it: a new task or
+   project, a task, project or team being edited, an invite, a saved view, a rename, the inline
+   composer's task name. Opening the same window again (New task, Edit on the same task, Add task in
+   the same group) brings it back, as a comment's draft comes back in S.ui.drafts. Its X, Cancel or
+   Escape discards it, and saving uses it up. Signing out reloads the page, so nothing is kept for
+   the next person. Settings fields that wait for Save (profile, workspace name) are written into
+   S.ui before the section is left, so they come back too.
 */
 import { S } from '../core/store.js';
 import { $, $$, dayKey, uid } from '../core/utils.js';
@@ -31,6 +32,7 @@ export function formOf(m) {
   if (m?.type === 'team') return { f: m.form || S.ui.tform, k: `team:${m.edit || ''}`, field: 'tform' };
   if (m?.type === 'invite') return { f: m.form || S.ui.inviteForm, k: 'invite:', field: 'invite' };
   if (m?.type === 'saveView') return { f: m.form || S.ui.svform, k: `saveView:${m.pid || ''}`, field: 'saveView' };
+  if (m?.type === 'prompt' && !m.password) return { f: m.form || { value: m.value || '' }, k: `prompt:${m.title}`, field: 'prompt' };
   return null;
 }
 /* Something was typed: a new window that isn't empty, an edit that changed something, including
@@ -44,6 +46,7 @@ export function formTyped(f) {
     f.desc?.trim() ||
     f.emails?.trim() ||
     f.pendingSub?.trim() ||
+    f.value?.trim() ||
     f.subtasks?.length ||
     f.files?.length ||
     f.members?.length
@@ -100,6 +103,12 @@ export function flushModal(m = S.ui.modals[S.ui.modals.length - 1]) {
       type = el.querySelector('#sv-type');
     if (name) f.name = name.value;
     if (type) f.type = type.value;
+  } else if (w.field === 'prompt') {
+    const input = el.querySelector('#prompt-in');
+    if (input) {
+      f.value = input.value;
+      m.value = input.value;
+    }
   }
   return f;
 }
