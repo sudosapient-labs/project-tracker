@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { doc } from './dom-stub.js';
 import { S } from '../../src/core/store.js';
-import { dropForm, formOf, formTyped, keepModal, takeComposer, takeForm, keepComposer, keepSettings } from '../../src/actions/drafts.js';
+import { dropForm, flushModal, formOf, formTyped, keepModal, takeComposer, takeForm, keepComposer, keepSettings } from '../../src/actions/drafts.js';
 
 beforeEach(() => {
   S.ui.kept = {};
@@ -90,6 +90,24 @@ describe('keepModal / takeForm', () => {
     keepModal();
     expect(takeForm('task').subtasks.map(s => s.title)).toEqual(['Index the blank']);
     expect(sub.value).toBe('');
+  });
+  it('does not turn an unset project due into null when the date field is empty', () => {
+    const modal = {
+      querySelector: sel =>
+        ({
+          '#p-name': { value: 'Edits EDT 2' },
+          '#p-desc': { value: '' },
+          '#p-team': { value: '' },
+          '#p-lead': { value: '' },
+          '#p-due': { value: '' },
+        })[sel] || null,
+    };
+    doc.querySelectorAll = sel => (sel === '.modal' ? [modal] : []);
+    S.ui.pform = { name: 'Edits EDT', desc: '', team: '', lead: null, due: undefined };
+    S.ui.modals = [{ type: 'project', edit: 'p1', form: S.ui.pform }];
+    flushModal();
+    expect(S.ui.pform.due).toBeUndefined();
+    expect(S.ui.pform.name).toBe('Edits EDT 2');
   });
 });
 

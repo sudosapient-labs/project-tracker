@@ -65,14 +65,14 @@ export function flushModal(m = S.ui.modals[S.ui.modals.length - 1]) {
   } else if (w.field === 'pform') {
     const name = el.querySelector('#p-name'),
       desc = el.querySelector('#p-desc'),
-      team = el.querySelector('#p-team'),
-      lead = el.querySelector('#p-lead'),
       due = el.querySelector('#p-due');
     if (name) f.name = name.value;
     if (desc) f.desc = desc.value;
-    if (team) f.team = team.value;
-    if (lead) f.lead = lead.value;
-    if (due && !(f.due && due.value === dayKey(f.due))) f.due = due.value || null;
+    // Same day as f.due (or both empty): keep the stored value, including an unset due. Writing
+    // null over undefined would look like a change and overwrite someone else's date. Team and
+    // lead live in the form from their change handlers; the first option of an empty select is
+    // not a change the person made.
+    if (due && due.value !== dayKey(f.due)) f.due = due.value || null;
   } else if (w.field === 'tform') {
     const name = el.querySelector('#tm-name'),
       desc = el.querySelector('#tm-desc');
