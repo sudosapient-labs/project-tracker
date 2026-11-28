@@ -16,10 +16,10 @@ import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
 import { viewOf } from '../shell/view-engine.js';
 import { rowPlace } from '../components/task-list.js';
-import { TEMPLATES, closeModal, openModal, popModal } from '../overlays/modals.js';
+import { TEMPLATES, closeModal, dismissModal, openModal, popModal } from '../overlays/modals.js';
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
-import { flushModal, takeComposer, takeForm } from './drafts.js';
+import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
 
 export const A = {},
   IN = {},
@@ -625,6 +625,7 @@ A.editTask = el => {
     labels: [...t.labels],
     subtasks: t.subtasks.map(s => ({ ...s })),
     files: [],
+    pendingSub: '',
     recur: t.recur,
     more: false,
   };
@@ -656,6 +657,7 @@ A.newTask = el => {
     labels: [],
     subtasks: [],
     files: [],
+    pendingSub: '',
     recur: null,
     more: S.ui.form?.more || false,
   };
@@ -681,6 +683,8 @@ KEY.formAddSub = el => {
   const v = el.value.trim();
   if (!v) return;
   S.ui.form.subtasks.push({ id: uid('s'), title: v, done: false });
+  S.ui.form.pendingSub = '';
+  el.value = '';
   render();
   setTimeout(() => $('#f-sub')?.focus(), 0);
 };
@@ -758,7 +762,7 @@ A.submitTask = () => {
     return;
   attach(t);
   if (f.more) {
-    Object.assign(f, { title: '', desc: '', subtasks: [], files: [] });
+    Object.assign(f, { title: '', desc: '', subtasks: [], files: [], pendingSub: '' });
     render();
     setTimeout(() => $('#f-title')?.focus(), 0);
     toast(`Created ${t.key}`, { ms: 2000 });
@@ -772,34 +776,62 @@ A.submitTask = () => {
 
 /* inline composer */
 A.startComposer = el => {
-  S.ui.composer = { ctx: el.dataset.ctx, group: el.dataset.group, gb: JSON.parse(el.dataset.gb || '{}') };
+  if (S.ui.composer) keepComposer();
+  S.ui.errors.composer = null;
+  S.ui.composer = {
+    ctx: el.dataset.ctx,
+    group: el.dataset.group,
+    gb: JSON.parse(el.dataset.gb || '{}'),
+    // The name typed before Back closed it, or before Add in another group, comes back (drafts.js).
+    text: takeComposer(el.dataset.ctx, el.dataset.group),
+  };
   S.ui.pop = null;
   render();
-  // The name typed before Back closed it comes back (drafts.js).
-  const v = takeComposer(el.dataset.ctx, el.dataset.group);
-  const i = /** @type {HTMLInputElement | null} */ ($('#composer-in'));
-  if (i && v) i.value = v;
   setTimeout(() => $('#composer-in')?.focus(), 0);
 };
 A.cancelComposer = () => {
+  S.ui.errors.composer = null;
   S.ui.composer = null;
   render();
 };
-KEY.commitComposer = () => A.commitComposer();
-KEY.popDateSave = () => saveDatePop();
-A.commitComposer = () => {
-  const c = S.ui.composer;
-  const el = $('#composer-in');
-  const v = el?.value.trim();
-  if (!c) return;
+IN.composer = el => {
+  if (S.ui.composer) S.ui.composer.text = el.value;
+  if (S.ui.errors.composer && el.value.trim()) {
+    S.ui.errors.composer = null;
+    render();
+  }
+};
+KEY.commitComposer = () => {
+  const v = $('#composer-in')?.value?.trim();
   if (!v) {
     A.cancelComposer();
     return;
   }
+  A.commitComposer();
+};
+KEY.popDateSave = () => saveDatePop();
+A.commitComposer = () => {
+  const c = S.ui.composer;
+  const el = $('#composer-in');
+  const v = (el?.value ?? c?.text ?? '').trim();
+  if (!c) return;
+  if (!v) {
+    S.ui.errors.composer = 'Give the task a name';
+    c.text = el?.value ?? c.text ?? '';
+    render();
+    $('#composer-in')?.focus();
+    return;
+  }
+  S.ui.errors.composer = null;
   const f = { title: v, ...c.gb };
   f.project = f.project || projectFromKey(c.ctx) || curProjectId() || 'p1';
   if (c.ctx === 'mytasks') f.assignee = D().me;
-  mutate(() => createTask(f));
+  c.text = '';
+  if (!mutate(() => createTask(f))) {
+    c.text = v;
+    render();
+    return;
+  }
   setTimeout(() => $('#composer-in')?.focus(), 0);
 };
 KEY.commitTitle = el => DBL._commitTitle(el);
@@ -961,7 +993,10 @@ IN.draft = el => {
   const m = before.match(/(?:^|\s)@([A-Za-z]*)$/);
   const prev = JSON.stringify(S.ui.mention);
   S.ui.mention = m ? { tid: id, q: m[1] } : null;
-  if (prev !== JSON.stringify(S.ui.mention)) render();
+  if (S.ui.errors.comment && el.value.trim()) {
+    S.ui.errors.comment = null;
+    render();
+  } else if (prev !== JSON.stringify(S.ui.mention)) render();
   if (el.dataset.autosize != null) autosize(el);
 };
 A.pickMention = el => {
@@ -993,9 +1028,12 @@ A.postComment = el => {
   const id = el.dataset.id;
   const txt = (S.ui.drafts[id] || '').trim();
   if (!txt) {
+    S.ui.errors.comment = 'Write a comment';
+    render();
     $('#d-cmt, #inbox-reply')?.focus();
     return;
   }
+  S.ui.errors.comment = null;
   const t = task(id);
   if (
     mutate(() => {
@@ -1290,11 +1328,13 @@ A.saveViewSubmit = () => {
 A.renameView = el => {
   const v = D().savedViews.find(x => x.id === el.dataset.id);
   S.ui.pop = null;
+  const kept = takeForm('prompt', 'Rename view');
   openModal({
     type: 'prompt',
     title: 'Rename view',
     label: 'View name',
-    value: v.name,
+    value: kept?.value ?? v.name,
+    form: kept || { value: v.name, opened: { value: v.name } },
     run: val => {
       if (val) {
         v.name = val;
@@ -1607,11 +1647,13 @@ A.requestAccess = async el => {
 A.share = el => {
   const id = el.dataset.id || curProjectId();
   S.ui.shareQ = '';
+  S.ui.errors.share = null;
   S.ui.pop = null;
   openModal({ type: 'share', id });
 };
 IN.shareQ = el => {
   S.ui.shareQ = el.value;
+  if (S.ui.errors.share && el.value.trim()) S.ui.errors.share = null;
   render();
 };
 A.shareAdd = el => {
@@ -1630,9 +1672,12 @@ A.shareInvite = () => {
   const v = ($('#share-in')?.value || '').trim();
   const perm = $('#share-perm')?.value;
   if (!v) {
+    S.ui.errors.share = 'Enter a name or email';
+    render();
     $('#share-in')?.focus();
     return;
   }
+  S.ui.errors.share = null;
   const ex = D().members.find(x => (x.email || '').toLowerCase() === v.toLowerCase() || x.name.toLowerCase() === v.toLowerCase());
   if (ex) {
     if (!p.members.includes(ex.id))
@@ -1860,11 +1905,13 @@ IN.fileSort = el => {
 A.renameFile = el => {
   const f = D().files.find(x => x.id === el.dataset.id);
   S.ui.pop = null;
+  const kept = takeForm('prompt', 'Rename file');
   openModal({
     type: 'prompt',
     title: 'Rename file',
     label: 'File name',
-    value: f.name,
+    value: kept?.value ?? f.name,
+    form: kept || { value: f.name, opened: { value: f.name } },
     run: v => {
       if (v)
         mutate(() => {
@@ -2035,8 +2082,9 @@ A.reloadPage = () => {
 
 /* modals */
 A.closeModal = () => closeModal();
+A.dismissModal = () => dismissModal();
 A.closeModalBg = (el, e) => {
-  if (e.target === el) closeModal();
+  if (e.target === el) dismissModal();
 };
 A.confirmOk = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
@@ -2052,11 +2100,30 @@ IN.confirmText = el => {
   const b = $('.modal:last-of-type [data-a="confirmOk"]') || $$('[data-a="confirmOk"]').pop();
   if (b) b.disabled = el.value !== m.typeName;
 };
+IN.promptIn = el => {
+  const m = S.ui.modals[S.ui.modals.length - 1];
+  if (m) {
+    m.value = el.value;
+    if (m.form) m.form.value = el.value;
+  }
+  if (S.ui.errors.prompt && (m?.password ? el.value : el.value.trim())) {
+    S.ui.errors.prompt = null;
+    render();
+  }
+};
 A.promptSubmit = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
-  const v = m.password ? $('#prompt-in').value : $('#prompt-in').value.trim();
-  S.ui.modals.pop();
-  render();
+  const raw = $('#prompt-in')?.value ?? m.value ?? '';
+  const v = m.password ? raw : raw.trim();
+  m.value = raw;
+  if (!v) {
+    S.ui.errors.prompt = m.password ? 'Enter your password' : 'Give it a name';
+    render();
+    $('#prompt-in')?.focus();
+    return;
+  }
+  S.ui.errors.prompt = null;
+  closeModal();
   m.run(v);
 };
 IN.noop = () => {};
@@ -2087,6 +2154,10 @@ IN.profileForm = el => {
 };
 IN.wsForm = el => {
   S.ui.wsForm = { name: el.value };
+  if (S.ui.errors.wsname && el.value.trim()) {
+    S.ui.errors.wsname = null;
+    render();
+  }
 };
 IN.apiName = el => {
   S.ui.apiName = el.value;
@@ -2162,9 +2233,12 @@ IN.wsTz = el => {
 A.saveWorkspace = () => {
   const n = ($('#ws-name')?.value ?? S.ui.wsForm?.name ?? '').trim();
   if (!n) {
-    toast("Workspace name can't be empty", { kind: 'err' });
+    S.ui.errors.wsname = 'Give the workspace a name';
+    render();
+    $('#ws-name')?.focus();
     return;
   }
+  S.ui.errors.wsname = null;
   S.ui.wsForm = { name: n };
   busy('ws-save', async () => {
     if (!mutate(() => (D().ws.name = n))) return;
@@ -2252,6 +2326,10 @@ IN.onbWs = el => {
 IN.onbProj = el => {
   S.ui.onbData.proj = el.value;
   S.ui.onbData.projTouched = true;
+  if (S.ui.errors.proj && el.value.trim()) {
+    S.ui.errors.proj = null;
+    render();
+  }
 };
 IN.onbInv = el => {
   const a = (S.ui.onbData.invites || '').split(',');
@@ -2271,7 +2349,9 @@ A.onbNext = el => {
     return;
   }
   if (S.ui.onb === 3 && !o.proj.trim()) {
-    toast('Give your project a name', { kind: 'err' });
+    S.ui.errors.proj = 'Give the project a name';
+    render();
+    $('#o-proj')?.focus();
     return;
   }
   if (S.ui.onb === 4 && el.dataset.skip) o.invites = '';

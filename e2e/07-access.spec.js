@@ -62,6 +62,8 @@ test('the share dialog makes a project private, and people outside it get the lo
 
 test('someone who can only view gets the project without editing controls', async () => {
   await share(ada);
+  await ada.locator('.modal [data-a="shareInvite"]').click();
+  await expect(ada.locator('#share-in-err')).toContainText('Enter a name or email');
   await ada.fill('#share-in', 'Charles');
   await ada.locator('.modal [data-a="shareAdd"]', { hasText: 'Charles Babbage' }).click();
   await pick(ada, 'Permission for Charles Babbage', 'Can view');

@@ -66,7 +66,7 @@ export function taskRow(t, cols, tpl, opt = {}) {
     <div class="ttl" ${editing ? '' : `data-a="openTask" data-id="${t.id}"`} data-dbl="editTitle">
       ${t.subtasks.length ? `<span class="ibtn ibtn-xs" data-a="expandRow" data-id="${t.id}" aria-label="${open ? 'Hide' : 'Show'} subtasks" aria-expanded="${!!open}" style="margin-left:-4px">${ic(open ? 'chevron-down' : 'chevron-right', 13)}</span>` : '<span style="width:18px;flex-shrink:0"></span>'}
       <span class="key">${t.key}</span>
-      ${editing ? `<input class="inline-in" id="edit-title" data-in="noop" data-blur="commitTitle" data-key-enter="commitTitle" data-id="${t.id}" value="${esc(t.title)}" aria-label="Task title">` : `<span class="tt">${esc(t.title)}</span>`}
+      ${editing ? `<input class="inline-in" id="edit-title" data-in="noop" data-hold data-blur="commitTitle" data-key-enter="commitTitle" data-id="${t.id}" value="${esc(t.title)}" aria-label="Task title">` : `<span class="tt">${esc(t.title)}</span>`}
       ${t.recur ? `<span class="meta-mini" data-tip="Repeats ${esc(String(t.recur).toLowerCase())}">${ic('repeat', 11)}</span>` : ''}
       ${t.subtasks.length ? `<span class="meta-mini">${ic('list-checks', 11)}${sd}/${t.subtasks.length}</span>` : ''}
       ${cc ? `<span class="meta-mini">${ic('message-square', 11)}${cc}</span>` : ''}
@@ -116,7 +116,7 @@ export function listHtml(groups, key, opt = {}) {
             : ''
         }
         ${coll ? '' : g.tasks.map(t => taskRow(t, cols, tpl, { group: g.key, drag: opt.drag, complete: opt.complete, key })).join('')}
-        ${coll || opt.noAdd ? '' : comp ? `<div class="addrow" style="background:var(--surface-2)">${ic('plus', 14)}<input class="inline-in" id="composer-in" data-key-enter="commitComposer" placeholder="${touchUI() ? 'Task name' : 'Task name — press Enter to add, Esc to cancel'}" aria-label="New task name"></div>` : `<button class="addrow" data-a="startComposer" data-ctx="${key}" data-group="${g.key}" data-gb="${esc(JSON.stringify(g.set || {}))}">${ic('plus', 14)}Add task</button>`}`;
+        ${coll || opt.noAdd ? '' : comp ? `<div>${S.ui.errors.composer ? `<span class="err" id="composer-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.composer)}</span>` : ''}<div class="addrow" style="background:var(--surface-2)">${ic('plus', 14)}<input class="inline-in" id="composer-in" data-in="composer" data-key-enter="commitComposer" placeholder="${touchUI() ? 'Task name' : 'Task name — press Enter to add, Esc to cancel'}" value="${esc(S.ui.composer.text || '')}" aria-label="New task name" aria-invalid="${!!S.ui.errors.composer}" aria-describedby="composer-err"></div></div>` : `<button class="addrow" data-a="startComposer" data-ctx="${key}" data-group="${g.key}" data-gb="${esc(JSON.stringify(g.set || {}))}">${ic('plus', 14)}Add task</button>`}`;
       })
       .join('')}
   </div>${bulkBar(all)}`;

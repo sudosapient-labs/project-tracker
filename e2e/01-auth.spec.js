@@ -33,6 +33,9 @@ test('the first person signs up, verifies their email and sets up the workspace'
   await page.fill('#o-ws', 'Analytical Engines');
   await page.click('#onb-next');
   await page.click('#onb-next');
+  await page.fill('#o-proj', '');
+  await page.click('#onb-next');
+  await expect(page.locator('#proj-err')).toContainText('Give the project a name');
   await page.fill('#o-proj', 'Difference Engine');
   await page.click('#onb-next');
   await page.getByRole('button', { name: 'Skip for now' }).click();

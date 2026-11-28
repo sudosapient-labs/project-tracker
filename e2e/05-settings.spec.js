@@ -21,6 +21,9 @@ test('profile, workspace and preferences are saved to the account, not the brows
   await toastWith(page, 'Profile updated');
 
   await section(page, 'workspace');
+  await page.fill('#ws-name', '');
+  await page.click('#ws-save');
+  await expect(page.locator('#ws-name-err')).toContainText('Give the workspace a name');
   await page.fill('#ws-name', 'Engines Ltd');
   await page.click('#ws-save');
   await toastWith(page, 'Workspace settings saved');

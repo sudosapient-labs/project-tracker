@@ -228,9 +228,11 @@ used by touch and closed with the system Back button. "Touch screen" means `(hov
   in `src/actions/back.js`, used by both); Back then navigates. Back differs from Escape in what it
   keeps: a date picked is saved and a field or table cell being typed in saves as on blur (as a tap
   outside does), where Escape cancels them; a new task, a task, project or team being edited, an
-  invite, a saved view and the inline composer close unsaved but keep what was typed, which comes
-  back when the same window opens again (`src/actions/drafts.js`; their X, Cancel or Escape
-  discards it). Settings fields that wait for Save are written before the section is left.
+  invite, a saved view, a rename and the inline composer close unsaved but keep what was typed,
+  which comes back when the same window opens again (`src/actions/drafts.js`; a click on the dimmed
+  area around the window keeps it the same way; their X, Cancel or Escape discards it). A subtask
+  name still being typed in the new-task window stays through a chip or date opening, which
+  re-renders the form. Settings fields that wait for Save are written before the section is left.
 - **History is only added in a tap.** Chrome (and so the Android app) marks an entry as one Back
   skips when the page pushes another over it with no user activation since. So the app pushes one
   entry per tap at most (a page's or a layer's), never while handling Back: Back only steps back,
