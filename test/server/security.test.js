@@ -117,7 +117,9 @@ describe('B10 brute-force protection', () => {
     const t = setup();
     const { c } = await account(t);
     const secret = (await c.post('/api/auth/2fa/setup', { password: PW })).body.secret;
-    await c.post('/api/auth/2fa/enable', { code: code(secret) });
+    // Recompute later and a 30s step can have rolled, so these would look like new codes.
+    const enableCode = code(secret);
+    await c.post('/api/auth/2fa/enable', { code: enableCode });
 
     const d = t.client();
     await d.post('/api/auth/login', { email: 'ada@example.com', password: PW });
@@ -129,11 +131,12 @@ describe('B10 brute-force protection', () => {
     // The code used to turn 2FA on can't be replayed, and a code accepted once can't be reused.
     const e = t.client();
     await e.post('/api/auth/login', { email: 'ada@example.com', password: PW });
-    expect((await e.post('/api/auth/2fa/verify', { code: code(secret) })).status).toBe(401);
-    expect((await e.post('/api/auth/2fa/verify', { code: code(secret, 1) })).status).toBe(200);
+    const nextCode = code(secret, 1);
+    expect((await e.post('/api/auth/2fa/verify', { code: enableCode })).status).toBe(401);
+    expect((await e.post('/api/auth/2fa/verify', { code: nextCode })).status).toBe(200);
     const f = t.client();
     await f.post('/api/auth/login', { email: 'ada@example.com', password: PW });
-    expect((await f.post('/api/auth/2fa/verify', { code: code(secret, 1) })).status).toBe(401);
+    expect((await f.post('/api/auth/2fa/verify', { code: nextCode })).status).toBe(401);
   });
 });
 
