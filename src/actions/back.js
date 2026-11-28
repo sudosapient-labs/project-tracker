@@ -20,13 +20,13 @@
    Desktop browsers keep Back as navigation only: none of this runs there. */
 import { touchUI } from '../core/utils.js';
 import { S, task } from '../core/store.js';
-import { entryId, hashFor, layers, pageEntry, render } from '../shell/render.js';
+import { entryId, hashFor, layers, navHooks, pageEntry, render } from '../shell/render.js';
 import { parseHash } from '../core/links.js';
 import { selectMenu } from '../ui/select.js';
 import { closeModal } from '../overlays/modals.js';
 import { closePop } from '../overlays/popovers.js';
 import { A, saveDatePop } from './actions.js';
-import { keepComposer, keepModal } from './drafts.js';
+import { keepComposer, keepModal, keepSettings } from './drafts.js';
 
 const TYPING = 'input, textarea, select, [contenteditable="true"]';
 /* Leave the field being typed in. Back (`keep`) saves it as a tap outside does; Escape cancels it
@@ -119,6 +119,11 @@ export function settle() {
   if (S.ui.pop?.type === 'date') saveDatePop(true);
   blurTyping();
 }
+navHooks.beforeGo = () => {
+  settle();
+  if (S.ui.composer) keepComposer();
+  keepSettings();
+};
 
 /* Back: settle first; if that already closed something, that was this Back's step. */
 function back() {

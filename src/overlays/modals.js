@@ -16,6 +16,9 @@ export function openModal(m) {
   // (or S.ui.pform), and closing that one gives this one's back (closeModal).
   if (m.type === 'task') m.form ??= S.ui.form;
   if (m.type === 'project') m.form ??= S.ui.pform;
+  if (m.type === 'team') m.form ??= S.ui.tform;
+  if (m.type === 'invite') m.form ??= S.ui.inviteForm;
+  if (m.type === 'saveView') m.form ??= S.ui.svform;
   S.ui.modals.push(m);
   S.ui.pop = null;
   render();
@@ -36,6 +39,9 @@ export function popModal() {
   const top = S.ui.modals[S.ui.modals.length - 1];
   if (top?.type === 'task' && top.form) S.ui.form = top.form;
   if (top?.type === 'project' && top.form) S.ui.pform = top.form;
+  if (top?.type === 'team' && top.form) S.ui.tform = top.form;
+  if (top?.type === 'invite' && top.form) S.ui.inviteForm = top.form;
+  if (top?.type === 'saveView' && top.form) S.ui.svform = top.form;
   return m;
 }
 /* `keep`: what's typed in it was kept (drafts.js) and stays; otherwise closing it discards that. */
@@ -74,7 +80,7 @@ export function modalHtml(m) {
     case 'saveView':
       return wrap(
         'sm',
-        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input" id="sv-name" placeholder="e.g. Design review queue" autofocus></div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type"><option value="list">List</option><option value="board">Board</option><option value="table">Table</option></select></div>${m.nf ? `<div class="hint">${m.nf} filter${m.nf > 1 ? 's' : ''} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
+        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input ${S.ui.errors.svname ? 'is-error' : ''}" id="sv-name" data-in="svform" data-f="name" value="${esc(S.ui.svform?.name || '')}" placeholder="e.g. Design review queue" autofocus aria-invalid="${!!S.ui.errors.svname}" aria-describedby="sv-name-err">${S.ui.errors.svname ? `<span class="err" id="sv-name-err">${ic('circle-alert', 12)}${esc(S.ui.errors.svname)}</span>` : ''}</div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type" data-in="svform" data-f="type">${['list', 'board', 'table'].map(t => `<option value="${t}" ${(S.ui.svform?.type || 'list') === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div>${m.nf ? `<div class="hint">${m.nf} filter${m.nf > 1 ? 's' : ''} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
       );
   }
   return '';
@@ -255,10 +261,10 @@ export function inviteModal(m, H) {
   const err = S.ui.errors.invite;
   return `${H('Invite to ' + esc(D().ws.name), 'Invited people get an email with a link to join.')}
   <form class="modal-b" data-submit="submitInvite">
-    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" placeholder="name@company.com, another@company.com" rows="3" autofocus>${esc(S.ui.inviteDraft || '')}</textarea>${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
-    <div class="row" style="gap:12px"><div class="field grow"><label class="label" for="inv-role">Role</label><select class="select" id="inv-role">${['Member', 'Admin', 'Guest'].map(r => `<option>${r}</option>`).join('')}</select></div>
-    <div class="field grow"><label class="label" for="inv-team">Team</label><select class="select" id="inv-team">${teamsList()
-      .map(t => `<option value="${t.id}">${esc(t.name)}</option>`)
+    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus aria-invalid="${!!err}">${esc((S.ui.inviteForm?.emails ?? S.ui.inviteDraft) || '')}</textarea>${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
+    <div class="row" style="gap:12px"><div class="field grow"><label class="label" for="inv-role">Role</label><select class="select" id="inv-role" data-in="inviteForm" data-f="role">${['Member', 'Admin', 'Guest'].map(r => `<option ${r === (S.ui.inviteForm?.role || 'Member') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+    <div class="field grow"><label class="label" for="inv-team">Team</label><select class="select" id="inv-team" data-in="inviteForm" data-f="team">${teamsList()
+      .map(t => `<option value="${t.id}" ${t.id === S.ui.inviteForm?.team ? 'selected' : ''}>${esc(t.name)}</option>`)
       .join('')}</select></div></div>
     <div class="alert info">${ic('info', 14)}<span><b>Guests</b> can only see projects they're added to and can't create projects.</span></div>
   </form>
