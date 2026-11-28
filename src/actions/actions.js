@@ -874,6 +874,8 @@ KEY.addSub = el => {
   const t = task(el.dataset.id);
   const v = el.value.trim();
   if (!t || !v) return;
+  // Empty it before mutate re-renders: the old input's blur would otherwise add the same name again.
+  el.value = '';
   const nid = uid('s');
   fxSet({ added: nid });
   mutate(() => {
