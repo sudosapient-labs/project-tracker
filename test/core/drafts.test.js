@@ -39,6 +39,10 @@ describe('formTyped', () => {
     expect(formTyped({ name: '', desc: '', members: ['m1'] })).toBe(true);
     expect(formTyped({ name: '', desc: '', members: [] })).toBe(false);
   });
+  it('treats a subtask name that was not Entered yet as typed', () => {
+    expect(formTyped({ title: '', desc: '', pendingSub: 'Index the blank', subtasks: [] })).toBe(true);
+    expect(formTyped({ title: '', desc: '', pendingSub: '  ', subtasks: [] })).toBe(false);
+  });
 });
 
 describe('keepModal / takeForm', () => {
@@ -78,6 +82,17 @@ describe('keepModal / takeForm', () => {
     keepModal();
     members.push('m2');
     expect(takeForm('team').members).toEqual(['m1']);
+  });
+  it('commits pendingSub when the input was rebuilt empty', () => {
+    const sub = { value: '' };
+    const modal = {
+      querySelector: sel => (sel === '#f-title' ? { value: 'Cut the teeth' } : sel === '#f-desc' ? { value: '' } : sel === '#f-sub' ? sub : null),
+    };
+    doc.querySelectorAll = sel => (sel === '.modal' ? [modal] : []);
+    S.ui.form = { title: '', desc: '', pendingSub: 'Index the blank', subtasks: [], files: [], labels: [] };
+    S.ui.modals = [{ type: 'task', form: S.ui.form }];
+    keepModal();
+    expect(takeForm('task').subtasks.map(s => s.title)).toEqual(['Index the blank']);
   });
   it('commits a subtask name that was not Entered yet', () => {
     const sub = { value: 'Index the blank' };

@@ -27,6 +27,9 @@ test('upload a file to a project, preview it, download the same bytes, rename an
 
   await card(page, 'mill-diagram.png').click({ button: 'right' });
   await page.locator('.pop [data-a="renameFile"]').click();
+  await page.fill('#prompt-in', '');
+  await page.press('#prompt-in', 'Enter');
+  await expect(page.locator('#prompt-in-err')).toContainText('Give it a name');
   await page.fill('#prompt-in', 'mill-v2.png');
   await page.press('#prompt-in', 'Enter');
   await synced(page);
