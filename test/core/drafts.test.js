@@ -43,6 +43,10 @@ describe('formTyped', () => {
     expect(formTyped({ title: '', desc: '', pendingSub: 'Index the blank', subtasks: [] })).toBe(true);
     expect(formTyped({ title: '', desc: '', pendingSub: '  ', subtasks: [] })).toBe(false);
   });
+  it('treats a rename that changed the name as typed', () => {
+    expect(formTyped({ value: 'Mill v2', opened: { value: 'Mill' } })).toBe(true);
+    expect(formTyped({ value: 'Mill', opened: { value: 'Mill' } })).toBe(false);
+  });
 });
 
 describe('keepModal / takeForm', () => {
@@ -106,6 +110,12 @@ describe('keepModal / takeForm', () => {
     expect(takeForm('task').subtasks.map(s => s.title)).toEqual(['Index the blank']);
     expect(sub.value).toBe('');
   });
+  it('keeps a rename through a close nobody chose', () => {
+    const form = { value: 'Mill v2', opened: { value: 'Mill' } };
+    S.ui.modals = [{ type: 'prompt', title: 'Rename view', value: 'Mill v2', form }];
+    keepModal();
+    expect(takeForm('prompt', 'Rename view').value).toBe('Mill v2');
+  });
   it('does not turn an unset project due into null when the date field is empty', () => {
     const modal = {
       querySelector: sel =>
@@ -134,6 +144,8 @@ describe('formOf', () => {
     expect(formOf({ type: 'team' }).k).toBe('team:');
     expect(formOf({ type: 'invite' }).k).toBe('invite:');
     expect(formOf({ type: 'saveView', pid: 'p1' }).k).toBe('saveView:p1');
+    expect(formOf({ type: 'prompt', title: 'Rename view' }).k).toBe('prompt:Rename view');
+    expect(formOf({ type: 'prompt', title: 'Reset two-factor for Ada', password: true })).toBe(null);
     expect(formOf({ type: 'confirm' })).toBe(null);
   });
 });

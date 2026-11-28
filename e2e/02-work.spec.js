@@ -5,6 +5,11 @@ test.describe.configure({ mode: 'serial' });
 
 const drawer = page => page.locator('.drawer');
 const row = (page, title) => page.locator('[data-task-row]', { hasText: title }).first();
+const clickAway = page =>
+  page
+    .locator('.modal-wrap')
+    .last()
+    .click({ position: { x: 8, y: 8 } });
 
 test('create a project and tasks, and everything survives a reload', async ({ page }) => {
   const errors = watchErrors(page);
@@ -246,4 +251,60 @@ test('a field picked as a dialog opens keeps the focus, so typing goes where it 
   await expect(page.locator('#p-name')).toHaveValue('');
   await page.keyboard.press('Escape');
   await expect(page.locator('.modal')).toHaveCount(0);
+});
+
+test('clicking outside a window keeps what was typed; X still discards it', async ({ page }) => {
+  const errors = watchErrors(page);
+  await signIn(page, OWNER);
+  await openProject(page, 'Analytical Engine');
+
+  await page.locator('[data-a="newTask"]').first().click();
+  await page.fill('#f-title', 'Clicked away mill');
+  await page.fill('#f-desc', 'Still here');
+  await clickAway(page);
+  await expect(page.locator('.modal')).toHaveCount(0);
+  await page.locator('[data-a="newTask"]').first().click();
+  await expect(page.locator('#f-title')).toHaveValue('Clicked away mill');
+  await expect(page.locator('#f-desc')).toHaveValue('Still here');
+  await page.locator('.modal [data-a="closeModal"]').last().click();
+  await page.locator('[data-a="newTask"]').first().click();
+  await expect(page.locator('#f-title')).toHaveValue('');
+  await page.keyboard.press('Escape');
+
+  await page.locator('.side [data-a="newProject"]').click();
+  await page.fill('#p-name', 'Clicked away engine');
+  await clickAway(page);
+  await page.locator('.side [data-a="newProject"]').click();
+  await expect(page.locator('#p-name')).toHaveValue('Clicked away engine');
+  await page.keyboard.press('Escape');
+  await page.locator('.side [data-a="newProject"]').click();
+  await expect(page.locator('#p-name')).toHaveValue('');
+  await page.keyboard.press('Escape');
+
+  await page.locator('.side [data-a="newTeam"]').click();
+  await page.fill('#tm-name', 'Clicked away millwrights');
+  await clickAway(page);
+  await page.locator('.side [data-a="newTeam"]').click();
+  await expect(page.locator('#tm-name')).toHaveValue('Clicked away millwrights');
+  await page.keyboard.press('Escape');
+  await page.locator('.side [data-a="newTeam"]').click();
+  await expect(page.locator('#tm-name')).toHaveValue('');
+  await page.keyboard.press('Escape');
+
+  await page.locator('.tab[data-tab="board"]').click();
+  const col0 = page.locator('.bcol').nth(0);
+  const col1 = page.locator('.bcol').nth(1);
+  await col0.locator('[data-a="startComposer"]').first().click();
+  await page.fill('#composer-in', 'Keep this card');
+  await col1.locator('.bcol-h span').first().click();
+  await expect(page.locator('#composer-in')).toHaveValue('Keep this card');
+  await col1.locator('[data-a="startComposer"]').first().click();
+  await expect(page.locator('#composer-in')).toHaveValue('');
+  await col0.locator('[data-a="startComposer"]').first().click();
+  await expect(page.locator('#composer-in')).toHaveValue('Keep this card');
+  await page.locator('[data-a="cancelComposer"]').click();
+  await col0.locator('[data-a="startComposer"]').first().click();
+  await expect(page.locator('#composer-in')).toHaveValue('');
+  await page.locator('[data-a="cancelComposer"]').click();
+  expect(await errors()).toEqual([]);
 });

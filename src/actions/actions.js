@@ -16,10 +16,10 @@ import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
 import { viewOf } from '../shell/view-engine.js';
 import { rowPlace } from '../components/task-list.js';
-import { TEMPLATES, closeModal, openModal, popModal } from '../overlays/modals.js';
+import { TEMPLATES, closeModal, dismissModal, openModal, popModal } from '../overlays/modals.js';
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
-import { flushModal, takeComposer, takeForm } from './drafts.js';
+import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
 
 export const A = {},
   IN = {},
@@ -776,12 +776,13 @@ A.submitTask = () => {
 
 /* inline composer */
 A.startComposer = el => {
+  if (S.ui.composer) keepComposer();
   S.ui.errors.composer = null;
   S.ui.composer = {
     ctx: el.dataset.ctx,
     group: el.dataset.group,
     gb: JSON.parse(el.dataset.gb || '{}'),
-    // The name typed before Back closed it comes back (drafts.js).
+    // The name typed before Back closed it, or before Add in another group, comes back (drafts.js).
     text: takeComposer(el.dataset.ctx, el.dataset.group),
   };
   S.ui.pop = null;
@@ -1327,11 +1328,13 @@ A.saveViewSubmit = () => {
 A.renameView = el => {
   const v = D().savedViews.find(x => x.id === el.dataset.id);
   S.ui.pop = null;
+  const kept = takeForm('prompt', 'Rename view');
   openModal({
     type: 'prompt',
     title: 'Rename view',
     label: 'View name',
-    value: v.name,
+    value: kept?.value ?? v.name,
+    form: kept || { value: v.name, opened: { value: v.name } },
     run: val => {
       if (val) {
         v.name = val;
@@ -1902,11 +1905,13 @@ IN.fileSort = el => {
 A.renameFile = el => {
   const f = D().files.find(x => x.id === el.dataset.id);
   S.ui.pop = null;
+  const kept = takeForm('prompt', 'Rename file');
   openModal({
     type: 'prompt',
     title: 'Rename file',
     label: 'File name',
-    value: f.name,
+    value: kept?.value ?? f.name,
+    form: kept || { value: f.name, opened: { value: f.name } },
     run: v => {
       if (v)
         mutate(() => {
@@ -2077,8 +2082,9 @@ A.reloadPage = () => {
 
 /* modals */
 A.closeModal = () => closeModal();
+A.dismissModal = () => dismissModal();
 A.closeModalBg = (el, e) => {
-  if (e.target === el) closeModal();
+  if (e.target === el) dismissModal();
 };
 A.confirmOk = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
@@ -2096,7 +2102,10 @@ IN.confirmText = el => {
 };
 IN.promptIn = el => {
   const m = S.ui.modals[S.ui.modals.length - 1];
-  if (m) m.value = el.value;
+  if (m) {
+    m.value = el.value;
+    if (m.form) m.form.value = el.value;
+  }
   if (S.ui.errors.prompt && (m?.password ? el.value : el.value.trim())) {
     S.ui.errors.prompt = null;
     render();
@@ -2114,8 +2123,7 @@ A.promptSubmit = () => {
     return;
   }
   S.ui.errors.prompt = null;
-  S.ui.modals.pop();
-  render();
+  closeModal();
   m.run(v);
 };
 IN.noop = () => {};
