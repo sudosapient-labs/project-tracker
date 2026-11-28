@@ -5,7 +5,11 @@ test.describe.configure({ mode: 'serial' });
 
 const drawer = page => page.locator('.drawer');
 const row = (page, title) => page.locator('[data-task-row]', { hasText: title }).first();
-const clickAway = page => page.locator('.modal-wrap').last().click({ position: { x: 8, y: 8 } });
+const clickAway = page =>
+  page
+    .locator('.modal-wrap')
+    .last()
+    .click({ position: { x: 8, y: 8 } });
 
 test('create a project and tasks, and everything survives a reload', async ({ page }) => {
   const errors = watchErrors(page);
