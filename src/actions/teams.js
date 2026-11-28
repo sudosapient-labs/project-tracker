@@ -8,11 +8,14 @@ import { mutate, toast } from '../ui/toast.js';
 import { go, render } from '../shell/render.js';
 import { openModal } from '../overlays/modals.js';
 import { A, IN, confirmDlg, restore, snapshot } from './actions.js';
+import { flushModal, takeForm } from './drafts.js';
 
 A.newTeam = () => {
   S.ui.pop = null;
   S.ui.errors = {};
-  S.ui.tform = { name: '', desc: '', icon: 'users', color: 'teal', members: [] };
+  const kept = takeForm('team');
+  S.ui.tform = kept || { name: '', desc: '', icon: 'users', color: 'teal', members: [] };
+  if (!kept) S.ui.tform.opened = JSON.parse(JSON.stringify(S.ui.tform));
   openModal({ type: 'team' });
 };
 A.editTeam = el => {
@@ -20,7 +23,8 @@ A.editTeam = el => {
   if (!t) return;
   S.ui.pop = null;
   S.ui.errors = {};
-  S.ui.tform = {
+  const kept = takeForm('team', t.id);
+  S.ui.tform = kept || {
     name: t.name,
     desc: t.desc,
     icon: t.icon,
@@ -30,7 +34,7 @@ A.editTeam = el => {
       .map(m => m.id),
   };
   // What the window opened with: saving changes only what was changed here (see submitTeam).
-  S.ui.tform.opened = JSON.parse(JSON.stringify(S.ui.tform));
+  if (!kept) S.ui.tform.opened = JSON.parse(JSON.stringify(S.ui.tform));
   openModal({ type: 'team', edit: t.id });
 };
 IN.tform = el => {
@@ -52,9 +56,9 @@ A.tformMember = el => {
 };
 A.submitTeam = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
-  const f = S.ui.tform;
-  f.name = ($('#tm-name')?.value || '').trim();
-  f.desc = ($('#tm-desc')?.value || '').trim();
+  const f = flushModal(m) || S.ui.tform;
+  f.name = (f.name || '').trim();
+  f.desc = (f.desc || '').trim();
   if (!f.name) {
     S.ui.errors.tname = 'Give the team a name';
     render();

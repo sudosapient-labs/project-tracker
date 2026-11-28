@@ -11,6 +11,7 @@ import { ApiError, get, post } from '../core/api.js';
 import { toast } from '../ui/toast.js';
 import { go, hashFor, layers, pageEntry, render, routeFromHash } from '../shell/render.js';
 import { keepAll } from './drafts.js';
+import { settle } from './back.js';
 import { parseHash } from '../core/links.js';
 import {
   OFFLINE_MSG,
@@ -168,7 +169,9 @@ function openRoute(h = '', { here = false } = {}) {
   if (here) {
     mark();
     // What the link names is what's shown: a link to a page closes the task open over this one.
-    // What was typed in a window or the composer it closes is kept (drafts.js).
+    // A date picked or a field being typed in is saved first, as Back does (back.js); what was
+    // typed in a window or the composer it closes is kept (drafts.js).
+    settle();
     keepAll();
     Object.assign(S.ui, {
       pop: null,
@@ -272,7 +275,7 @@ const clearHash = () => history.replaceState(null, '', location.pathname + locat
 
 export async function boot() {
   const flash = takeFlash();
-  S.ui.af = { email: '', name: '' };
+  S.ui.af = { email: '', name: '', remember: true };
   S.ui.auth = 'boot';
   render();
   const hash = (location.hash || '').slice(1);
@@ -378,6 +381,7 @@ A.doLogin = async () => {
     pw = $('#l-pw').value,
     remember = $('#l-rem')?.checked !== false;
   S.ui.af.email = em;
+  S.ui.af.remember = remember;
   if (!em) e.email = 'Enter your email address';
   else if (!EMAIL_RE.test(em)) e.email = 'Enter a valid email, like name@company.com';
   if (!pw) e.pw = 'Enter your password';

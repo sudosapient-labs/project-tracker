@@ -16,10 +16,10 @@ import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
 import { viewOf } from '../shell/view-engine.js';
 import { rowPlace } from '../components/task-list.js';
-import { TEMPLATES, closeModal, openModal } from '../overlays/modals.js';
+import { TEMPLATES, closeModal, openModal, popModal } from '../overlays/modals.js';
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
-import { takeComposer, takeForm } from './drafts.js';
+import { flushModal, takeComposer, takeForm } from './drafts.js';
 
 export const A = {},
   IN = {},
@@ -659,6 +659,7 @@ A.newTask = el => {
     recur: null,
     more: S.ui.form?.more || false,
   };
+  if (!kept) S.ui.form.opened = JSON.parse(JSON.stringify(S.ui.form));
   S.ui.errors = {};
   openModal({ type: 'task' });
 };
@@ -693,10 +694,9 @@ A.formRmFile = el => {
 };
 A.submitTask = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
-  const f = S.ui.form;
-  const title = ($('#f-title')?.value ?? f.title).trim();
+  const f = flushModal(m) || S.ui.form;
+  const title = (f.title || '').trim();
   f.title = title;
-  f.desc = $('#f-desc')?.value ?? f.desc;
   if (!title) {
     S.ui.errors.title = 'Give the task a name';
     render();
@@ -707,6 +707,11 @@ A.submitTask = () => {
   // Attachments upload once the task exists on the server.
   const files = f.files.map(x => x.file).filter(Boolean);
   const attach = t => files.length && commit().then(errs => !errs.length && handleFiles(files, { project: t.project, task: t.id }));
+  let start = f.start;
+  if (f.start && f.due && instant(f.start) > instant(f.due, true)) {
+    start = f.due;
+    toast('Start was after the due date, so it was moved to the due date', { kind: 'info' });
+  }
   const base = {
     title,
     project: f.project,
@@ -714,7 +719,7 @@ A.submitTask = () => {
     assignee: f.assignee,
     priority: f.priority,
     due: f.due,
-    start: f.start && f.due && instant(f.start) > instant(f.due, true) ? f.due : f.start,
+    start,
     labels: f.labels,
     recur: f.recur,
     subtasks: f.subtasks,
@@ -738,7 +743,7 @@ A.submitTask = () => {
     )
       return;
     attach(t);
-    S.ui.modals.pop();
+    popModal();
     render();
     if (clash) descConflict(t, desc);
     else toast('Changes saved');
@@ -759,7 +764,7 @@ A.submitTask = () => {
     toast(`Created ${t.key}`, { ms: 2000 });
     return;
   }
-  S.ui.modals.pop();
+  popModal();
   fxSet({ added: t.id });
   render();
   toast(`Created ${t.key} in ${proj(t.project).name}`, { action: 'Open', onAction: () => A.openTask({ dataset: { id: t.id } }) });
@@ -868,7 +873,9 @@ A.rmSub = el => {
 KEY.addSub = el => {
   const t = task(el.dataset.id);
   const v = el.value.trim();
-  if (!v) return;
+  if (!t || !v) return;
+  // Empty it before mutate re-renders: the old input's blur would otherwise add the same name again.
+  el.value = '';
   const nid = uid('s');
   fxSet({ added: nid });
   mutate(() => {
@@ -877,6 +884,7 @@ KEY.addSub = el => {
   });
   setTimeout(() => $('#d-sub')?.focus(), 0);
 };
+BLUR.commitAddSub = el => KEY.addSub(el);
 A.expandRow = el => {
   S.ui.openTasks[el.dataset.id] = !S.ui.openTasks[el.dataset.id];
   render();
@@ -1248,12 +1256,30 @@ IN.fOp = el => {
 };
 A.saveView = el => {
   const k = 'p:' + el.dataset.id;
+  S.ui.svform = takeForm('saveView', el.dataset.id) || { name: '', type: 'list' };
+  S.ui.errors = {};
   openModal({ type: 'saveView', pid: el.dataset.id, nf: viewOf(k).filters.length });
+};
+IN.svform = el => {
+  const f = S.ui.svform || (S.ui.svform = { name: '', type: 'list' });
+  f[el.dataset.f] = el.value;
+  if (el.dataset.f === 'name' && S.ui.errors.svname && el.value.trim()) {
+    S.ui.errors.svname = null;
+    render();
+  }
 };
 A.saveViewSubmit = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
-  const name = $('#sv-name').value.trim() || 'Untitled view';
-  const type = $('#sv-type').value;
+  const f = flushModal(m) || S.ui.svform || {};
+  const name = (f.name || '').trim();
+  if (!name) {
+    S.ui.errors.svname = 'Give the view a name';
+    render();
+    $('#sv-name')?.focus();
+    return;
+  }
+  S.ui.errors = {};
+  const type = f.type || 'list';
   const sv = { id: uid('v'), project: m.pid, name, type, filters: JSON.parse(JSON.stringify(viewOf('p:' + m.pid).filters)) };
   D().savedViews.push(sv);
   save();
@@ -1374,7 +1400,9 @@ A.clearProjFilters = () => {
   render();
 };
 A.newProject = () => {
-  S.ui.pform = takeForm('project') || { name: '', desc: '', icon: 'folder', color: 'indigo', team: me().team, lead: D().me, due: dOff(30), tmpl: 'blank' };
+  const kept = takeForm('project');
+  S.ui.pform = kept || { name: '', desc: '', icon: 'folder', color: 'indigo', team: me().team, lead: D().me, due: dOff(30), tmpl: 'blank' };
+  if (!kept) S.ui.pform.opened = { ...S.ui.pform };
   S.ui.errors = {};
   S.ui.pop = null;
   openModal({ type: 'project' });
@@ -1462,9 +1490,8 @@ export function createProject(f, tmplId) {
 }
 A.submitProject = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
-  const f = S.ui.pform;
-  f.name = ($('#p-name')?.value || '').trim();
-  f.desc = $('#p-desc')?.value || '';
+  const f = flushModal(m) || S.ui.pform;
+  f.name = (f.name || '').trim();
   if (!f.name) {
     S.ui.errors.pname = 'Give the project a name';
     render();
@@ -1480,7 +1507,7 @@ A.submitProject = () => {
     // A new lead joins the project (added to the members as they are now).
     if ('lead' in patch && !p.members.includes(f.lead)) patch.members = [...p.members, f.lead];
     if (mutate(() => Object.assign(p, patch))) {
-      S.ui.modals.pop();
+      popModal();
       render();
       toast('Project updated');
     }
@@ -1493,7 +1520,7 @@ A.submitProject = () => {
     })
   )
     return;
-  S.ui.modals.pop();
+  popModal();
   go('project', { id: p.id, tab: f.tmpl === 'blank' ? 'overview' : S.prefs.defaultTab || 'board' });
   toast(`Created ${p.name}${tasksOf(p.id).length ? ` with ${tasksOf(p.id).length} starter tasks` : ''}`);
 };
@@ -1663,16 +1690,25 @@ IN.shareAccess = el => {
   });
 };
 A.invite = () => {
-  S.ui.inviteDraft = '';
+  S.ui.inviteForm = takeForm('invite') || { emails: '', role: 'Member', team: me().team };
   S.ui.errors = {};
   S.ui.pop = null;
   openModal({ type: 'invite' });
 };
+IN.inviteForm = el => {
+  const f = S.ui.inviteForm || (S.ui.inviteForm = { emails: '', role: 'Member', team: me().team });
+  f[el.dataset.f] = el.value;
+  if (el.dataset.f === 'emails' && S.ui.errors.invite && el.value.trim()) {
+    S.ui.errors.invite = null;
+    render();
+  }
+};
 A.submitInvite = () => {
-  const raw = $('#inv-emails').value;
-  S.ui.inviteDraft = raw;
-  const role = $('#inv-role').value;
-  const team = $('#inv-team').value;
+  const f = flushModal(S.ui.modals[S.ui.modals.length - 1]) || S.ui.inviteForm || {};
+  const raw = f.emails || '';
+  f.emails = raw;
+  const role = f.role || $('#inv-role')?.value || 'Member';
+  const team = f.team || $('#inv-team')?.value || me().team;
   const list = raw
     .split(/[\s,;]+/)
     .map(s => s.trim())
@@ -2026,6 +2062,63 @@ A.promptSubmit = () => {
 IN.noop = () => {};
 
 /* settings */
+IN.af = el => {
+  const f = S.ui.af || (S.ui.af = { email: '', name: '', remember: true });
+  f[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
+  const k = el.dataset.f;
+  if ((k === 'email' || k === 'name') && S.ui.errors[k] && String(el.value).trim()) {
+    S.ui.errors[k] = null;
+    render();
+  }
+};
+IN.afPw = el => {
+  if (S.ui.errors.pw && el.value) {
+    S.ui.errors.pw = null;
+    render();
+  }
+};
+IN.profileForm = el => {
+  const f = S.ui.profileForm || (S.ui.profileForm = { name: S.prefs.name, title: S.prefs.title });
+  f[el.dataset.f] = el.value;
+  if (el.dataset.f === 'name' && S.ui.errors.pname2 && el.value.trim()) {
+    S.ui.errors.pname2 = null;
+    render();
+  }
+};
+IN.wsForm = el => {
+  S.ui.wsForm = { name: el.value };
+};
+IN.apiName = el => {
+  S.ui.apiName = el.value;
+  if (S.ui.errors.apiName && el.value.trim()) {
+    S.ui.errors.apiName = null;
+    render();
+  }
+};
+IN.botName = el => {
+  S.ui.botName = el.value;
+  if (S.ui.errors.botName && el.value.trim()) {
+    S.ui.errors.botName = null;
+    render();
+  }
+};
+IN.botEditName = el => {
+  S.ui.botEditName = el.value;
+  if (S.ui.errors.botEdit && el.value.trim()) {
+    S.ui.errors.botEdit = null;
+    render();
+  }
+};
+IN.botKeyName = el => {
+  S.ui.botKeyName = el.value;
+  if (S.ui.errors.botKey && el.value.trim()) {
+    S.ui.errors.botKey = null;
+    render();
+  }
+};
+IN.emailDraft = el => {
+  S.ui.emailDraft = el.value;
+};
 IN.prefToggle = el => {
   S.prefs[el.dataset.k] = el.checked;
   save();
@@ -2067,11 +2160,12 @@ IN.wsTz = el => {
   });
 };
 A.saveWorkspace = () => {
-  const n = $('#ws-name').value.trim();
+  const n = ($('#ws-name')?.value ?? S.ui.wsForm?.name ?? '').trim();
   if (!n) {
     toast("Workspace name can't be empty", { kind: 'err' });
     return;
   }
+  S.ui.wsForm = { name: n };
   busy('ws-save', async () => {
     if (!mutate(() => (D().ws.name = n))) return;
     const errs = await commit();
@@ -2084,14 +2178,15 @@ A.avColor = el => {
   render();
 };
 A.saveProfile = () => {
-  const n = $('#pf-name').value.trim();
+  const n = ($('#pf-name')?.value ?? S.ui.profileForm?.name ?? '').trim();
   if (!n) {
     S.ui.errors.pname2 = 'Enter your name';
     render();
     return;
   }
   S.ui.errors.pname2 = null;
-  const tt = $('#pf-title').value.trim();
+  const tt = ($('#pf-title')?.value ?? S.ui.profileForm?.title ?? '').trim();
+  S.ui.profileForm = { name: n, title: tt };
   busy('pf-save', async () => {
     if (
       !mutate(() => {
@@ -2108,6 +2203,11 @@ A.saveProfile = () => {
 };
 IN.pwStrength = el => {
   S.ui.pwNew = el.value;
+  if (S.ui.errors.pw && el.value.trim()) {
+    S.ui.errors.pw = null;
+    render();
+    return;
+  }
   const m = el.parentElement.querySelector('.row .strength')?.parentElement;
   const tmp = document.createElement('div');
   tmp.innerHTML = strengthMeter(el.value);

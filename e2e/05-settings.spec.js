@@ -47,6 +47,31 @@ test('profile, workspace and preferences are saved to the account, not the brows
   expect(await errors()).toEqual([]);
 });
 
+test('profile and workspace names come back after leaving the section without saving', async ({ page }) => {
+  const errors = watchErrors(page);
+  await signIn(page, OWNER);
+  await openSettings(page, 'profile');
+  const was = await page.locator('#pf-name').inputValue();
+  await page.fill('#pf-name', 'Drafting Ada');
+  await section(page, 'appearance');
+  await section(page, 'profile');
+  await expect(page.locator('#pf-name')).toHaveValue('Drafting Ada');
+  await page.fill('#pf-name', was);
+  await page.click('#pf-save');
+  await toastWith(page, 'Profile updated');
+
+  await section(page, 'workspace');
+  const ws = await page.locator('#ws-name').inputValue();
+  await page.fill('#ws-name', 'Unsaved Engines');
+  await section(page, 'profile');
+  await section(page, 'workspace');
+  await expect(page.locator('#ws-name')).toHaveValue('Unsaved Engines');
+  await page.fill('#ws-name', ws);
+  await page.click('#ws-save');
+  await toastWith(page, 'Workspace settings saved');
+  expect(await errors()).toEqual([]);
+});
+
 test('sessions: another device shows up and can be signed out remotely', async ({ page, browser }) => {
   const errors = watchErrors(page);
   const phone = await (await browser.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Safari/604.1' })).newPage();
