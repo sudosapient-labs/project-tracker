@@ -71,7 +71,7 @@ export function modalHtml(m) {
     case 'prompt':
       return wrap(
         'sm',
-        `${H(esc(m.title))}<form class="modal-b" data-submit="promptSubmit"><div class="field"><label class="label" for="prompt-in">${esc(m.label)}</label><input class="input ${S.ui.errors.prompt ? 'is-error' : ''}" id="prompt-in" data-in="promptIn" ${m.password ? 'type="password" autocomplete="current-password"' : ''} value="${esc(m.value || '')}" autofocus aria-invalid="${!!S.ui.errors.prompt}" aria-describedby="prompt-in-err">${S.ui.errors.prompt ? `<span class="err" id="prompt-in-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.prompt)}</span>` : m.sub ? `<span class="hint">${esc(m.sub)}</span>` : ''}</div></form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="promptSubmit">${esc(m.ok || 'Save')}</button></div>`,
+        `${H(esc(m.title))}<form class="modal-b" data-submit="promptSubmit"><div class="field"><label class="label" for="prompt-in">${esc(m.label)}</label><input class="input ${S.ui.errors.prompt ? 'is-error' : ''}" id="prompt-in" data-in="promptIn" data-hold ${m.password ? 'type="password" autocomplete="current-password"' : ''} value="${esc(m.value || '')}" autofocus aria-invalid="${!!S.ui.errors.prompt}" aria-describedby="prompt-in-err">${S.ui.errors.prompt ? `<span class="err" id="prompt-in-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.prompt)}</span>` : m.sub ? `<span class="hint">${esc(m.sub)}</span>` : ''}</div></form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="promptSubmit">${esc(m.ok || 'Save')}</button></div>`,
       );
     case 'shortcuts':
       return wrap('lg', shortcutsModal(H));
@@ -82,7 +82,7 @@ export function modalHtml(m) {
     case 'saveView':
       return wrap(
         'sm',
-        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input ${S.ui.errors.svname ? 'is-error' : ''}" id="sv-name" data-in="svform" data-f="name" value="${esc(S.ui.svform?.name || '')}" placeholder="e.g. Design review queue" autofocus aria-invalid="${!!S.ui.errors.svname}" aria-describedby="sv-name-err">${S.ui.errors.svname ? `<span class="err" id="sv-name-err">${ic('circle-alert', 12)}${esc(S.ui.errors.svname)}</span>` : ''}</div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type" data-in="svform" data-f="type">${['list', 'board', 'table'].map(t => `<option value="${t}" ${(S.ui.svform?.type || 'list') === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div>${m.nf ? `<div class="hint">${m.nf} filter${m.nf > 1 ? 's' : ''} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
+        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input ${S.ui.errors.svname ? 'is-error' : ''}" id="sv-name" data-in="svform" data-f="name" data-hold value="${esc(S.ui.svform?.name || '')}" placeholder="e.g. Design review queue" autofocus aria-invalid="${!!S.ui.errors.svname}" aria-describedby="sv-name-err">${S.ui.errors.svname ? `<span class="err" id="sv-name-err">${ic('circle-alert', 12)}${esc(S.ui.errors.svname)}</span>` : ''}</div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type" data-in="svform" data-f="type">${['list', 'board', 'table'].map(t => `<option value="${t}" ${(S.ui.svform?.type || 'list') === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div>${m.nf ? `<div class="hint">${m.nf} filter${m.nf > 1 ? 's' : ''} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
       );
   }
   return '';
@@ -96,12 +96,12 @@ export function taskModal(m, H) {
   const err = S.ui.errors.title;
   return `${H(m.edit ? 'Edit task' : 'New task', m.edit ? `<span class="mono">${esc(task(m.edit)?.key)}</span>` : '')}
   <form class="modal-b" data-submit="submitTask" style="gap:12px">
-    <div class="field"><label class="sr" for="f-title">Task name</label><input class="input input-lg ${err ? 'is-error' : ''}" id="f-title" data-in="form" data-f="title" value="${esc(f.title)}" placeholder="Task name" autofocus aria-invalid="${!!err}" aria-describedby="f-title-err" style="font-size:15px;font-weight:500">${err ? `<span class="err" id="f-title-err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
+    <div class="field"><label class="sr" for="f-title">Task name</label><input class="input input-lg ${err ? 'is-error' : ''}" id="f-title" data-in="form" data-f="title" data-hold value="${esc(f.title)}" placeholder="Task name" autofocus aria-invalid="${!!err}" aria-describedby="f-title-err" style="font-size:15px;font-weight:500">${err ? `<span class="err" id="f-title-err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
     ${
       m.edit && f.descOrig === null
         ? // A formatted description would lose its lists and links in a textarea; edit it in the drawer.
           `<div class="alert info" id="f-desc-rich">${ic('info', 14)}<span>This description has formatting. <button type="button" class="link" data-a="openTask" data-id="${m.edit}">Edit it in the task view</button></span></div>`
-        : `<div class="field"><label class="sr" for="f-desc">Description</label><textarea class="textarea" id="f-desc" data-in="form" data-f="desc" placeholder="Add a description… (optional)" rows="3">${esc(f.desc)}</textarea></div>`
+        : `<div class="field"><label class="sr" for="f-desc">Description</label><textarea class="textarea" id="f-desc" data-in="form" data-f="desc" data-hold placeholder="Add a description… (optional)" rows="3">${esc(f.desc)}</textarea></div>`
     }
     <div class="row" style="flex-wrap:wrap;gap:6px">
       ${formChip('project', `<span class="pdot" style="--c:${pColor(p)}"></span>${esc(p?.name || 'Project')}`, 'Project')}
@@ -115,7 +115,7 @@ export function taskModal(m, H) {
     </div>
     <div class="field"><span class="label">Subtasks</span>
       ${f.subtasks.map((s, i) => `<div class="subt" style="padding:0 4px">${ic('circle', 13)}<span class="s">${esc(s.title)}</span><button type="button" class="ibtn ibtn-xs x" style="opacity:1" data-a="formRmSub" data-i="${i}" aria-label="Remove">${ic('x', 12)}</button></div>`).join('')}
-      <div class="inwrap">${ic('plus', 14)}<input class="input" id="f-sub" data-in="form" data-f="pendingSub" data-key-enter="formAddSub" placeholder="Add a subtask and press Enter" value="${esc(f.pendingSub || '')}" aria-label="Add a subtask"></div></div>
+      <div class="inwrap">${ic('plus', 14)}<input class="input" id="f-sub" data-in="form" data-f="pendingSub" data-hold data-key-enter="formAddSub" placeholder="Add a subtask and press Enter" value="${esc(f.pendingSub || '')}" aria-label="Add a subtask"></div></div>
     <div class="field"><span class="label">Attachments</span>
       ${f.files.length ? `<div class="col" style="gap:4px">${f.files.map((x, i) => `<div class="upl" style="padding:6px 10px"><span class="ftype" style="--c:${ftOf(x.type).c};width:22px;height:22px">${ic(ftOf(x.type).i, 12)}</span><span class="grow trunc">${esc(x.name)}</span><span class="faint" style="font-size:11.5px">${esc(x.size)}</span><button type="button" class="ibtn ibtn-xs" data-a="formRmFile" data-i="${i}" aria-label="Remove">${ic('x', 12)}</button></div>`).join('')}</div>` : ''}
       <label class="dropzone" style="padding:10px">${ic('paperclip', 14)}<span>Attach files</span><input type="file" multiple hidden data-in="formFiles"></label></div>
@@ -176,9 +176,9 @@ export function projectModal(m, H) {
   <form class="modal-b" data-submit="submitProject">
     <div class="row" style="gap:10px;align-items:flex-start">
       <button type="button" class="picon lg" style="--c:${PCOLORS[f.color]};cursor:default;flex-shrink:0;margin-top:22px" aria-hidden="true" tabindex="-1">${ic(f.icon, 18)}</button>
-      <div class="field grow"><label class="label" for="p-name">Project name</label><input class="input ${err ? 'is-error' : ''}" id="p-name" data-in="pform" data-f="name" value="${esc(f.name)}" placeholder="e.g. Website Redesign" autofocus aria-invalid="${!!err}">${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
+      <div class="field grow"><label class="label" for="p-name">Project name</label><input class="input ${err ? 'is-error' : ''}" id="p-name" data-in="pform" data-f="name" data-hold value="${esc(f.name)}" placeholder="e.g. Website Redesign" autofocus aria-invalid="${!!err}">${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
     </div>
-    <div class="field"><label class="label" for="p-desc">Description</label><textarea class="textarea" id="p-desc" data-in="pform" data-f="desc" rows="2" placeholder="What is this project about?">${esc(f.desc)}</textarea></div>
+    <div class="field"><label class="label" for="p-desc">Description</label><textarea class="textarea" id="p-desc" data-in="pform" data-f="desc" data-hold rows="2" placeholder="What is this project about?">${esc(f.desc)}</textarea></div>
     <div class="row" style="gap:16px;align-items:flex-start;flex-wrap:wrap">
       <div class="field" style="flex:1;min-width:220px"><span class="label">Icon</span><div class="iconpick" role="radiogroup" aria-label="Icon">${PICONS.map(i => `<button type="button" role="radio" aria-checked="${f.icon === i}" class="${f.icon === i ? 'on' : ''}" data-a="pformSet" data-f="icon" data-v="${i}" aria-label="${i}">${ic(i, 15)}</button>`).join('')}</div></div>
       <div class="field"><span class="label">Color</span><div class="swatches" role="radiogroup" aria-label="Color" style="max-width:140px">${Object.entries(
@@ -198,7 +198,7 @@ export function projectModal(m, H) {
         .members.filter(x => x.status === 'active')
         .map(x => `<option value="${x.id}" ${f.lead === x.id ? 'selected' : ''}>${esc(x.name)}</option>`)
         .join('')}</select></div>
-      <div class="field" style="flex:1;min-width:150px"><label class="label" for="p-due">Target date</label><input type="date" class="input" id="p-due" data-in="pform" data-f="due" value="${dayKey(f.due)}"></div>
+      <div class="field" style="flex:1;min-width:150px"><label class="label" for="p-due">Target date</label><input type="date" class="input" id="p-due" data-in="pform" data-f="due" data-hold value="${dayKey(f.due)}"></div>
     </div>
     ${m.edit ? '' : `<div class="field"><span class="label">Template</span><div class="tmpls" role="radiogroup">${TEMPLATES.map(t => `<button type="button" role="radio" aria-checked="${f.tmpl === t.id}" class="opt ${f.tmpl === t.id ? 'on' : ''}" data-a="pformSet" data-f="tmpl" data-v="${t.id}" style="padding:10px">${ic(t.icon, 16)}<b style="font-size:12.5px">${t.name}</b><span>${t.tasks.length ? t.tasks.length + ' starter tasks' : t.desc}</span></button>`).join('')}</div></div>`}
   </form>
@@ -215,7 +215,7 @@ export function shareModal(m, H) {
   <div class="modal-b">
     ${
       edit
-        ? `<form class="col" style="gap:6px" data-submit="shareInvite"><div class="row" style="gap:6px"><div class="grow"><label class="sr" for="share-in">Invite by email</label><input class="input ${S.ui.errors.share ? 'is-error' : ''}" id="share-in" placeholder="Add people by name or email" value="${esc(S.ui.shareQ || '')}" data-in="shareQ" autofocus aria-invalid="${!!S.ui.errors.share}" aria-describedby="share-in-err"></div>
+        ? `<form class="col" style="gap:6px" data-submit="shareInvite"><div class="row" style="gap:6px"><div class="grow"><label class="sr" for="share-in">Invite by email</label><input class="input ${S.ui.errors.share ? 'is-error' : ''}" id="share-in" placeholder="Add people by name or email" value="${esc(S.ui.shareQ || '')}" data-in="shareQ" data-hold autofocus aria-invalid="${!!S.ui.errors.share}" aria-describedby="share-in-err"></div>
       <select class="select" id="share-perm" style="width:132px" aria-label="Permission">${PERMS.map(x => `<option ${x === 'Can edit' ? 'selected' : ''}>${x}</option>`).join('')}</select>
       <button class="btn btn-primary" data-a="shareInvite" type="button">Invite</button></div>${S.ui.errors.share ? `<span class="err" id="share-in-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.share)}</span>` : ''}</form>`
         : ''
@@ -263,7 +263,7 @@ export function inviteModal(m, H) {
   const err = S.ui.errors.invite;
   return `${H('Invite to ' + esc(D().ws.name), 'Invited people get an email with a link to join.')}
   <form class="modal-b" data-submit="submitInvite">
-    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus aria-invalid="${!!err}">${esc((S.ui.inviteForm?.emails ?? S.ui.inviteDraft) || '')}</textarea>${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
+    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" data-in="inviteForm" data-f="emails" data-hold placeholder="name@company.com, another@company.com" rows="3" autofocus aria-invalid="${!!err}">${esc((S.ui.inviteForm?.emails ?? S.ui.inviteDraft) || '')}</textarea>${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
     <div class="row" style="gap:12px"><div class="field grow"><label class="label" for="inv-role">Role</label><select class="select" id="inv-role" data-in="inviteForm" data-f="role">${['Member', 'Admin', 'Guest'].map(r => `<option ${r === (S.ui.inviteForm?.role || 'Member') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
     <div class="field grow"><label class="label" for="inv-team">Team</label><select class="select" id="inv-team" data-in="inviteForm" data-f="team">${teamsList()
       .map(t => `<option value="${t.id}" ${t.id === S.ui.inviteForm?.team ? 'selected' : ''}>${esc(t.name)}</option>`)

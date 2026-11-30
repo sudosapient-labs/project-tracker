@@ -6,12 +6,20 @@ import { S } from '../core/store.js';
 import { render } from '../shell/render.js';
 import { rowPlace } from '../components/task-list.js';
 import { A, BLUR, DBL, IN, saveDatePop } from './actions.js';
+import { syncModal } from './drafts.js';
 
 /* Edits started by clicking or double-clicking inside a project I can only view or comment in
    (data-ro, see core/store.js). The server would refuse them; don't start them. */
 const RO_EDITS = new Set(['editTask', 'editCell', 'toggleDone', 'toggleSub']);
 const readOnly = el => !!el.closest('[data-ro]');
 
+/* A click on empty space in the window (or the dimmed area around it) blurs the field. Copy what's
+   on screen into the form first, so a chip or date that re-renders does not wipe what was typed. */
+const syncOpenModal = () => {
+  if (S.ui.modals.length) syncModal();
+};
+document.addEventListener('pointerdown', syncOpenModal, true);
+document.addEventListener('mousedown', syncOpenModal, true);
 document.addEventListener(
   'click',
   e => {
@@ -88,6 +96,7 @@ document.addEventListener('submit', e => {
   if (n && A[n]) A[n](f, e);
 });
 document.addEventListener('focusout', e => {
+  if (e.target?.closest?.('.modal')) syncOpenModal();
   const el = e.target;
   if (el?.dataset?.blur && BLUR[el.dataset.blur]) BLUR[el.dataset.blur](el);
 });

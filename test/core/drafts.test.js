@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { doc } from './dom-stub.js';
 import { S } from '../../src/core/store.js';
-import { dropForm, flushModal, formOf, formTyped, keepModal, takeComposer, takeForm, keepComposer, keepSettings } from '../../src/actions/drafts.js';
+import { dropForm, flushModal, formOf, formTyped, keepModal, syncModal, takeComposer, takeForm, keepComposer, keepSettings } from '../../src/actions/drafts.js';
 
 beforeEach(() => {
   S.ui.kept = {};
@@ -86,6 +86,21 @@ describe('keepModal / takeForm', () => {
     keepModal();
     members.push('m2');
     expect(takeForm('team').members).toEqual(['m1']);
+  });
+  it('copies typed fields on a click away without turning a pending subtask into a row', () => {
+    const sub = { value: 'Index the blank' };
+    const modal = {
+      querySelector: sel => (sel === '#f-title' ? { value: 'Cut the teeth' } : sel === '#f-desc' ? { value: 'Notes' } : sel === '#f-sub' ? sub : null),
+    };
+    doc.querySelectorAll = sel => (sel === '.modal' ? [modal] : []);
+    S.ui.form = { title: '', desc: '', pendingSub: '', subtasks: [], files: [], labels: [] };
+    S.ui.modals = [{ type: 'task', form: S.ui.form }];
+    syncModal();
+    expect(S.ui.form.title).toBe('Cut the teeth');
+    expect(S.ui.form.desc).toBe('Notes');
+    expect(S.ui.form.pendingSub).toBe('Index the blank');
+    expect(S.ui.form.subtasks).toEqual([]);
+    expect(sub.value).toBe('Index the blank');
   });
   it('commits pendingSub when the input was rebuilt empty', () => {
     const sub = { value: '' };
