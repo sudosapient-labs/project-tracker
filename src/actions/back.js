@@ -7,8 +7,8 @@
    Escape closes them (closeTop), but keeping what was being done where Escape cancels it: a date
    picked is saved, and so is a table cell or field being typed in (as a tap outside does); a new
    task, a task or project being edited and the inline composer keep what was typed, which comes
-   back when they open again (drafts.js). A click on the dimmed area around a window keeps it the
-   same way.
+   back when they open again (drafts.js). A click on the dimmed area around a window leaves it
+   open, with what was typed still in it.
 
    Chrome marks an entry as one Back skips when the page adds another on top of it with no tap
    since. So an entry is added only in a tap, one per tap, and never while Back is handled: Back

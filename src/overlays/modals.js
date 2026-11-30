@@ -7,7 +7,7 @@ import { PERMS, isAdminRole, projectLevel } from '../core/access.js';
 import { av, filePrev, fileUrl, ftOf, lbl, prPill, stPill } from '../ui/helpers.js';
 import { focusKey, render } from '../shell/render.js';
 import { teamModal } from '../features/teams.js';
-import { dropForm, keepModal } from '../actions/drafts.js';
+import { dropForm } from '../actions/drafts.js';
 
 export function openModal(m) {
   S.ui.modalOpeners = S.ui.modalOpeners || [];
@@ -52,11 +52,6 @@ export function closeModal({ keep = false } = {}) {
   if (!keep) dropForm(m);
   S.ui.pop = null;
   render();
-}
-/* A click on the dimmed area around the window: close it and keep what was typed, as Back does. */
-export function dismissModal() {
-  keepModal();
-  closeModal({ keep: true });
 }
 export function modalHtml(m) {
   const H = (title, sub = '') =>
