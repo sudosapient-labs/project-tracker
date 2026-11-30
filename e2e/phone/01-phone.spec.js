@@ -313,15 +313,14 @@ test('a new task and the inline composer keep what was typed through Back, and s
   await page.locator('.modal [data-a="closeModal"]').first().tap();
   await expect(page.locator('.modal')).toHaveCount(0);
 
-  // A tap on the dimmed area keeps it, as Back does.
+  // A tap on the dimmed area leaves the window open with what was typed.
   await page.locator('.toolbar [data-a="newTask"]').first().tap();
   await page.fill('#f-title', 'Tapped away');
   await page
     .locator('.modal-wrap')
     .last()
     .tap({ position: { x: 12, y: 12 } });
-  await expect(page.locator('.modal')).toHaveCount(0);
-  await page.locator('.toolbar [data-a="newTask"]').first().tap();
+  await expect(page.locator('.modal')).toBeVisible();
   await expect(page.locator('#f-title')).toHaveValue('Tapped away');
   await page.locator('.modal [data-a="closeModal"]').first().tap();
   await expect(page.locator('.modal')).toHaveCount(0);
