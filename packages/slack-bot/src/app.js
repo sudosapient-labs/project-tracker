@@ -7,6 +7,7 @@ import bolt from '@slack/bolt';
 import { trackerClient } from './tracker.js';
 import { createSudoAgent } from './agent.js';
 import { mcpTools } from './mcp.js';
+import { projectAlerts } from './alerts.js';
 import { directory, people as peopleOf } from './people.js';
 import { openStore } from './store.js';
 import { slackContext } from './slack/context.js';
@@ -32,6 +33,7 @@ export async function startApp(config, { log = console } = {}) {
   const dir = directory(api);
   const mcp = await mcpTools(config.mcpServers, { log });
   const agent = await createSudoAgent({ config, store, tools: mcp.tools });
+  const reader = slackContext(app.client, { botUserId: auth.user_id, botName: config.name });
   const handlers = createHandlers({
     config,
     store,
@@ -39,8 +41,9 @@ export async function startApp(config, { log = console } = {}) {
     dir,
     people: peopleOf({ slack: app.client, store, dir, fallbackTz: config.timezone }),
     slack: app.client,
-    reader: slackContext(app.client, { botUserId: auth.user_id, botName: config.name }),
+    reader,
   });
+  const alerts = projectAlerts({ api, store, slack: app.client, dir, reader, tz: config.timezone, log });
 
   const later = (what, p) => Promise.resolve(p).catch(e => log.error(`${what} failed`, e));
 
@@ -82,6 +85,7 @@ export async function startApp(config, { log = console } = {}) {
     // endpoint when PORT is set: GET /health answers 200 once the bot is connected to Slack.
     if (config.slack.healthPort) health = await healthServer(config.slack.healthPort, config.slack.healthHost);
   } else await app.start({ port: config.slack.port, host: config.slack.host });
+  alerts.start();
   log.info(
     `${config.name} is running as @${auth.user} in ${auth.team}, acting in the tracker as ${me.name}${config.slack.socketMode ? ' (Socket Mode)' : ` on ${config.slack.host}:${config.slack.port}`}.`,
   );
@@ -90,6 +94,7 @@ export async function startApp(config, { log = console } = {}) {
     app,
     async stop() {
       health?.close();
+      await alerts.stop();
       await app.stop();
       // No new events now; let runs already going finish, for a while. Whatever is still going
       // after that is told on the next start (handlers.recover()).
