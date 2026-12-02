@@ -25,6 +25,7 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
 | `/sudo new <title>`              | The same modal; `/sudo <title>` works too                                                                                      |
 | `/sudo my`, `/sudo search …`     | Your open tasks, or tasks matching words (only you see the answer)                                                             |
 | `/sudo project WEB`              | Links the channel to a project: tasks filed there default to it (`/sudo project none` unlinks); Members who can edit it        |
+| `/sudo alerts on`                | Posts each new task and change in the linked project to the channel, grouped per task, every 30 s (`/sudo alerts off` stops)   |
 | `/sudo guidance …`               | Instructions the agent follows, for the workspace or one channel (`/sudo guidance channel …`); tracker Owners/Admins set them  |
 | `/sudo link`                     | Shows how your Slack account maps to the tracker; admins can link someone by hand (see below)                                  |
 | Pasting a task or project link   | A preview with status, assignee and due date, if the person who pasted it can open it and it may be shown in that channel      |
