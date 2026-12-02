@@ -869,6 +869,26 @@ async function onDesktop(browser) {
   return { context, page };
 }
 
+test('the Overview portfolio fits its panel on a 1280px desktop: every column shows, dates on one line', async ({ browser }) => {
+  const { context, page } = await onDesktop(browser);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => (location.hash = 'overview'));
+  const table = page.locator('table.portfolio');
+  await expect(table).toBeVisible();
+  const fit = await table.evaluate(t => ({ wrap: t.parentElement.clientWidth, table: t.scrollWidth }));
+  expect(fit.table).toBeLessThanOrEqual(fit.wrap);
+  const panel = await table.evaluate(t => t.closest('.panel').getBoundingClientRect().right);
+  const due = await table
+    .locator('th')
+    .last()
+    .evaluate(th => th.getBoundingClientRect().right);
+  expect(due).toBeLessThanOrEqual(panel);
+  // Every cell but the project's name stays on one line.
+  const wraps = await table.locator('tbody td:not(:first-child)').evaluateAll(tds => tds.filter(td => getComputedStyle(td).whiteSpace !== 'nowrap').length);
+  expect(wraps).toBe(0);
+  await context.close();
+});
+
 test("a project card's menu button never covers its status, at 360px and 412px, light and dark", async ({ page, browser }) => {
   const errors = watchErrors(page);
   await signInPhone(page);

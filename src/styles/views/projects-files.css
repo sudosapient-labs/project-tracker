@@ -328,3 +328,31 @@
 .ptable td {
   white-space: nowrap;
 }
+
+/* Overview → Portfolio: every column fits the panel. The numbers, dates and status stay on one
+   line; a long lead's name is cut short, and a project's name takes up to two lines and is cut
+   short after that (hover shows both). */
+.portfolio th,
+.portfolio td {
+  white-space: nowrap;
+}
+.portfolio td:first-child {
+  /* The name takes whatever the other columns leave, so the table never outgrows the panel. */
+  width: 100%;
+  min-width: 96px;
+  white-space: normal;
+}
+.portfolio td:nth-child(2) .trunc {
+  max-width: 72px;
+}
+.portfolio .pname {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.portfolio .prog {
+  flex: none;
+  width: 40px;
+}
