@@ -45,9 +45,9 @@ The [README](README.md) describes what it does today:
 - **Personal notifications as DMs.** Assignments, mentions and due-date reminders go to the
   person's Slack, following their notification preferences, as a "Slack" channel next to Email and
   Push. This needs a notifications feed or webhooks from the tracker (#6).
-- **Project channels.** `/sudo project WEB` already links a channel to a project. Next, the bot
-  posts when tasks are created or completed and when a status changes, with a per-channel choice
-  of events.
+- **Project channels.** `/sudo project WEB` links a channel to a project, and `/sudo alerts on`
+  posts each new task and change there (read from the project's activity every 30 seconds). Next:
+  a per-channel choice of events, and posting at once when the tracker has webhooks (#6).
 - **Issue keys in messages.** `WEB-12` mentioned anywhere in a channel the bot is in gets a
   compact card, at most once an hour per task per channel, like Linear. This is opt-in per
   channel, because it means reading every message (`channels:history`).

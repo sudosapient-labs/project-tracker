@@ -3,6 +3,9 @@
 
    - people:   Slack user → tracker member (matched by email, or linked by a tracker admin)
    - channels: Slack channel → the tracker project it's about (`/sudo project WEB`)
+   - alerts:   channels that get a message for each new task and change in their project
+               (`/sudo alerts on`); `since` and `seen` are where the last check got to in its
+               activity, so a restart neither repeats nor misses anything
    - threads:  task ↔ Slack thread it was created from or linked to (for synced threads later)
    - confirmations: changes waiting for a Confirm button. Each card has its own id, and names the
                conversation and the exact interrupts it shows, who asked, and where it was posted.
@@ -34,6 +37,14 @@ CREATE TABLE IF NOT EXISTS people (
 CREATE TABLE IF NOT EXISTS channels (
   channel TEXT PRIMARY KEY,
   project TEXT NOT NULL,
+  set_by TEXT,
+  set_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS alerts (
+  channel TEXT PRIMARY KEY,
+  project TEXT NOT NULL,
+  since INTEGER NOT NULL,
+  seen TEXT NOT NULL DEFAULT '[]',
   set_by TEXT,
   set_at INTEGER NOT NULL
 );
@@ -200,6 +211,25 @@ export function openStore(file = ':memory:') {
       run('INSERT OR REPLACE INTO runs (channel, ts, thread_ts, started_at) VALUES (?, ?, ?, ?)', channel, ts, threadTs, now),
     endRun: (channel, ts) => run('DELETE FROM runs WHERE channel = ? AND ts = ?', channel, ts),
     runs: () => all('SELECT * FROM runs ORDER BY started_at'),
+
+    /* Alerts start from now: turning them on doesn't post what happened before. */
+    alertsOf: channel => one('SELECT * FROM alerts WHERE channel = ?', channel) || null,
+    alerts: () => all('SELECT * FROM alerts ORDER BY set_at').map(r => ({ ...r, seen: JSON.parse(r.seen) })),
+    setAlerts: (channel, project, setBy, now = Date.now()) =>
+      project
+        ? run(
+            `INSERT INTO alerts (channel, project, since, seen, set_by, set_at) VALUES (?, ?, ?, '[]', ?, ?)
+             ON CONFLICT (channel) DO UPDATE SET project = excluded.project, since = excluded.since, seen = '[]', set_by = excluded.set_by, set_at = excluded.set_at`,
+            channel,
+            project,
+            now,
+            setBy,
+            now,
+          )
+        : run('DELETE FROM alerts WHERE channel = ?', channel),
+    /* The newest entry posted (its time), and the ids at that time, so one saved in the same
+       millisecond isn't skipped or posted twice. */
+    advanceAlerts: (channel, since, seen) => run('UPDATE alerts SET since = ?, seen = ? WHERE channel = ?', since, JSON.stringify(seen), channel),
 
     guidance: scope => one('SELECT text FROM guidance WHERE scope = ?', scope)?.text || '',
     setGuidance: (scope, text, setBy, now = Date.now()) =>

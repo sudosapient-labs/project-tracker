@@ -377,6 +377,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     '• `/sudo my`: your open tasks',
     '• `/sudo search <words>`: find tasks',
     '• `/sudo project <KEY>`: link this channel to a project (`/sudo project none` unlinks)',
+    '• `/sudo alerts on`: post each new task and change in the linked project here (`/sudo alerts off` stops)',
     '• `/sudo link`: how your Slack account maps to the tracker',
     '• `/sudo guidance`: instructions the agent follows here (admins can set them)',
     '• Message menu ⋯ → *Create task*: a task from any message',
@@ -407,7 +408,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     );
   }
 
-  const NAMED = ['my', 'search', 'project', 'link', 'unlink', 'guidance'];
+  const NAMED = ['my', 'search', 'project', 'alerts', 'link', 'unlink', 'guidance'];
 
   async function onCommand({ command, respond }) {
     const say = text => respond({ response_type: 'ephemeral', text });
@@ -480,15 +481,53 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       if (/^(none|off|clear)$/i.test(arg)) {
         if (current && level(current, me) < EDIT) return say('Only people who can edit the linked project can unlink it.');
         store.setChannelProject(command.channel_id, null);
-        return say('Unlinked this channel from its project.');
+        const had = store.alertsOf(command.channel_id);
+        store.setAlerts(command.channel_id, null);
+        return say(`Unlinked this channel from its project.${had ? ' Its alerts are off too.' : ''}`);
       }
       const p = await dir.project(arg);
       if (!p || level(p, me) < VIEW) return say(`There’s no project “${esc(arg)}” you can open.`);
       if (level(p, me) < EDIT) return say(`You need to be able to edit ${esc(p.key)} to link a channel to it.`);
       store.setChannelProject(command.channel_id, p.key, me.id);
+      // Alerts follow the link, from now; they stay off if the new project can't be shown here.
+      const alerting = store.alertsOf(command.channel_id);
+      store.setAlerts(command.channel_id, null);
       const where = await whereIs(command.channel_id);
+      let alertNote = '';
+      if (alerting && shownHere(p, where)) {
+        store.setAlerts(command.channel_id, p.key, me.id);
+        alertNote = ` Alerts are now for ${esc(p.key)}.`;
+      } else if (alerting) alertNote = ' Alerts are off.';
       const note = p.private && !where.private ? `\n${esc(p.key)} is private and this channel isn’t, so I won’t discuss its work here.` : '';
-      return say(`Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here default to it.${note}`);
+      return say(`Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here default to it.${note}${alertNote}`);
+    }
+    if (op === 'alerts') {
+      const on = store.alertsOf(command.channel_id);
+      const key = store.channelProject(command.channel_id);
+      if (!arg)
+        return say(
+          on
+            ? `Alerts are on: each new task and change in *${esc(on.project)}* is posted here. \`/sudo alerts off\` stops them.`
+            : key
+              ? `Alerts are off. \`/sudo alerts on\` posts each new task and change in *${esc(key)}* here.`
+              : 'This channel isn’t linked to a project. Link it with `/sudo project <KEY>`, then `/sudo alerts on`.',
+        );
+      if (me.role === 'Guest') return say('Guests can’t turn a channel’s alerts on or off.');
+      if (/^(off|none|stop)$/i.test(arg)) {
+        if (!on) return say('Alerts are already off here.');
+        store.setAlerts(command.channel_id, null);
+        return say('Alerts are off. Nothing more is posted here about new tasks and changes.');
+      }
+      if (!/^(on|start)$/i.test(arg)) return say('Usage: `/sudo alerts on` or `/sudo alerts off`');
+      if (!key) return say('Link this channel to a project first: `/sudo project <KEY>`.');
+      // The bot reads the project's activity with its own key, so it has to be able to open it.
+      const p = await dir.project(key);
+      if (!p) return say(`I can’t open ${esc(key)}, so I can’t read its activity. Add me (the bot member) to the project first.`);
+      if (level(p, me) < EDIT) return say(`You need to be able to edit ${esc(key)} to turn its alerts on here.`);
+      const where = await whereIs(command.channel_id);
+      if (!shownHere(p, where)) return say(`${esc(p.key)} is private, so its alerts can only go to a private channel linked to it.`);
+      store.setAlerts(command.channel_id, p.key, me.id);
+      return say(`Alerts are on. From now, each new task and change in *${esc(p.key)} ${esc(p.name)}* is posted here.`);
     }
     if (op === 'link' || op === 'unlink') {
       const m = /^<@([A-Z0-9]+)(?:\|[^>]*)?>\s*(.*)$/.exec(arg);
