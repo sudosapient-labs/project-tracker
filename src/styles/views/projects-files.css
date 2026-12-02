@@ -322,3 +322,9 @@
   border-color: var(--accent-line);
   color: var(--text);
 }
+
+/* Projects table view: keep each row on one line; the panel scrolls sideways. */
+.ptable th,
+.ptable td {
+  white-space: nowrap;
+}

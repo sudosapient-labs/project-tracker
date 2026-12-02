@@ -28,13 +28,18 @@
     transform: translateX(-100%);
     transition:
       transform 0.22s var(--ease),
-      box-shadow 0.22s var(--ease);
+      box-shadow 0.22s var(--ease),
+      visibility 0s linear 0.22s;
     /* No shadow while closed: it would show as a grey edge down the left of the screen. */
     box-shadow: none;
+    /* Closed, it's off screen: keep it out of Tab order and screen readers too. */
+    visibility: hidden;
   }
   .shell.mnav .side {
     transform: none;
     box-shadow: var(--shadow-pop);
+    visibility: visible;
+    transition-delay: 0s;
   }
   .shell.collapsed .side .sitem {
     justify-content: flex-start;
@@ -173,6 +178,14 @@
   .tlist .trow .ttl {
     flex: 1 1 calc(100% - 72px);
     order: 1;
+  }
+  /* Phones have room for two lines; one line cut most titles in half. */
+  .tlist .trow .ttl .tt {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
   /* The row's menu sits at the end of the title line. */
   .tlist .trow .c-more {
