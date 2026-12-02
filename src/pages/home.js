@@ -6,6 +6,13 @@ import { av, avStack, empty, pIcon, pStatus, prIcon, progBar } from '../ui/helpe
 import { sortTasks } from '../shell/view-engine.js';
 import { actHtml, miniRow } from '../components/task-list.js';
 
+// What "My tasks" says when a tab is empty: [icon, title, text].
+const HOME_EMPTY = {
+  upcoming: ['list-checks', 'Nothing coming up', 'Open tasks assigned to you that aren’t overdue show up here.'],
+  overdue: ['circle-check', 'Nothing overdue', 'Every task assigned to you is on schedule.'],
+  completed: ['circle-check', 'Nothing completed yet', 'Tasks assigned to you that are done show up here.'],
+};
+
 export function pageHome() {
   const now = today();
   const h = +timeOf(new Date().toISOString()).slice(0, 2);
@@ -37,6 +44,8 @@ export function pageHome() {
     return { lab, ts };
   };
   const dls = [dl('Today', 0, 0), dl('Tomorrow', 1, 1), dl('This week', 2, 7)];
+  // Overdue work is the most urgent deadline, so it leads the list when there is any.
+  if (over.length) dls.unshift({ lab: 'Overdue', ts: sortTasks(over, { f: 'due', dir: 1 }) });
   return `<div class="page">
     <div class="ph"><div><h1>${greet}, ${esc(S.prefs.name.split(' ')[0])}</h1><p><span class="num">${WDL[now.getDay()]}, ${MONL[now.getMonth()]} ${now.getDate()}</span> · Here's what's happening across your workspace.</p></div>
       <div class="acts"><button class="btn btn-secondary hide-m" data-a="invite">${ic('user-plus', 14)}Invite member</button><button class="btn btn-secondary hide-m" data-a="newProject">${ic('folder-plus', 14)}New project</button><button class="btn btn-primary" data-a="newTask">${ic('plus', 14)}New task</button></div></div>
@@ -61,7 +70,7 @@ export function pageHome() {
               )
               .join('')}</div>
             <button class="ibtn ibtn-sm" data-a="go" data-r="mytasks" data-tip="Open My Tasks" aria-label="Open My Tasks">${ic('arrow-up-right', 15)}</button></div></div>
-          ${cur.length ? cur.map(t => miniRow(t, { av: false })).join('') : empty(tab === 'overdue' ? 'circle-check' : 'list-checks', tab === 'overdue' ? 'Nothing overdue' : 'No tasks here', tab === 'overdue' ? 'Every task assigned to you is on schedule.' : 'Add a task to get things moving.', '', 'sm')}
+          ${cur.length ? cur.map(t => miniRow(t, { av: false })).join('') : empty(...HOME_EMPTY[tab], '', 'sm')}
           ${lists[tab].length > 7 ? `<button class="addrow" style="padding-left:14px;border-top:1px solid var(--divider);border-bottom:0" data-a="go" data-r="mytasks">View all ${lists[tab].length} tasks ${ic('arrow-right', 13)}</button>` : ''}
         </section>
         <section class="panel">

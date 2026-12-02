@@ -24,7 +24,7 @@ export const LCOLS = {
   status: ['Status', '126px'],
   assignee: ['Assignee', '150px'],
   priority: ['Priority', '108px'],
-  due: ['Due date', '104px'],
+  due: ['Due date', '150px'],
   labels: ['Labels', '168px'],
   project: ['Project', '160px'],
 };

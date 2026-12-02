@@ -269,3 +269,15 @@
 .list-wrap {
   padding: 0 var(--gutter) 90px calc(var(--gutter) - 26px);
 }
+
+/* A long due date ("Tomorrow 10:00 AM") is cut short inside its column instead of running into the next one. */
+.trow [data-pop='date'] {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.trow [data-pop='date'] .num {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

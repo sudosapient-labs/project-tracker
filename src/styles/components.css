@@ -148,6 +148,14 @@
   height: 22px;
   border-radius: var(--r-xs);
 }
+/* On touch screens, 22px is too small to tap: widen the tap area, not the look. */
+@media (hover: none) {
+  .ibtn-xs::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+}
 .ibtn:disabled {
   opacity: 0.4;
   pointer-events: none;

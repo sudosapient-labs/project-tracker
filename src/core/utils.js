@@ -10,6 +10,14 @@ document.querySelectorAll('link[data-font]').forEach(l => {
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+/* Up to two initials for an avatar, from the words that start with a letter or number ("S (Ops)" is "S", not "S("). */
+export const initials = name =>
+  String(name ?? '')
+    .split(/\s+/)
+    .filter(w => /^[\p{L}\p{N}]/u.test(w))
+    .map(w => w[0])
+    .join('')
+    .slice(0, 2);
 /* Ids are minted on the client and must stay unique across everyone's devices. */
 export const uid = (p = 'x') => p + randomHex(14);
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

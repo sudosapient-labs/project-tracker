@@ -1,6 +1,6 @@
 /* ---------- small render helpers ---------- */
 import DOMPurify from 'dompurify';
-import { diffD, dueSoon, esc, hasTime, isPast, parse, relDate, today } from '../core/utils.js';
+import { diffD, dueSoon, esc, hasTime, initials, isPast, parse, relDate, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { LB, PR, PSTAT, ST } from '../core/constants.js';
 import { D, isBot, mem, pColor } from '../core/store.js';
@@ -29,11 +29,7 @@ export function av(id, cls = '', tip = true) {
   const m = mem(id);
   // An id that's no longer in the workspace belonged to someone who left.
   if (!m) return `<span class="av empty ${cls}" ${tip ? `data-tip="${id ? 'Former member' : 'Unassigned'}"` : ''}>${ic('user', 11)}</span>`;
-  const ini = m.name
-    .split(' ')
-    .map(x => x[0])
-    .join('')
-    .slice(0, 2);
+  const ini = initials(m.name);
   return `<span class="av ${cls}" style="--c:${esc(m.c)}" ${tip ? `data-tip="${esc(m.name)}"` : ''} aria-label="${esc(m.name)}">${esc(ini)}</span>`;
 }
 /* The badge after a bot's name, wherever it appears (Activity, comments, members). */
