@@ -16,7 +16,7 @@ import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
 import { viewOf } from '../shell/view-engine.js';
 import { rowPlace } from '../components/task-list.js';
-import { TEMPLATES, closeModal, dismissModal, openModal, popModal } from '../overlays/modals.js';
+import { TEMPLATES, closeModal, openModal, popModal } from '../overlays/modals.js';
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
@@ -2082,10 +2082,6 @@ A.reloadPage = () => {
 
 /* modals */
 A.closeModal = () => closeModal();
-A.dismissModal = () => dismissModal();
-A.closeModalBg = (el, e) => {
-  if (e.target === el) dismissModal();
-};
 A.confirmOk = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
   if (m.typeName && S.ui.confirmText !== m.typeName) return;

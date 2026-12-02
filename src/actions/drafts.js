@@ -1,6 +1,6 @@
 /* ---------- What's typed survives a close nobody chose ----------
-   A window that closes without its own buttons (Back on a phone, a click on the dimmed area around
-   it, a link opening over it, going to another page) keeps what was typed in it: a new task or
+   A window that closes without its own buttons (Back on a phone, a link opening over it, going to
+   another page) keeps what was typed in it: a new task or
    project, a task, project or team being edited, an invite, a saved view, a rename, the inline
    composer's task name. Opening the same window again (New task, Edit on the same task, Add task in
    the same group) brings it back, as a comment's draft comes back in S.ui.drafts. Its X, Cancel or

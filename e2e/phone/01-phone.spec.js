@@ -313,15 +313,14 @@ test('a new task and the inline composer keep what was typed through Back, and s
   await page.locator('.modal [data-a="closeModal"]').first().tap();
   await expect(page.locator('.modal')).toHaveCount(0);
 
-  // A tap on the dimmed area keeps it, as Back does.
+  // A tap on the dimmed area leaves the window open with what was typed.
   await page.locator('.toolbar [data-a="newTask"]').first().tap();
   await page.fill('#f-title', 'Tapped away');
   await page
     .locator('.modal-wrap')
     .last()
     .tap({ position: { x: 12, y: 12 } });
-  await expect(page.locator('.modal')).toHaveCount(0);
-  await page.locator('.toolbar [data-a="newTask"]').first().tap();
+  await expect(page.locator('.modal')).toBeVisible();
   await expect(page.locator('#f-title')).toHaveValue('Tapped away');
   await page.locator('.modal [data-a="closeModal"]').first().tap();
   await expect(page.locator('.modal')).toHaveCount(0);
@@ -929,6 +928,50 @@ test('no edge of the closed sidebar shows down the side of the screen', async ({
   await page.goBack();
   await expect(page.locator('.shell.mnav')).toHaveCount(0);
   await expect.poll(look).toEqual({ shadow: 'none', right: 0 });
+  expect(await errors()).toEqual([]);
+});
+
+test('the closed sidebar is out of reach by Tab and screen readers, and its project buttons say which project', async ({ page }) => {
+  const errors = watchErrors(page);
+  await signInPhone(page);
+  const side = page.locator('.side');
+  await expect(side).toHaveCSS('visibility', 'hidden');
+  await page.locator('.bottomnav [data-a="openMnav"]').tap();
+  await expect(side).toHaveCSS('visibility', 'visible');
+  const item = side.locator('.sitem', { hasText: NAME }).first();
+  await expect(item.getByRole('button', { name: `Options for ${NAME}`, exact: true })).toBeAttached();
+  const expand = item.getByRole('button', { name: `${NAME} pages`, exact: true });
+  const was = await expand.getAttribute('aria-expanded');
+  await expand.tap();
+  await expect(expand).toHaveAttribute('aria-expanded', was === 'true' ? 'false' : 'true');
+  await expand.tap();
+  await expect(expand).toHaveAttribute('aria-expanded', String(was));
+  // The 22px button is drawn the same size, but takes taps 6px around it.
+  const tap = await expand.evaluate(el => getComputedStyle(el, '::after').inset);
+  expect(tap).toBe('-6px');
+  await page.goBack();
+  await expect(side).toHaveCSS('visibility', 'hidden');
+  expect(await errors()).toEqual([]);
+});
+
+test('a long task title wraps to two lines on a phone, and a projects table row stays on one line', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.setViewportSize({ width: 360, height: 780 });
+  await signInPhone(page);
+  await visit(page, `project/${key}/list`);
+  const long = 'A long task title that needs more than one line to read on a small phone screen';
+  await newTask(page, long);
+  const tt = row(page, long).locator('.ttl .tt');
+  const lines = await tt.evaluate(el => el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+  expect(Math.round(lines)).toBe(2);
+  await visit(page, 'projects');
+  await page.locator('[data-a="set"][data-k="projView"][data-v="table"]').tap();
+  const tr = page.locator('.ptable tbody tr', { hasText: NAME }).first();
+  await expect(tr).toBeVisible();
+  const cells = await tr.locator('td').evaluateAll(tds => tds.map(td => getComputedStyle(td).whiteSpace));
+  expect(new Set(cells)).toEqual(new Set(['nowrap']));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.locator('[data-a="set"][data-k="projView"][data-v="grid"]').tap();
   expect(await errors()).toEqual([]);
 });
 

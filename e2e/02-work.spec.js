@@ -253,7 +253,7 @@ test('a field picked as a dialog opens keeps the focus, so typing goes where it 
   await expect(page.locator('.modal')).toHaveCount(0);
 });
 
-test('clicking outside a window keeps what was typed; X still discards it', async ({ page }) => {
+test('clicking outside a window leaves it open with what was typed; X still discards it', async ({ page }) => {
   const errors = watchErrors(page);
   await signIn(page, OWNER);
   await openProject(page, 'Analytical Engine');
@@ -261,21 +261,37 @@ test('clicking outside a window keeps what was typed; X still discards it', asyn
   await page.locator('[data-a="newTask"]').first().click();
   await page.fill('#f-title', 'Clicked away mill');
   await page.fill('#f-desc', 'Still here');
+  await page.fill('#f-sub', 'Pending gear');
+  await page.locator('#f-more').check();
   await clickAway(page);
-  await expect(page.locator('.modal')).toHaveCount(0);
-  await page.locator('[data-a="newTask"]').first().click();
+  await expect(page.locator('.modal')).toBeVisible();
   await expect(page.locator('#f-title')).toHaveValue('Clicked away mill');
   await expect(page.locator('#f-desc')).toHaveValue('Still here');
+  await expect(page.locator('#f-sub')).toHaveValue('Pending gear');
+  await expect(page.locator('#f-more')).toBeChecked();
+  await page.locator('.modal [aria-label="Priority"]').click();
+  await expect(page.locator('.pop')).toBeVisible();
+  await clickAway(page);
+  await expect(page.locator('.pop')).toHaveCount(0);
+  await expect(page.locator('.modal')).toBeVisible();
+  await expect(page.locator('#f-title')).toHaveValue('Clicked away mill');
   await page.locator('.modal [data-a="closeModal"]').last().click();
   await page.locator('[data-a="newTask"]').first().click();
   await expect(page.locator('#f-title')).toHaveValue('');
+  await expect(page.locator('#f-sub')).toHaveValue('');
   await page.keyboard.press('Escape');
 
   await page.locator('.side [data-a="newProject"]').click();
   await page.fill('#p-name', 'Clicked away engine');
+  await page.fill('#p-desc', 'Keep this mill');
+  await page.fill('#p-due', '2026-12-15');
+  await page.locator('#p-name').click();
+  await page.locator('.modal [data-for="p-team"]').click();
   await clickAway(page);
-  await page.locator('.side [data-a="newProject"]').click();
+  await expect(page.locator('.modal')).toBeVisible();
   await expect(page.locator('#p-name')).toHaveValue('Clicked away engine');
+  await expect(page.locator('#p-desc')).toHaveValue('Keep this mill');
+  await expect(page.locator('#p-due')).toHaveValue('2026-12-15');
   await page.keyboard.press('Escape');
   await page.locator('.side [data-a="newProject"]').click();
   await expect(page.locator('#p-name')).toHaveValue('');
@@ -283,12 +299,38 @@ test('clicking outside a window keeps what was typed; X still discards it', asyn
 
   await page.locator('.side [data-a="newTeam"]').click();
   await page.fill('#tm-name', 'Clicked away millwrights');
+  await page.fill('#tm-desc', 'The engine shop');
   await clickAway(page);
-  await page.locator('.side [data-a="newTeam"]').click();
+  await expect(page.locator('.modal')).toBeVisible();
   await expect(page.locator('#tm-name')).toHaveValue('Clicked away millwrights');
+  await expect(page.locator('#tm-desc')).toHaveValue('The engine shop');
   await page.keyboard.press('Escape');
   await page.locator('.side [data-a="newTeam"]').click();
   await expect(page.locator('#tm-name')).toHaveValue('');
+  await page.keyboard.press('Escape');
+
+  await page.locator('.side [data-a="go"][data-r="members"]').click();
+  await page.locator('[data-a="invite"]').first().click();
+  await page.fill('#inv-emails', 'kit@example.com');
+  await page.locator('.modal [data-for="inv-role"]').click();
+  await clickAway(page);
+  await expect(page.locator('.modal')).toBeVisible();
+  await expect(page.locator('#inv-emails')).toHaveValue('kit@example.com');
+  await page.keyboard.press('Escape');
+
+  await openProject(page, 'Analytical Engine');
+  await page.locator('[data-a="share"]').first().click();
+  await page.fill('#share-in', 'kit@example.com');
+  await clickAway(page);
+  await expect(page.locator('.modal')).toBeVisible();
+  await expect(page.locator('#share-in')).toHaveValue('kit@example.com');
+  await page.locator('.modal [data-a="closeModal"]').last().click();
+
+  await page.locator('[data-a="saveView"]').click();
+  await page.fill('#sv-name', 'Mill queue');
+  await clickAway(page);
+  await expect(page.locator('.modal')).toBeVisible();
+  await expect(page.locator('#sv-name')).toHaveValue('Mill queue');
   await page.keyboard.press('Escape');
 
   await page.locator('.tab[data-tab="board"]').click();
