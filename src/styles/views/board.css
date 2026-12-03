@@ -149,7 +149,8 @@
 .kcard .meta {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   color: var(--text-3);
   font-size: var(--fs-xs);
 }
@@ -158,8 +159,25 @@
   align-items: center;
   gap: 3px;
 }
-.kcard .meta .av {
+/* Assignee: a quiet pill (avatar + first name) at the row's end; wraps below when the row is full. */
+.kcard .meta .who {
   margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+  gap: 5px;
+  padding: 1px 8px 1px 1px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-3) 10%, transparent);
+}
+.kcard .meta .who:hover {
+  background: color-mix(in srgb, var(--text-3) 18%, transparent);
+}
+.kcard-who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2, var(--text-3));
 }
 .kcard .subp {
   display: flex;
