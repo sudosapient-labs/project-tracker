@@ -15,9 +15,9 @@ export function teamModal(m, H) {
   <form class="modal-b" data-submit="submitTeam">
     <div class="row" style="gap:10px;align-items:flex-start">
       <span class="picon lg" style="--c:${PCOLORS[f.color]};margin-top:22px" aria-hidden="true">${ic(f.icon, 18)}</span>
-      <div class="field grow"><label class="label" for="tm-name">Team name</label><input class="input ${err ? 'is-error' : ''}" id="tm-name" data-in="tform" data-f="name" value="${esc(f.name)}" placeholder="e.g. Growth" autofocus aria-invalid="${!!err}" aria-describedby="tm-name-err">${err ? `<span class="err" id="tm-name-err" role="alert">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
+      <div class="field grow"><label class="label" for="tm-name">Team name</label><input class="input ${err ? 'is-error' : ''}" id="tm-name" data-in="tform" data-f="name" data-hold value="${esc(f.name)}" placeholder="e.g. Growth" autofocus aria-invalid="${!!err}" aria-describedby="tm-name-err">${err ? `<span class="err" id="tm-name-err" role="alert">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
     </div>
-    <div class="field"><label class="label" for="tm-desc">What does this team own?</label><input class="input" id="tm-desc" data-in="tform" data-f="desc" value="${esc(f.desc)}" placeholder="e.g. Acquisition experiments and lifecycle email"></div>
+    <div class="field"><label class="label" for="tm-desc">What does this team own?</label><input class="input" id="tm-desc" data-in="tform" data-f="desc" data-hold value="${esc(f.desc)}" placeholder="e.g. Acquisition experiments and lifecycle email"></div>
     <div class="row" style="gap:16px;align-items:flex-start;flex-wrap:wrap">
       <div class="field" style="flex:1;min-width:220px"><span class="label" id="tm-icon-l">Icon</span><div class="iconpick" role="radiogroup" aria-labelledby="tm-icon-l">${PICONS.map(i => `<button type="button" role="radio" aria-checked="${f.icon === i}" class="${f.icon === i ? 'on' : ''}" data-a="tformSet" data-f="icon" data-v="${i}" aria-label="${i}">${ic(i, 15)}</button>`).join('')}</div></div>
       <div class="field"><span class="label" id="tm-color-l">Color</span><div class="swatches" role="radiogroup" aria-labelledby="tm-color-l" style="max-width:140px">${Object.entries(

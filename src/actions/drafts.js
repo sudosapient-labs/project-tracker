@@ -62,19 +62,26 @@ function takePendingSub(f, root) {
   f.subtasks = [...(f.subtasks || []), { id: uid('s'), title: v, done: false }];
 }
 
-/* Read the topmost window's fields into its form, including a subtask name that wasn't Entered yet. */
-export function flushModal(m = S.ui.modals[S.ui.modals.length - 1]) {
+/* Copy what's on screen into the form, without turning a subtask name that wasn't Entered into a row. */
+export function syncModal(m = S.ui.modals[S.ui.modals.length - 1]) {
   const w = formOf(m);
+  const el = m === S.ui.modals[S.ui.modals.length - 1] ? $$('.modal').at(-1) : null;
+  if (!el) return w?.f ?? null;
+  const share = el.querySelector('#share-in');
+  if (share) S.ui.shareQ = share.value;
+  const confirm = el.querySelector('#confirm-in');
+  if (confirm) S.ui.confirmText = confirm.value;
   if (!w?.f) return null;
   const f = w.f;
-  const el = m === S.ui.modals[S.ui.modals.length - 1] ? $$('.modal').at(-1) : null;
-  if (!el) return f;
   if (w.field === 'form') {
     const title = el.querySelector('#f-title'),
-      desc = el.querySelector('#f-desc');
+      desc = el.querySelector('#f-desc'),
+      sub = el.querySelector('#f-sub');
     if (title) f.title = title.value;
     if (desc) f.desc = desc.value;
-    takePendingSub(f, el);
+    // An empty rebuilt field is not a clear: keep pendingSub until they type, or until they
+    // empty the live field (it still has focus).
+    if (sub && (sub.value || sub === document.activeElement)) f.pendingSub = sub.value;
   } else if (w.field === 'pform') {
     const name = el.querySelector('#p-name'),
       desc = el.querySelector('#p-desc'),
@@ -110,6 +117,15 @@ export function flushModal(m = S.ui.modals[S.ui.modals.length - 1]) {
       m.value = input.value;
     }
   }
+  return f;
+}
+/* Read the topmost window's fields into its form, including a subtask name that wasn't Entered yet. */
+export function flushModal(m = S.ui.modals[S.ui.modals.length - 1]) {
+  const w = formOf(m);
+  const f = syncModal(m);
+  if (!f) return null;
+  const el = m === S.ui.modals[S.ui.modals.length - 1] ? $$('.modal').at(-1) : null;
+  if (w?.field === 'form') takePendingSub(f, el);
   return f;
 }
 

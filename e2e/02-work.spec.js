@@ -263,6 +263,18 @@ test('clicking outside a window leaves it open with what was typed; X still disc
   await page.fill('#f-desc', 'Still here');
   await page.fill('#f-sub', 'Pending gear');
   await page.locator('#f-more').check();
+  await page.locator('.modal-h').click({ position: { x: 24, y: 10 } });
+  await expect(page.locator('.modal')).toBeVisible();
+  await expect(page.locator('#f-title')).toHaveValue('Clicked away mill');
+  await expect(page.locator('#f-desc')).toHaveValue('Still here');
+  await expect(page.locator('#f-sub')).toHaveValue('Pending gear');
+  await page.locator('#f-title').evaluate(el => {
+    el.value = 'No input event';
+  });
+  await page.locator('.modal-h').click({ position: { x: 24, y: 10 } });
+  await page.locator('.modal [aria-label="Status"]').click();
+  await expect(page.locator('#f-title')).toHaveValue('No input event');
+  await page.locator('#f-title').fill('Clicked away mill');
   await clickAway(page);
   await expect(page.locator('.modal')).toBeVisible();
   await expect(page.locator('#f-title')).toHaveValue('Clicked away mill');

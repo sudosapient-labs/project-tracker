@@ -230,10 +230,10 @@ used by touch and closed with the system Back button. "Touch screen" means `(hov
   outside does), where Escape cancels them; a new task, a task, project or team being edited, an
   invite, a saved view, a rename and the inline composer close unsaved but keep what was typed,
   which comes back when the same window opens again (`src/actions/drafts.js`). A click on the dimmed
-  area around the window leaves it open, with what was typed still in it; their X, Cancel or Escape
-  discards it. A subtask name still being typed in the new-task window stays through a chip or date
-  opening, which re-renders the form. Settings fields that wait for Save are written before the
-  section is left.
+  area around the window, or empty space in the window itself, leaves it open, with what was typed
+  still in it; their X, Cancel or Escape discards it. A subtask name still being typed in the
+  new-task window stays through a chip or date opening, which re-renders the form. Settings fields
+  that wait for Save are written before the section is left.
 - **History is only added in a tap.** Chrome (and so the Android app) marks an entry as one Back
   skips when the page pushes another over it with no user activation since. So the app pushes one
   entry per tap at most (a page's or a layer's), never while handling Back: Back only steps back,
