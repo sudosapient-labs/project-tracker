@@ -5,6 +5,32 @@ All notable changes to this project are documented here. From 0.2.0 on this file
 when the release PR is merged (see [CI and releases](docs/ci-and-releases.md)), so don't edit those
 entries by hand. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/sudosapient-labs/project-tracker/compare/v0.3.2...v0.4.0) (2026-12-03)
+
+
+### Features
+
+* **android:** add the Android app, a Trusted Web Activity with build and signing scripts ([#49](https://github.com/sudosapient-labs/project-tracker/issues/49)) ([94b1121](https://github.com/sudosapient-labs/project-tracker/commit/94b1121e072da4a5f40aa7327c486ce88ed42b7f))
+* **board:** show assignee first name beside avatar on cards ([#68](https://github.com/sudosapient-labs/project-tracker/issues/68)) ([f953089](https://github.com/sudosapient-labs/project-tracker/commit/f953089c03f594649170ed05a173c47a8b0be6dd))
+* serve Android assetlinks.json from config and stop /.well-known falling back to the app ([#47](https://github.com/sudosapient-labs/project-tracker/issues/47)) ([6236f79](https://github.com/sudosapient-labs/project-tracker/commit/6236f79f68095b69ad6442da423ac7ac42402560))
+* **web:** work on phones and in the Android app: Back closes what's open, links open the task, phone layout ([#50](https://github.com/sudosapient-labs/project-tracker/issues/50)) ([5be3275](https://github.com/sudosapient-labs/project-tracker/commit/5be3275d22fe84e7199c27e35cdf623a85321ef0))
+
+
+### Bug Fixes
+
+* address CodeRabbit review findings from [#51](https://github.com/sudosapient-labs/project-tracker/issues/51) ([#53](https://github.com/sudosapient-labs/project-tracker/issues/53)) ([a7f2175](https://github.com/sudosapient-labs/project-tracker/commit/a7f2175ddaebb6285620e852a7434cbcaa29f7ae))
+* **board:** show the assignee as a pill that fits inside the card ([#70](https://github.com/sudosapient-labs/project-tracker/issues/70)) ([08843d1](https://github.com/sudosapient-labs/project-tracker/commit/08843d183c44258dc6ceff4b4943d0a0a0b758f4))
+* fit the Overview portfolio table in its panel ([5584390](https://github.com/sudosapient-labs/project-tracker/commit/55843908ca7b954448d9d8b904770a8d125fa12a))
+* fit the Overview portfolio table in its panel ([a6ed189](https://github.com/sudosapient-labs/project-tracker/commit/a6ed189903fa6438d75660b019b9d85fc771636e))
+* keep typed form data when leaving a window, and name empty fields ([#54](https://github.com/sudosapient-labs/project-tracker/issues/54)) ([d4d5e53](https://github.com/sudosapient-labs/project-tracker/commit/d4d5e538e9b858eedca94ba9b86a7cdbafa44126))
+* keep typed subtasks through chip re-renders, and name empty fields ([#57](https://github.com/sudosapient-labs/project-tracker/issues/57)) ([74b5564](https://github.com/sudosapient-labs/project-tracker/commit/74b5564cb96a806f7a0eec5cdf421f4b55681000))
+* keep typed values when clicking outside a window ([#58](https://github.com/sudosapient-labs/project-tracker/issues/58)) ([ae628cc](https://github.com/sudosapient-labs/project-tracker/commit/ae628cc2e87eba70b20c9614c9c81b417cfc49ba))
+* leave windows open when clicking outside so typed values stay ([#60](https://github.com/sudosapient-labs/project-tracker/issues/60)) ([4a0c096](https://github.com/sudosapient-labs/project-tracker/commit/4a0c096b2f1ff11f2483d913b6aa147af69c0852))
+* let the portfolio's name column take the spare width, and cap lead names ([1c6cafe](https://github.com/sudosapient-labs/project-tracker/commit/1c6cafe666202596100c0f860b672a74f90077b1))
+* narrow-screen and Home fixes ([010c41d](https://github.com/sudosapient-labs/project-tracker/commit/010c41d5258e6c3483123feb37d2af7a3eeff337))
+* narrow-screen and Home fixes without changing the design ([04f7f70](https://github.com/sudosapient-labs/project-tracker/commit/04f7f703f9710e0a3a09bb04d9195606366f7726))
+* show whether this device gets push, turn it on with one tap, and finish every notification headline ([#48](https://github.com/sudosapient-labs/project-tracker/issues/48)) ([3ed67e2](https://github.com/sudosapient-labs/project-tracker/commit/3ed67e290766da2d99572c7e79d5ad48026b8e19))
+
 ## [0.3.2](https://github.com/sudosapient-labs/project-tracker/compare/v0.3.1...v0.3.2) (2026-11-10)
 
 

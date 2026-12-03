@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/sudosapient-labs/project-tracker/compare/slack-bot-v0.1.0...slack-bot-v0.2.0) (2026-12-03)
+
+
+### Features
+
+* **slack-bot:** post a project's new tasks and changes to its channel ([#66](https://github.com/sudosapient-labs/project-tracker/issues/66)) ([b67c6e3](https://github.com/sudosapient-labs/project-tracker/commit/b67c6e38ac1325f8fc7baf4ff8fae90a5cbf87e8))
+
 ## 0.1.0 (2026-11-10)
 
 
