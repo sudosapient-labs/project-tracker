@@ -159,51 +159,79 @@
   .tlist .thead {
     display: none;
   }
+  /* One plain line per task: checkbox, ID, name, the small subtask/comment marks and the menu. The
+     project, status, priority and date pills are left out (the task opens with all of them), so a
+     long list reads at a glance. The checkbox has a column of its own on the left. */
   .tlist .trow {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    padding: 10px 6px;
-    min-height: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--r);
-    margin: 6px 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 4px 0 34px;
+    border-bottom: 1px solid var(--divider);
   }
   .tlist .trow > div {
     padding: 0;
   }
-  .tlist .trow .handle {
+  .tlist .trow .handle,
+  .tlist .trow .c-meta,
+  .tlist .trow .c-lbl {
     display: none;
   }
+  .tlist .trow .c-check {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
   .tlist .trow .ttl {
-    flex: 1 1 calc(100% - 72px);
-    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
   }
-  /* Phones have room for two lines; one line cut most titles in half. */
+  /* The empty slot that lines titles up under a subtasks arrow in the desktop table. */
+  .tlist .trow .ttl .sub-sp {
+    display: none;
+  }
+  /* The subtasks arrow goes to the end of the name, so every ID starts on the same edge. */
+  .tlist .trow .ttl > [data-a='expandRow'] {
+    order: 1;
+    margin-left: 0 !important;
+  }
+  /* The name stays on one line and ends in "…" when it doesn't fit. */
   .tlist .trow .ttl .tt {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  /* The row's menu sits at the end of the title line. */
+  .tlist .trow .ttl .key,
+  .tlist .trow .ttl .meta-mini {
+    flex-shrink: 0;
+  }
   .tlist .trow .c-more {
-    order: 1;
     margin-left: auto;
+    flex-shrink: 0;
   }
   .tlist .trow .c-more .ibtn {
     width: 36px;
     height: 36px;
   }
-  .tlist .trow .c-check {
-    order: 0;
+  /* Group headers, Add task and subtasks line up with the rows: the chevron and + on the
+     checkbox's centre, subtasks under the title. */
+  .tlist .grp {
+    height: 32px;
+    margin-top: 6px;
+    padding-left: 8px;
   }
-  .tlist .trow .c-meta {
-    order: 2;
+  .tlist .addrow {
+    height: 32px;
+    padding-left: 12px;
   }
-  .tlist .trow > div.c-lbl:empty {
-    display: none;
+  .tlist .subrow {
+    padding-left: 34px;
   }
   .drawer,
   .drawer.full {
