@@ -5,6 +5,13 @@ All notable changes to this project are documented here. From 0.2.0 on this file
 when the release PR is merged (see [CI and releases](docs/ci-and-releases.md)), so don't edit those
 entries by hand. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1](https://github.com/sudosapient-labs/project-tracker/compare/v0.4.0...v0.4.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* one-line task rows on phones, and say when a new task has no project ([#71](https://github.com/sudosapient-labs/project-tracker/issues/71)) ([db09c2b](https://github.com/sudosapient-labs/project-tracker/commit/db09c2bb0e5215aa92660176416b9e584a3d9a72))
+
 ## [0.4.0](https://github.com/sudosapient-labs/project-tracker/compare/v0.3.2...v0.4.0) (2026-12-03)
 
 
