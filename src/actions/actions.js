@@ -35,8 +35,17 @@ export function nextKey(p) {
   const top = D().tasks.reduce((n, t) => (t.key?.startsWith(prefix) ? Math.max(n, +t.key.slice(prefix.length) || 0) : n), p.seq || 200);
   return prefix + (top + 1);
 }
+/* The project a new task goes in: the one asked for, else the first the person can see. There is
+   none in a workspace with no projects yet, or for someone added to no project. */
+const homeOf = id => proj(id) || visibleProjects().find(canSee);
+/* Every task belongs to a project. With none to put it in, say so (the typed task stays) instead of
+   failing without a word. Guests can't create projects, so they aren't offered to. */
+function needProject() {
+  if (me()?.role === 'Guest') toast("You aren't in any project yet, so there's nowhere to add a task.", { kind: 'err' });
+  else toast('Create a project first. Every task belongs to one.', { kind: 'err', action: 'New project', onAction: () => A.newProject() });
+}
 export function createTask(f) {
-  const p = proj(f.project) || visibleProjects().find(canSee);
+  const p = homeOf(f.project);
   const maxO = Math.max(0, ...D().tasks.map(t => t.order));
   const t = Object.assign(
     {
@@ -753,6 +762,7 @@ A.submitTask = () => {
     else toast('Changes saved');
     return;
   }
+  if (!homeOf(f.project)) return needProject();
   let t;
   if (
     !mutate(() => {
@@ -826,6 +836,7 @@ A.commitComposer = () => {
   const f = { title: v, ...c.gb };
   f.project = f.project || projectFromKey(c.ctx) || curProjectId() || 'p1';
   if (c.ctx === 'mytasks') f.assignee = D().me;
+  if (!homeOf(f.project)) return needProject();
   c.text = '';
   if (!mutate(() => createTask(f))) {
     c.text = v;

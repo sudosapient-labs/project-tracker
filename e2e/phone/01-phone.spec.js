@@ -974,7 +974,7 @@ test('the closed sidebar is out of reach by Tab and screen readers, and its proj
   expect(await errors()).toEqual([]);
 });
 
-test('a long task title wraps to two lines on a phone, and a projects table row stays on one line', async ({ page }) => {
+test('a long task title stays on one line on a phone and ends in an ellipsis, and a projects table row stays on one line', async ({ page }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 360, height: 780 });
   await signInPhone(page);
@@ -982,8 +982,14 @@ test('a long task title wraps to two lines on a phone, and a projects table row 
   const long = 'A long task title that needs more than one line to read on a small phone screen';
   await newTask(page, long);
   const tt = row(page, long).locator('.ttl .tt');
-  const lines = await tt.evaluate(el => el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
-  expect(Math.round(lines)).toBe(2);
+  const t = await tt.evaluate(el => ({
+    lines: el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight),
+    cut: el.scrollWidth > el.clientWidth,
+    end: getComputedStyle(el).textOverflow,
+  }));
+  expect(Math.round(t.lines)).toBe(1);
+  expect(t.cut).toBe(true);
+  expect(t.end).toBe('ellipsis');
   await visit(page, 'projects');
   await page.locator('[data-a="set"][data-k="projView"][data-v="table"]').tap();
   const tr = page.locator('.ptable tbody tr', { hasText: NAME }).first();
@@ -992,6 +998,39 @@ test('a long task title wraps to two lines on a phone, and a projects table row 
   expect(new Set(cells)).toEqual(new Set(['nowrap']));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.locator('[data-a="set"][data-k="projView"][data-v="grid"]').tap();
+  expect(await errors()).toEqual([]);
+});
+
+test('list rows on a phone are one plain line, and line up: checkbox, group arrow and + in one column, full width', async ({ page }) => {
+  const errors = watchErrors(page);
+  await signInPhone(page);
+  for (const h of [`project/${key}/list`, 'mytasks']) {
+    await visit(page, h);
+    await expect(page.locator('.tlist .trow[data-task-row]').first()).toBeVisible();
+    const m = await page.evaluate(() => {
+      const mid = el => el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2;
+      const row = document.querySelector('.tlist .trow[data-task-row]');
+      const shown = el => !!el && el.getBoundingClientRect().width > 0;
+      return {
+        check: mid(row.querySelector('.c-check input')),
+        arrow: mid(document.querySelector('.tlist .grp .ibtn svg')),
+        plus: mid(document.querySelector('.tlist .addrow svg')),
+        // No box around a task, and no pill line under its name (they were 88-120px cards).
+        border: getComputedStyle(row).borderTopWidth,
+        pills: [...row.querySelectorAll('.c-meta')].filter(shown).length,
+        height: row.getBoundingClientRect().height,
+        page: document.querySelector('.page').getBoundingClientRect().width,
+        screen: innerWidth,
+      };
+    });
+    expect(Math.abs(m.arrow - m.check), `${h}: group arrow over the checkbox`).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(m.plus - m.check), `${h}: Add task's + over the checkbox`).toBeLessThanOrEqual(1.5);
+    expect(m.border, `${h}: no box around a task`).toBe('0px');
+    expect(m.pills, `${h}: no pills under the name`).toBe(0);
+    expect(m.height, `${h}: one line, with a 44px tap height`).toBe(44);
+    // A styled scrollbar took 10px of a touch screen's width, so pages sat off-centre.
+    expect(m.page, `${h}: the page is as wide as the screen`).toBe(m.screen);
+  }
   expect(await errors()).toEqual([]);
 });
 
