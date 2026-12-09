@@ -30,6 +30,7 @@
     "@hono/node-server": "^2.1.5",
     "@sudosapient/client": "workspace:*",
     "hono": "^4.9.0",
+    "posthog-js": "^1.457.14",
     "qrcode": "^1.5.4",
     "sanitize-html": "^2.18.1",
     "web-push": "^3.6.7",

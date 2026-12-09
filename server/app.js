@@ -94,7 +94,8 @@ export function createApp({ db, config, log = console, pushSend }) {
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       imgSrc: ["'self'", 'data:', 'blob:'],
-      connectSrc: ["'self'"],
+      // PostHog (src/core/analytics.js): its events and its settings for the project.
+      connectSrc: ["'self'", 'https://us.i.posthog.com', 'https://us-assets.i.posthog.com'],
       frameAncestors: ["'none'"],
       // Markup that slips into the page still can't re-point relative URLs, post forms elsewhere or
       // load plugins.

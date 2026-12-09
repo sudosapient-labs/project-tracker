@@ -62,6 +62,7 @@ import { S, D } from './core/store.js';
 import { A } from './actions/actions.js';
 import { boot } from './actions/session.js';
 import { registerServiceWorker } from './actions/push.js';
+import { startAnalytics } from './core/analytics.js';
 import { go, render } from './shell/render.js';
 
 (function init() {
@@ -75,6 +76,7 @@ import { go, render } from './shell/render.js';
   }
   boot();
   registerServiceWorker();
+  startAnalytics();
 })();
 
 // Dev-only handle for debugging and screenshot tooling; stripped from production builds.
