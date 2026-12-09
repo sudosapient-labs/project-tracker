@@ -3,3 +3,5 @@ packages:
 allowBuilds:
   esbuild: true
   better-sqlite3: true
+  # A PostHog dependency; its install script only prints a message.
+  core-js: false
