@@ -456,6 +456,17 @@
 .tabs::-webkit-scrollbar {
   display: none;
 }
+/* A sideways strip (tabs, Settings sections on a phone) fades out on a side with more past the
+   edge; data-more is kept by markStrip in shell/render.js. */
+:is(.tabs, .set-nav)[data-more~='left'] {
+  --fade-l: 32px;
+}
+:is(.tabs, .set-nav)[data-more~='right'] {
+  --fade-r: 32px;
+}
+:is(.tabs, .set-nav):is([data-more~='left'], [data-more~='right']) {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+}
 .tab {
   height: 36px;
   padding: 0 10px;
