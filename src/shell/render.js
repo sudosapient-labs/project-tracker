@@ -219,6 +219,19 @@ export function makeFocusable() {
     if (!el.hasAttribute('role')) el.setAttribute('role', el.dataset.a === 'go' ? 'link' : 'button');
   }
 }
+/* A segmented control's or tab strip's chosen button is marked .on; screen readers are told too
+   (aria-selected in a tablist, else aria-pressed). Buttons whose template sets the state itself
+   (aria-pressed, aria-selected, aria-checked, aria-current) are left alone. */
+export function markSelected() {
+  for (const b of document.querySelectorAll('.seg > button, div.tabs > button, .pal-scope > button')) {
+    if (b.matches('[aria-pressed],[aria-selected],[aria-checked],[aria-current]')) continue;
+    const on = String(b.classList.contains('on'));
+    if (b.parentElement?.getAttribute('role') === 'tablist') {
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', on);
+    } else b.setAttribute('aria-pressed', on);
+  }
+}
 export function render() {
   applyPrefs();
   const prevOv = render._ov || {};
@@ -254,6 +267,7 @@ export function render() {
   $('#app').innerHTML = S.ui.auth ? renderAuth() : renderShell();
   $('#layer').innerHTML = renderLayer();
   makeFocusable();
+  markSelected();
   held.forEach(([id, v, was]) => {
     const el = /** @type {HTMLInputElement | null} */ (document.getElementById(id));
     if (el?.dataset.hold != null && el.defaultValue === was) el.value = v;
