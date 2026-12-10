@@ -228,8 +228,8 @@ importers:
         specifier: ^17.15.0
         version: 17.15.0
       lucide:
-        specifier: ^0.460.0
-        version: 0.460.0
+        specifier: ^1.89.0
+        version: 1.89.0
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -2227,8 +2227,8 @@ packages:
   longest-streak@3.1.0:
     resolution: {integrity: sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==}
 
-  lucide@0.460.0:
-    resolution: {integrity: sha512-kEqx3yHU+q4S0k7RH183QFaDy6xepEcN3yVjiBhxM1qX/tSMrmOSuUQJCobiIYzB1q9m8RmAN0efPiXZq79JSQ==}
+  lucide@1.89.0:
+    resolution: {integrity: sha512-FfmPs2o8+2Rhl3kYxrr8MPL6kyi/73J7Gz94QU4NSG0axhajZPPsBoAUVSNRjBfvBGMEONe0U7YqrmKZVljPTQ==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -5082,7 +5082,7 @@ snapshots:
 
   longest-streak@3.1.0: {}
 
-  lucide@0.460.0: {}
+  lucide@1.89.0: {}
 
   magic-string@0.30.21:
     dependencies:

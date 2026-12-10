@@ -50,7 +50,7 @@
     "dompurify": "^3.5.1",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
-    "lucide": "^0.460.0",
+    "lucide": "^1.89.0",
     "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vite": "^6.4.6",
