@@ -299,3 +299,16 @@ describe('restarts mid-request', () => {
     expect((await w.api.get(`/tasks/${t.key}`)).status).not.toBe('done');
   });
 });
+
+describe('clearing fields', () => {
+  it('update_task with due "" or description "" clears them', async () => {
+    const w = await tracker();
+    const t = await w.api.post('/tasks', { project: 'WEB', title: 'Due', due: '2026-12-20', description: 'Some notes' });
+    const h = await harness(w, { confirm: 'none', turns: [[call('update_task', { key: t.key, due: '', description: '' })], []] });
+    await mention(h, { text: '<@UBOT> clear the due and the notes' });
+    await h.handlers.idle();
+    const after = await w.api.get('/tasks/' + t.key);
+    expect(after.due).toBeNull();
+    expect(after.description || '').toBe('');
+  });
+});
