@@ -66,8 +66,9 @@ export function notifLine(who, text, t = null, about = !!t) {
 /* SQL for the notifications a reader may still see: those about no project, or about one in the JSON
    array of project ids bound to `?` (the projects they can see now). The project is the
    notification's own, else its task's. Someone taken off a private project stops seeing what its
-   notifications say. Shared by the app's bootstrap and /api/v1/notifications. */
-export const NOTIF_VISIBLE = `COALESCE(
+   notifications say. Access requests (`access: true`) stay: the Owner gets those for private
+   projects they can't open. Shared by the app's bootstrap and /api/v1/notifications. */
+export const NOTIF_VISIBLE = `json_extract(notifications.data, '$.access') = 1 OR COALESCE(
     json_extract(notifications.data, '$.project'),
     (SELECT project_id FROM tasks WHERE tasks.id = json_extract(notifications.data, '$.task')),
     ''
@@ -98,6 +99,7 @@ export function notify(ctx, to, reason, n, task = null) {
     snippet: n.snippet || '',
     at: ctx.now,
     read: false,
+    ...(reason === 'access' ? { access: true } : {}),
   };
   repo.put('notifs', row, to);
   const who = ctx.uid ? repo.get('members', ctx.uid)?.name || 'Someone' : null;
