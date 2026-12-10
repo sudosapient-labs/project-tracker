@@ -131,6 +131,20 @@ describe('projects and tasks', () => {
     expect(b.projects).toEqual([]);
     expect(b.tasks).toEqual([]);
   });
+
+  it('a refused project delete deletes none of its tasks or comments sent in the same batch', async () => {
+    const { owner, bob } = await team();
+    await owner.sync([put('projects', project('p1')), put('tasks', task('t1', 'p1')), put('tasks', task('t2', 'p1'))]);
+    await bob.sync([put('comments', { id: 'c1', task: 't1', by: 'mbob', at: 1, text: 'hi', re: {} })]);
+    // What the app sends when someone deletes a project: the project, then everything in it.
+    const r = await bob.sync([del('projects', 'p1'), del('tasks', 't1'), del('tasks', 't2'), del('comments', 'c1')]);
+    expect(r.body.results.map(x => x.ok)).toEqual([false, false, false, false]);
+    const b = (await owner.get('/api/bootstrap')).body.data;
+    expect(b.tasks.map(t => t.id).sort()).toEqual(['t1', 't2']);
+    expect(b.comments.map(c => c.id)).toEqual(['c1']);
+    // Outside such a batch, deleting a task works as before.
+    expect((await bob.sync([del('tasks', 't2')])).body.results[0].ok).toBe(true);
+  });
 });
 
 describe('a create sent again', () => {
