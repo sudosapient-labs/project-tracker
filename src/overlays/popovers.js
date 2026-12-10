@@ -3,7 +3,7 @@ import { $, MOD, MONL, WD, addD, dOff, dayKey, diffD, esc, fmtDate, fmtHM, fmtTi
 import { ic } from '../core/icons.js';
 import { LABELS, PRIOS, PSTAT, REACTIONS, RECUR, STATUSES } from '../core/constants.js';
 import { D, S, allTasks, canEdit, me, mem, pColor, people, proj, task, visibleProjects } from '../core/store.js';
-import { av, avStack, prIcon, stIcon } from '../ui/helpers.js';
+import { av, avStack, prIcon, seg, stIcon } from '../ui/helpers.js';
 import { focusKey, render } from '../shell/render.js';
 import { FIELDS, viewOf } from '../shell/view-engine.js';
 import { TCOLS } from '../views/table.js';
@@ -204,7 +204,10 @@ export function popHtml(p) {
         .map(hm => `<button class="dp-chip num ${timeOf(val) === hm ? 'on' : ''}" data-a="popTimePick" data-v="${hm}">${fmtHM(hm).replace(':00', '')}</button>`)
         .join('');
       const time = `<div class="dp-time">
-        <div class="row"><span class="dp-lbl">${ic('clock', 14)}Time</span><span class="sp"></span><div class="seg" role="group" aria-label="Time"><button class="${p.timeOn ? '' : 'on'}" data-a="popAllDay" aria-pressed="${!p.timeOn}">All day</button><button class="${p.timeOn ? 'on' : ''}" data-a="popTimeOn" aria-pressed="${p.timeOn}">Set time</button></div></div>
+        <div class="row"><span class="dp-lbl">${ic('clock', 14)}Time</span><span class="sp"></span>${seg('Time', [
+          { on: !p.timeOn, attrs: 'data-a="popAllDay"', html: 'All day' },
+          { on: !!p.timeOn, attrs: 'data-a="popTimeOn"', html: 'Set time' },
+        ])}</div>
         ${p.timeOn ? `<div class="dp-trow"><input class="input num ${p.timeErr ? 'is-error' : ''}" id="pop-time" data-in="popTime" data-key-enter="popDateSave" value="${esc(p.timeText)}" placeholder="${fmtHM('09:00')}" aria-label="Time" autocomplete="off">${times}</div>${hint}` : ''}
       </div>`;
       const foot = `<div class="dp-foot">${val ? `<button class="btn btn-ghost btn-sm dp-clear" data-a="popDateClear">Clear</button>` : ''}<span class="sp"></span><button class="btn btn-ghost btn-sm" data-a="popDateCancel">Cancel</button><button class="btn btn-primary btn-sm" data-a="popDateSave" ${dateDirty(p) || p.timeBad ? '' : 'disabled'}>${ic('check', 14)}Save</button></div>`;
@@ -240,16 +243,19 @@ export function popHtml(p) {
     case 'user':
       inner = `<div class="row" style="padding:8px 8px 10px;gap:10px">${av(D().me, 'lg', false)}<div style="min-width:0"><div style="font-weight:600">${esc(S.prefs.name)}</div><div class="faint trunc" style="font-size:12px">${esc(me().email)}</div></div></div><div class="msep"></div>
       <button class="mi" data-a="go" data-r="member" data-id="${D().me}">${ic('user', 15)}View profile</button><button class="mi" data-a="go" data-r="settings" data-sec="profile">${ic('settings', 15)}Account settings</button>
-      <div class="msep"></div><div class="mh">Theme</div><div style="padding:2px 6px 6px"><div class="seg" style="width:100%">${[
-        ['light', 'sun', 'Light'],
-        ['dark', 'moon', 'Dark'],
-        ['system', 'monitor', 'System'],
-      ]
-        .map(
-          ([k, i, n]) =>
-            `<button class="${S.prefs.theme === k ? 'on' : ''}" style="flex:1;justify-content:center" data-a="setTheme" data-v="${k}">${ic(i, 13)}${n}</button>`,
-        )
-        .join('')}</div></div>
+      <div class="msep"></div><div class="mh">Theme</div><div style="padding:2px 6px 6px">${seg(
+        'Theme',
+        [
+          ['light', 'sun', 'Light'],
+          ['dark', 'moon', 'Dark'],
+          ['system', 'monitor', 'System'],
+        ].map(([k, i, n]) => ({
+          on: S.prefs.theme === k,
+          attrs: `style="flex:1;justify-content:center" data-a="setTheme" data-v="${k}"`,
+          html: `${ic(i, 13)}${n}`,
+        })),
+        { style: 'width:100%' },
+      )}</div>
       <div class="msep"></div><button class="mi" data-a="shortcuts">${ic('keyboard', 15)}Keyboard shortcuts<span class="r"><kbd>?</kbd></span></button><button class="mi" data-a="signOut">${ic('log-out', 15)}Sign out</button>`;
       style = 'width:260px';
       break;
@@ -278,7 +284,18 @@ export function popHtml(p) {
               `<button class="mi" data-a="setSort" data-key="${p.key}" data-v="${k}">${n}${v.sort.f === k ? `<span class="ck">${ic('check', 14)}</span>` : ''}</button>`,
           )
           .join('') +
-        `<div class="msep"></div><div style="padding:4px 6px"><div class="seg" style="width:100%"><button class="${v.sort.dir > 0 ? 'on' : ''}" style="flex:1;justify-content:center" data-a="setSortDir" data-key="${p.key}" data-v="1">${ic('arrow-up', 12)}Ascending</button><button class="${v.sort.dir < 0 ? 'on' : ''}" style="flex:1;justify-content:center" data-a="setSortDir" data-key="${p.key}" data-v="-1">${ic('arrow-down', 12)}Descending</button></div></div>`;
+        `<div class="msep"></div><div style="padding:4px 6px">${seg(
+          'Sort direction',
+          [
+            [1, 'arrow-up', 'Ascending'],
+            [-1, 'arrow-down', 'Descending'],
+          ].map(([d, i, n]) => ({
+            on: d > 0 ? v.sort.dir > 0 : v.sort.dir < 0,
+            attrs: `style="flex:1;justify-content:center" data-a="setSortDir" data-key="${p.key}" data-v="${d}"`,
+            html: `${ic(i, 12)}${n}`,
+          })),
+          { style: 'width:100%' },
+        )}</div>`;
       style = 'width:240px';
       break;
     }

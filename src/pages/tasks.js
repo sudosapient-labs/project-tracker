@@ -6,22 +6,26 @@ import { applyView, groupTasks, viewOf, viewToolbar } from '../shell/view-engine
 import { listHtml } from '../components/task-list.js';
 import { boardHtml } from '../views/board.js';
 import { tableHtml } from '../views/table.js';
+import { tabs } from '../ui/helpers.js';
 
 export function pageTasks() {
   const key = 'tasks';
   const v = viewOf(key);
   v.mode = v.mode || 'list';
   const ts = applyView(allTasks(), v);
-  const right = `<div class="seg">${[
-    ['list', 'List', 'list'],
-    ['board', 'Board', 'square-kanban'],
-    ['table', 'Table', 'table-2'],
-  ]
-    .map(
-      ([k, n, i]) =>
-        `<button class="${v.mode === k ? 'on' : ''}" data-a="setViewMode" data-key="${key}" data-v="${k}">${ic(i, 13)}<span class="hide-m">${n}</span></button>`,
-    )
-    .join('')}</div>`;
+  const right = tabs(
+    'View',
+    [
+      ['list', 'List', 'list'],
+      ['board', 'Board', 'square-kanban'],
+      ['table', 'Table', 'table-2'],
+    ].map(([k, n, i]) => ({
+      on: v.mode === k,
+      attrs: `data-a="setViewMode" data-key="${key}" data-v="${k}" aria-label="${n}"`,
+      html: `${ic(i, 13)}<span class="hide-m">${n}</span>`,
+    })),
+    { cls: 'seg', tab: '' },
+  );
   let body;
   if (v.mode === 'board') body = boardHtml(ts, key, {});
   else if (v.mode === 'table') body = tableHtml(ts, key);

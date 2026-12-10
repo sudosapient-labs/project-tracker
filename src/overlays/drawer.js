@@ -4,7 +4,7 @@
 import { ago, diffD, esc, fmtDateTime, fmtTime, isPast, MOD, parse, plural, relDate, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, canEdit, commentsOf, isOver, memName, pColor, people, proj, roAttr, task } from '../core/store.js';
-import { av, botBadge, descMark, emptyLine, fileInput, filePrev, fileType, fmtComment, ftOf, lbl, progBar, richHtml } from '../ui/helpers.js';
+import { av, botBadge, descMark, emptyLine, fileInput, filePrev, fileType, fmtComment, ftOf, lbl, progBar, richHtml, tabs } from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
 import { actExtra } from '../core/activity.js';
 import { cellAssignee, cellDue, cellPrio, cellProject, cellStatus } from '../components/task-list.js';
@@ -112,15 +112,14 @@ export function drawerHtml(t) {
       </div>
 
       <div class="dsec">
-        <div class="tabs" style="margin-bottom:6px">${[
-          ['comments', `Comments`, cs.length],
-          ['activity', 'Activity', acts.length],
-        ]
-          .map(
-            ([k, n, c]) =>
-              `<button class="tab ${tab === k ? 'on' : ''}" data-a="set" data-k="drawerTab" data-v="${k}">${n}<span class="cnt">${c}</span></button>`,
-          )
-          .join('')}</div>
+        ${tabs(
+          'Comments and activity',
+          [
+            ['comments', `Comments`, cs.length],
+            ['activity', 'Activity', acts.length],
+          ].map(([k, n, c]) => ({ on: tab === k, attrs: `data-a="set" data-k="drawerTab" data-v="${k}"`, html: `${n}<span class="cnt">${c}</span>` })),
+          { style: 'margin-bottom:6px' },
+        )}
         ${
           tab === 'comments'
             ? `

@@ -5,6 +5,7 @@ import { D, S, allTasks, isOver } from '../core/store.js';
 import { applyView, viewOf, viewToolbar } from '../shell/view-engine.js';
 import { listHtml } from '../components/task-list.js';
 import { calendarHtml } from '../views/calendar.js';
+import { tabs } from '../ui/helpers.js';
 
 export function pageMyTasks() {
   const key = 'mytasks';
@@ -41,12 +42,14 @@ export function pageMyTasks() {
   const mode = S.ui.myView;
   return `<div class="page flush">
     <div class="ph"><div><h1>My Tasks</h1><p>${groups[1].tasks.length} due today · ${groups[0].tasks.length} overdue · ${groups[2].tasks.length} upcoming</p></div>
-      <div class="acts"><div class="seg" role="tablist" aria-label="View">${[
-        ['list', 'List', 'list'],
-        ['calendar', 'Calendar', 'calendar'],
-      ]
-        .map(([k, n, i]) => `<button class="${mode === k ? 'on' : ''}" data-a="set" data-k="myView" data-v="${k}">${ic(i, 13)}${n}</button>`)
-        .join('')}</div>
+      <div class="acts">${tabs(
+        'View',
+        [
+          ['list', 'List', 'list'],
+          ['calendar', 'Calendar', 'calendar'],
+        ].map(([k, n, i]) => ({ on: mode === k, attrs: `data-a="set" data-k="myView" data-v="${k}"`, html: `${ic(i, 13)}${n}` })),
+        { cls: 'seg', tab: '' },
+      )}
       <button class="btn btn-primary" data-a="newTask" data-assignee="${D().me}">${ic('plus', 14)}New task</button></div></div>
     ${viewToolbar(key, { group: false })}
     ${mode === 'calendar' ? calendarHtml(mine, { key: 'my' }) : `<div class="list-wrap">${listHtml(groups, key, { cols: ['project', 'status', 'priority', 'due'], complete: true, drag: false, keepEmpty: true })}</div>`}

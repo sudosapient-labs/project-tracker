@@ -2,7 +2,7 @@
 import { DAY, diffD, esc, fmtDate, MONL, parse, plural, timeOf, today, WDL } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, allTasks, canSee, isOver, pColor, progressOf, proj, visibleProjects } from '../core/store.js';
-import { av, avStack, empty, pIcon, pStatus, prIcon, progBar } from '../ui/helpers.js';
+import { av, avStack, empty, pIcon, pStatus, prIcon, progBar, tabs } from '../ui/helpers.js';
 import { sortTasks } from '../shell/view-engine.js';
 import { actHtml, miniRow } from '../components/task-list.js';
 
@@ -59,16 +59,19 @@ export function pageHome() {
       <div class="stack">
         <section class="panel" aria-labelledby="h-mytasks">
           <div class="panel-h"><h2 id="h-mytasks">My tasks</h2>
-            <div class="acts"><div class="seg" role="tablist">${[
-              ['upcoming', 'Upcoming'],
-              ['overdue', 'Overdue'],
-              ['completed', 'Completed'],
-            ]
-              .map(
-                ([k, n]) =>
-                  `<button role="tab" class="${tab === k ? 'on' : ''}" data-a="set" data-k="homeTab" data-v="${k}">${n} <span class="faint">${lists[k].length}</span></button>`,
-              )
-              .join('')}</div>
+            <div class="acts">${tabs(
+              'My tasks',
+              [
+                ['upcoming', 'Upcoming'],
+                ['overdue', 'Overdue'],
+                ['completed', 'Completed'],
+              ].map(([k, n]) => ({
+                on: tab === k,
+                attrs: `data-a="set" data-k="homeTab" data-v="${k}"`,
+                html: `${n} <span class="faint">${lists[k].length}</span>`,
+              })),
+              { cls: 'seg', tab: '' },
+            )}
             <button class="ibtn ibtn-sm" data-a="go" data-r="mytasks" data-tip="Open My Tasks" aria-label="Open My Tasks">${ic('arrow-up-right', 15)}</button></div></div>
           ${cur.length ? cur.map(t => miniRow(t, { av: false })).join('') : empty(...HOME_EMPTY[tab], '', 'sm')}
           ${lists[tab].length > 7 ? `<button class="addrow" style="padding-left:14px;border-top:1px solid var(--divider);border-bottom:0" data-a="go" data-r="mytasks">View all ${plural(lists[tab].length, 'task')} ${ic('arrow-right', 13)}</button>` : ''}

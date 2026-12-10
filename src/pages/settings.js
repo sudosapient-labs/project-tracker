@@ -6,7 +6,7 @@ import { ic, wsLogo } from '../core/icons.js';
 import { timeZones, tzCity } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
 import { D, S, keysRevokedByPasswordChange, me } from '../core/store.js';
-import { av, emptyLine, pIcon } from '../ui/helpers.js';
+import { av, emptyLine, pIcon, seg } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
 import { page404 } from './errors.js';
 import { SHORTCUTS } from '../overlays/modals.js';
@@ -235,8 +235,30 @@ export function settingsBody(sec, title) {
           .join('')}</div>`,
       )}</div>
       <div class="sblock"><h2>Density</h2>
-        ${srow('Sidebar density', 'Compact fits more projects on screen.', `<div class="seg">${['comfortable', 'compact'].map(k => `<button class="${P.side === k ? 'on' : ''}" data-a="setPref" data-k="side" data-v="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>`)}
-        ${srow('Task display', 'Row height in lists and card padding on boards.', `<div class="seg">${['comfortable', 'compact'].map(k => `<button class="${P.density === k ? 'on' : ''}" data-a="setPref" data-k="density" data-v="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>`)}
+        ${srow(
+          'Sidebar density',
+          'Compact fits more projects on screen.',
+          seg(
+            'Sidebar density',
+            ['comfortable', 'compact'].map(k => ({
+              on: P.side === k,
+              attrs: `data-a="setPref" data-k="side" data-v="${k}"`,
+              html: k[0].toUpperCase() + k.slice(1),
+            })),
+          ),
+        )}
+        ${srow(
+          'Task display',
+          'Row height in lists and card padding on boards.',
+          seg(
+            'Task display',
+            ['comfortable', 'compact'].map(k => ({
+              on: P.density === k,
+              attrs: `data-a="setPref" data-k="density" data-v="${k}"`,
+              html: k[0].toUpperCase() + k.slice(1),
+            })),
+          ),
+        )}
         ${srow(
           'Motion',
           'Reduce animations for drawers, modals, and transitions.',
