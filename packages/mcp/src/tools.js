@@ -29,7 +29,8 @@ const enm = (values, description) => ({ enum: values, ...(description ? { descri
 // not on every property that takes one.
 const KEY = str();
 // What a start or due argument takes (read by dateArg below; the instructions say whose clock).
-const WHEN = 'YYYY-MM-DD, or YYYY-MM-DD HH:MM for a time';
+// The error for a date it can't read says more (dateArg).
+const WHEN = 'YYYY-MM-DD or YYYY-MM-DD HH:MM';
 const DATE = str(WHEN + '; "" clears');
 const STATUS = V.ids(V.STATUSES);
 const PRIORITY = V.ids(V.PRIORITIES);
