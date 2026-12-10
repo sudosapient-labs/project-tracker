@@ -1510,6 +1510,10 @@ IN.pform = el => {
     S.ui.errors.pname = null;
     render();
   }
+  if (el.dataset.f === 'slack' && S.ui.errors.pslack) {
+    S.ui.errors.pslack = null;
+    render();
+  }
 };
 A.pformSet = el => {
   S.ui.pform[el.dataset.f] = el.dataset.v;

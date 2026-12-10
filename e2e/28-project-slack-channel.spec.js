@@ -18,7 +18,7 @@ test('Project settings link the project to a Slack channel from its link', async
   await expect(page.locator('.modal .err', { hasText: 'link from Slack' })).toBeVisible();
 
   await field.fill('https://acme.slack.com/archives/C0123ABCD');
-  if (process.env.SHOT) await page.locator('.modal').screenshot({ path: process.env.SHOT });
+  await expect(page.locator('.modal .err')).toHaveCount(0);
   await page.getByRole('button', { name: 'Save changes' }).click();
   await toastWith(page, 'Project updated');
   await synced(page);
@@ -28,5 +28,6 @@ test('Project settings link the project to a Slack channel from its link', async
   await openProject(page, 'Analytical Engine');
   await page.locator('[data-tip="Project settings"]').first().click();
   await expect(page.getByLabel('Slack channel')).toHaveValue('C0123ABCD');
+  if (process.env.SHOT) await page.locator('.modal').screenshot({ path: process.env.SHOT });
   expect(await errors()).toEqual([]);
 });
