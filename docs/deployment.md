@@ -8,8 +8,9 @@ instance: rate limits and live-update connections live in memory (see
 ## The Docker image
 
 The `Dockerfile` builds the client (`pnpm build`) in a build stage, then copies `node_modules`
-(production dependencies only), `dist/`, `server/` and `src/core/` (shared with the server) into a
-`node:24-slim` image that:
+(production dependencies only), `dist/`, `server/`, `src/core/` (shared with the server),
+`packages/client` and `packages/mcp/src` (the hosted MCP endpoint, `/api/mcp`) into a `node:24-slim`
+image that:
 
 - runs `node server/index.js` as the unprivileged `node` user, serving the API and the client on port
   8787 (`PORT`);
