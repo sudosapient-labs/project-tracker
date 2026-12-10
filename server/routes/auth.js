@@ -451,6 +451,38 @@ export function authRoutes({ limit }) {
     return c.json(sessionState(c), joined ? 201 : 200);
   });
 
+  /* Clerk tells us when a session ends (signed out, revoked, expired, removed) or a person's Clerk
+     account is deleted, so the app session opened from it ends too, with its live updates and push
+     subscriptions. A deleted Clerk account also loses the API keys it made, its own and its bots':
+     keys belong to people who can still sign in. Answers 2xx for events it ignores, so Clerk
+     doesn't retry them. */
+  r.post('/clerk/webhook', async c => {
+    const { db, engine, clerk } = c.var;
+    const ev = clerk && (await clerk.event(c.req.raw));
+    if (!ev) return c.json({ error: 'Not a valid webhook.' }, clerk ? 400 : 404);
+    const id = typeof ev.data?.id === 'string' ? ev.data.id : '';
+    let ended = [];
+    if (['session.ended', 'session.removed', 'session.revoked'].includes(ev.type) && id)
+      ended = db.tx(() => {
+        const ids = db.all('SELECT id FROM sessions WHERE clerk_session_id = ?', id).map(s => s.id);
+        db.run('DELETE FROM sessions WHERE clerk_session_id = ?', id);
+        return ids;
+      });
+    else if (ev.type === 'user.deleted' && id)
+      ended = db.tx(() => {
+        const user = db.get("SELECT id FROM users WHERE clerk_user_id = ? AND kind = 'person'", id);
+        if (!user) return [];
+        const ids = db.all('SELECT id FROM sessions WHERE user_id = ?', user.id).map(s => s.id);
+        db.run('DELETE FROM sessions WHERE user_id = ?', user.id);
+        db.run('DELETE FROM api_keys WHERE user_id = ? OR created_by = ?', user.id, user.id);
+        db.run('UPDATE users SET clerk_user_id = NULL WHERE id = ?', user.id);
+        retireEmailChanges(db, user.id);
+        return ids;
+      });
+    ended.forEach(s => engine.disconnectSession(s));
+    return c.json({ ok: true });
+  });
+
   r.post('/2fa/verify', limit('2fa', 10, MIN), requireAuth('session'), async c => {
     const b = await parseBody(c, z.object({ code: z.string().trim().max(20) }));
     if (b.error) return b.error;

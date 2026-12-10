@@ -10,7 +10,7 @@ import { createRepo } from './repo.js';
 import { isSealed, seal, token } from './lib/crypto.js';
 import { createMailer } from './lib/mailer.js';
 import { createPusher } from './lib/push.js';
-import { createClerk } from './lib/clerk.js';
+import { CLERK_WEBHOOK, createClerk } from './lib/clerk.js';
 import { rateLimiter } from './lib/rate-limit.js';
 import { csrfGuard } from './auth.js';
 import { createEngine } from './sync/engine.js';
@@ -130,7 +130,8 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
     return (p.startsWith('/api/auth/') ? caps.auth : p === '/api/sync' ? caps.sync : caps.other)(c, next);
   });
   // The token API only takes bearer keys, never the session cookie, so it needs no CSRF header.
-  const tokenApi = p => p.startsWith('/api/v1/') || p === '/api/mcp';
+  // Clerk's webhooks carry no cookie either: each is checked by its signature instead.
+  const tokenApi = p => p.startsWith('/api/v1/') || p === '/api/mcp' || p === CLERK_WEBHOOK;
   api.use('*', (c, next) => (tokenApi(c.req.path) ? next() : csrfGuard(c, next)));
   const uploads = createUploads({ limit });
   const v1 = v1Routes({ limit, uploads });

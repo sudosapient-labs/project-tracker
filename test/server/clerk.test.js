@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { PW, account, setup } from './helpers.js';
+import { PW, account, apiKey, keyClient, setup } from './helpers.js';
 import { loadConfig } from '../../server/config.js';
 
 /* A Clerk instance of our own: its signing key, and session tokens as Clerk's frontend mints them. */
@@ -19,6 +19,7 @@ const CLERK_ENV = {
   CLERK_SECRET_KEY: 'sk_test_local',
   CLERK_PUBLISHABLE_KEY: 'pk_test_local',
   CLERK_JWT_KEY: publicKey.export({ type: 'spki', format: 'pem' }),
+  CLERK_WEBHOOK_SIGNING_SECRET: 'whsec_' + Buffer.from('a webhook signing key, 32 bytes!').toString('base64'),
 };
 /* Clerk users by id: { email, verified, first, last }. */
 function clerkSetup(users, env = {}) {
@@ -158,5 +159,68 @@ describe('signing in with Clerk', () => {
     expect(() => loadConfig({ NODE_ENV: 'test', CLERK_SECRET_KEY: 'sk_test_x' })).toThrow(/CLERK_PUBLISHABLE_KEY/);
     expect(() => loadConfig({ NODE_ENV: 'test', CLERK_PUBLISHABLE_KEY: 'pk_test_x' })).toThrow(/CLERK_SECRET_KEY/);
     expect(loadConfig({ NODE_ENV: 'test', ...CLERK_ENV, APP_URL: 'https://tracker.example/' }).clerk.authorizedParties).toEqual(['https://tracker.example']);
+  });
+});
+
+/* A webhook as Clerk sends it (Svix / Standard Webhooks signature over id, timestamp and body). */
+function webhook(t, event, { secret = CLERK_ENV.CLERK_WEBHOOK_SIGNING_SECRET, at = Math.floor(Date.now() / 1000) } = {}) {
+  const id = 'msg_' + crypto.randomUUID();
+  const body = JSON.stringify({ object: 'event', ...event });
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
+  const sig = crypto.createHmac('sha256', key).update(`${id}.${at}.${body}`).digest('base64');
+  return t.app.request('/api/auth/clerk/webhook', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'svix-id': id, 'svix-timestamp': String(at), 'svix-signature': `v1,${sig}` },
+    body,
+  });
+}
+
+describe('Clerk webhooks', () => {
+  it('ending a Clerk session ends the app session opened from it, and only that one', async () => {
+    const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
+    await account(t);
+    const a = t.client();
+    const b = t.client();
+    await exchange(a, clerkToken({ sid: 'sess_a' }));
+    await exchange(b, clerkToken({ sid: 'sess_b' }));
+    const closed = [];
+    const realDisconnect = t.engine.disconnectSession;
+    t.engine.disconnectSession = id => (closed.push(id), realDisconnect(id));
+
+    expect((await webhook(t, { type: 'session.revoked', data: { id: 'sess_a', user_id: 'user_ada' } })).status).toBe(200);
+    expect((await a.get('/api/bootstrap')).status).toBe(401);
+    expect((await b.get('/api/bootstrap')).status).toBe(200);
+    expect(closed).toHaveLength(1);
+  });
+
+  it('a deleted Clerk account is signed out everywhere and loses its API keys', async () => {
+    const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
+    const ada = await account(t);
+    const token = await apiKey(ada.c);
+    const c = t.client();
+    await exchange(c, clerkToken());
+    expect((await keyClient(t.app, token).get('/me')).status).toBe(200);
+
+    expect((await webhook(t, { type: 'user.deleted', data: { id: 'user_ada', deleted: true } })).status).toBe(200);
+    expect((await c.get('/api/bootstrap')).status).toBe(401);
+    expect((await ada.c.get('/api/bootstrap')).status).toBe(401);
+    expect((await keyClient(t.app, token).get('/me')).status).toBe(401);
+  });
+
+  it('refuses unsigned, wrongly signed and stale webhooks, which change nothing', async () => {
+    const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
+    await account(t);
+    const c = t.client();
+    await exchange(c, clerkToken());
+    const ev = { type: 'session.ended', data: { id: 'sess_1' } };
+    expect((await webhook(t, ev, { secret: 'whsec_' + Buffer.from('someone else’s signing key......').toString('base64') })).status).toBe(400);
+    expect((await webhook(t, ev, { at: Math.floor(Date.now() / 1000) - 3600 })).status).toBe(400);
+    const unsigned = await t.app.request('/api/auth/clerk/webhook', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(ev),
+    });
+    expect(unsigned.status).toBe(400);
+    expect((await c.get('/api/bootstrap')).status).toBe(200);
   });
 });
