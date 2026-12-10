@@ -1254,8 +1254,9 @@ describe('context budget', () => {
     // The whole tools/list result an assistant loads into context, in characters (~4 per token):
     // about 4,100 tokens for a write key's 35 tools (4,400 with the 3 admin tools an Owner's or
     // Admin's key also gets), ~3,900 characters of it the four explicit annotations on each tool. A
-    // read key's 14 tools stay much smaller. Projects' and teams' icon and colour (audit P2-1) added ~600.
-    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_500);
+    // read key's 14 tools stay much smaller. Projects' and teams' icon and colour (audit P2-1) added ~600,
+    // and a cursor on the list tools (paging) ~100.
+    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_600);
     expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(19_000);
     expect(JSON.stringify(toolsFor({ scope: 'read' })).length).toBeLessThanOrEqual(5_000);
   });
