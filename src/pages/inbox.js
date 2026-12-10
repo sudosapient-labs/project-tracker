@@ -2,7 +2,7 @@
 import { MOD, ago, esc } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, commentsOf, mem, pColor, proj, task } from '../core/store.js';
-import { av, empty, fmtComment, tabs } from '../ui/helpers.js';
+import { av, empty, errAttrs, fieldErr, fmtComment, tabs } from '../ui/helpers.js';
 import { cellAssignee, cellDue, cellPrio, cellStatus } from '../components/task-list.js';
 import { commentHtml } from '../overlays/drawer.js';
 import { pushHere, showPushNudge } from '../actions/push.js';
@@ -96,8 +96,8 @@ export function inboxPreview(n) {
       <div class="row" style="flex-wrap:wrap;gap:4px;margin-bottom:18px">${cellStatus(t)}${cellAssignee(t)}${cellPrio(t)}${cellDue(t)}</div>
       <div class="eyebrow" style="margin-bottom:4px">Conversation</div>
       ${cs.length ? cs.map(commentHtml).join('') : `<p class="muted">${esc(n.snippet)}</p>`}
-      <div class="cbox" style="margin-top:10px"><textarea class="${S.ui.errors.comment ? 'is-error' : ''}" id="inbox-reply" data-in="draft" data-id="${t.id}" data-key-mod-enter="postComment" placeholder="Reply… use @ to mention" aria-label="Reply" aria-invalid="${!!S.ui.errors.comment}" aria-describedby="inbox-reply-err">${esc(S.ui.drafts[t.id] || '')}</textarea>
-      ${S.ui.errors.comment ? `<span class="err" id="inbox-reply-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.comment)}</span>` : ''}
+      <div class="cbox" style="margin-top:10px"><textarea class="${S.ui.errors.comment ? 'is-error' : ''}" id="inbox-reply" data-in="draft" data-id="${t.id}" data-key-mod-enter="postComment" placeholder="Reply… use @ to mention" aria-label="Reply" ${errAttrs('inbox-reply', S.ui.errors.comment)}>${esc(S.ui.drafts[t.id] || '')}</textarea>
+      ${fieldErr('inbox-reply', S.ui.errors.comment)}
       <div class="row"><span class="faint" style="font-size:11.5px">${MOD}+Enter to send</span><span class="sp"></span><button class="btn btn-primary btn-sm" data-a="postComment" data-id="${t.id}">Reply</button></div></div>
     </div>`;
 }

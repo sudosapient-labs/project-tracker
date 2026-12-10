@@ -6,7 +6,7 @@ import { D, S } from '../core/store.js';
 import { api, del, get } from '../core/api.js';
 import { withClerkToken } from './clerk.js';
 import { toast } from '../ui/toast.js';
-import { render } from '../shell/render.js';
+import { render, renderErrors } from '../shell/render.js';
 import { A, busy, confirmDlg } from './actions.js';
 
 /* Last-used times change as keys are used: refresh the list whenever the section opens. */
@@ -35,7 +35,7 @@ A.createApiKey = async () => {
   if (!name) S.ui.errors.apiName = 'Name the key, e.g. “Laptop CLI”';
   // With Clerk on there's no password: Clerk confirms it's them (withClerkToken).
   if (!password && !S.ui.clerk) S.ui.errors.apiPw = 'Enter your current password';
-  if (Object.keys(S.ui.errors).length) return render();
+  if (Object.keys(S.ui.errors).length) return renderErrors();
   const exp = $('#api-exp').value;
   try {
     const body = { name, ...(S.ui.clerk ? {} : { password }), scope: $('#api-scope').value, expiresInDays: exp ? Number(exp) : null };
@@ -47,7 +47,7 @@ A.createApiKey = async () => {
     $('#api-token')?.select();
   } catch (err) {
     S.ui.errors[err.field === 'password' && !S.ui.clerk ? 'apiPw' : 'apiName'] = err.message;
-    render();
+    renderErrors();
   }
 };
 

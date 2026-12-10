@@ -9,7 +9,7 @@ import { browserTz, zoneOf } from '../core/clock.js';
 import { D, DEFAULT_PREFS, PREFS_KEY, S, allTasks, canSee, emptyData, me, proj } from '../core/store.js';
 import { ApiError, get, post } from '../core/api.js';
 import { toast } from '../ui/toast.js';
-import { go, hashFor, layers, pageEntry, render, routeFromHash } from '../shell/render.js';
+import { go, hashFor, layers, pageEntry, render, renderErrors, routeFromHash } from '../shell/render.js';
 import { keepAll } from './drafts.js';
 import { settle } from './back.js';
 import { parseHash } from '../core/links.js';
@@ -307,7 +307,7 @@ export async function boot() {
       } catch (e) {
         show('forgot');
         S.ui.errors.email = e.message;
-        return render();
+        return renderErrors();
       }
     } else if (kind === 'setup' && token) {
       // The setup link printed by a fresh production server: create the owner account with it.
@@ -379,7 +379,7 @@ function formError(e, fieldMap, fallbackKey) {
   if (!(e instanceof ApiError)) throw e;
   const k = (e.field && fieldMap[e.field]) || fallbackKey;
   S.ui.errors = { [k]: e.message };
-  render();
+  renderErrors();
 }
 
 /* ---------- sign in ---------- */
@@ -394,7 +394,7 @@ A.doLogin = async () => {
   else if (!EMAIL_RE.test(em)) e.email = 'Enter a valid email, like name@company.com';
   if (!pw) e.pw = 'Enter your password';
   if (Object.keys(e).length) {
-    render();
+    renderErrors();
     (e.email ? $('#l-email') : $('#l-pw'))?.focus();
     if (!e.email) $('#l-pw').value = pw;
     return;
@@ -413,7 +413,7 @@ A.doTfa = async () => {
   const code = ($('#t-code')?.value || '').trim();
   if (!code) {
     S.ui.errors = { code: 'Enter the code from your authenticator app' };
-    render();
+    renderErrors();
     return $('#t-code')?.focus();
   }
   try {
@@ -424,7 +424,7 @@ A.doTfa = async () => {
     if (err.code === 'unauthenticated') {
       show('login');
       S.ui.errors = { login: err.message };
-      return render();
+      return renderErrors();
     }
     formError(err, {}, 'code');
     $('#t-code')?.focus();
@@ -445,7 +445,7 @@ A.doSignup = async () => {
   if (!EMAIL_RE.test(em)) e.email = 'Enter a valid work email';
   if (pw.length < 10 || !/[0-9\W]/.test(pw)) e.pw = 'Use at least 10 characters, including a number or symbol';
   if (Object.keys(e).length) {
-    render();
+    renderErrors();
     $('#s-email').value = em;
     return;
   }
@@ -530,7 +530,7 @@ A.doForgot = async () => {
   S.ui.errors = {};
   if (!EMAIL_RE.test(em)) {
     S.ui.errors.email = 'Enter the email you use to sign in';
-    render();
+    renderErrors();
     return;
   }
   try {
@@ -557,7 +557,7 @@ A.doReset = async () => {
   if (a.length < 10 || !/[0-9\W]/.test(a)) e.pw = 'Use at least 10 characters, including a number or symbol';
   if (a !== b) e.pw2 = "Passwords don't match";
   if (Object.keys(e).length) {
-    render();
+    renderErrors();
     return;
   }
   try {

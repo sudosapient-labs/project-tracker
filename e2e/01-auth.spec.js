@@ -13,7 +13,7 @@ test('the first person signs up, verifies their email and sets up the workspace'
   // No workspace yet: the app opens on sign up.
   await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
   await page.click('#signup-btn');
-  await expect(page.locator('#name-err')).toBeVisible();
+  await expect(page.locator('#s-name-err')).toBeVisible();
 
   await page.fill('#s-name', OWNER.name);
   await page.fill('#s-email', OWNER.email);
@@ -35,7 +35,7 @@ test('the first person signs up, verifies their email and sets up the workspace'
   await page.click('#onb-next');
   await page.fill('#o-proj', '');
   await page.click('#onb-next');
-  await expect(page.locator('#proj-err')).toContainText('Give the project a name');
+  await expect(page.locator('#o-proj-err')).toContainText('Give the project a name');
   await page.fill('#o-proj', 'Difference Engine');
   await page.click('#onb-next');
   await page.getByRole('button', { name: 'Skip for now' }).click();
@@ -85,7 +85,7 @@ test('a forgotten password is reset through the emailed link', async ({ page }) 
   await page.fill('#r-pw', OWNER_AFTER_RESET.password);
   await page.fill('#r-pw2', 'mismatch-pass-77');
   await page.click('#reset-btn');
-  await expect(page.locator('#pw2-err')).toBeVisible();
+  await expect(page.locator('#r-pw2-err')).toBeVisible();
   await page.fill('#r-pw', OWNER_AFTER_RESET.password);
   await page.fill('#r-pw2', OWNER_AFTER_RESET.password);
   await page.click('#reset-btn');
