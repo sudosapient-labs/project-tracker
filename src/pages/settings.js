@@ -6,7 +6,7 @@ import { ic, wsLogo } from '../core/icons.js';
 import { timeZones, tzCity } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
 import { D, S, keysRevokedByPasswordChange, me } from '../core/store.js';
-import { av, pIcon } from '../ui/helpers.js';
+import { av, emptyLine, pIcon } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
 import { page404 } from './errors.js';
 import { SHORTCUTS } from '../overlays/modals.js';
@@ -324,7 +324,7 @@ export function settingsBody(sec, title) {
           ),
         ) +
         srow('Show completed tasks on boards', '', tog('showDoneBoard', P.showDoneBoard !== false)) +
-        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button><button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button></div></div>`).join('') : `<p class="faint" style="padding:12px 0">No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.</p>`}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
+        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button><button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button></div></div>`).join('') : emptyLine('No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.')}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
       );
     }
     case 'permissions':
@@ -537,7 +537,7 @@ function apiSection() {
             );
           })
           .join('')
-      : `<p class="faint" style="padding:12px 0">No keys yet.</p>`
+      : emptyLine('No keys yet.')
   }</div>
   <div class="sblock"><h2>Docs</h2><p class="muted" style="font-size:13px">REST reference and a console to try requests: <a class="link" href="/api/docs" target="_blank" rel="noopener">API docs</a> (<a class="link" href="/api/v1/openapi.json" target="_blank" rel="noopener">OpenAPI</a>). MCP endpoint: <span class="mono" style="user-select:all">${esc(origin)}/api/mcp</span>. Changes made with a key show in Activity as “via” the app that made them.</p></div>`;
 }
@@ -554,7 +554,7 @@ function botsSection() {
   const projPick = (name, on = []) =>
     projects.length
       ? `<div class="row" style="gap:6px 14px;flex-wrap:wrap">${projects.map(p => `<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" class="check" name="${name}" value="${esc(p.id)}" ${on.includes(p.id) ? 'checked' : ''}>${esc(p.name)}</label>`).join('')}</div>`
-      : '<span class="faint" style="font-size:13px">No projects yet.</span>';
+      : emptyLine('No projects yet.');
   const roleSel = (id, v = 'Member') =>
     `<select class="select" id="${id}" style="width:auto;min-width:120px" aria-label="Role">${['Member', 'Guest'].map(r => `<option ${r === v ? 'selected' : ''}>${r}</option>`).join('')}</select>`;
   const who = id => (id ? esc(D().members.find(m => m.id === id)?.name || 'Former member') : 'Former member');
@@ -577,7 +577,7 @@ function botsSection() {
             ),
           )
           .join('')
-      : '<p class="faint" style="padding:8px 0;font-size:13px">No keys yet.</p>';
+      : emptyLine('No keys yet.');
     return `${head}<div class="panel" style="padding:14px;margin:4px 0 12px" id="bot-panel">
       <form data-submit="saveBot" data-id="${esc(b.id)}" class="col" style="gap:12px">
         <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-edit-name">Name</label><input class="input ${e.botEdit ? 'is-error' : ''}" id="bot-edit-name" data-in="botEditName" data-hold maxlength="80" value="${esc(S.ui.botEditName ?? b.name)}">${err('botEdit')}</div>
@@ -600,7 +600,7 @@ function botsSection() {
       <div class="row" style="gap:8px"><input class="input mono" id="bot-token" readonly value="${esc(fresh.token)}" style="flex:1" aria-label="New bot key"><button class="btn btn-primary btn-sm" data-a="copyText" data-text="${esc(fresh.token)}">${ic('copy', 13)}Copy</button><button class="btn btn-ghost btn-sm" data-a="dismissBotKey">Done</button></div></div>`
       : ''
   }
-  ${bots.map(row).join('') || '<p class="faint" style="padding:8px 0">No bots yet.</p>'}
+  ${bots.map(row).join('') || emptyLine('No bots yet.')}
   <form data-submit="createBot" class="col" style="gap:12px;margin-top:14px"><h3 style="font-size:13px;margin:0">New bot</h3>
     <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-name">Name</label><input class="input ${e.botName ? 'is-error' : ''}" id="bot-name" data-in="botName" placeholder="e.g. Release Bot" maxlength="80" value="${esc(S.ui.botName || '')}">${err('botName')}</div>
     <div class="field"><label class="label" for="bot-role">Role</label>${roleSel('bot-role')}</div></div>

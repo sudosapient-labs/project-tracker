@@ -79,6 +79,10 @@ export function progBar(v, cls = '') {
 export function empty(icon, title, text, btn = '', cls = '', level = 2) {
   return `<div class="empty-state ${cls}"><div class="glyph">${ic(icon, 20)}</div><h${level} class="es-h">${esc(title)}</h${level}><p>${esc(text)}</p>${btn}</div>`;
 }
+/* The one-line version, for a short list inside a panel or a settings block ("No keys yet."). */
+export const emptyLine = text => `<p class="empty-line">${esc(text)}</p>`;
+/* Only the glyph, above a full-page state that has its own heading (404, 403, failed to load). */
+export const stateGlyph = (icon, cls = '') => `<div class="empty-state bare ${cls}"><div class="glyph">${ic(icon, 20)}</div></div>`;
 export function hl(text, q) {
   if (!q) return esc(text);
   const i = text.toLowerCase().indexOf(q.toLowerCase());
