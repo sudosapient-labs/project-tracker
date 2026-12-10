@@ -6,6 +6,7 @@
 
    `createClerk(config.clerk)` is null when Clerk isn't configured. */
 import { createClerkClient, verifyToken } from '@clerk/backend';
+import { verifyJwt } from '@clerk/backend/jwt';
 
 /* The `cat` header Clerk puts on session tokens. verifyToken also accepts its JWT-template tokens,
    which anyone signed in can mint with claims of their choosing, so only session tokens are taken. */
@@ -33,11 +34,11 @@ export function createClerk(cfg, deps = {}) {
        this app's origin, and for a session that's fully signed in (not waiting on a task). Throws
        otherwise. */
     async verify(token) {
-      const claims = await verifyToken(token, {
-        secretKey: cfg.secretKey,
-        ...(cfg.jwtKey ? { jwtKey: cfg.jwtKey } : {}),
-        authorizedParties: cfg.authorizedParties,
-      });
+      // verifyJwt, not verifyToken's `jwtKey`: that one reads only 2048-bit PEM keys (it strips a
+      // fixed DER prefix), and Clerk instances also use 3072-bit ones.
+      const claims = cfg.jwtKey
+        ? await verifyJwt(token, { key: cfg.jwtKey, authorizedParties: cfg.authorizedParties })
+        : await verifyToken(token, { secretKey: cfg.secretKey, authorizedParties: cfg.authorizedParties });
       const sts = claims.sts;
       if (headerOf(token).cat !== SESSION_TOKEN) throw new Error('Not a Clerk session token.');
       if (typeof claims.sub !== 'string' || typeof claims.sid !== 'string' || (sts != null && sts !== 'active'))

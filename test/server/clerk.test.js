@@ -4,7 +4,8 @@ import { PW, account, setup } from './helpers.js';
 import { loadConfig } from '../../server/config.js';
 
 /* A Clerk instance of our own: its signing key, and session tokens as Clerk's frontend mints them. */
-const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+// 3072 bits, as real Clerk instances use (a 2048-bit-only PEM reader once failed every token).
+const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 });
 const other = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey;
 const b64 = v => Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url');
 const SESSION = 'cl_B7d4PD111AAA';
