@@ -6,7 +6,11 @@ import { av, empty, stIcon } from '../ui/helpers.js';
 import { applyView, groupTasks, viewOf, viewToolbar } from '../shell/view-engine.js';
 import { startOfWeek } from './calendar.js';
 
-export function tlControls() {
+/* What the timeline groups by. Within one project, grouping by project would be a single group, so
+   a workspace choice of Project shows as Status there; the control offers only what applies. */
+const tlGroupIn = p => (S.ui.tlGroup === 'project' && p ? 'status' : S.ui.tlGroup);
+export function tlControls(p = null) {
+  const g = tlGroupIn(p);
   return `<div class="seg" style="margin-left:4px">${[
     ['week', 'Weeks'],
     ['month', 'Months'],
@@ -19,7 +23,8 @@ export function tlControls() {
     ['project', 'Group: Project'],
     ['none', 'No grouping'],
   ]
-    .map(([k, n]) => `<option value="${k}" ${S.ui.tlGroup === k ? 'selected' : ''}>${n}</option>`)
+    .filter(([k]) => !(p && k === 'project'))
+    .map(([k, n]) => `<option value="${k}" ${g === k ? 'selected' : ''}>${n}</option>`)
     .join('')}</select>
   <button class="btn btn-ghost" data-a="tlToday">${ic('crosshair', 14)}Today</button>`;
 }
@@ -30,10 +35,10 @@ export function timelineHtml(ts, key, p) {
   const rs = startOfWeek(addD(today(), S.ui.tlZoom === 'week' ? -21 : -56));
   const nDays = S.ui.tlZoom === 'week' ? 7 * 13 : 7 * 34;
   const X = ds => diffD(parse(ds), rs) * dw;
-  const g = S.ui.tlGroup;
+  const g = tlGroupIn(p);
   const groups = groupTasks(
     ts.filter(t => t.due),
-    g === 'project' && p ? 'status' : g,
+    g,
   ).filter(G => G.tasks.length);
   const rows = [];
   const ms = p
@@ -190,5 +195,5 @@ export function pageWsTimeline() {
     S.ui.tlGroup = 'project';
   }
   return `<div class="page flush"><div class="ph"><div><h1>Timeline</h1><p>Schedules, dependencies, and milestones across projects.</p></div></div>
-  ${viewToolbar(key, { group: false, extra: tlControls(key) })}${timelineHtml(applyView(allTasks(), v), key, null)}</div>`;
+  ${viewToolbar(key, { group: false, extra: tlControls() })}${timelineHtml(applyView(allTasks(), v), key, null)}</div>`;
 }
