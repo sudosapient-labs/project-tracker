@@ -107,6 +107,13 @@ export const ftOf = type => (Object.hasOwn(FT, type) ? FT[type] : FT.other);
 /* Uploaded bytes are only ever served from this origin's /api/files/; any other URL is ignored. */
 export const fileUrl = f => (typeof f?.url === 'string' && /^\/api\/files\/[A-Za-z0-9_-]+\//.test(f.url) ? f.url : '');
 export { fileType, fsize } from '../core/file-types.js';
+/** A file input for an upload control: put it inside the `<label>` that looks like the button. It is
+    hidden only visually (not `hidden`), so Tab reaches it and Enter or Space opens the picker; the
+    label shows the focus ring (`label:has(> .file-in:focus-visible)` in base.css).
+    @param {string} attrs the input's other attributes (`data-in`, `aria-label`, …) */
+export function fileInput(attrs) {
+  return `<input type="file" multiple class="sr file-in" ${attrs}>`;
+}
 export function filePrev(f) {
   const t = ftOf(f.type);
   let art;

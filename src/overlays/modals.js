@@ -4,7 +4,7 @@ import { ic } from '../core/icons.js';
 import { PCOLORS, PICONS } from '../core/constants.js';
 import { D, S, canManage, canSee, me, mem, memName, pColor, proj, task, teamsList } from '../core/store.js';
 import { PERMS, isAdminRole, projectLevel } from '../core/access.js';
-import { av, filePrev, fileUrl, ftOf, lbl, prPill, stPill } from '../ui/helpers.js';
+import { av, fileInput, filePrev, fileUrl, ftOf, lbl, prPill, stPill } from '../ui/helpers.js';
 import { focusKey, render } from '../shell/render.js';
 import { teamModal } from '../features/teams.js';
 import { dropForm } from '../actions/drafts.js';
@@ -118,7 +118,7 @@ export function taskModal(m, H) {
       <div class="inwrap">${ic('plus', 14)}<input class="input" id="f-sub" data-in="form" data-f="pendingSub" data-key-enter="formAddSub" placeholder="Add a subtask and press Enter" value="${esc(f.pendingSub || '')}" aria-label="Add a subtask"></div></div>
     <div class="field"><span class="label">Attachments</span>
       ${f.files.length ? `<div class="col" style="gap:4px">${f.files.map((x, i) => `<div class="upl" style="padding:6px 10px"><span class="ftype" style="--c:${ftOf(x.type).c};width:22px;height:22px">${ic(ftOf(x.type).i, 12)}</span><span class="grow trunc">${esc(x.name)}</span><span class="faint" style="font-size:11.5px">${esc(x.size)}</span><button type="button" class="ibtn ibtn-xs" data-a="formRmFile" data-i="${i}" aria-label="Remove">${ic('x', 12)}</button></div>`).join('')}</div>` : ''}
-      <label class="dropzone" style="padding:10px">${ic('paperclip', 14)}<span>Attach files</span><input type="file" multiple hidden data-in="formFiles"></label></div>
+      <label class="dropzone" style="padding:10px">${ic('paperclip', 14)}<span>Attach files</span>${fileInput(`data-in="formFiles"`)}</label></div>
   </form>
   <div class="modal-f">${m.edit ? '' : `<label class="row" style="gap:8px;font-size:12.5px;color:var(--text-2);cursor:pointer"><input type="checkbox" class="toggle" id="f-more" data-in="formMore" ${f.more ? 'checked' : ''}>Create more</label>`}<span class="sp"></span>
     <span class="faint hide-m" style="font-size:11.5px"><kbd>${MOD}</kbd> <kbd>↵</kbd></span>
