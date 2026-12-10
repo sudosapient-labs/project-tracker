@@ -61,13 +61,17 @@ export async function workspaceZone(w, tz) {
   if (r.status !== 200) throw new Error(`workspace zone: ${r.status}`);
 }
 
+/* People of the bot's own Slack workspace (T1, HOME below), and UFOR, someone from another
+   organisation in a shared channel whose profile claims Bea's email. */
 export const SLACK_USERS = {
-  UADA: { real_name: 'Ada Owner', profile: { email: 'ada@example.com' } },
-  UBEA: { real_name: 'Bea Member', profile: { email: 'bea@example.com' } },
-  UGUS: { real_name: 'Gus Guest', profile: { email: 'gus@example.com' } },
-  UOUT: { real_name: 'Out Sider', profile: { email: 'out@elsewhere.com' } },
-  UBOT: { real_name: 'Sudo Tracker', is_bot: true, profile: {} },
+  UADA: { team_id: 'T1', real_name: 'Ada Owner', profile: { email: 'ada@example.com' } },
+  UBEA: { team_id: 'T1', real_name: 'Bea Member', profile: { email: 'bea@example.com' } },
+  UGUS: { team_id: 'T1', real_name: 'Gus Guest', profile: { email: 'gus@example.com' } },
+  UOUT: { team_id: 'T1', real_name: 'Out Sider', profile: { email: 'out@elsewhere.com' } },
+  UFOR: { team_id: 'T2', real_name: 'Bea Impostor', profile: { email: 'bea@example.com' } },
+  UBOT: { team_id: 'T1', real_name: 'Sudo Tracker', is_bot: true, profile: {} },
 };
+export const HOME = { team: 'T1' };
 
 /* The Web API methods the bot calls, recording each one. `thread` messages per "channel:ts". */
 export function fakeSlack({ threads = {}, channels = {}, users = SLACK_USERS } = {}) {
@@ -118,11 +122,20 @@ export function fakeSlack({ threads = {}, channels = {}, users = SLACK_USERS } =
 
 /* The bot, wired to the tracker `w` and a fake Slack. `turns`: the scripted model's tool calls,
    one list per model turn (an empty list ends the run with a text reply). `model`: a real chat
-   model instead (the live scenarios). `store` and `checkpointer`: another harness's, to start the bot
+   model instead (the live scenarios). `home`: the bot's own Slack workspace. `store` and `checkpointer`: another harness's, to start the bot
    again on the same saved state (a restart). */
 export async function harness(
   w,
-  { turns = [], confirm = 'edits', slack = fakeSlack(), env = {}, model: real = null, store = openStore(':memory:'), checkpointer = new MemorySaver() } = {},
+  {
+    turns = [],
+    confirm = 'edits',
+    slack = fakeSlack(),
+    home = HOME,
+    env = {},
+    model: real = null,
+    store = openStore(':memory:'),
+    checkpointer = new MemorySaver(),
+  } = {},
 ) {
   const config = { ...loadConfig({ SLACK_BOT_CONFIRM: confirm, SLACK_BOT_TIMEZONE: 'UTC', ...env }), tracker: { url: 'http://app.test', key: w.token } };
   const model = real || new FakeToolCallingModel({ toolCalls: turns });
@@ -133,7 +146,7 @@ export async function harness(
     store,
     agent,
     dir,
-    people: people({ slack, store, dir, fallbackTz: config.timezone }),
+    people: people({ slack, store, dir, home, fallbackTz: config.timezone }),
     slack,
     reader: slackContext(slack, { botUserId: 'UBOT', botName: config.name }),
     fetch: w.fetch,
