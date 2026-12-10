@@ -1,7 +1,7 @@
 /* =====================================================================
    SETTINGS · AUTH · ONBOARDING · DESIGN SYSTEM · SYSTEM STATES
    ===================================================================== */
-import { ago, dOff, dayKey, esc, fmtDate } from '../core/utils.js';
+import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
 import { timeZones, tzCity } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
@@ -563,7 +563,7 @@ function botsSection() {
     const m = b.id === open;
     const head = srow(
       `<span class="row" style="gap:8px">${av(b.id, 'sm', false)}${esc(b.name)}<span class="badge accent bot-badge">Bot</span><span class="badge">${esc(b.role)}</span></span>`,
-      `${b.projects.length} project${b.projects.length === 1 ? '' : 's'} · ${b.keys.length} key${b.keys.length === 1 ? '' : 's'} · Created ${when(b.createdAt)}`,
+      `${plural(b.projects.length, 'project')} · ${plural(b.keys.length, 'key')} · Created ${when(b.createdAt)}`,
       `<button class="btn btn-secondary btn-sm" data-a="openBot" data-id="${esc(b.id)}" aria-expanded="${m}">${m ? 'Close' : 'Manage'}</button>`,
     );
     if (!m) return head;

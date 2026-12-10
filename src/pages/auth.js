@@ -1,5 +1,5 @@
 /* ---------------- AUTH ---------------- */
-import { esc } from '../core/utils.js';
+import { esc, plural } from '../core/utils.js';
 import { LOGO, ic } from '../core/icons.js';
 import { S } from '../core/store.js';
 import { effectiveDark } from '../core/theme.js';
@@ -151,7 +151,7 @@ export function renderOnboarding() {
       ],
       [
         'user-plus',
-        n ? `${n} invite${n > 1 ? 's' : ''} sent` : 'No invites yet',
+        n ? `${plural(n, 'invite')} sent` : 'No invites yet',
         n ? "They'll appear in Members once they join" : 'Invite people any time from the sidebar',
       ],
     ]

@@ -1,7 +1,7 @@
 /* =====================================================================
    ACTIONS · TEAMS: create, edit, delete
    ===================================================================== */
-import { $, uid } from '../core/utils.js';
+import { $, plural, uid } from '../core/utils.js';
 import { PCOLORS } from '../core/constants.js';
 import { D, S, mem, team, teamsList } from '../core/store.js';
 import { mutate, toast } from '../ui/toast.js';
@@ -112,7 +112,7 @@ A.delTeam = el => {
   S.ui.modals.pop();
   confirmDlg({
     title: `Delete ${t.name}?`,
-    body: `${n ? `<b>${n} member${n > 1 ? 's' : ''}</b> will have no team` : 'The team has no members'}${np ? ` and <b>${np} project${np > 1 ? 's' : ''}</b> will need a new team` : ''}. People and projects are not deleted.`,
+    body: `${n ? `<b>${plural(n, 'member')}</b> will have no team` : 'The team has no members'}${np ? ` and <b>${plural(np, 'project')}</b> will need a new team` : ''}. People and projects are not deleted.`,
     ok: 'Delete team',
     danger: true,
     icon: 'users',

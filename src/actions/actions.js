@@ -1,7 +1,26 @@
 /* =====================================================================
    ACTIONS · INPUT HANDLERS · DRAG & DROP · KEYBOARD · INIT
    ===================================================================== */
-import { $, $$, addD, dOff, dayKey, esc, fmtDateTime, fmtTime, instant, iso, parse, parseTime, shiftD, today, uid, withDay, withTime } from '../core/utils.js';
+import {
+  $,
+  $$,
+  addD,
+  dayKey,
+  dOff,
+  esc,
+  fmtDateTime,
+  fmtTime,
+  instant,
+  iso,
+  parse,
+  parseTime,
+  plural,
+  shiftD,
+  today,
+  uid,
+  withDay,
+  withTime,
+} from '../core/utils.js';
 import { PR, PSTAT, RECUR_DAYS, ST, tzCity } from '../core/constants.js';
 import { whenAct } from '../core/activity.js';
 import { projectCopy } from '../core/duplicate.js';
@@ -603,7 +622,7 @@ A.delTask = el => {
   if (S.prefs.confirmDel === false && !el.dataset.demo) return run();
   confirmDlg({
     title: 'Delete task?',
-    body: `<b>${esc(t.title)}</b>${t.subtasks.length ? `, its ${t.subtasks.length} subtasks,` : ''} and ${commentsOf(t.id).length} comment${commentsOf(t.id).length === 1 ? '' : 's'} will be permanently deleted.`,
+    body: `<b>${esc(t.title)}</b>${t.subtasks.length ? `, its ${plural(t.subtasks.length, 'subtask')},` : ''} and ${plural(commentsOf(t.id).length, 'comment')} will be permanently deleted.`,
     ok: 'Delete task',
     danger: true,
     run,
@@ -1183,18 +1202,18 @@ A.bulkSet = el => {
   let v = el.dataset.v || null;
   const ids = [...S.ui.sel];
   S.ui.pop = null;
-  if (mutate(() => ids.forEach(id => applyPatch(task(id), { [f]: v })))) toast(`Updated ${ids.length} task${ids.length > 1 ? 's' : ''}`);
+  if (mutate(() => ids.forEach(id => applyPatch(task(id), { [f]: v })))) toast(`Updated ${plural(ids.length, 'task')}`);
 };
 A.bulkDelete = () => {
   const ids = [...S.ui.sel];
   confirmDlg({
-    title: `Delete ${ids.length} task${ids.length > 1 ? 's' : ''}?`,
+    title: `Delete ${plural(ids.length, 'task')}?`,
     body: 'The selected tasks, their subtasks, and comments will be permanently deleted.',
-    ok: `Delete ${ids.length} task${ids.length > 1 ? 's' : ''}`,
+    ok: `Delete ${plural(ids.length, 'task')}`,
     danger: true,
     run: () => {
       const snap = snapshot();
-      if (mutate(() => deleteTasks(ids))) toast(`Deleted ${ids.length} tasks`, { action: 'Undo', onAction: () => restore(snap) });
+      if (mutate(() => deleteTasks(ids))) toast(`Deleted ${plural(ids.length, 'task')}`, { action: 'Undo', onAction: () => restore(snap) });
     },
   });
 };
@@ -1620,7 +1639,7 @@ A.delProject = el => {
   const n = tasksOf(p.id).length;
   confirmDlg({
     title: `Delete ${p.name}?`,
-    body: `This permanently deletes the project and its <b>${n} task${n === 1 ? '' : 's'}</b>, files, and comments for everyone. This can't be undone.`,
+    body: `This permanently deletes the project and its <b>${plural(n, 'task')}</b>, files, and comments for everyone. This can't be undone.`,
     ok: 'Delete project',
     danger: true,
     typeName: p.name,
@@ -1812,7 +1831,7 @@ A.submitInvite = () => {
     S.ui.modals.pop();
     S.ui.errors = {};
     render();
-    toast(`${list.length} invitation${list.length > 1 ? 's' : ''} sent`);
+    toast(`${plural(list.length, 'invitation')} sent`);
   });
 };
 /* A reusable link anyone can use to join as a Member. Copying makes a new one and retires the last. */
@@ -1869,7 +1888,7 @@ A.removeMember = el => {
   const n = allTasks().filter(t => t.assignee === m.id && t.status !== 'done').length;
   confirmDlg({
     title: `Remove ${m.name}?`,
-    body: `${esc(m.name)} will lose access to ${esc(D().ws.name)} immediately.${n ? ` Their <b>${n} open task${n > 1 ? 's' : ''}</b> will become unassigned.` : ''} This can't be undone: to bring them back, invite them again.`,
+    body: `${esc(m.name)} will lose access to ${esc(D().ws.name)} immediately.${n ? ` Their <b>${plural(n, 'open task')}</b> will become unassigned.` : ''} This can't be undone: to bring them back, invite them again.`,
     ok: 'Remove member',
     danger: true,
     icon: 'user-minus',
