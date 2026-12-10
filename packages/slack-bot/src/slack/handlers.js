@@ -22,6 +22,7 @@ import { compareDue, dayOf, fromWallClock, validZone } from '@sudosapient/client
 import { trackerClient } from '../tracker.js';
 import { EDIT, VIEW, isAdmin, level, shownHere, unmatchedText } from '../people.js';
 import { requestMessage } from '../prompt.js';
+import { channelProject, linkChannel } from '../links.js';
 import { renderCard } from './cards.js';
 import { confirmBlocks, createTaskModal, esc, loadingModal, messageModal, modalValues, mrkdwn, resolvedBlocks, statusName, taskCard, when } from './format.js';
 
@@ -71,10 +72,13 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       .catch(() => slack.chat.postMessage({ channel: user, text }));
   }
 
+  /* The project a channel is linked to (links.js), or null. */
+  const linkOf = channel => channelProject(dir, store, channel);
+
   /* Where a conversation is, for shownHere(): a DM, a private channel and the project it's linked to. */
   async function whereIs(channel) {
     const ch = await reader.channel(channel);
-    return { channel, channelName: ch.name, dm: ch.dm, private: ch.private, project: store.channelProject(channel) };
+    return { channel, channelName: ch.name, dm: ch.dm, private: ch.private, project: await linkOf(channel) };
   }
 
   /* Cards for the tasks a run created or changed; `tz` for their fallback text. */
@@ -376,8 +380,8 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     '• `/sudo new <title>`: create a task',
     '• `/sudo my`: your open tasks',
     '• `/sudo search <words>`: find tasks',
-    '• `/sudo project <KEY>`: link this channel to a project (`/sudo project none` unlinks)',
-    '• `/sudo alerts on`: post each new task and change in the linked project here (`/sudo alerts off` stops)',
+    '• `/sudo project <KEY>`: link this channel to a project, as its settings in the app do (`/sudo project none` unlinks). Tasks filed here go to it, and its new tasks and changes are posted here',
+    '• `/sudo alerts off`: stop posting the linked project’s new tasks and changes here (`/sudo alerts on` starts again)',
     '• `/sudo link`: how your Slack account maps to the tracker',
     '• `/sudo guidance`: instructions the agent follows here (admins can set them)',
     '• Message menu ⋯ → *Create task*: a task from any message',
@@ -400,7 +404,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         description,
         projects,
         members: members.filter(m => m.kind !== 'bot' && m.status === 'active'),
-        defaultProject: store.channelProject(channel),
+        defaultProject: await linkOf(channel),
         // The due time is read on the clock the form showed (the person's, now).
         meta: { ...meta, tz },
         tz,
@@ -465,7 +469,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       return say(tasks.length ? `*Tasks matching “${esc(arg)}”*\n${tasks.slice(0, 15).map(line).join('\n')}` : `Nothing matches “${esc(arg)}”.`);
     }
     if (op === 'project') {
-      const key = store.channelProject(command.channel_id);
+      const key = await linkOf(command.channel_id);
       const current = key && (await dir.project(key));
       const canOpen = current && level(current, me) >= VIEW;
       if (!arg)
@@ -474,48 +478,49 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
             ? `This channel is linked to *${esc(current.key)}*. New tasks default to it.`
             : key
               ? 'This channel is linked to a project you can’t open.'
-              : 'This channel isn’t linked to a project. `/sudo project <KEY>` links it.',
+              : 'This channel isn’t linked to a project. `/sudo project <KEY>` links it, or link it in the project’s settings in the app.',
         );
       // This sets the default for everyone in the channel: Members and up who can edit the project.
       if (me.role === 'Guest') return say('Guests can’t change which project a channel is linked to.');
-      if (/^(none|off|clear)$/i.test(arg)) {
-        if (current && level(current, me) < EDIT) return say('Only people who can edit the linked project can unlink it.');
-        store.setChannelProject(command.channel_id, null);
-        const had = store.alertsOf(command.channel_id);
-        store.setAlerts(command.channel_id, null);
-        return say(`Unlinked this channel from its project.${had ? ' Its alerts are off too.' : ''}`);
+      if (current && level(current, me) < EDIT) return say('Only people who can edit the linked project can change or remove its link.');
+      const unlink = /^(none|off|clear)$/i.test(arg);
+      const p = unlink ? null : await dir.project(arg);
+      if (!unlink) {
+        if (!p || level(p, me) < VIEW) return say(`There’s no project “${esc(arg)}” you can open.`);
+        if (level(p, me) < EDIT) return say(`You need to be able to edit ${esc(p.key)} to link a channel to it.`);
+        // Its work would be shown to everyone here, who may not be on it.
+        if (p.private && !(await whereIs(command.channel_id)).private)
+          return say(`${esc(p.key)} is private, so it can only be linked to a private channel. Link it from a private channel its people are in.`);
       }
-      const p = await dir.project(arg);
-      if (!p || level(p, me) < VIEW) return say(`There’s no project “${esc(arg)}” you can open.`);
-      if (level(p, me) < EDIT) return say(`You need to be able to edit ${esc(p.key)} to link a channel to it.`);
-      store.setChannelProject(command.channel_id, p.key, me.id);
-      // Alerts follow the link, from now; they stay off if the new project can't be shown here.
-      const alerting = store.alertsOf(command.channel_id);
-      store.setAlerts(command.channel_id, null);
-      const where = await whereIs(command.channel_id);
-      let alertNote = '';
-      if (alerting && shownHere(p, where)) {
-        store.setAlerts(command.channel_id, p.key, me.id);
-        alertNote = ` Alerts are now for ${esc(p.key)}.`;
-      } else if (alerting) alertNote = ' Alerts are off.';
-      const note = p.private && !where.private ? `\n${esc(p.key)} is private and this channel isn’t, so I won’t discuss its work here.` : '';
-      return say(`Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here default to it.${note}${alertNote}`);
+      let moved;
+      try {
+        moved = await linkChannel({ api, dir, store }, command.channel_id, p);
+      } catch (e) {
+        return say(`I couldn’t change the link: ${esc(String(e?.message || e).slice(0, 200))}`);
+      }
+      // A new link's alerts start now (alerts.js).
+      store.setAlerts(command.channel_id, p?.key || null, me.id);
+      if (unlink) return say('Unlinked this channel from its project. Its new tasks and changes aren’t posted here any more.');
+      return say(
+        `Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here go to it, and its new tasks and changes are posted here (\`/sudo alerts off\` stops them).${moved ? ` It was linked to <#${moved}> before.` : ''}`,
+      );
     }
     if (op === 'alerts') {
-      const on = store.alertsOf(command.channel_id);
-      const key = store.channelProject(command.channel_id);
+      const key = await linkOf(command.channel_id);
+      const row = store.alertsOf(command.channel_id);
+      const on = !!key && row?.project === key && !row.off;
       if (!arg)
         return say(
           on
-            ? `Alerts are on: each new task and change in *${esc(on.project)}* is posted here. \`/sudo alerts off\` stops them.`
+            ? `Alerts are on: each new task and change in *${esc(key)}* is posted here. \`/sudo alerts off\` stops them.`
             : key
               ? `Alerts are off. \`/sudo alerts on\` posts each new task and change in *${esc(key)}* here.`
-              : 'This channel isn’t linked to a project. Link it with `/sudo project <KEY>`, then `/sudo alerts on`.',
+              : 'This channel isn’t linked to a project. Link it with `/sudo project <KEY>` or in the project’s settings in the app.',
         );
       if (me.role === 'Guest') return say('Guests can’t turn a channel’s alerts on or off.');
       if (/^(off|none|stop)$/i.test(arg)) {
         if (!on) return say('Alerts are already off here.');
-        store.setAlerts(command.channel_id, null);
+        store.setAlerts(command.channel_id, key, me.id, Date.now(), { off: true });
         return say('Alerts are off. Nothing more is posted here about new tasks and changes.');
       }
       if (!/^(on|start)$/i.test(arg)) return say('Usage: `/sudo alerts on` or `/sudo alerts off`');
@@ -526,7 +531,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       if (level(p, me) < EDIT) return say(`You need to be able to edit ${esc(key)} to turn its alerts on here.`);
       const where = await whereIs(command.channel_id);
       if (!shownHere(p, where)) return say(`${esc(p.key)} is private, so its alerts can only go to a private channel linked to it.`);
-      store.setAlerts(command.channel_id, p.key, me.id);
+      if (!on) store.setAlerts(command.channel_id, p.key, me.id);
       return say(`Alerts are on. From now, each new task and change in *${esc(p.key)} ${esc(p.name)}* is posted here.`);
     }
     if (op === 'link' || op === 'unlink') {

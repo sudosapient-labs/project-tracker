@@ -27,7 +27,7 @@ export const level = (project, member) => projectLevel(project, member, project?
 
 /* Whether a project's work may be shown where the conversation is. Replies, cards and previews in
    a channel are seen by everyone in it, not just the person who asked, so a private project's work
-   is shown only in a DM, or in a private channel linked to that project (`/sudo project KEY`).
+   is shown only in a DM, or in a private channel linked to that project (links.js).
    `where`: { dm, private, project } (ctx.slack). */
 export const shownHere = (project, where = {}) => !project.private || !!where.dm || (!!where.private && where.project === project.key);
 
