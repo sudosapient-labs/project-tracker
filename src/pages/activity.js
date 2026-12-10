@@ -19,7 +19,7 @@ export function pageActivity() {
             : true,
     );
   if (who !== 'all') as = as.filter(a => a.by === who);
-  return `<div class="page" style="max-width:820px">
+  return `<div class="page narrow">
     <div class="ph"><div><h1>Activity</h1><p>Everything that's changed across the workspace.</p></div></div>
     <div class="row" style="gap:8px;margin-bottom:6px;flex-wrap:wrap"><div class="seg">${[
       ['all', 'All'],

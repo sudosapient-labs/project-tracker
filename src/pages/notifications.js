@@ -10,7 +10,7 @@ export function pageNotifications() {
   let ns = D().notifs;
   const unread = ns.filter(n => !n.read).length;
   if (f === 'unread') ns = ns.filter(n => !n.read);
-  return `<div class="page" style="max-width:820px">
+  return `<div class="page narrow">
     <div class="ph"><div><h1 class="row" style="gap:10px">Notifications ${unread ? `<span class="badge accent">${unread} unread</span>` : ''}</h1><p>Updates on tasks and projects you follow.</p></div>
       <div class="acts"><div class="seg">${[
         ['all', 'All'],

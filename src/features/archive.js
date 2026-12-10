@@ -34,7 +34,7 @@ export function pageArchive() {
       : ps.length
         ? `<div class="panel" style="overflow:hidden">${ps.map(p => row(pIcon(p, '', 14), esc(p.name), `${D().tasks.filter(t => t.project === p.id).length} tasks · ${PSTAT[p.status]?.name || 'Restricted'}`, p.archivedAt ? 'Archived ' + ago(p.archivedAt) : 'Archived', 'restoreProject', 'delProject', p.id)).join('')}</div>`
         : `<div class="panel">${empty('archive', 'No archived projects', 'Archived projects disappear from the sidebar and project lists but keep every task, file, and comment.', '')}</div>`;
-  return `<div class="page" style="max-width:900px">
+  return `<div class="page narrow">
     <div class="ph"><div><h1>Archive</h1><p>Archived work is hidden everywhere else. Restore it any time, or delete it for good.</p></div></div>
     <div class="tabs" style="margin-bottom:14px" role="tablist" aria-label="Archive">${[
       ['tasks', 'Tasks', ts.length],
