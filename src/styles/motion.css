@@ -116,12 +116,6 @@
 .fx-route .bar {
   animation: riseIn 0.4s var(--ease) both;
 }
-.pbody {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
 .pbody.fx-tab > * {
   animation: riseIn 0.26s var(--ease) both;
 }

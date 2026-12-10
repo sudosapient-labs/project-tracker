@@ -361,6 +361,17 @@ svg.logo {
   margin: 0 auto;
   padding: 28px var(--gutter) 72px;
 }
+/* A project tab's body. Its page fills the width up to the page's max-width: a centred flex item
+   would otherwise shrink to its content (Files as one narrow column). */
+.pbody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pbody > .page {
+  width: 100%;
+}
 .page.flush > .ph {
   padding: 24px var(--gutter) 12px;
   margin: 0;
