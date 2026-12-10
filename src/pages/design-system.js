@@ -3,7 +3,7 @@ import { dOff } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { LABELS, PCOLORS, PRIOS, STATUSES } from '../core/constants.js';
 import { S, allTasks, task } from '../core/store.js';
-import { av, avStack, empty, lbl, pStatus, prPill, progBar, stPill } from '../ui/helpers.js';
+import { av, avStack, empty, lbl, pStatus, prPill, progBar, seg, stPill } from '../ui/helpers.js';
 import { sItem } from '../shell/layout.js';
 import { sk, skRows } from '../shell/skeletons.js';
 import { miniRow } from '../components/task-list.js';
@@ -15,16 +15,14 @@ export function pageSystem() {
   const states = ['', 'state-hover', 'state-active', 'state-focus', 'dis', 'is-loading'];
   const stN = ['Default', 'Hover', 'Active', 'Focus', 'Disabled', 'Loading'];
   return `<div class="page">
-    <div class="ph"><div><h1>Design system</h1><p>Tokens and components that make up Sudo Sapient. Switch themes to see both palettes.</p></div><div class="acts"><div class="seg">${[
-      ['light', 'sun'],
-      ['dark', 'moon'],
-      ['system', 'monitor'],
-    ]
-      .map(
-        ([k, i]) =>
-          `<button class="${S.prefs.theme === k ? 'on' : ''}" data-a="setTheme" data-v="${k}">${ic(i, 13)}${k[0].toUpperCase() + k.slice(1)}</button>`,
-      )
-      .join('')}</div></div></div>
+    <div class="ph"><div><h1>Design system</h1><p>Tokens and components that make up Sudo Sapient. Switch themes to see both palettes.</p></div><div class="acts">${seg(
+      'Theme',
+      [
+        ['light', 'sun'],
+        ['dark', 'moon'],
+        ['system', 'monitor'],
+      ].map(([k, i]) => ({ on: S.prefs.theme === k, attrs: `data-a="setTheme" data-v="${k}"`, html: `${ic(i, 13)}${k[0].toUpperCase() + k.slice(1)}` })),
+    )}</div></div>
     <div class="ds-sec" style="margin-top:8px"><h2>Color <span>Semantic tokens, redefined per theme</span></h2><div class="ds-grid">${[
       ['Background', '--bg'],
       ['Sidebar', '--bg-side'],

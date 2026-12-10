@@ -3,7 +3,7 @@ import { ago, esc, plural } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PSTAT } from '../core/constants.js';
 import { D, S, canSee, proj } from '../core/store.js';
-import { empty, pIcon, stIcon } from '../ui/helpers.js';
+import { empty, pIcon, stIcon, tabs } from '../ui/helpers.js';
 
 export function pageArchive() {
   const tab = S.ui.archTab || 'tasks';
@@ -36,15 +36,14 @@ export function pageArchive() {
         : `<div class="panel">${empty('archive', 'No archived projects', 'Archived projects disappear from the sidebar and project lists but keep every task, file, and comment.', '')}</div>`;
   return `<div class="page narrow">
     <div class="ph"><div><h1>Archive</h1><p>Archived work is hidden everywhere else. Restore it any time, or delete it for good.</p></div></div>
-    <div class="tabs" style="margin-bottom:14px" role="tablist" aria-label="Archive">${[
-      ['tasks', 'Tasks', ts.length],
-      ['projects', 'Projects', ps.length],
-    ]
-      .map(
-        ([k, n, c]) =>
-          `<button role="tab" aria-selected="${tab === k}" class="tab ${tab === k ? 'on' : ''}" data-a="set" data-k="archTab" data-v="${k}">${n}<span class="cnt">${c}</span></button>`,
-      )
-      .join('')}</div>
+    ${tabs(
+      'Archive',
+      [
+        ['tasks', 'Tasks', ts.length],
+        ['projects', 'Projects', ps.length],
+      ].map(([k, n, c]) => ({ on: tab === k, attrs: `data-a="set" data-k="archTab" data-v="${k}"`, html: `${n}<span class="cnt">${c}</span>` })),
+      { style: 'margin-bottom:14px' },
+    )}
     ${body}
   </div>`;
 }

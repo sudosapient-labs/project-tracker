@@ -2,7 +2,7 @@
 import { MONL, WD, addD, dayKey, diffD, esc, fmtDate, fmtTime, hasTime, instant, iso, parse, sod, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, allTasks, pColor, proj } from '../core/store.js';
-import { av, prIcon, stIcon } from '../ui/helpers.js';
+import { av, prIcon, seg, stIcon } from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
 import { applyView, viewOf, viewToolbar } from '../shell/view-engine.js';
 
@@ -100,12 +100,13 @@ export function calendarHtml(ts, opt = {}) {
               .join('')}</span>`
           : ''
       }
-      <div class="seg">${[
-        ['month', 'Month'],
-        ['week', 'Week'],
-      ]
-        .map(([k, n]) => `<button class="${mode === k ? 'on' : ''}" data-a="set" data-k="calMode" data-v="${k}">${n}</button>`)
-        .join('')}</div>
+      ${seg(
+        'Calendar range',
+        [
+          ['month', 'Month'],
+          ['week', 'Week'],
+        ].map(([k, n]) => ({ on: mode === k, attrs: `data-a="set" data-k="calMode" data-v="${k}"`, html: n })),
+      )}
     </div>
     ${body}
   </div>`;

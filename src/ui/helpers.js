@@ -138,3 +138,22 @@ export function filePrev(f) {
   ).slice(0, 4);
   return `<div class="fprev">${art}<span class="ext" style="--c:${t.c}">${esc(ext)}</span></div>`;
 }
+
+/* Segmented controls and tab strips. Each option is { on, attrs, html }: `on` marks the chosen one,
+   `attrs` carries its data-a/data-k/data-v (and any style), `html` its label. The choice is announced,
+   not only coloured: a segment is a toggle button (aria-pressed) in a labelled group; a tab strip is a
+   tablist whose tabs carry aria-selected, with only the chosen tab in the Tab order and arrow keys
+   moving between tabs (actions/keyboard.js). A tab strip switches which content is shown; a segment
+   sets an option or filter. */
+const attr = (k, v) => (v ? ` ${k}="${esc(v)}"` : '');
+export const seg = (label, opts, { cls = '', style = '' } = {}) =>
+  `<div class="seg${cls ? ' ' + cls : ''}" role="group"${attr('aria-label', label)}${attr('style', style)}>${opts
+    .map(o => `<button type="button" class="${o.on ? 'on' : ''}" aria-pressed="${!!o.on}" ${o.attrs || ''}>${o.html}</button>`)
+    .join('')}</div>`;
+export const tabs = (label, opts, { cls = 'tabs', tab = 'tab', style = '' } = {}) =>
+  `<div class="${cls}" role="tablist"${attr('aria-label', label)}${attr('style', style)}>${opts
+    .map(
+      o =>
+        `<button type="button" role="tab" class="${[tab, o.on ? 'on' : ''].filter(Boolean).join(' ')}" aria-selected="${!!o.on}" tabindex="${o.on ? 0 : -1}" ${o.attrs || ''}>${o.html}</button>`,
+    )
+    .join('')}</div>`;

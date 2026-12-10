@@ -3,7 +3,7 @@ import { ago, esc, minsAgo, plural } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { ROLES } from '../core/constants.js';
 import { D, S, TM, allTasks, canSee, isOver, me, mem, progressOf, team, teamsList, visibleProjects } from '../core/store.js';
-import { av, avStack, botBadge, empty, emptyLine, pIcon, pStatus, progBar } from '../ui/helpers.js';
+import { av, avStack, botBadge, empty, emptyLine, pIcon, progBar, pStatus, seg, tabs } from '../ui/helpers.js';
 import { sortTasks } from '../shell/view-engine.js';
 import { actHtml, miniRow } from '../components/task-list.js';
 import { page404 } from './errors.js';
@@ -17,13 +17,15 @@ export function pageMembers() {
   const tab = u.membersTab;
   return `<div class="page wide" style="max-width:1200px">
     <div class="ph"><div><h1>Members</h1><p>${plural(D().members.length, 'person', 'people')} in ${esc(D().ws.name)} · ${D().members.filter(m => m.status === 'invited').length} pending</p></div><div class="acts"><button class="btn btn-primary" data-a="invite">${ic('user-plus', 14)}Invite member</button></div></div>
-    <div class="tabs" style="margin-bottom:14px">${[
-      ['members', 'Members'],
-      ['teams', 'Teams'],
-      ['roles', 'Roles & permissions'],
-    ]
-      .map(([k, n]) => `<button class="tab ${tab === k ? 'on' : ''}" data-a="set" data-k="membersTab" data-v="${k}">${n}</button>`)
-      .join('')}</div>
+    ${tabs(
+      'Members',
+      [
+        ['members', 'Members'],
+        ['teams', 'Teams'],
+        ['roles', 'Roles & permissions'],
+      ].map(([k, n]) => ({ on: tab === k, attrs: `data-a="set" data-k="membersTab" data-v="${k}"`, html: n })),
+      { style: 'margin-bottom:14px' },
+    )}
     ${
       tab === 'teams'
         ? `<div class="row" style="margin-bottom:12px"><span class="muted" style="font-size:13px">${plural(teamsList().length, 'team')}</span><span class="sp"></span><button class="btn btn-secondary btn-sm" data-a="newTeam">${ic('plus', 13)}New team</button></div>${teamsGrid()}`
@@ -31,7 +33,10 @@ export function pageMembers() {
           ? permsTable()
           : `
     <div class="row" style="margin-bottom:12px;gap:8px;flex-wrap:wrap"><div class="inwrap">${ic('search', 13)}<input class="input search-sm" id="mem-q" data-in="memQ" placeholder="Search by name or email" value="${esc(u.memQ || '')}" aria-label="Search members"></div>
-      <div class="seg">${['all', ...ROLES].map(r => `<button class="${role === r ? 'on' : ''}" data-a="set" data-k="memRole" data-v="${r}">${r === 'all' ? 'All' : r}</button>`).join('')}</div></div>
+      ${seg(
+        'Role',
+        ['all', ...ROLES].map(r => ({ on: role === r, attrs: `data-a="set" data-k="memRole" data-v="${r}"`, html: r === 'all' ? 'All' : r })),
+      )}</div>
     <div class="panel dtable-wrap">${
       ms.length
         ? `<table class="dtable"><thead><tr><th>Member</th><th>Role</th><th>Team</th><th class="ctr">Active projects</th><th class="ctr">Tasks</th><th>Last active</th><th>Status</th><th></th></tr></thead><tbody>
@@ -134,12 +139,14 @@ export function pageMember() {
       <div class="stat"><span class="k">Completed tasks</span><span class="v">${done.length}</span></div>
       <div class="stat"><span class="k">Overdue</span><span class="v" style="${open.filter(isOver).length ? 'color:var(--red)' : ''}">${open.filter(isOver).length}</span></div>
     </div>
-    <div class="grid2"><section class="panel"><div class="tabs" style="padding:0 8px">${[
-      ['assigned', `Assigned · ${open.length}`],
-      ['completed', `Completed · ${done.length}`],
-    ]
-      .map(([k, n]) => `<button class="tab ${tab === k ? 'on' : ''}" data-a="set" data-k="memTab" data-v="${k}">${n}</button>`)
-      .join('')}</div>
+    <div class="grid2"><section class="panel">${tabs(
+      'Tasks',
+      [
+        ['assigned', `Assigned · ${open.length}`],
+        ['completed', `Completed · ${done.length}`],
+      ].map(([k, n]) => ({ on: tab === k, attrs: `data-a="set" data-k="memTab" data-v="${k}"`, html: n })),
+      { style: 'padding:0 8px' },
+    )}
       ${(tab === 'assigned' ? sortTasks(open, { f: 'due', dir: 1 }) : done).map(t => miniRow(t, { av: false })).join('') || empty('list-checks', 'No tasks here', 'Nothing to show in this list.', '', 'sm')}</section>
       <div class="stack"><section class="panel"><div class="panel-h"><h2>Active projects</h2></div>${ps.map(p => `<div class="mini" data-a="go" data-r="project" data-id="${p.id}">${pIcon(p, '', 14)}<span class="tt">${esc(p.name)}</span><span class="faint" style="font-size:12px">${p.lead === m.id ? 'Lead' : 'Member'}</span></div>`).join('') || '<div class="panel-b faint">No active projects</div>'}</section>
       <section class="panel"><div class="panel-h"><h2>Recent activity</h2></div><div class="panel-b feed">${acts.map(a => actHtml(a)).join('') || emptyLine('No recent activity')}</div></section></div></div>

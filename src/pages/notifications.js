@@ -2,7 +2,7 @@
 import { ago, byDay, esc } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, proj, task } from '../core/store.js';
-import { empty, fmtComment } from '../ui/helpers.js';
+import { empty, fmtComment, seg } from '../ui/helpers.js';
 import { notifIcon, notifText } from './inbox.js';
 
 export function pageNotifications() {
@@ -12,12 +12,13 @@ export function pageNotifications() {
   if (f === 'unread') ns = ns.filter(n => !n.read);
   return `<div class="page narrow">
     <div class="ph"><div><h1 class="row" style="gap:10px">Notifications ${unread ? `<span class="badge accent">${unread} unread</span>` : ''}</h1><p>Updates on tasks and projects you follow.</p></div>
-      <div class="acts"><div class="seg">${[
-        ['all', 'All'],
-        ['unread', 'Unread'],
-      ]
-        .map(([k, n]) => `<button class="${f === k ? 'on' : ''}" data-a="set" data-k="notifFilter" data-v="${k}">${n}</button>`)
-        .join('')}</div>
+      <div class="acts">${seg(
+        'Show',
+        [
+          ['all', 'All'],
+          ['unread', 'Unread'],
+        ].map(([k, n]) => ({ on: f === k, attrs: `data-a="set" data-k="notifFilter" data-v="${k}"`, html: n })),
+      )}
       <button class="btn btn-secondary" data-a="markAllRead" ${unread ? '' : 'disabled'}>${ic('check-check', 14)}Mark all as read</button>
       <button class="ibtn" data-a="go" data-r="settings" data-sec="notif-email" data-tip="Notification preferences" aria-label="Notification preferences">${ic('settings-2', 16)}</button></div></div>
     ${

@@ -1,7 +1,7 @@
 /* ---------- ACTIVITY ---------- */
 import { byDay, esc } from '../core/utils.js';
 import { D, S, canSee, proj } from '../core/store.js';
-import { empty } from '../ui/helpers.js';
+import { empty, seg } from '../ui/helpers.js';
 import { actHtml } from '../components/task-list.js';
 
 export function pageActivity() {
@@ -21,14 +21,15 @@ export function pageActivity() {
   if (who !== 'all') as = as.filter(a => a.by === who);
   return `<div class="page narrow">
     <div class="ph"><div><h1>Activity</h1><p>Everything that's changed across the workspace.</p></div></div>
-    <div class="row" style="gap:8px;margin-bottom:6px;flex-wrap:wrap"><div class="seg">${[
-      ['all', 'All'],
-      ['status', 'Status changes'],
-      ['comments', 'Comments'],
-      ['projects', 'Projects'],
-    ]
-      .map(([k, n]) => `<button class="${f === k ? 'on' : ''}" data-a="set" data-k="actFilter" data-v="${k}">${n}</button>`)
-      .join('')}</div>
+    <div class="row" style="gap:8px;margin-bottom:6px;flex-wrap:wrap">${seg(
+      'Show',
+      [
+        ['all', 'All'],
+        ['status', 'Status changes'],
+        ['comments', 'Comments'],
+        ['projects', 'Projects'],
+      ].map(([k, n]) => ({ on: f === k, attrs: `data-a="set" data-k="actFilter" data-v="${k}"`, html: n })),
+    )}
     <select class="select select-sm" data-in="actWho" aria-label="Filter by person"><option value="all">Everyone</option>${D()
       .members.map(m => `<option value="${m.id}" ${who === m.id ? 'selected' : ''}>${esc(m.name)}</option>`)
       .join('')}</select></div>
