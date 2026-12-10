@@ -124,10 +124,12 @@ function richDesc(ctx, desc, pid) {
     err = e;
   }
   ctx.richMsLeft -= performance.now() - t0;
+  // A description the checks refused says why, however long that took: the time still counts
+  // against the rest of the request.
+  if (err) throw err;
   // Over the time budget: refused even if it was sanitised (alone in its request: for good).
   if (ctx.richMsLeft < 0 && typeof desc === 'string')
     throw fresh ? new Reject('desc: This description takes too long to process. Simplify its formatting.', 413) : busy();
-  if (err) throw err;
   return out;
 }
 function settleDesc(ctx, desc, pid) {
