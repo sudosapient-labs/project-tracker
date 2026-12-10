@@ -56,6 +56,12 @@ role and work), else a newcomer under the same invite / join-link / open sign-up
 With neither key set, Clerk is off and nothing changes. Setting only one stops the server from
 starting.
 
+With Clerk on, `GET /api/auth/session` returns `clerk: { publishableKey }` and the app's sign-in and
+sign-up screens are Clerk's (`@clerk/clerk-js`, loaded only then); Settings → Account opens Clerk's
+account screen in place of the password, two-factor, email and sessions panels, and signing out
+signs out of Clerk too. The Content-Security-Policy then also allows the Frontend API the publishable
+key names, `img.clerk.com`, and Cloudflare's bot check (`challenges.cloudflare.com`).
+
 | Variable                       | Default | Meaning                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CLERK_SECRET_KEY`             | none    | The Clerk application's secret key (`sk_live_…` / `sk_test_…`). Used to look up a person's verified email the first time they sign in.                                                                                                                                                                                                                                            |

@@ -5,7 +5,7 @@ describe('sign up, verify, sign in, sign out', () => {
   it('first account creates the workspace as Owner and must verify before loading data', async () => {
     const t = setup();
     const c = t.client();
-    expect((await c.get('/api/auth/session')).body).toEqual({ user: null, workspace: null });
+    expect((await c.get('/api/auth/session')).body).toEqual({ user: null, workspace: null, clerk: null });
 
     const r = await c.post('/api/auth/signup', { name: 'Ada Owner', email: 'Ada@Example.com', password: PW });
     expect(r.status).toBe(201);

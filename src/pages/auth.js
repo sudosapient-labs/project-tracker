@@ -34,6 +34,11 @@ export function renderAuth() {
     return authShell(
       `<div class="auth-card"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--red);width:44px;height:44px;border-radius:11px">${ic('wifi-off', 20)}</span></div><h1>Can't reach Sudo Sapient</h1><p class="sub">${esc(S.ui.bootError || 'Check your connection and try again.')}</p><button class="btn btn-primary btn-lg btn-block" data-a="retryBoot">Try again</button></div>`,
     );
+  // Clerk's sign-in or sign-up (actions/clerk.js moves it into the slot after each render).
+  if (s === 'clerk-signin' || s === 'clerk-signup')
+    return authShell(
+      `<div class="auth-clerk col" style="gap:14px;align-items:center">${e.clerk ? `<div class="alert danger" role="alert" style="max-width:400px">${ic('circle-alert', 15)}<span>${esc(e.clerk)}</span></div>` : ''}<div id="clerk-slot"></div></div>`,
+    );
   if (s === 'tfa')
     return authShell(
       `<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doTfa" novalidate>
