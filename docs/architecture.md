@@ -310,9 +310,10 @@ and whichever one a change sets wins.
 Levels match the share dialog: **Can view**, **Can comment** (own comments and reactions), **Can
 edit** (tasks, files, events, saved views) and **Full access** (also the project's members, privacy,
 permissions, lead, archiving and deleting). Only a comment's author can edit it, and only its text;
-everyone adds and removes only their own reactions. One helper, `src/core/access.js`, decides a person's
-level for the server (sync rules, uploads, file downloads, notifications, digests, bootstrap, live
-updates) and the client (which hides what the server would refuse):
+everyone adds and removes only their own reactions. One helper, `packages/client/access.js` (re-exported
+by `src/core/access.js`), decides a person's level for the server (sync rules, uploads, file
+downloads, notifications, digests, bootstrap, live updates), the client (which hides what the server
+would refuse) and the Slack bot (which checks the person asking, from `/api/v1`'s `permissions`):
 
 1. The project's **lead** has Full access.
 2. People **listed** on the project get the permission set for them in the share dialog. Without one,

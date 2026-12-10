@@ -174,6 +174,53 @@ describe('mentions', () => {
     expect(comments.map(c => c.text)).toEqual(['On my list\n\n— Gus Guest, via Slack']);
     expect((await w.api.get(`/tasks/${t.key}`)).title).toBe('Restock');
   });
+
+  describe('share-dialog levels', () => {
+    /* Bea is listed on open project LVL with `permission` (none: the default, edit for a Member). */
+    async function listed(permission, turns) {
+      const w = await tracker();
+      const v = { id: 'plvl', key: 'LVL', name: 'Levels', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, desc: '', milestones: [] };
+      await w.ada.sync([{ c: 'projects', id: v.id, k: 'put', v: { ...v, members: ['mbea'], perms: permission ? { mbea: permission } : {} } }]);
+      const t = await w.api.post('/tasks', { project: 'LVL', title: 'Ship it' });
+      const h = await harness(w, { confirm: 'none', turns: [turns(t), []] });
+      const results = [];
+      const orig = h.agent.graph.invoke.bind(h.agent.graph);
+      h.agent.graph.invoke = async (...a) => {
+        const r = await orig(...a);
+        results.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${m.content}`));
+        return r;
+      };
+      await mention(h, { user: 'UBEA' });
+      return { w, t, out: results.join('\n') };
+    }
+
+    it('keeps someone listed as "Can view" from creating or changing tasks', async () => {
+      const { w, t, out } = await listed('Can view', t => [
+        call('create_task', { project: 'LVL', title: 'Sneak in' }),
+        call('update_task', { key: t.key, title: 'Renamed' }),
+        call('complete_task', { key: t.key }),
+      ]);
+      expect(out).toContain("create_task: Not allowed: Bea Member can't edit tasks in LVL.");
+      expect(out).toContain(`update_task: Not allowed: Bea Member can't change ${t.key}.`);
+      expect(out).toContain(`complete_task: Not allowed: Bea Member can't change ${t.key}.`);
+      expect((await w.api.get('/tasks', { project: 'LVL' })).data.map(x => [x.title, x.status])).toEqual([['Ship it', 'todo']]);
+    });
+
+    it('lets someone listed as "Can comment" comment, but not edit', async () => {
+      const { w, t, out } = await listed('Can comment', t => [
+        call('comment', { key: t.key, text: 'Looks good' }),
+        call('update_task', { key: t.key, title: 'Renamed' }),
+      ]);
+      expect(out).toContain(`update_task: Not allowed: Bea Member can't change ${t.key}.`);
+      expect((await w.api.get(`/tasks/${t.key}/comments`)).data.map(c => c.text)).toEqual(['Looks good\n\n— Bea Member, via Slack']);
+      expect((await w.api.get(`/tasks/${t.key}`)).title).toBe('Ship it');
+    });
+
+    it('still lets a listed Member without a level edit', async () => {
+      const { w, t } = await listed(null, t => [call('update_task', { key: t.key, title: 'Renamed' })]);
+      expect((await w.api.get(`/tasks/${t.key}`)).title).toBe('Renamed');
+    });
+  });
 });
 
 describe('confirmations', () => {
@@ -575,6 +622,9 @@ describe('pieces', () => {
     ]).toEqual([4, 3, 2, 0]);
     expect(level({ ...p, private: false }, { id: 'o', role: 'Member' })).toBe(3);
     expect(level({ ...p, private: false }, { id: 'x', role: 'Guest' })).toBe(0);
+    // /api/v1 gives share-dialog levels as `permissions`.
+    const q = { ...p, permissions: { m: 'Can view', g: 'Can edit' } };
+    expect([level(q, { id: 'm', role: 'Member' }), level(q, { id: 'g', role: 'Guest' })]).toEqual([1, 3]);
   });
 
   it('takes a confirmation only once', () => {

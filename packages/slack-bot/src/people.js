@@ -11,27 +11,19 @@
    Connect channel). When the two differ, or for someone from another organisation, a tracker Owner
    or Admin can link them by hand (`/sudo link @user email`). Unmatched people can only ask for help.
 
-   Project access mirrors the app's rule (src/core/access.js projectLevel): the lead has full
-   access, listed people can edit (Guests comment), and every non-Guest can edit a project open to
-   the workspace; private projects are for listed people only. One difference: /api/v1 doesn't
-   expose per-person levels set in the share dialog ("Can view", "Can comment"), so a listed
-   person counts as an editor here. The tracker still enforces the bot's own access; see ROADMAP.md
-   for closing this with delegated access. */
+   Project access is the app's rule (projectLevel in @sudosapient/client/access) applied to what
+   /api/v1 returns: the lead has full access, listed people get their share-dialog level ("Can
+   view", "Can comment", …; by default Guests comment and everyone else edits), and every non-Guest
+   can edit a project open to the workspace; private projects are for listed people only. */
+import { COMMENT, EDIT, VIEW, isAdminRole, projectLevel } from '@sudosapient/client/access';
 import { clockOf, slackZones, trackerZone } from './clock.js';
 
-export const VIEW = 1;
-export const COMMENT = 2;
-export const EDIT = 3;
-export const FULL = 4;
-const ADMIN = new Set(['Owner', 'Admin']);
-export const isAdmin = m => ADMIN.has(m?.role);
+export { COMMENT, EDIT, VIEW };
+export const isAdmin = isAdminRole;
 
-export function level(project, member) {
-  if (!project || !member) return 0;
-  if (project.lead && project.lead === member.id) return FULL;
-  if ((project.members || []).includes(member.id)) return member.role === 'Guest' ? COMMENT : EDIT;
-  return !project.private && member.role !== 'Guest' ? EDIT : 0;
-}
+/* What `member` may do in `project`, an /api/v1 project, whose share-dialog levels are in
+   `permissions` (the app's projects call them `perms`). */
+export const level = (project, member) => projectLevel(project, member, project?.permissions);
 
 /* Whether a project's work may be shown where the conversation is. Replies, cards and previews in
    a channel are seen by everyone in it, not just the person who asked, so a private project's work

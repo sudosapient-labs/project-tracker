@@ -14,13 +14,15 @@
     ".": "./index.js",
     "./config": "./config.js",
     "./dates": "./dates.js",
-    "./values": "./values.js"
+    "./values": "./values.js",
+    "./access": "./access.js"
   },
   "files": [
     "index.js",
     "config.js",
     "dates.js",
     "values.js",
+    "access.js",
     "README.md"
   ],
   "engines": {
