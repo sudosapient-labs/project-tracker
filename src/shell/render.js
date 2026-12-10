@@ -12,6 +12,7 @@ import { tlAfter } from '../views/timeline.js';
 import { renderLayer } from '../overlays/drawer.js';
 import { placePop } from '../overlays/popovers.js';
 import { renderAuth } from '../pages/auth.js';
+import { placeClerk } from '../actions/clerk.js';
 
 export const ROUTE_NAMES = {
   home: 'Home',
@@ -286,6 +287,7 @@ export function render() {
   showUrl();
 }
 export function afterRender() {
+  placeClerk();
   selectMenu.close();
   enhanceSelects();
   placePop();

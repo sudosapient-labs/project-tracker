@@ -222,6 +222,8 @@ export function authRoutes({ limit }) {
           }
         : null,
       workspace: ws ? { name: ws.name, onboarded: ws.onboarded } : null,
+      // Signing in with Clerk: the app shows Clerk's sign-in with this key (public by design).
+      clerk: config.clerk ? { publishableKey: config.clerk.publishableKey } : null,
     };
   };
   const devLink = (c, link) => (c.var.config.exposeEmailLinks ? { devLink: link } : {});

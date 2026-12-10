@@ -157,11 +157,22 @@ export function zoneSel(attrs, v, none = '') {
     .map(opt)
     .join('')}</optgroup></select>`;
 }
+/* With Clerk on, Clerk keeps the password, two-factor and signed-in devices: Settings → Account opens
+   Clerk's account screen for them (actions/clerk.js). */
+const CLERK_KEEPS = ['password', 'sessions', '2fa'];
+const setNav = () => (S.ui.clerk ? SET_NAV.map(([g, items]) => [g, items.filter(([k]) => !CLERK_KEEPS.includes(k))]) : SET_NAV);
+const clerkAccount = () =>
+  `<div class="sblock" style="margin-top:0"><h2>Sign-in and security</h2><p class="muted" style="font-size:13px">You sign in with <b>${esc(me().email)}</b>. Change your email or password, set up two-factor authentication, and see where you're signed in.</p><button class="btn btn-secondary" data-a="openClerkProfile" id="clerk-profile">${ic('user-cog', 14)}Manage sign-in and security</button></div>`;
 export function pageSettings() {
   const sec = S.ui.params.sec || S.ui.settings || 'appearance';
   const title = SET_NAV.flatMap(g => g[1]).find(x => x[0] === sec) || ['appearance', 'Appearance'];
   return `<div class="set">
-    <nav class="set-nav" aria-label="Settings" data-keep="set-nav">${SET_NAV.map(([g, items]) => `<div class="gh">${g}</div>${items.map(([k, n, i]) => `<button class="sitem ${sec === k ? 'on' : ''}" data-a="go" data-r="settings" data-sec="${k}">${ic(i, 15)}<span>${n}</span></button>`).join('')}`).join('')}</nav>
+    <nav class="set-nav" aria-label="Settings" data-keep="set-nav">${setNav()
+      .map(
+        ([g, items]) =>
+          `<div class="gh">${g}</div>${items.map(([k, n, i]) => `<button class="sitem ${sec === k ? 'on' : ''}" data-a="go" data-r="settings" data-sec="${k}">${ic(i, 15)}<span>${n}</span></button>`).join('')}`,
+      )
+      .join('')}</nav>
     <div class="set-body" data-keep="set:${esc(sec)}"><div class="set-in">${settingsBody(sec, title[1])}</div></div>
   </div>`;
 }
@@ -170,6 +181,8 @@ export function settingsBody(sec, title) {
   const d = D();
   const np = d.notifPrefs;
   const H = lead => `<h1>${title}</h1><p class="lead">${lead}</p>`;
+  if (S.ui.clerk && CLERK_KEEPS.includes(sec))
+    return H('Your password, two-factor authentication and signed-in devices are managed with your sign-in.') + clerkAccount();
   switch (sec) {
     case 'workspace':
       return (
@@ -477,15 +490,17 @@ export function settingsBody(sec, title) {
       const owner = me().role === 'Owner';
       return (
         H('Your sign-in email, your data, and closing your account.') +
-        `<div class="sblock"><h2>Email</h2>${
-          S.ui.emailSent
-            ? `<div class="alert info">${ic('mail', 15)}<span>We sent a confirmation link to <b>${esc(S.ui.emailSent)}</b>. You keep signing in with ${esc(me().email)} until you open it.${S.ui.devLink ? ` <button class="link" data-a="openDevLink" id="dev-link">Open the link</button>` : ''}</span></div>`
-            : `<form data-submit="requestEmailChange" class="col" style="gap:14px;max-width:400px"><p class="muted" style="margin:0;font-size:13px">You sign in with <b>${esc(me().email)}</b>. We'll send a link to the new address to confirm it, and sign you out everywhere else.</p>
+        (S.ui.clerk
+          ? clerkAccount()
+          : `<div class="sblock"><h2>Email</h2>${
+              S.ui.emailSent
+                ? `<div class="alert info">${ic('mail', 15)}<span>We sent a confirmation link to <b>${esc(S.ui.emailSent)}</b>. You keep signing in with ${esc(me().email)} until you open it.${S.ui.devLink ? ` <button class="link" data-a="openDevLink" id="dev-link">Open the link</button>` : ''}</span></div>`
+                : `<form data-submit="requestEmailChange" class="col" style="gap:14px;max-width:400px"><p class="muted" style="margin:0;font-size:13px">You sign in with <b>${esc(me().email)}</b>. We'll send a link to the new address to confirm it, and sign you out everywhere else.</p>
         <div class="field"><label class="label" for="em-new">New email</label><input type="email" class="input ${e.emNew ? 'is-error' : ''}" id="em-new" data-in="emailDraft" value="${esc(S.ui.emailDraft || '')}" autocomplete="email">${e.emNew ? `<span class="err">${ic('circle-alert', 12)}${esc(e.emNew)}</span>` : ''}</div>
         <div class="field"><label class="label" for="em-pw">Current password</label><input type="password" class="input ${e.emPw ? 'is-error' : ''}" id="em-pw" data-hold autocomplete="current-password">${e.emPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.emPw)}</span>` : ''}</div>
         <div><button class="btn btn-primary" data-a="requestEmailChange" id="em-save">Change email</button></div></form>`
-        }</div>
-        <div class="sblock"><h2>Your data</h2><p class="muted" style="font-size:13px">Download your profile, preferences, notifications, the tasks assigned to you and your comments as JSON.${owner ? ' As the owner, the file also includes the whole workspace.' : ''}</p><a class="btn btn-secondary" href="/api/me/export" download id="export-btn">${ic('download', 14)}Download my data</a></div>
+            }</div>`) +
+        `<div class="sblock"><h2>Your data</h2><p class="muted" style="font-size:13px">Download your profile, preferences, notifications, the tasks assigned to you and your comments as JSON.${owner ? ' As the owner, the file also includes the whole workspace.' : ''}</p><a class="btn btn-secondary" href="/api/me/export" download id="export-btn">${ic('download', 14)}Download my data</a></div>
         <div class="sblock"><h2>Delete account</h2>${
           owner
             ? `<p class="muted" style="font-size:13px">Owners can't delete their account. Make another member an Owner in <button class="link" data-a="go" data-r="members">Members</button>, then ask them to change your role.</p>`
