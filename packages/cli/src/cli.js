@@ -39,7 +39,8 @@ More (sudo-cli help <command> lists each one's subcommands)
   api <METHOD> <path> [--data <json>] [-f key=value]... [-F key=value]...   any endpoint, JSON out
 
 Shortcuts: new, done, assign, show (= tasks …). Dates: today, tomorrow, friday, +3d, +2w, 2026-11-20, each
-optionally with a time ("friday 5pm", "2026-11-20 17:00"), on this computer's clock (or TZ).
+optionally with a time ("friday 5pm", "2026-11-20 17:00"), on your clock: the time zone the workspace has
+for you (Settings → Date and time, else the workspace's); this computer's only if an older server can't say.
 Deleting a project, person, bot, team or file asks first (--yes to skip; required without a
 terminal). Deleted tasks and comments can be undeleted for 10 minutes, so they don't ask.
 Options: --json (machine-readable output), --url, --insecure (allow a plain http:// URL to another
