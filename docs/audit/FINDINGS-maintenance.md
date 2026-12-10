@@ -10,13 +10,14 @@ Severity: **P0** live harm now · **P1** fix this week · **P2** fix soon · **P
 
 CI is real and green: every PR and every push to `prod`/`dev` runs install, lint, format check,
 typecheck, unit/API tests, build and the Playwright journeys, gathered under one `ci-ok` check
-(`.github/workflows/ci.yml`). The gaps are around it: the server ships web-framework versions with
-published advisories, nothing enforces `ci-ok` before merging, Dependabot has never run, the Docker
-images Railway deploys are never built by CI, and typecheck covers about a fifth of the code.
+(`.github/workflows/ci.yml`). The gaps are around it: nothing enforces `ci-ok` before merging,
+Dependabot has never run, the Docker images Railway deploys are never built by CI, typecheck
+covers about a fifth of the code, and the server ships web-framework versions with published
+advisories (probed: no exploitable path found).
 
 | ID   | Sev | Finding                                                                     | Fix                    |
 | ---- | --- | --------------------------------------------------------------------------- | ---------------------- |
-| M-01 | P1  | `hono` / `@hono/node-server` / `dompurify` have published advisories        | PR: deps security      |
+| M-01 | P2  | `hono` / `@hono/node-server` / `dompurify` have published advisories        | PR: deps security      |
 | M-02 | P1  | `prod` has no branch protection; `ci-ok` isn't required                     | Sabari (settings)      |
 | M-03 | P1  | Dependabot has never opened a PR; alerts and security updates are off       | Sabari (settings)      |
 | M-04 | P2  | Neither Docker image is built in CI; Railway is the first to build them     | PR: CI docker build    |
@@ -33,19 +34,24 @@ images Railway deploys are never built by CI, and typecheck covers about a fifth
 
 ## Findings
 
-### M-01 (P1) Server and web dependencies with published advisories
+### M-01 (P2) Server and web dependencies with published advisories
 
-`pnpm audit` on `f393696`: 1 critical, 4 high, 7 moderate, 1 low.
+`pnpm audit` on `f393696`: 1 critical, 4 high, 7 moderate, 1 low (the critical and three of the highs are M-08).
 
 Shipped in the server image:
 
-- `hono` 4.13.14 (needs ≥ 4.13.16): five advisories. The one that matters here is "RegExpRouter skips
+- `hono` 4.13.14 (needs ≥ 4.13.16): five advisories. The relevant one is "RegExpRouter skips
   wildcard middleware for some route sets and for paths with an encoded line terminator": the app
-  applies CSRF and auth as wildcard middleware (`server/app.js:133`, `api.use('*', …csrfGuard)`), and
-  Hono's default router includes RegExpRouter. The others (`mount()`, `csrf()`, `validator('form')`,
-  `css`) cover features the app doesn't use.
+  applies its CSRF check and `Cache-Control: no-store` as wildcard middleware
+  (`server/app.js:122-133`). Probed against the real app (`app.request`, no CSRF header): every
+  route with a `:param` still runs the middleware when the value holds `%0A`, `%0D`, `%E2%80%A8` or
+  `%E2%80%A9` (403 "Missing request header"). Paths that match no route skip it:
+  `POST /api/bots%0A` gets Hono's bare `404 Not Found` instead of the API's JSON 404 with `no-store`. No
+  bypass of a handler was found, so this is P2, not P1. The others (`mount()`, `csrf()`,
+  `validator('form')`, `css`) cover features the app doesn't use.
 - `@hono/node-server` 2.1.5 (needs ≥ 2.1.6): backslash read as a path separator (bypasses path-based
-  rules at a proxy), and a process crash on `ECONNRESET` during a WebSocket upgrade.
+  rules at a proxy; Railway's edge has none), and a process crash on `ECONNRESET` during a WebSocket
+  upgrade (the app has no WebSocket routes).
 
 Shipped in the web bundle:
 
@@ -53,7 +59,8 @@ Shipped in the web bundle:
   (`src/ui/helpers.js:10-17`) doesn't set `SAFE_FOR_TEMPLATES`, so it's not exploitable as used, but
   this is the HTML sanitiser for user content and should stay current.
 
-Fix: bump all three within their current major; lockfile only for the ranges that already allow it.
+Fix: bump all three within their current major, with a test that an encoded-newline path still gets
+the API's middleware.
 
 ### M-02 (P1, Sabari) Nothing enforces CI before merging to `prod`
 
