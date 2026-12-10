@@ -5,8 +5,8 @@ description: Turn a request or a Slack discussion into well-formed tasks.
 
 Use when someone asks to file, log, create, track or "make issues from" something.
 
-1. Work out the project: the one the person names, else the channel's linked project. Without
-   either, file straight away only when exactly one project's name plainly covers the request;
+1. Work out the project: the one the person names, else the channel's linked project (don't ask
+   which, even if another would also fit). Without either, file straight away only when exactly one project's name plainly covers the request;
    otherwise ask in one short question listing the likely projects, and file nothing until they
    answer. Never pick between two plausible projects yourself.
 2. Check for duplicates: `search` the key words first. If an open task already covers it, say so

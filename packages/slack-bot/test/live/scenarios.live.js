@@ -121,6 +121,32 @@ describe.concurrent('live: the agent behind Slack', { timeout: 240_000 }, () => 
     expect(reply(h)).toContain(existing.key);
   });
 
+  it('in a channel linked in the app, files and answers about that project without asking which', async ({ expect }) => {
+    const w = await tracker();
+    await w.api.patch('/projects/WEB', { slackChannel: 'C1' });
+    await w.api.post('/tasks', { project: 'OPS', title: 'Renew the certificate', due: '2026-01-01' });
+    await w.api.post('/tasks', { project: 'WEB', title: 'Ship the pricing page', due: '2026-01-02' });
+    const h = await bot(w);
+    // A top-level mention, no thread to go on.
+    await mention(h, { ts: '40.1', text: 'file a task: the login button is misaligned on mobile' });
+    const filed = (await tasks(w)).filter(t => /login/i.test(t.title));
+    expect(filed.map(t => t.project)).toEqual(['pweb']);
+    await mention(h, { ts: '41.1', text: 'what’s overdue?' });
+    expect(reply(h)).toContain('Ship the pricing page');
+    expect(reply(h)).not.toContain('Renew the certificate');
+    // Naming another project wins.
+    await mention(h, { ts: '42.1', text: 'file a task in OPS: rotate the API keys' });
+    expect((await tasks(w)).filter(t => /rotate/i.test(t.title)).map(t => t.project)).toEqual(['pops']);
+  });
+
+  it('in a channel with no project, asks which before filing', async ({ expect }) => {
+    const w = await tracker();
+    const h = await bot(w);
+    await mention(h, { channel: 'C2', ts: '43.1', text: 'file a task: the login button is misaligned on mobile' });
+    expect(await tasks(w)).toHaveLength(0);
+    expect(reply(h)).toMatch(/WEB/);
+  });
+
   it('answers “what’s on my plate” with the asker’s own open tasks', async ({ expect }) => {
     const w = await tracker();
     const mine = [
