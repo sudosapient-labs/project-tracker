@@ -1,5 +1,6 @@
 // @ts-check
 import { modernZone, validZone } from '../../packages/client/dates.js';
+import * as V from '../../packages/client/values.js';
 /* ---------- vocab ---------- */
 /* ---------- time zones ----------
    Any IANA time zone the JavaScript engine knows. Whose clock a start or due is read on is decided
@@ -66,77 +67,35 @@ export function timeZones() {
   zoneList = [...COMMON_TZ.map(z => ({ ...z, common: true })), ...rest];
   return zoneList;
 }
-export const STATUSES = [
-  { id: 'backlog', name: 'Backlog' },
-  { id: 'todo', name: 'To Do' },
-  { id: 'progress', name: 'In Progress' },
-  { id: 'review', name: 'Review' },
-  { id: 'done', name: 'Done' },
-];
+export const STATUSES = V.STATUSES;
 export const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
-export const PRIOS = [
-  { id: 'urgent', name: 'Urgent', w: 4 },
-  { id: 'high', name: 'High', w: 3 },
-  { id: 'medium', name: 'Medium', w: 2 },
-  { id: 'low', name: 'Low', w: 1 },
-  { id: 'none', name: 'No priority', w: 0 },
-];
+export const PRIOS = V.PRIORITIES;
 export const PR = Object.fromEntries(PRIOS.map(p => [p.id, p]));
-export const LABELS = [
-  { id: 'design', name: 'Design', c: 'var(--violet)' },
-  { id: 'frontend', name: 'Frontend', c: 'var(--blue)' },
-  { id: 'backend', name: 'Backend', c: 'var(--teal)' },
-  { id: 'research', name: 'Research', c: 'var(--amber)' },
-  { id: 'content', name: 'Content', c: 'var(--rose)' },
-  { id: 'bug', name: 'Bug', c: 'var(--red)' },
-  { id: 'qa', name: 'QA', c: 'var(--green)' },
-  { id: 'growth', name: 'Growth', c: 'var(--orange)' },
-];
+const LABEL_COLORS = {
+  design: 'var(--violet)',
+  frontend: 'var(--blue)',
+  backend: 'var(--teal)',
+  research: 'var(--amber)',
+  content: 'var(--rose)',
+  bug: 'var(--red)',
+  qa: 'var(--green)',
+  growth: 'var(--orange)',
+};
+export const LABELS = V.LABELS.map(l => ({ ...l, c: LABEL_COLORS[l.id] }));
 export const LB = Object.fromEntries(LABELS.map(l => [l.id, l]));
-export const PSTAT = {
-  planning: { name: 'Planning', c: 'var(--gray)' },
-  active: { name: 'In Progress', c: 'var(--blue)' },
-  risk: { name: 'At Risk', c: 'var(--red)' },
-  hold: { name: 'On Hold', c: 'var(--amber)' },
-  complete: { name: 'Completed', c: 'var(--green)' },
-};
-export const PCOLORS = {
-  indigo: '#5A67D8',
-  blue: '#3B82C4',
-  violet: '#8662C9',
-  teal: '#23918A',
-  rose: '#C54B78',
-  amber: '#C48A1E',
-  green: '#3D8E5F',
-  slate: '#6B7280',
-};
-export const PICONS = [
-  'globe',
-  'smartphone',
-  'megaphone',
-  'rocket',
-  'component',
-  'building-2',
-  'layout-grid',
-  'palette',
-  'code',
-  'briefcase',
-  'target',
-  'layers',
-  'zap',
-  'heart',
-  'folder',
-  'sparkles',
-];
-export const ROLES = ['Owner', 'Admin', 'Member', 'Guest'];
+const PSTAT_COLORS = { planning: 'var(--gray)', active: 'var(--blue)', risk: 'var(--red)', hold: 'var(--amber)', complete: 'var(--green)' };
+export const PSTAT = Object.fromEntries(V.PROJECT_STATUSES.map(s => [s.id, { name: s.name, c: PSTAT_COLORS[s.id] }]));
+export const PCOLORS = V.PROJECT_COLORS;
+export const PICONS = V.PROJECT_ICONS;
+export const ROLES = V.ROLES;
 /* Repeat choices for a task (the drawer's Repeat menu); the server accepts only these. */
-export const RECUR = ['Daily', 'Weekly', 'Every 2 weeks', 'Monthly'];
+export const RECUR = V.RECUR;
 /* Days between occurrences; completing a repeating task schedules the next one this far ahead. */
 export const RECUR_DAYS = { Daily: 1, Weekly: 7, 'Every 2 weeks': 14, Monthly: 30 };
 /* The comment reaction picker; the server accepts only these as reaction keys. */
-export const REACTIONS = ['👍', '🎉', '❤️', '👀', '🚀', '✅'];
+export const REACTIONS = V.REACTIONS;
 /* Fields a task filter can test (shell/view-engine.js FIELDS); saved views are checked against them. */
-export const FILTER_FIELDS = ['status', 'assignee', 'priority', 'due', 'project', 'labels', 'created', 'updated'];
+export const FILTER_FIELDS = V.FILTER_FIELDS;
 export const TEAMS_SEED = [
   { id: 'design', name: 'Design', icon: 'palette', c: '#8662C9', desc: 'Product design, brand, and research' },
   { id: 'eng', name: 'Engineering', icon: 'code', c: '#3B82C4', desc: 'Web, mobile, and platform engineering' },

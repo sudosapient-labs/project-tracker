@@ -7,8 +7,9 @@
 import { newId } from '../lib/crypto.js';
 import { avatarColor } from '../routes/auth.js';
 import { listKeys } from './keys.js';
+import { BOT_ROLES } from '../../packages/client/values.js';
 
-export const BOT_ROLES = ['Member', 'Guest'];
+export { BOT_ROLES };
 export const MAX_BOTS = 50;
 /* RFC 2606 reserves `.invalid`: no address on it can ever receive mail. */
 export const BOT_DOMAIN = 'bot.invalid';

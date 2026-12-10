@@ -1,7 +1,9 @@
 // @ts-check
 /* Project permissions, shared by the server (which enforces them) and the client (which hides what
    the server would refuse). Levels match the share dialog's choices. */
-export const PERMS = ['Can view', 'Can comment', 'Can edit', 'Full access'];
+import { PERMS } from '../../packages/client/values.js';
+
+export { PERMS };
 export const VIEW = 1;
 export const COMMENT = 2;
 export const EDIT = 3;

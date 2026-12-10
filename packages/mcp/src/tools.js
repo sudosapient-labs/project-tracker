@@ -16,6 +16,7 @@
    say '2026-11-20' or '2026-11-20 17:00', and dates sent in that form (or 'fri 5pm') are read on
    it, so a model never works out UTC offsets. The rules are @sudosapient/client/dates'. */
 import { compareDue, dayOf, isOverdue, label, modernZone, parseWhen, timeOf, validZone } from '@sudosapient/client/dates';
+import * as V from '@sudosapient/client/values';
 
 const seg = ref => encodeURIComponent(String(ref).trim());
 const str = (description, extra = {}) => ({ type: 'string', ...(description ? { description } : {}), ...extra });
@@ -30,12 +31,11 @@ const KEY = str();
 // What a start or due argument takes (read by dateArg below; the instructions say whose clock).
 const WHEN = 'YYYY-MM-DD, or YYYY-MM-DD HH:MM for a time';
 const DATE = str(WHEN + '; "" clears');
-const STATUS = ['backlog', 'todo', 'progress', 'review', 'done'];
-const PRIORITY = ['urgent', 'high', 'medium', 'low', 'none'];
-const RECUR = ['Daily', 'Weekly', 'Every 2 weeks', 'Monthly', 'none'];
-const PSTATUS = ['planning', 'active', 'risk', 'hold', 'complete'];
-const PERMS = ['Can view', 'Can comment', 'Can edit', 'Full access'];
-const REACTIONS = ['👍', '🎉', '❤️', '👀', '🚀', '✅'];
+const STATUS = V.ids(V.STATUSES);
+const PRIORITY = V.ids(V.PRIORITIES);
+const RECUR = [...V.RECUR, 'none'];
+const PSTATUS = V.ids(V.PROJECT_STATUSES);
+const { PERMS, REACTIONS } = V;
 const MAX_UPLOAD = 700 * 1024;
 
 /* Drop null, '', [] and false so results carry only what's set. */
@@ -856,7 +856,7 @@ export const TOOLS = {
         who: str('Who, for resend/update/remove'),
         email: str(),
         name: str(),
-        role: enm(['Owner', 'Admin', 'Member', 'Guest']),
+        role: enm(V.ROLES),
         team: str('"" for none'),
         title: str(),
       },
@@ -1003,13 +1003,8 @@ export const TOOLS = {
         id: str(),
         project: KEY,
         name: str(),
-        type: enm(['list', 'board', 'table']),
-        filters: arr(
-          obj(
-            { field: enm(['status', 'assignee', 'priority', 'due', 'project', 'labels', 'created', 'updated']), op: enm(['is', 'not']), values: arr(str()) },
-            ['field', 'op', 'values'],
-          ),
-        ),
+        type: enm(V.VIEW_TYPES),
+        filters: arr(obj({ field: enm(V.FILTER_FIELDS), op: enm(V.FILTER_OPS), values: arr(str()) }, ['field', 'op', 'values'])),
       },
       ['action'],
     ),
@@ -1053,7 +1048,7 @@ export const TOOLS = {
         action: enm(['create', 'update', 'remove', 'revoke_key']),
         bot: str('Bot id'),
         name: str(),
-        role: enm(['Member', 'Guest']),
+        role: enm(V.BOT_ROLES),
         projects: arr(KEY, 'Exactly the projects it is on'),
         keyId: str(),
       },

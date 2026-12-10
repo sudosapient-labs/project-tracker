@@ -13,12 +13,14 @@
   "exports": {
     ".": "./index.js",
     "./config": "./config.js",
-    "./dates": "./dates.js"
+    "./dates": "./dates.js",
+    "./values": "./values.js"
   },
   "files": [
     "index.js",
     "config.js",
     "dates.js",
+    "values.js",
     "README.md"
   ],
   "engines": {

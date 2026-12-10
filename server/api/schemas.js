@@ -5,6 +5,7 @@
 import { z } from 'zod';
 import { PCOLORS, PICONS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
 import { PERMS } from '../../src/core/access.js';
+import { FILTER_FIELDS, FILTER_OPS, VIEW_TYPES } from '../../packages/client/values.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { DEFAULT_NOTIF_PREFS } from '../notify.js';
 import { checkWhen } from '../../packages/client/dates.js';
@@ -378,13 +379,13 @@ export const Event = named(
 );
 
 const Filter = z.object({
-  field: z.enum(['status', 'assignee', 'priority', 'due', 'project', 'labels', 'created', 'updated']),
-  op: z.enum(['is', 'not']),
+  field: z.enum(FILTER_FIELDS),
+  op: z.enum(FILTER_OPS),
   values: z.array(z.string().max(64)).max(200),
 });
 export const SavedView = named(
   'SavedView',
-  z.object({ id: z.string(), project: z.string(), name: z.string(), type: z.enum(['list', 'board', 'table']), filters: z.array(Filter) }),
+  z.object({ id: z.string(), project: z.string(), name: z.string(), type: z.enum(VIEW_TYPES), filters: z.array(Filter) }),
   'A saved view: a named set of filters on a project’s tasks.',
 );
 
@@ -636,7 +637,7 @@ export const ViewQuery = z.object({ project: ref.optional(), limit, cursor });
 export const ViewCreate = z.strictObject({
   project: ref.describe('Project id or key'),
   name: z.string().trim().min(1, 'Name the view').max(80),
-  type: z.enum(['list', 'board', 'table']).optional(),
+  type: z.enum(VIEW_TYPES).optional(),
   filters: z.array(Filter).max(50).optional(),
 });
 export const ViewUpdate = ViewCreate.omit({ project: true }).partial();

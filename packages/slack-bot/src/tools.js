@@ -20,12 +20,13 @@
 import { tool } from 'langchain';
 import * as z from 'zod';
 import { compareDue, label, parseZoned } from '@sudosapient/client/dates';
+import { PRIORITIES, STATUSES, ids } from '@sudosapient/client/values';
 import { TOOLS as MCP, fence, tzOf } from '@sudosapient/mcp/tools';
 import { COMMENT, EDIT, VIEW, level, shownHere } from './people.js';
 import { CARD_GUIDE, cardSpec, renderCard } from './slack/cards.js';
 
-const STATUS = ['backlog', 'todo', 'progress', 'review', 'done'];
-const PRIORITY = ['urgent', 'high', 'medium', 'low', 'none'];
+const STATUS = ids(STATUSES);
+const PRIORITY = ids(PRIORITIES);
 const seg = ref => encodeURIComponent(String(ref).trim());
 const compact = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && v !== false && !(Array.isArray(v) && !v.length)));
 
