@@ -255,3 +255,11 @@ describe('Sudo-Time-Zone', () => {
     expect([...sent(calls), ...sent(bad.calls)]).toEqual([null, null, null]);
   });
 });
+
+describe('query strings', () => {
+  it('sends numbers and booleans as text and leaves out empty values', async () => {
+    const { api, calls } = client([ok({ data: [] })]);
+    await api.get('/tasks', { project: 'WEB', limit: 20, archived: false, mine: true, status: '', assignee: null, label: undefined });
+    expect(calls[0].url).toBe('https://sudo.test/api/v1/tasks?project=WEB&limit=20&archived=false&mine=true');
+  });
+});

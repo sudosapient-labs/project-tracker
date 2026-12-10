@@ -1,3 +1,4 @@
+// @ts-check
 /* A minimal client for the Sudo Sapient public API (/api/v1), shared by the CLI and the MCP server.
    No dependencies: it runs on any fetch (Node 22+, or an in-process `app.request`). */
 import { validZone } from './dates.js';
@@ -44,8 +45,10 @@ export function createClient({ url, key, client = 'API', fetch: doFetch = global
   let zone = validZone(timeZone);
   /* `raw`: { body, type } sent as is instead of JSON (a file upload). `binary`: answer with the bytes
      ({ bytes, type, name }) instead of parsed JSON (a file download). */
+  /** @param {string} method @param {string} path
+      @param {{ query?: Record<string, unknown>, body?: unknown, idempotencyKey?: string, raw?: { body: BodyInit, type?: string }, binary?: boolean }} [options] */
   async function request(method, path, { query, body, idempotencyKey, raw, binary = false } = {}) {
-    const qs = query ? new URLSearchParams(Object.entries(query).filter(([, v]) => v != null && v !== '')).toString() : '';
+    const qs = query ? new URLSearchParams(Object.entries(query).flatMap(([k, v]) => (v == null || v === '' ? [] : [[k, String(v)]]))).toString() : '';
     const init = {
       method,
       headers: {

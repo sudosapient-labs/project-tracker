@@ -1,3 +1,4 @@
+// @ts-check
 /* Where the CLI keeps the workspace URL and API key, shared with the MCP server:
    $XDG_CONFIG_HOME/sudo-sapient/config.json (default ~/.config), readable only by its owner.
    SUDO_URL and SUDO_API_KEY override it. `insecure`: the person allowed plain http to the saved URL
