@@ -28,7 +28,7 @@ confirm dialog everywhere.
 | 2   | P1  | Workspace Activity is out of order (Earlier above This week)              | PR "activity order"     |
 | 3   | P1  | Project Files and Activity tabs shrink to their content (1 narrow column) | PR "project tab width"  |
 | 4   | P1  | Phone: the bulk-action bar is under the bottom nav and off screen         | PR "phone bulk bar"     |
-| 5   | P1  | Phone: list rows drop the due date                                        | PR "phone due dates"    |
+| 5   | P2  | Phone: list rows drop the due date (deliberate; decision)                 | later (decision)        |
 | 6   | P1  | Compact task rows show two status circles                                 | PR "one status control" |
 | 7   | P1  | File uploads can't be reached with the keyboard                           | PR "keyboard uploads"   |
 | 8   | P1  | Keyboard focus in menus is invisible (1.09:1)                             | PR "menu focus ring"    |
@@ -97,20 +97,24 @@ screen. The person is left with a selection they can't act on or clear.
 
 ### 5. Phone: list rows drop the due date
 
-My Tasks "Upcoming" lists tasks with no dates; Tasks and project lists show no date either. The
-Table view's phone cards do show it.
+My Tasks "Upcoming" lists tasks with no dates; Tasks and project lists show no date either.
 
 - Evidence: `src/styles/responsive.css:178-182` hides `.c-meta` and `.c-lbl`, which hold the date.
-- Fix: keep the due date, small and right-aligned, before the row's menu.
+  This is deliberate ("one plain line per task … the task opens with all of them") and asserted by
+  `e2e/phone/01-phone.spec.js` ("list rows on a phone are one plain line"), so it moves from P1 to a
+  decision.
+- Decision for Sabari: keep one plain line, or show the due date small and right-aligned before the
+  row's menu (it's what My Tasks is for).
 
 ### 6. Compact task rows show two status circles
 
 Home "My tasks", project Overview "Coming up" and Favorites show a round complete checkbox and then
-the status icon next to it, 2px out of line. The Table view puts a status icon in the title cell next
-to its own Status column.
+the status icon next to it, 2px out of line.
 
-- Evidence: `src/components/task-list.js:149-153` (`miniRow`), `src/views/table.js:27`.
-- Fix: one control per row: the status icon, which already completes on click elsewhere.
+- Evidence: `src/components/task-list.js:149-153` (`miniRow`).
+- Fix: one control per row: the status icon, as a button that completes or reopens the task.
+- Not changed: the Table view's status icon in the title cell (`src/views/table.js:27`). The title
+  column is sticky, so the icon keeps the status in view when the other columns scroll sideways.
 
 ### 7. File uploads can't be reached with the keyboard
 
