@@ -241,6 +241,10 @@ that's a new feature across every surface.
 - **P3-6 Admin checks are made twice.** The API's `needAdmin` pre-checks repeat rules the sync
   engine enforces anyway (`rules.js:511-536`). They only give a cleaner `403 forbidden`. The engine
   stays the authority; nothing to change.
+- **P3-8 A new project's key is made twice, differently.** The app keeps up to 3 initials
+  (`makeKey`, `a.js:1490`). The API keeps up to 8 (`makeKey`, `server/api/v1-more.js:100`). So
+  "Mobile App Delivery Team" is `MAD` in the app and `MADT` through the API, MCP or CLI. Fold
+  them into one in `src/core/`, with the app's rule (the one people see).
 - **P3-7 Bulk actions are one request per task.** This is documented. A batch endpoint can come
   later if a client needs it.
 
