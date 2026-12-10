@@ -77,8 +77,6 @@ export function setTimeFormat(f) {
    The rules for both shapes live in packages/client/dates.js (shared with the server, CLI, MCP and
    Slack bot); these read them in the selected time zone. */
 export const hasTime = D.isTimed;
-/* Wall-clock 'YYYY-MM-DD' + 'HH:MM' in the selected zone → UTC ms. */
-export const zonedMs = (day, hm = '00:00', tz = timeZone) => Date.parse(D.fromWallClock(day, hm, tz));
 /* The 'YYYY-MM-DD' a value (string of either shape, Date or ms) falls on in the selected zone. */
 export const dayKey = v => (v == null || v === '' ? '' : D.dayOf(v, timeZone));
 /* Today in the selected zone, as a local-midnight Date. Computed on each call, never stale. */
@@ -87,7 +85,6 @@ export const today = () => parse(dayKey(Date.now()));
 export const instant = (v, end) => D.instant(v, timeZone, end);
 /* Soonest first, no value last, on the selected zone (an all-day value sorts as the end of its day). */
 export const compareDue = (a, b) => D.compareDue(a, b, timeZone);
-export const toDate = (v, end) => new Date(instant(v, end));
 /* 'HH:MM' (24h) of a timed value in the selected zone; '' for all-day values. */
 export const timeOf = v => D.timeOf(v, timeZone);
 /* Set the wall-clock time of a value; an empty time makes it all day. */
