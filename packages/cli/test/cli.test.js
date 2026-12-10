@@ -863,6 +863,9 @@ describe('every noun', () => {
   it('documents every subcommand under help <noun>', async () => {
     const c = cli();
     expect((await c('help', 'tasks')).out).toContain('sudo-cli tasks edit <KEY>');
+    expect((await c('help', 'tasks')).out).toContain(
+      '--label <a,b> (repeatable; replaces; none clears; design|frontend|backend|research|content|bug|qa|growth)',
+    );
     expect((await c('files', '--help')).out).toContain('files download <id>');
     expect((await c('help')).out).toMatch(/^sudo-cli: Sudo Sapient from the terminal/);
     expect((await c('--help')).out).toContain('api <METHOD> <path>');

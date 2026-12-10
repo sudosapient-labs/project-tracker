@@ -20,7 +20,7 @@
 import { tool } from 'langchain';
 import * as z from 'zod';
 import { compareDue, label, parseZoned } from '@sudosapient/client/dates';
-import { PRIORITIES, STATUSES, ids } from '@sudosapient/client/values';
+import { LABELS, PRIORITIES, STATUSES, ids } from '@sudosapient/client/values';
 import { TOOLS as MCP, fence, tzOf } from '@sudosapient/mcp/tools';
 import { COMMENT, EDIT, VIEW, level, shownHere } from './people.js';
 import { CARD_GUIDE, cardSpec, renderCard } from './slack/cards.js';
@@ -216,7 +216,7 @@ export const TRACKER_TOOLS = [
       due: z.string().optional().describe(DUE),
       priority: z.enum(PRIORITY).optional(),
       status: z.enum(STATUS).optional(),
-      labels: z.array(z.string()).optional(),
+      labels: z.array(z.enum(ids(LABELS))).optional(),
     }),
     async (ctx, a, runtime) => {
       const p = await projectFor(ctx, a.project, EDIT);

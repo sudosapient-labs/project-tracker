@@ -97,7 +97,7 @@ overdue and next tasks are still the soonest due across all of them.
 
 | Tool                      | Does                                                                                    | Annotations             |
 | ------------------------- | --------------------------------------------------------------------------------------- | ----------------------- |
-| `create_task`             | With subtasks, labels, dates, repeat, dependencies; returns the key                     | not destructive         |
+| `create_task`             | With subtasks, labels (the app's list), dates, repeat, dependencies; returns the key    | not destructive         |
 | `update_task`             | Any field; `archived` archives or restores                                              | destructive, idempotent |
 | `complete_task`           |                                                                                         | destructive, idempotent |
 | `assign`                  | To a name, email or `me`; `""` unassigns                                                | destructive, idempotent |
