@@ -81,7 +81,7 @@
 }
 .btn-danger {
   background: var(--red);
-  color: #fff;
+  color: var(--on-red);
 }
 .btn-danger:hover {
   background: color-mix(in srgb, var(--red) 88%, #000);
