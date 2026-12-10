@@ -65,6 +65,7 @@ const OPTIONS = {
   print: { type: 'boolean' },
   archived: { type: 'boolean' },
   title: { type: 'string' },
+  note: { type: 'string' },
   start: { type: 'string' },
   label: { type: 'string', multiple: true },
   repeat: { type: 'string' },
@@ -410,7 +411,7 @@ export async function run(argv, io = {}) {
         if (t.description) print('\n' + t.description);
         for (const s of t.subtasks)
           print(
-            `  [${s.done ? 'x' : ' '}] ${s.title}${s.assignee ? ` · ${names.get(s.assignee) || '?'}` : ''}${s.due ? ` · ${showDate(s.due, shownTz)}` : ''}  ${dim(s.id)}`,
+            `  [${s.done ? 'x' : ' '}] ${s.title}${s.assignee ? ` · ${names.get(s.assignee) || '?'}` : ''}${s.due ? ` · ${showDate(s.due, shownTz)}` : ''}  ${dim(s.id)}${s.note ? '\n      ' + dim(s.note.replace(/\n/g, '\n      ')) : ''}`,
           );
         if (comments.older) print('\n' + dim(`${comments.older} older comment${comments.older === 1 ? '' : 's'} not shown`));
         for (const c of comments.data)

@@ -674,8 +674,10 @@ describe('everything else the app does', () => {
     const after = await ok(mcp, 'edit_subtasks', { key: task.key, update: [{ id: spec.id, done: true, assignee: 'me' }], remove: [code.id], promote: test.id });
     expect(after.subtasks).toEqual([{ id: spec.id, title: 'Spec', done: true, assignee: 'Ada Owner' }]);
     expect(after.promoted).toMatch(/^MA-\d+$/);
+    expect((await ok(mcp, 'edit_subtasks', { key: task.key, update: [{ id: spec.id, note: 'Ask Bob first' }] })).subtasks[0].note).toBe('Ask Bob first');
     const detail = await ok(mcp, 'get_task', { key: task.key });
-    expect(detail).toMatchObject({ recurrence: 'Weekly', labels: ['backend'] });
+    expect(detail).toMatchObject({ recurrence: 'Weekly', labels: ['backend'], subtasks: [{ id: spec.id, note: 'Ask Bob first' }] });
+    expect((await ok(mcp, 'edit_subtasks', { key: task.key, update: [{ id: spec.id, note: '' }] })).subtasks[0].note).toBeUndefined();
     expect(await ok(mcp, 'update_task', { key: task.key, dependsOn: [after.promoted], recurrence: 'none', archived: true })).toMatchObject({ archived: true });
     expect((await ok(mcp, 'get_task', { key: task.key })).dependsOn).toEqual([after.promoted]);
 
