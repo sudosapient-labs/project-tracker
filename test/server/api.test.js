@@ -712,7 +712,7 @@ describe('list pages', () => {
   const IST = { 'sudo-time-zone': 'Asia/Kolkata' };
   const walk = async (api, url, limit, h) => {
     const out = [];
-    for (let cur = ''; ; ) {
+    for (let cur = ''; ;) {
       const r = await api.get(`${url}${url.includes('?') ? '&' : '?'}limit=${limit}${cur}`, h);
       expect(r.status).toBe(200);
       out.push(...r.body.data);
