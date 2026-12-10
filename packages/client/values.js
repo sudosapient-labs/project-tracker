@@ -83,8 +83,9 @@ export const FILTER_FIELDS = ['status', 'assignee', 'priority', 'due', 'project'
 export const FILTER_OPS = ['is', 'not'];
 
 /* A project's Slack channel: the channel's id, as Slack shows it at the bottom of the channel's
-   details or at the end of its link. One channel is linked to at most one project. */
-export const SLACK_CHANNEL = /^[CG][A-Z0-9]{6,20}$/;
+   details or at the end of its link (upper case; a channel's name never is). One channel is
+   linked to at most one project. */
+export const SLACK_CHANNEL = /^[CG][A-Z0-9]{1,20}$/;
 /**
  * The channel id in what someone typed or pasted: the id itself or the channel's link
  * (https://team.slack.com/archives/C0123ABCD, a message link in it too). '' or 'none' is null (no
