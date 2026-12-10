@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { account, setup } from './helpers.js';
+import { account, apiKey, keyClient, setup } from './helpers.js';
+import { migrate } from '../../server/db.js';
 
 /* The app re-reads a record with an empty patch (src/shell/sync.js) when someone else changed it
    while its own change was on the way. That read must change nothing and show nothing the person
@@ -96,5 +97,26 @@ describe('collection names', () => {
     }
     // The workspace still takes ordinary writes afterwards.
     expect((await ada.sync([put('projects', project('p1', 'WEB'))])).status).toBe(200);
+  });
+});
+
+describe('reactions', () => {
+  it('count each person once per emoji, however many times a client lists them', async () => {
+    const t = setup();
+    const { c: ada, user } = await account(t);
+    await ada.sync([put('projects', project('p1', 'WEB')), put('tasks', task('t1', 'p1', 'Ship'))]);
+    await ada.sync([put('comments', { id: 'c1', task: 't1', by: user.id, at: 1, text: 'Done', re: {} })]);
+    const me = (await ada.get('/api/bootstrap')).body.data.me;
+    const r = await ada.sync([{ c: 'comments', id: 'c1', k: 'patch', v: { re: { '👍': Array(500).fill(me) } } }]);
+    expect(r.body.results[0].ok).toBe(true);
+    const api = keyClient(t.app, await apiKey(ada));
+    const reactions = async () => (await api.get('/tasks/t1/comments')).body.data[0].reactions;
+    expect(await reactions()).toEqual({ '👍': [me] });
+
+    // Lists saved before this change are cleaned up by migration 021.
+    t.db.run("UPDATE comments SET data = json_set(data, '$.re', json(?)) WHERE id = 'c1'", JSON.stringify({ '🎉': [me, me, me] }));
+    t.db.run("DELETE FROM schema_migrations WHERE name = '021_unique_reactions.js'");
+    migrate(t.db.raw);
+    expect(await reactions()).toEqual({ '🎉': [me] });
   });
 });
