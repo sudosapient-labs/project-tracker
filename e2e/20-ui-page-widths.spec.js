@@ -5,13 +5,13 @@ import { ownerNow, signIn, watchErrors } from './helpers.js';
    (the owner's password is whatever they left), or after 01-auth alone. */
 test.describe.configure({ mode: 'serial' });
 
-test('the reading pages (Activity, Notifications, Search, Archive) share one column: same width, same left edge', async ({ page, request }) => {
+test('the reading pages (Activity, Search, Archive) share one column: same width, same left edge', async ({ page, request }) => {
   const errors = watchErrors(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await signIn(page, await ownerNow(request));
   await expect(page.locator('.side')).toBeVisible();
   const boxes = [];
-  for (const h of ['activity', 'notifications', 'search', 'archive']) {
+  for (const h of ['activity', 'search', 'archive']) {
     await page.evaluate(h => (location.hash = h), h);
     const col = page.locator('main .page');
     await expect(col).toBeVisible();

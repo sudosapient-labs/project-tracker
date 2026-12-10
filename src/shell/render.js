@@ -20,7 +20,6 @@ export const ROUTE_NAMES = {
   inbox: 'Inbox',
   mytasks: 'My Tasks',
   favorites: 'Favorites',
-  notifications: 'Notifications',
   search: 'Search',
   overview: 'Overview',
   projects: 'Projects',
@@ -64,6 +63,8 @@ export function routeFromHash(h) {
     return notFound;
   }
   const [r, a, b] = parts;
+  // Notifications was a second feed over the Inbox's notifications; old links open the Inbox.
+  if (r === 'notifications') return { route: 'inbox', params: {} };
   if (r === 'project') {
     const p = D().projects.find(x => x.key.toLowerCase() === a);
     return p ? { route: 'project', params: { id: p.id, tab: b && okTab(b) ? b : 'board' } } : notFound;

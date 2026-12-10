@@ -39,7 +39,7 @@ confirm dialog everywhere.
 | 13  | P2  | Segments and tabs announce no selected state; broken tab roles            | another thread (#122)          |
 | 14  | P2  | Settings/account field errors are silent to screen readers                | another thread                 |
 | 15  | P2  | Due dates written two ways (List vs Table); List cells clip with room     | another thread (#124)          |
-| 16  | P2  | Inbox and Notifications: two feeds, counts disagree                       | later (decision)               |
+| 16  | P2  | Inbox and Notifications: two feeds, counts disagree                       | merged into one Inbox          |
 | 17  | P2  | Toolbar controls built three ways; inert "Sort" on calendars              | another thread (#130)          |
 | 18  | P2  | Wide tables squeezed on phones; generic tables borrow `.perm-t`           | another thread                 |
 | 19  | P2  | Phone tap targets under 40px; checkboxes ~14px                            | another thread                 |
@@ -213,6 +213,8 @@ On phones the bell opens Notifications and the Inbox tab opens Inbox.
 - Evidence: `src/shell/layout.js:79-80,196,207`; `src/pages/inbox.js:22,30-31`;
   `src/pages/notifications.js:13,18-24`.
 - Decision for Sabari: merge them, or say what each is for. Either way one unread count.
+- Fixed: merged. Notifications is gone; the Inbox is the one feed, its badge, tabs and the bell
+  count every unread notification (updates too), and `#notifications` links open the Inbox.
 
 ### 17. Toolbar controls built three ways
 

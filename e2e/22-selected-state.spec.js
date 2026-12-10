@@ -49,14 +49,14 @@ test('tab strips announce the chosen tab and follow the choice', async ({ page, 
 test('a segmented control flips aria-pressed on the chosen segment', async ({ page, request }) => {
   const errors = watchErrors(page);
   await signIn(page, await ownerNow(request));
-  await open(page, 'notifications');
+  await open(page, 'activity');
   const show = page.getByRole('group', { name: 'Show' });
   const all = show.getByRole('button', { name: 'All', exact: true });
-  const unread = show.getByRole('button', { name: 'Unread', exact: true });
+  const comments = show.getByRole('button', { name: 'Comments', exact: true });
   await expect(all).toHaveAttribute('aria-pressed', 'true');
-  await expect(unread).toHaveAttribute('aria-pressed', 'false');
-  await unread.click();
-  await expect(unread).toHaveAttribute('aria-pressed', 'true');
+  await expect(comments).toHaveAttribute('aria-pressed', 'false');
+  await comments.click();
+  await expect(comments).toHaveAttribute('aria-pressed', 'true');
   await expect(all).toHaveAttribute('aria-pressed', 'false');
   await all.click();
   await expect(all).toHaveAttribute('aria-pressed', 'true');

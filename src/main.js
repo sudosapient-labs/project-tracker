@@ -21,7 +21,6 @@ import './pages/overview.js';
 import './pages/my-tasks.js';
 import './pages/tasks.js';
 import './pages/inbox.js';
-import './pages/notifications.js';
 import './pages/favorites.js';
 import './pages/projects.js';
 import './pages/members.js';
