@@ -239,6 +239,11 @@ Size-26 icon buttons (card "…", mark read, calendar prev/next, project header 
 touch area; only `.ibtn-xs` does (`src/styles/components.css:150-158`). Round checkbox = complete
 (My Tasks, Home), square = select (Tasks, project lists), with the status icon hidden on phones.
 
+A blanket larger tap area doesn't work: tried and measured, it makes some taps land on the wrong
+control. Pills in the task drawer sit in rows 6px apart and list-row buttons 8px apart, so enlarged
+areas overlap. In the drawer, 9 points just below one pill hit the pill underneath. The fix is per
+context (taller rows on phones, or the whole row as the target), so this stays open.
+
 ### 20. Phone tab strips give no hint there is more
 
 Project tabs need 818px of 390; Inbox cuts "Updates"; Search cuts "Files"; Settings is 17
@@ -318,6 +323,10 @@ on fields whose state is already written on every keystroke.
 
 ## For other threads
 
-- Sign-in isn't Clerk (lane 3, already in `FINDINGS-backend-security.md`).
+- Sign-in isn't Clerk (lane 3).
+- CI: the e2e job's `playwright install --with-deps chromium` sometimes fails on the
+  `ubuntu-latest` runner (Ubuntu 26.04): `Unable to locate package fonts-unifont`, `xfonts-cyrillic`
+  and others (`.github/workflows/ci.yml:68`). Seen on #84 (a docs-only PR); a re-run on another
+  runner passes (lane 4).
 - Exports nothing imports: `ROUTE_ICONS` (`src/shell/render.js:38`), `zonedMs`, `toDate`, and about
   60 exports used only in their own file (lane 4).
