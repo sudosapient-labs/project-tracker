@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { account, apiKey, keyClient, setup } from './helpers.js';
 import { runDigests, runReminders } from '../../server/jobs.js';
+import { migrate } from '../../server/db.js';
 
 const P = { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] };
 const T = (id, extra = {}) => ({
@@ -204,5 +205,24 @@ describe('notifications about projects someone can no longer see', () => {
 
     await ada.sync([{ c: 'projects', id: 'p2', k: 'patch', v: { members: ['mbob'] } }]);
     expect((await inbox()).sort()).toEqual(['t1', 't2']);
+  });
+
+  it('keep access requests for an Owner who can’t open the private project', async () => {
+    const { t, ada, adaId, bob, notifs } = await pair();
+    const sec = { ...P, id: 'p2', key: 'SEC', name: 'Secret', private: true };
+    await ada.sync([{ c: 'projects', id: 'p2', k: 'put', v: sec }]);
+    await ada.sync([{ c: 'projects', id: 'p2', k: 'patch', v: { members: [] } }]);
+    expect((await bob.post('/api/projects/p2/request-access')).status).toBe(200);
+    const api = keyClient(t.app, await apiKey(ada));
+    const requests = async () => (await api.get('/notifications')).body.data.filter(n => n.project === 'p2').map(n => n.text);
+    expect(await requests()).toEqual(['requested access to Secret']);
+    expect((await notifs(ada)).filter(n => n.project === 'p2')).toHaveLength(1);
+
+    // One sent before requests were marked is marked by migration 020.
+    t.db.run(`UPDATE notifications SET data = json_remove(data, '$.access') WHERE user_id = ?`, adaId);
+    expect(await requests()).toEqual([]);
+    t.db.run("DELETE FROM schema_migrations WHERE name = '020_access_request_notifs.sql'");
+    migrate(t.db.raw);
+    expect(await requests()).toEqual(['requested access to Secret']);
   });
 });
