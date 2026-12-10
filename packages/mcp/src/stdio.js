@@ -1,3 +1,4 @@
+// @ts-check
 /* MCP over stdio: newline-delimited JSON-RPC on stdin/stdout. Logs go to stderr only. */
 import readline from 'node:readline';
 

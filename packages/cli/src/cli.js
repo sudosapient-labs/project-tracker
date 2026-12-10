@@ -1,3 +1,4 @@
+// @ts-check
 /* sudo-cli: Sudo Sapient from the terminal, over the public API (/api/v1) with a personal key.
    `run(argv, io)` returns the exit code; io carries env, output streams and fetch, so tests can run
    it without a terminal or a network. */
@@ -48,6 +49,7 @@ machine; login remembers it). The key comes from login, else SUDO_API_KEY; --key
 lands in your shell history and the process list, so prefer the prompt or the variable.
 Create a key in Settings → API. Config: ${'$'}XDG_CONFIG_HOME/sudo-sapient/config.json.`;
 
+/** @satisfies {import('node:util').ParseArgsOptionsConfig} */
 const OPTIONS = {
   json: { type: 'boolean' },
   url: { type: 'string' },
@@ -533,7 +535,8 @@ async function ask(io, question, { hidden = false } = {}) {
     }
     return piped.get(input).shift() || '';
   }
-  const rl = readline.createInterface({ input, output, terminal: true });
+  /* `_writeToOutput` is readline's internal echo hook (not in its types): replacing it hides what's typed. */
+  const rl = /** @type {readline.Interface & { _writeToOutput?: (s: string) => void }} */ (readline.createInterface({ input, output, terminal: true }));
   if (hidden) rl._writeToOutput = s => output.write(s.startsWith(question) ? question : s.includes('\n') ? '\n' : '');
   try {
     return await new Promise(resolve => rl.question(question, resolve));

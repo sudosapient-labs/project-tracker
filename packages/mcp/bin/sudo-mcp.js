@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @ts-check
 /* sudo-mcp: the Sudo Sapient MCP server. Usage in HELP below. */
 import http from 'node:http';
 import { parseArgs } from 'node:util';
@@ -85,7 +86,11 @@ if (o.http) {
     console.error(`sudo-mcp: can't listen on ${o.host}:${port}: ${e.message}`);
     process.exit(1);
   });
-  server.listen(port, o.host, () => console.error(`sudo-mcp: Streamable HTTP on http://${o.host}:${server.address().port}/ → ${url}`));
+  server.listen(port, o.host, () => {
+    // A TCP server's address is an AddressInfo (a string only for a pipe or socket path).
+    const at = server.address();
+    console.error(`sudo-mcp: Streamable HTTP on http://${o.host}:${typeof at === 'object' && at ? at.port : port}/ → ${url}`);
+  });
 } else {
   const key = o.key || cfg.key;
   if (o.key) console.error('sudo-mcp: warning: --key leaves the key in your shell history and the process list. Prefer SUDO_API_KEY or `sudo-cli login`.');

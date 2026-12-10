@@ -1,3 +1,4 @@
+// @ts-check
 /* Whose clock: starts, dues and times are read and shown on the person's clock, the time zone the
    server reads their dates in (`timeZone` on /me/preferences: their own, else the workspace's, else
    UTC). This computer's clock (TZ overrides it) only when the server is too old to say or can't be

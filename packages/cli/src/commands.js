@@ -1,3 +1,4 @@
+// @ts-check
 /* sudo-cli's commands beyond the everyday ones in cli.js: one table of noun → verb → handler, so
    every endpoint of /api/v1 has a command and `sudo-cli help <noun>` can list them. Each handler
    gets `x` (built in cli.js): the API client, parsed options, positionals after the verb, and
