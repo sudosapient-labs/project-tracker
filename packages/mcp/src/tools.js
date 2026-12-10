@@ -1,3 +1,4 @@
+// @ts-check
 /* MCP tools and resources over the public API. Written for a small context budget: one-line
    descriptions, minimal schemas, and compact JSON results (task keys and people's names instead of
    ids, empty fields dropped; ids only where a tool needs one to act: comments, subtasks, files,
@@ -17,6 +18,8 @@
    it, so a model never works out UTC offsets. The rules are @sudosapient/client/dates'. */
 import { compareDue, dayOf, isOverdue, label, modernZone, parseWhen, timeOf, validZone } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
+
+/** @typedef {ReturnType<typeof import('@sudosapient/client').createClient>} Api */
 
 const seg = ref => encodeURIComponent(String(ref).trim());
 const str = (description, extra = {}) => ({ type: 'string', ...(description ? { description } : {}), ...extra });
@@ -155,6 +158,14 @@ const clear = v => (v === '' ? null : v);
 /* `list`: [{ what, run }], `what` naming the change ({ add: 'Title' }, { remove: id }, …) and `run`
    making it, resolving to anything worth reporting with it ({ id }, { key }) or nothing. `run`
    mustn't throw once its request went through, or a change that was made is reported as failed. */
+/** @typedef {Record<string, unknown>} Change  what a step changes, or what it made */
+/** @typedef {{ what: Change, run: () => Promise<Change | void> }} Step */
+/** @typedef {{ status?: number, code?: string, message: string, field?: string | null }} StepError  an ApiError, or any other error */
+/** @typedef {{ done: Change[], failed: { what: Change, e: StepError }, notTried: Change[], ok: false }} Stopped */
+/**
+ * @param {Step[]} list
+ * @returns {Promise<{ done: Change[], ok: true } | Stopped>}  check `r.ok === false`: without strictNullChecks, `!r.ok` doesn't narrow to Stopped
+ */
 async function steps(list) {
   const done = [];
   for (const [i, { what, run }] of list.entries()) {
@@ -181,6 +192,11 @@ export class Incomplete extends Error {
     this.result = result;
   }
 }
+/**
+ * @param {Stopped} stopped
+ * @param {Change} [extra]
+ * @returns {never}
+ */
 function incomplete({ done, failed: { what, e }, notTried }, extra = {}) {
   // One change asked for: its error, as for any tool.
   if (!done.length && !notTried.length) throw e;
@@ -285,6 +301,10 @@ async function taskDetail(api, ref) {
    (sort=due) and says so in the answer; a server from before sort=due ignores it and answers newest
    first, so then read up to MY_WORK_CAP of them, sort here, and say if that wasn't all of them. */
 export const MY_WORK_CAP = 500;
+/**
+ * @param {Api} api
+ * @param {{ status?: string, limit?: number, cursor?: string }} [args]
+ */
 async function myWork(api, { status = 'open', limit = 30, cursor } = {}) {
   const n = perPage(limit, 30);
   const query = { assignee: 'me', status: status === 'all' ? undefined : status };
@@ -427,6 +447,10 @@ export const TOOLS = {
     description: 'Projects with open/done task counts.' + UNTRUSTED,
     annotations: READ,
     inputSchema: obj({ includeArchived: BOOL, cursor: CURSOR }),
+    /**
+     * @param {Api} api
+     * @param {{ includeArchived?: boolean, cursor?: string }} [args]
+     */
     async run(api, { includeArchived, cursor } = {}) {
       const page = await api.get('/projects', { includeArchived: includeArchived ? 'true' : undefined, limit: PAGE, cursor });
       const projects = page.data.map(p =>
@@ -448,6 +472,10 @@ export const TOOLS = {
     description: 'People in the workspace.' + UNTRUSTED,
     annotations: READ,
     inputSchema: obj({ cursor: CURSOR }),
+    /**
+     * @param {Api} api
+     * @param {{ cursor?: string }} [args]
+     */
     async run(api, { cursor } = {}) {
       const page = await api.get('/members', { limit: PAGE, cursor });
       const people = page.data.map(m =>
@@ -656,7 +684,7 @@ export const TOOLS = {
         });
       const r = await steps(list);
       const tz = await tzOf(api);
-      if (!r.ok) incomplete(r, t ? { task: brief(t, (await after(names(api))) || byId, tz, api) } : {});
+      if (r.ok === false) incomplete(r, t ? { task: brief(t, (await after(names(api))) || byId, tz, api) } : {});
       t ||= await api.get(`/tasks/${seg(key)}`);
       return brief(t, (await after(names(api))) || byId, tz, api);
     },
@@ -720,7 +748,7 @@ export const TOOLS = {
           compact({ id: s.id, title: s.title, done: s.done, assignee: (who || byId).get(s.assignee), due: day(s.due, tz, api), note: s.note }),
         ),
       };
-      if (!r.ok) incomplete(r, now ? { now } : {});
+      if (r.ok === false) incomplete(r, now ? { now } : {});
       // Everything went through; if the task can't be read back now, say what was done instead.
       return now ? compact({ ...now, promoted }) : { key, done: r.done };
     },
@@ -858,7 +886,7 @@ export const TOOLS = {
         });
       const view = p => compact({ key: p.key, name: p.name, icon: p.icon, color: p.color, status: p.status, private: p.private, archived: p.archived });
       const r = await steps(list);
-      if (!r.ok) incomplete(r, p ? { project: view(p) } : {});
+      if (r.ok === false) incomplete(r, p ? { project: view(p) } : {});
       return view(p || (await api.get(`/projects/${seg(project)}`)));
     },
   },
@@ -888,7 +916,7 @@ export const TOOLS = {
         private: p.private,
         members: p.members.map(id => compact({ name: n.get(id) || id, permission: p.permissions?.[id] })),
       });
-      if (!r.ok) incomplete(r, p ? { now: view(p, (await after(names(api))) || byId) } : {});
+      if (r.ok === false) incomplete(r, p ? { now: view(p, (await after(names(api))) || byId) } : {});
       p ||= await api.get(`/projects/${seg(project)}`);
       return view(p, (await after(names(api))) || byId);
     },
@@ -1003,7 +1031,7 @@ export const TOOLS = {
         ...unstar.map(ref => ({ what: { unstar: ref }, run: async () => void (await fav('del', ref)) })),
         ...(projectOrder ? [{ what: { set: 'projectOrder' }, run: async () => void (await api.put('/me/project-order', { projects: projectOrder })) }] : []),
       ]);
-      if (!r.ok) incomplete(r);
+      if (r.ok === false) incomplete(r);
       const updated = [profile && 'profile', preferences && 'preferences', notifications && 'notifications', (star.length || unstar.length) && 'favorites'];
       return { updated: [...updated, projectOrder && 'projectOrder'].filter(Boolean) };
     },
@@ -1016,7 +1044,7 @@ export const TOOLS = {
       if (all && !unread) return api.post('/notifications/read-all');
       if (!ids.length) throw bad('Give ids, or all: true.');
       const r = await steps(ids.map(id => ({ what: { id }, run: async () => void (await api.patch(`/notifications/${seg(id)}`, { read: !unread })) })));
-      if (!r.ok) incomplete(r, { updated: r.done.length });
+      if (r.ok === false) incomplete(r, { updated: r.done.length });
       return { updated: ids.length };
     },
   },
@@ -1112,7 +1140,7 @@ export const TOOLS = {
         ...(Object.keys(a).length ? [{ what: { update: Object.keys(a) }, run: async () => void (ws = await api.patch('/workspace', a)) }] : []),
         ...(inviteLink ? [{ what: { inviteLink: true }, run: async () => void (link = (await api.post('/workspace/invite-link')).link) }] : []),
       ]);
-      if (!r.ok) incomplete(r, compact({ workspace: ws, inviteLink: link }));
+      if (r.ok === false) incomplete(r, compact({ workspace: ws, inviteLink: link }));
       // Nothing changed: read it, failing as any read does. A new link is never lost to a failed read.
       return compact({ ...(ws || (link ? await after(api.get('/workspace')) : await api.get('/workspace'))), inviteLink: link });
     },
