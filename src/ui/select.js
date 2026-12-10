@@ -12,7 +12,7 @@ export function enhanceSelects(root = document) {
     sel.dataset.enhanced = '1';
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'select select-btn';
+    btn.className = `${sel.className} select-btn`; // keeps size classes such as .select-sm
     btn.setAttribute('style', sel.getAttribute('style') || '');
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');

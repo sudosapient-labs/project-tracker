@@ -311,6 +311,12 @@
   position: absolute;
   right: 7px;
 }
+.select-sm {
+  /* compact selects in toolbars (Projects, Files, Activity, Timeline) and the share dialog */
+  width: auto;
+  height: var(--h-sm);
+  font-size: var(--fs-xs);
+}
 .search-sm {
   height: var(--h-sm);
   font-size: var(--fs-sm);
