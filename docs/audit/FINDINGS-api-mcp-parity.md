@@ -39,54 +39,54 @@ The real gaps are smaller and more specific:
 ❌ gap (finding id). App evidence is the handler in `src/actions/`. `a.js` means
 `src/actions/actions.js`.
 
-| Area          | Browser action (handler)                                                                                                  | REST `/api/v1`                                     | MCP tool                                                  | CLI                                                           |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------- |
-| Tasks         | Create with the full form (`submitTask` a.js:708)                                                                         | ✅ `POST /tasks`                                   | ✅ `create_task`                                          | ✅ `tasks new` (only some fields; the rest with `tasks edit`) |
-|               | Quick-add from the composer or a column (a.js:823, :1377)                                                                 | ✅ `POST /tasks`                                   | ✅ `create_task`                                          | ✅ `new`                                                      |
-|               | Edit fields: title, description, status, priority, assignee, dates, labels, estimate, repeat, dependencies (a.js:290-463) | ✅ `PATCH /tasks/{ref}`                            | ✅ `update_task`, `assign`                                | ✅ `tasks edit`, `assign`                                     |
-|               | Labels (`popToggleLabel` a.js:428; fixed list of 8)                                                                       | ❌ any string accepted (P1-2)                      | ❌ any string (P1-2)                                      | ❌ any string (P1-2)                                          |
-|               | Move to another project (popover, or dragging between groups)                                                             | ✅ `PATCH project`                                 | ✅ `update_task project`                                  | ✅ `tasks edit -p`                                            |
-|               | Manual order by dragging (drag-drop.js:140-214)                                                                           | ✅ `PATCH order`                                   | ➖ not offered to models                                  | ✅ `tasks edit --order`                                       |
-|               | Dates by dragging on the calendar or timeline (drag-drop.js:161, :262)                                                    | ✅ `PATCH due/start`                               | ✅ `update_task`                                          | ✅ `tasks edit`                                               |
-|               | Complete or reopen (`toggleDone` a.js:515)                                                                                | ✅ `…/complete`, `PATCH status`                    | ✅ `complete_task`, `update_task`                         | ✅ `done`, `tasks edit -s`                                    |
-|               | Duplicate (`dupTask` a.js:563)                                                                                            | ✅ `…/duplicate`                                   | ✅ `duplicate`                                            | ✅ `tasks dup`                                                |
-|               | Archive, restore (a.js:573, archive.js:9)                                                                                 | ✅                                                 | ✅ `update_task archived`                                 | ✅                                                            |
-|               | Delete with Undo, delete for good (a.js:593, archive.js:20)                                                               | ✅ `DELETE`, `…/undelete`                          | ✅ `delete`, `undelete`                                   | ✅ `tasks rm`, `undelete`                                     |
-|               | Star (a.js:523)                                                                                                           | ✅                                                 | ✅ `update_settings star`                                 | ✅ `tasks fav`                                                |
-|               | Bulk status, priority, assignee, delete; column "mark all done", "archive done" (a.js:1179-1412)                          | ➖ one request per task                            | ➖ one call per task                                      | ➖ `tasks done A B C`                                         |
-| Subtasks      | Add, tick, rename, assignee, due, remove, promote (subtasks.js)                                                           | ✅ `…/subtasks…`                                   | ✅ `edit_subtasks`                                        | ✅ `subtask …`                                                |
-|               | Note on a subtask (`IN.subNote` subtasks.js:47)                                                                           | ❌ P2-2                                            | ❌ P2-2                                                   | ❌ P2-2                                                       |
-| Attachments   | Upload to a project or task; drag and drop (a.js:956, drag-drop.js:121)                                                   | ✅ `POST /files`                                   | ✅ `manage_file upload` (≤ 700 KB)                        | ✅ `files upload`                                             |
-|               | Remove from a task (`rmAttach` a.js:937)                                                                                  | ✅ `PATCH /files/{id} task:null`                   | ✅ `manage_file detach`                                   | ✅ `files detach`                                             |
-|               | Rename, copy, delete (a.js:1916-1944)                                                                                     | ✅                                                 | ✅ `manage_file`, `duplicate`                             | ✅                                                            |
-| Comments      | Post, with `@mentions` (`postComment` a.js:1038)                                                                          | ✅                                                 | ✅ `comment`                                              | ✅ `comment`                                                  |
-|               | Delete with Undo (a.js:1061)                                                                                              | ✅                                                 | ✅ `manage_comment`, `undelete`                           | ✅                                                            |
-|               | React (a.js:1069)                                                                                                         | ✅                                                 | ✅ `manage_comment react`                                 | ✅ `react`                                                    |
-| Projects      | Create (name, description, icon, colour, team, lead, due) (`submitProject` a.js:1542)                                     | ✅ `POST /projects`                                | ❌ no `icon`, `color` or `milestones` (P2-1)              | ✅ `projects new`                                             |
-|               | Create from a template (7 templates, modals.js:127)                                                                       | ❌ P2-3                                            | ❌ P2-3                                                   | ❌ P2-3                                                       |
-|               | Edit fields, status (a.js:1552, :310)                                                                                     | ✅ `PATCH /projects/{ref}`                         | ❌ no `icon` or `color` (P2-1)                            | ✅ `projects edit`                                            |
-|               | Privacy, add or remove people, permission levels (share dialog a.js:1670-1745)                                            | ✅ `PATCH private`, `PUT`/`DELETE …/members/{m}`   | ✅ `update_project`, `share_project`                      | ✅ `--private`, `share`, `unshare`                            |
-|               | Share with a new email, which invites a Guest (`shareInvite` a.js:1680)                                                   | ✅ two calls: `POST /members` then `PUT …/members` | ✅ two calls: `manage_member invite` then `share_project` | ✅ `people invite` then `share`                               |
-|               | Duplicate (`dupProject` a.js:1578)                                                                                        | ✅ keeps privacy                                   | ✅                                                        | ✅ (the app's copy loses privacy: P1-3)                       |
-|               | Archive, restore, delete (a.js:1588-1618)                                                                                 | ✅                                                 | ✅ `update_project archived`, `delete`                    | ✅                                                            |
-|               | Request access (a.js:1648)                                                                                                | ✅                                                 | ✅ `request_access`                                       | ✅                                                            |
-|               | Star, sidebar order (a.js:497, :532)                                                                                      | ✅                                                 | ✅ `update_settings`                                      | ✅                                                            |
-| Teams         | Create, edit (name, description, icon, colour, members), delete (teams.js)                                                | ✅ `/teams…`                                       | ❌ no `icon` or `color` (P2-1)                            | ✅ `teams …`                                                  |
-| People        | Invite by email, resend (a.js:1762, :1852)                                                                                | ✅                                                 | ✅ `manage_member`                                        | ✅                                                            |
-|               | Change role, remove (a.js:462, :1867)                                                                                     | ✅ admin only                                      | ✅ `manage_member`                                        | ✅                                                            |
-|               | Own name, title, avatar colour (a.js:2261)                                                                                | ✅ `PATCH /me`                                     | ✅ `update_settings profile`                              | ✅ `me edit`                                                  |
-|               | Reusable join link (a.js:1820)                                                                                            | ✅                                                 | ✅ `update_workspace inviteLink`                          | ✅                                                            |
-|               | Reset someone's two-factor (a.js:1830)                                                                                    | ➖ needs the Owner's session and password          | ➖                                                        | ➖                                                            |
-| Bots          | Create, edit, remove, revoke a key (bots.js)                                                                              | ✅ admin only                                      | ✅ `manage_bot`                                           | ✅                                                            |
-|               | Make a bot key                                                                                                            | ➖ never from a key                                | ➖                                                        | ➖                                                            |
-| Saved views   | Save, rename, delete (a.js:1320-1357)                                                                                     | ✅                                                 | ✅ `manage_view`                                          | ✅                                                            |
-| Notifications | Read, unread, read all (a.js:1966-1990)                                                                                   | ✅                                                 | ✅ `mark_notifications_read`                              | ✅ `inbox`                                                    |
-|               | Email, push and in-app preferences (a.js:2204)                                                                            | ✅ `PATCH /me/preferences`                         | ✅ `update_settings notifications`                        | ✅ `notify-prefs`                                             |
-| Preferences   | Theme, time zone, formats, … (a.js:2200-2220)                                                                             | ✅                                                 | ✅ `update_settings preferences`                          | ✅ `prefs`                                                    |
-|               | Settings → Permissions toggles (settings.js:333)                                                                          | ➖ nothing reads them (O-1)                        | ➖                                                        | ➖                                                            |
-| Workspace     | Name, colour, time zone (a.js:2227-2240)                                                                                  | ✅ admin only                                      | ✅ `update_workspace`                                     | ✅                                                            |
-| Reading       | Lists, search, details, activity, inbox                                                                                   | ✅ paged                                           | ❌ stops at a cap without saying so (P1-1)                | ✅                                                            |
-| Account       | Password, two-factor, sessions, email, delete account, API keys, export, push                                             | ➖ session only, on purpose                        | ➖                                                        | ➖ (`whoami`, `logout --revoke`)                              |
+| Area          | Browser action (handler)                                                                                                  | REST `/api/v1`                                                    | MCP tool                                                  | CLI                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------- |
+| Tasks         | Create with the full form (`submitTask` a.js:708)                                                                         | ✅ `POST /tasks`                                                  | ✅ `create_task`                                          | ✅ `tasks new` (only some fields; the rest with `tasks edit`) |
+|               | Quick-add from the composer or a column (a.js:823, :1377)                                                                 | ✅ `POST /tasks`                                                  | ✅ `create_task`                                          | ✅ `new`                                                      |
+|               | Edit fields: title, description, status, priority, assignee, dates, labels, estimate, repeat, dependencies (a.js:290-463) | ✅ `PATCH /tasks/{ref}` (a start after the due isn't moved: P2-5) | ✅ `update_task`, `assign`                                | ✅ `tasks edit`, `assign`                                     |
+|               | Labels (`popToggleLabel` a.js:428; fixed list of 8)                                                                       | ❌ any string accepted (P1-2)                                     | ❌ any string (P1-2)                                      | ❌ any string (P1-2)                                          |
+|               | Move to another project (popover, or dragging between groups)                                                             | ✅ `PATCH project`                                                | ✅ `update_task project`                                  | ✅ `tasks edit -p`                                            |
+|               | Manual order by dragging (drag-drop.js:140-214)                                                                           | ✅ `PATCH order`                                                  | ➖ not offered to models                                  | ✅ `tasks edit --order`                                       |
+|               | Dates by dragging on the calendar or timeline (drag-drop.js:161, :262)                                                    | ✅ `PATCH due/start`                                              | ✅ `update_task`                                          | ✅ `tasks edit`                                               |
+|               | Complete or reopen (`toggleDone` a.js:515)                                                                                | ✅ `…/complete`, `PATCH status`                                   | ✅ `complete_task`, `update_task`                         | ✅ `done`, `tasks edit -s`                                    |
+|               | Duplicate (`dupTask` a.js:563)                                                                                            | ✅ `…/duplicate`                                                  | ✅ `duplicate`                                            | ✅ `tasks dup`                                                |
+|               | Archive, restore (a.js:573, archive.js:9)                                                                                 | ✅                                                                | ✅ `update_task archived`                                 | ✅                                                            |
+|               | Delete with Undo, delete for good (a.js:593, archive.js:20)                                                               | ✅ `DELETE`, `…/undelete`                                         | ✅ `delete`, `undelete`                                   | ✅ `tasks rm`, `undelete`                                     |
+|               | Star (a.js:523)                                                                                                           | ✅                                                                | ✅ `update_settings star`                                 | ✅ `tasks fav`                                                |
+|               | Bulk status, priority, assignee, delete; column "mark all done", "archive done" (a.js:1179-1412)                          | ➖ one request per task                                           | ➖ one call per task                                      | ➖ `tasks done A B C`                                         |
+| Subtasks      | Add, tick, rename, assignee, due, remove, promote (subtasks.js)                                                           | ✅ `…/subtasks…`                                                  | ✅ `edit_subtasks`                                        | ✅ `subtask …`                                                |
+|               | Note on a subtask (`IN.subNote` subtasks.js:47)                                                                           | ❌ P2-2                                                           | ❌ P2-2                                                   | ❌ P2-2                                                       |
+| Attachments   | Upload to a project or task; drag and drop (a.js:956, drag-drop.js:121)                                                   | ✅ `POST /files`                                                  | ✅ `manage_file upload` (≤ 700 KB)                        | ✅ `files upload`                                             |
+|               | Remove from a task (`rmAttach` a.js:937)                                                                                  | ✅ `PATCH /files/{id} task:null`                                  | ✅ `manage_file detach`                                   | ✅ `files detach`                                             |
+|               | Rename, copy, delete (a.js:1916-1944)                                                                                     | ✅                                                                | ✅ `manage_file`, `duplicate`                             | ✅                                                            |
+| Comments      | Post, with `@mentions` (`postComment` a.js:1038)                                                                          | ✅                                                                | ✅ `comment`                                              | ✅ `comment`                                                  |
+|               | Delete with Undo (a.js:1061)                                                                                              | ✅                                                                | ✅ `manage_comment`, `undelete`                           | ✅                                                            |
+|               | React (a.js:1069)                                                                                                         | ✅                                                                | ✅ `manage_comment react`                                 | ✅ `react`                                                    |
+| Projects      | Create (name, description, icon, colour, team, lead, due) (`submitProject` a.js:1542)                                     | ✅ `POST /projects`                                               | ❌ no `icon`, `color` or `milestones` (P2-1)              | ✅ `projects new`                                             |
+|               | Create from a template (7 templates, modals.js:127)                                                                       | ❌ P2-3                                                           | ❌ P2-3                                                   | ❌ P2-3                                                       |
+|               | Edit fields, status (a.js:1552, :310)                                                                                     | ✅ `PATCH /projects/{ref}`                                        | ❌ no `icon` or `color` (P2-1)                            | ✅ `projects edit`                                            |
+|               | Privacy, add or remove people, permission levels (share dialog a.js:1670-1745)                                            | ✅ `PATCH private`, `PUT`/`DELETE …/members/{m}`                  | ✅ `update_project`, `share_project`                      | ✅ `--private`, `share`, `unshare`                            |
+|               | Share with a new email, which invites a Guest (`shareInvite` a.js:1680)                                                   | ✅ two calls: `POST /members` then `PUT …/members`                | ✅ two calls: `manage_member invite` then `share_project` | ✅ `people invite` then `share`                               |
+|               | Duplicate (`dupProject` a.js:1578)                                                                                        | ✅ keeps privacy                                                  | ✅                                                        | ✅ (the app's copy loses privacy: P1-3)                       |
+|               | Archive, restore, delete (a.js:1588-1618)                                                                                 | ✅                                                                | ✅ `update_project archived`, `delete`                    | ✅                                                            |
+|               | Request access (a.js:1648)                                                                                                | ✅                                                                | ✅ `request_access`                                       | ✅                                                            |
+|               | Star, sidebar order (a.js:497, :532)                                                                                      | ✅                                                                | ✅ `update_settings`                                      | ✅                                                            |
+| Teams         | Create, edit (name, description, icon, colour, members), delete (teams.js)                                                | ✅ `/teams…`                                                      | ❌ no `icon` or `color` (P2-1)                            | ✅ `teams …`                                                  |
+| People        | Invite by email, resend (a.js:1762, :1852)                                                                                | ✅                                                                | ✅ `manage_member`                                        | ✅                                                            |
+|               | Change role, remove (a.js:462, :1867)                                                                                     | ✅ admin only                                                     | ✅ `manage_member`                                        | ✅                                                            |
+|               | Own name, title, avatar colour (a.js:2261)                                                                                | ✅ `PATCH /me`                                                    | ✅ `update_settings profile`                              | ✅ `me edit`                                                  |
+|               | Reusable join link (a.js:1820)                                                                                            | ✅                                                                | ✅ `update_workspace inviteLink`                          | ✅                                                            |
+|               | Reset someone's two-factor (a.js:1830)                                                                                    | ➖ needs the Owner's session and password                         | ➖                                                        | ➖                                                            |
+| Bots          | Create, edit, remove, revoke a key (bots.js)                                                                              | ✅ admin only                                                     | ✅ `manage_bot`                                           | ✅                                                            |
+|               | Make a bot key                                                                                                            | ➖ never from a key                                               | ➖                                                        | ➖                                                            |
+| Saved views   | Save, rename, delete (a.js:1320-1357)                                                                                     | ✅                                                                | ✅ `manage_view`                                          | ✅                                                            |
+| Notifications | Read, unread, read all (a.js:1966-1990)                                                                                   | ✅                                                                | ✅ `mark_notifications_read`                              | ✅ `inbox`                                                    |
+|               | Email, push and in-app preferences (a.js:2204)                                                                            | ✅ `PATCH /me/preferences`                                        | ✅ `update_settings notifications`                        | ✅ `notify-prefs`                                             |
+| Preferences   | Theme, time zone, formats, … (a.js:2200-2220)                                                                             | ✅                                                                | ✅ `update_settings preferences`                          | ✅ `prefs`                                                    |
+|               | Settings → Permissions toggles (settings.js:333)                                                                          | ➖ nothing reads them (O-1)                                       | ➖                                                        | ➖                                                            |
+| Workspace     | Name, colour, time zone (a.js:2227-2240)                                                                                  | ✅ admin only                                                     | ✅ `update_workspace`                                     | ✅                                                            |
+| Reading       | Lists, search, details, activity, inbox                                                                                   | ✅ paged                                                          | ❌ stops at a cap without saying so (P1-1)                | ✅                                                            |
+| Account       | Password, two-factor, sessions, email, delete account, API keys, export, push                                             | ➖ session only, on purpose                                       | ➖                                                        | ➖ (`whoami`, `logout --revoke`)                              |
 
 **The API can do things the app can't.** No browser path exists for these (lane 1's call):
 
@@ -105,19 +105,22 @@ that's a new feature across every surface.
 ### P1-1 MCP list tools stop at a cap without saying so
 
 - **What happens:** `list_tasks` returns at most `limit` tasks (default 50, max 200;
-  `tools.js:365-376`). `list_activity`, `list_notifications` and `list_files` return at most 100.
-  `list_events` and `list_views` return at most 200.
+  `tools.js:365-376`). `list_my_work` returns one page of `limit` (default 30) and drops its
+  `nextCursor` (`tools.js:270-271`). `list_activity`, `list_notifications` and `list_files` return
+  at most 100. `list_events` and `list_views` return at most 200. `list_projects` and
+  `list_members` stop at 500 (`tools.js:383`, `:402`).
 - **Why it's wrong:** none of them says more exist, and none takes a cursor. `api.all`
   (`packages/client/index.js:139`) cuts at `max` without a trace. An assistant asked "what's open in
   WEB?" answers from the first 50 as if that were everything.
-- **Same problem in summaries:** `summarise_project` (`tools.js:285`) counts statuses, overdue and
-  unassigned from at most 500 tasks. Bigger projects get wrong numbers, though the server already
-  counts open and done tasks on the project (`server/api/v1.js:117`).
-- **How the API does it:** every list returns `nextCursor`. `list_my_work` already says when it
-  stopped short (`tools.js:278`).
-- **Fix:** list tools take `cursor` and return `{ <items>, nextCursor }` whenever there's more.
-  `summarise_project` takes its totals from the project's own counts and says when the overdue and
-  next-up lists come from a partial read. **PR B.**
+- **Same problem in summaries:** `summarise_project` (`tools.js:285`) counts each status, overdue
+  and unassigned from at most 500 tasks. Bigger projects get counts that are too low. The server
+  counts only open and done tasks on the project (`server/api/v1.js:117`), so that doesn't cover
+  them.
+- **How the API does it:** every list returns `nextCursor`. `list_my_work` warns only in its
+  fallback for servers too old to sort by due, past 500 tasks (`tools.js:278`).
+- **Fix:** list tools, `list_my_work` included, take `cursor` and return
+  `{ <items>, nextCursor }` whenever there's more. `summarise_project` reads every task for its
+  counts, or marks them partial when it can't. **PR B.**
 
 ### P1-2 The API, MCP and CLI accept labels the app can't show
 
@@ -128,7 +131,7 @@ that's a new feature across every surface.
 - **Why it's wrong:** a model told "label it urgent" saves `urgent`, and nobody sees it in the
   browser. The task's filters can't match it either.
 - **Fix:** the API takes only the catalogue's ids (case-insensitive, stored lower case), and the
-  refusal lists them. MCP and CLI help list the same ids from the one definition (P2-4). Values
+  refusal lists them. MCP and CLI help list the same ids from the one definition (P1-4). Values
   already saved stay as they are: nothing is deleted, and a `PATCH` that sends them back is told
   which ones aren't labels.
 - **Decision for Sabari:** fixed catalogue (this fix) or workspace-defined labels (a feature).
@@ -143,8 +146,13 @@ that's a new feature across every surface.
   whole workspace with all its tasks. The API's Duplicate keeps a private copy private
   (`server/api/v1-more.js:264`).
 - **Root cause:** the same operation is written twice, and the two copies disagree.
-- **Fix:** keep `private` and `access` on the app's copy too, as the API does, and add a test
-  through the app. Long term, project creation and copying should be one shared rule in
+- **A catch:** once the copy is private, copied tasks assigned to people who can't open it are
+  refused by the sync rules (`server/sync/rules.js:64-68`, `:297-300`). The app then rolls them back
+  (`src/shell/sync.js:387-401`), so they'd be silently missing from the copy. The API clears those
+  task and subtask assignees first (`server/api/v1-more.js:268-283`).
+- **Fix:** keep `private` and `access` on the app's copy, as the API does. Clear task and subtask
+  assignees who can't open the copy. Add a test that duplicates a private project with an outside
+  assignee on a task and on a subtask. Long term, project creation and copying should be one shared rule in
   `src/core/`. **PR C.** Flagged to thread 3 (data exposure).
 
 ### P1-4 Enum values are copied into the MCP and CLI
@@ -204,6 +212,15 @@ that's a new feature across every surface.
   activity, ignoring ids and times. Add a refusal case (a Guest, a read key) with the same error
   code from both. **PR H.**
 
+### P2-5 The app moves a start after the due date; the API doesn't
+
+- **What happens:** the app moves a start that's later than the due date to the due date, on create
+  (`a.js:723-727`) and when the due changes (`a.js:363`). The API stores both values as sent
+  (`server/api/v1.js:384`, `:438-439`).
+- **Why it's wrong:** the same input stores different dates depending on where it came from.
+- **Fix:** one rule, enforced where every writer goes through: the sync rules move the start. The
+  app's own code then does nothing new, and the API, MCP and CLI follow. **PR J.**
+
 ### P3 (noted; changed only where cheap)
 
 - **P3-1 CLI help names the wrong clock.** The top-level help says dates are read "on this
@@ -250,18 +267,19 @@ that's a new feature across every surface.
 
 ## PR plan (all against `prod`)
 
-| PR       | Fixes                                                       | Type     |
-| -------- | ----------------------------------------------------------- | -------- |
-| this one | the audit (docs only)                                       | docs     |
-| A        | P1-4 one definition for enum values in `packages/client`    | refactor |
-| B        | P1-1 (+ P3-2) MCP list tools page and say when there's more | fix      |
-| C        | P1-3 the app's Duplicate keeps a private project private    | fix      |
-| D        | P1-2 labels from the catalogue only (API, MCP, CLI)         | fix      |
-| E        | P2-1 MCP icon, colour, milestones                           | feat     |
-| F        | P2-2 subtask notes in the API, MCP and CLI                  | feat     |
-| G        | P2-3 project templates in the API, MCP and CLI              | feat     |
-| H        | P2-4 API ⇄ MCP contract tests                               | test     |
-| I        | P3-1 CLI help wording                                       | docs     |
+| PR       | Fixes                                                        | Type     |
+| -------- | ------------------------------------------------------------ | -------- |
+| this one | the audit (docs only)                                        | docs     |
+| A        | P1-4 one definition for enum values in `packages/client`     | refactor |
+| B        | P1-1 (+ P3-2) MCP list tools page and say when there's more  | fix      |
+| C        | P1-3 the app's Duplicate keeps a private project private     | fix      |
+| D        | P1-2 labels from the catalogue only (API, MCP, CLI)          | fix      |
+| E        | P2-1 MCP icon, colour, milestones                            | feat     |
+| F        | P2-2 subtask notes in the API, MCP and CLI                   | feat     |
+| G        | P2-3 project templates in the API, MCP and CLI               | feat     |
+| H        | P2-4 API ⇄ MCP contract tests                                | test     |
+| I        | P3-1 CLI help wording                                        | docs     |
+| J        | P2-5 a start after the due date is moved the same everywhere | fix      |
 
 The PR numbers and outcomes are filled in below as each one merges.
 
