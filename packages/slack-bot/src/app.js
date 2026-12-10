@@ -39,7 +39,7 @@ export async function startApp(config, { log = console } = {}) {
     store,
     agent,
     dir,
-    people: peopleOf({ slack: app.client, store, dir, fallbackTz: config.timezone }),
+    people: peopleOf({ slack: app.client, store, dir, home: { team: auth.team_id, enterprise: auth.enterprise_id }, fallbackTz: config.timezone }),
     slack: app.client,
     reader,
   });

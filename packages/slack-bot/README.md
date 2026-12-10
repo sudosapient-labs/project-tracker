@@ -36,13 +36,15 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
   comments are by "Sudo Tracker", and Activity shows **Sudo Tracker via Slack (Ada Lovelace)**, so
   every change names who asked for it. Created tasks end with "Requested by Ada in Slack: <link to
   the thread>"; comments are signed "— Ada, via Slack".
-- **For the person who asked.** Each Slack user is mapped to a tracker member by their Slack email.
-  Every tracker tool checks that member's access, even where the bot has more: they only see
+- **For the person who asked.** Each Slack user is mapped to a tracker member by their Slack email,
+  but only people of the bot's own Slack workspace (or its Enterprise Grid org): someone from
+  another organisation in a shared (Slack Connect) channel can put any address on their profile, so
+  they're never matched by it, only linked by hand. Every tracker tool checks that member's access, even where the bot has more: they only see
   projects they could open in the app, only edit where they could edit (Guests comment), and "me"
   means them. Their identity comes from Slack, never from what a message claims. People who can't
   be matched get an explanation only they can see.
-- **Linking by hand.** When someone's Slack email differs from their tracker email, an Owner or
-  Admin can run `/sudo link @person their-tracker-email`. It never links to an Owner or Admin, to
+- **Linking by hand.** When someone's Slack email differs from their tracker email, or they're from
+  another Slack organisation, an Owner or Admin can run `/sudo link @person their-tracker-email`. It never links to an Owner or Admin, to
   yourself, or to a member another Slack account already maps to, so it can't be used to take over
   someone's identity. The person is told, and the link stops working if the admin who made it is
   no longer one, or if the linked member becomes an Owner or Admin.
@@ -77,8 +79,8 @@ and easy to archive.
 
 - `/api/v1` doesn't expose the per-person levels set in a project's share dialog, so someone listed
   as "Can view" counts as an editor here (the roadmap closes it with delegated access).
-- The mapping trusts Slack: a Slack workspace admin who changes someone's Slack email changes which
-  tracker member they're matched to.
+- The mapping trusts your Slack workspace: its admin, who can change someone's Slack email, changes
+  which tracker member they're matched to.
 - Conversations and their checkpoints aren't pruned or summarised yet; very long threads will
   eventually exceed the model's context.
 
