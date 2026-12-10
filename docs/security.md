@@ -18,6 +18,9 @@ How Sudo Sapient protects accounts and data. Production behaviour applies whenev
 - New accounts verify their email (`REQUIRE_EMAIL_VERIFICATION`), except those who signed up through
   an emailed invite, which already proves the address.
 - Passwords: at least 10 characters including a number or symbol, hashed with scrypt.
+- A member id is never given out twice: the id of someone who left stays on what they wrote, so a
+  new member with it would inherit (and could edit) their comments and history. Creating a member
+  with a retired id is refused (`409`).
 
 ## Sessions
 
