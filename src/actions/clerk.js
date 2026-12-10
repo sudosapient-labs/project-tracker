@@ -81,6 +81,7 @@ async function mount(mode) {
     if (mounted !== mode) return;
     // Already signed in to Clerk (back from a social sign-in, or the app's session ended): no form.
     if (clerk.session?.status === 'active') return exchange(clerk);
+    rememberPending();
     const email = S.ui.invite?.email || '';
     if (mode === 'signUp') clerk.mountSignUp(host, email ? { initialValues: { emailAddress: email } } : {});
     else clerk.mountSignIn(host, { withSignUp: true });
@@ -88,6 +89,34 @@ async function mount(mode) {
     mounted = null;
     S.ui.errors = { clerk: `Sign-in couldn’t load. ${e.message || ''}`.trim() };
     render();
+  }
+}
+
+/* A join link or the setup token outlives the page for this tab: signing in with Google leaves the
+   page and comes back, and memory doesn't survive that. Forgotten once the exchange has run. */
+const PENDING = 'clerk-pending';
+export function rememberPending() {
+  try {
+    if (S.ui.joinToken || S.ui.setupToken)
+      sessionStorage.setItem(PENDING, JSON.stringify({ join: S.ui.joinToken || undefined, setup: S.ui.setupToken || undefined }));
+  } catch {
+    /* no storage: what's in memory is all there is */
+  }
+}
+export function pendingTokens() {
+  let kept = {};
+  try {
+    kept = JSON.parse(sessionStorage.getItem(PENDING) || '{}') || {};
+  } catch {
+    /* nothing kept */
+  }
+  return { join: S.ui.joinToken || kept.join, setup: S.ui.setupToken || kept.setup };
+}
+function forgetPending() {
+  try {
+    sessionStorage.removeItem(PENDING);
+  } catch {
+    /* nothing to forget */
   }
 }
 
@@ -105,11 +134,9 @@ async function exchange(clerk) {
   exchanging = (async () => {
     try {
       const token = await clerk.session.getToken();
-      const s = await post('/api/auth/clerk', {
-        token,
-        ...(S.ui.joinToken ? { join: S.ui.joinToken } : {}),
-        ...(S.ui.setupToken ? { setup: S.ui.setupToken } : {}),
-      });
+      const { join, setup } = pendingTokens();
+      forgetPending();
+      const s = await post('/api/auth/clerk', { token, ...(join ? { join } : {}), ...(setup ? { setup } : {}) });
       S.ui.inviteToken = S.ui.joinToken = S.ui.setupToken = S.ui.invite = null;
       if (location.hash.startsWith('#/')) history.replaceState(history.state, '', location.pathname + location.search);
       unmount();

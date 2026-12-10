@@ -5,7 +5,7 @@ import './dom-stub.js';
 import { authScreen, clerkFrontendApi, isClerkRoute, signedOutScreen } from '../../src/core/clerk.js';
 import { S } from '../../src/core/store.js';
 import { ApiError } from '../../src/core/api.js';
-import { withClerkToken } from '../../src/actions/clerk.js';
+import { pendingTokens, rememberPending, withClerkToken } from '../../src/actions/clerk.js';
 
 /* A stand-in for clerk-js: a signed-in session whose tokens count up, and its "confirm it's you". */
 const fake = vi.hoisted(() => ({ tokens: 0, reverify: null }));
@@ -95,5 +95,24 @@ describe('confirming it’s you with Clerk', () => {
     fake.reverify.afterVerificationCancelled();
     await expect(done).rejects.toThrow(/Confirm it’s you/);
     await expect(withClerkToken(async () => Promise.reject(new ApiError(400, { error: 'Name the key' })))).rejects.toThrow('Name the key');
+  });
+});
+
+describe('a join link or setup token with Clerk', () => {
+  it('survives leaving the page to sign in with Google, in this tab only', () => {
+    const store = new Map();
+    globalThis.sessionStorage = /** @type {any} */ ({
+      getItem: k => store.get(k) ?? null,
+      setItem: (k, v) => store.set(k, String(v)),
+      removeItem: k => store.delete(k),
+    });
+    S.ui.joinToken = 'join-abc';
+    S.ui.setupToken = null;
+    rememberPending();
+    // Back from Google: a fresh page, nothing in memory.
+    S.ui.joinToken = null;
+    expect(pendingTokens()).toEqual({ join: 'join-abc', setup: undefined });
+    store.clear();
+    expect(pendingTokens()).toEqual({ join: undefined, setup: undefined });
   });
 });
