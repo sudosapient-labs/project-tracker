@@ -215,25 +215,34 @@ function settleKey(ctx, t, p) {
   t.key = prefix + free;
 }
 
-function deleteTaskCascade(ctx, t) {
-  for (const c of ctx.repo.all('comments', "WHERE json_extract(data, '$.task') = ?", t.id)) {
-    ctx.keepDeleted?.('comments', c);
-    ctx.repo.del('comments', c.id);
-    ctx.emitDel('comments', c.id, c.project ?? t.project);
+/* What goes with deleted tasks: their comments, their place in other tasks' dependencies, their
+   files' link to them and favourites. Tasks deleted together (a whole project) share one pass over
+   the dependencies instead of one each. */
+function deleteTasksCascade(ctx, tasks) {
+  const gone = new Set(tasks.map(t => t.id));
+  for (const t of tasks) {
+    for (const c of ctx.repo.all('comments', "WHERE json_extract(data, '$.task') = ?", t.id)) {
+      ctx.keepDeleted?.('comments', c);
+      ctx.repo.del('comments', c.id);
+      ctx.emitDel('comments', c.id, c.project ?? t.project);
+    }
+    // Files stay in the project; they just stop pointing at the task.
+    for (const f of ctx.repo.all('files', "WHERE json_extract(data, '$.task') = ?", t.id)) {
+      f.task = null;
+      ctx.repo.put('files', f, f.project);
+      ctx.emit('files', f);
+    }
+    ctx.db.run("DELETE FROM favorites WHERE kind = 'tasks' AND entity_id = ?", t.id);
   }
-  for (const o of ctx.repo.all('tasks', "WHERE EXISTS (SELECT 1 FROM json_each(data, '$.deps') WHERE value = ?)", t.id)) {
-    o.deps = o.deps.filter(d => d !== t.id);
+  const deps = "WHERE EXISTS (SELECT 1 FROM json_each(data, '$.deps') d WHERE d.value IN (SELECT value FROM json_each(?)))";
+  for (const o of ctx.repo.all('tasks', deps, JSON.stringify([...gone]))) {
+    if (gone.has(o.id)) continue;
+    o.deps = o.deps.filter(d => !gone.has(d));
     ctx.repo.put('tasks', o, o.project);
     ctx.emit('tasks', o);
   }
-  // Files stay in the project; they just stop pointing at the task.
-  for (const f of ctx.repo.all('files', "WHERE json_extract(data, '$.task') = ?", t.id)) {
-    f.task = null;
-    ctx.repo.put('files', f, f.project);
-    ctx.emit('files', f);
-  }
-  ctx.db.run("DELETE FROM favorites WHERE kind = 'tasks' AND entity_id = ?", t.id);
 }
+const deleteTaskCascade = (ctx, t) => deleteTasksCascade(ctx, [t]);
 
 /* A task moving to another project takes its comments, attached files and activity along. */
 function moveTaskRecords(ctx, t, from) {
@@ -392,8 +401,9 @@ export const RULES = {
     },
     remove(ctx, p) {
       if (!canManageProject(p, ctx.me)) throw new Reject('Only admins and people with full access can delete a project.');
-      for (const t of ctx.repo.all('tasks', 'WHERE project_id = ?', p.id)) {
-        deleteTaskCascade(ctx, t);
+      const tasks = ctx.repo.all('tasks', 'WHERE project_id = ?', p.id);
+      deleteTasksCascade(ctx, tasks);
+      for (const t of tasks) {
         ctx.repo.del('tasks', t.id);
         ctx.emitDel('tasks', t.id, p.id);
       }
