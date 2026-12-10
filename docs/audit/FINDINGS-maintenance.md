@@ -12,19 +12,18 @@ CI is real and green: every PR and every push to `prod`/`dev` runs install, lint
 typecheck, unit/API tests, build and the Playwright journeys, gathered under one `ci-ok` check
 (`.github/workflows/ci.yml`). The gaps are around it: nothing enforces `ci-ok` before merging,
 Dependabot has never run, the Docker images Railway deploys are never built by CI, typecheck
-covers about a fifth of the code, and the server ships web-framework versions with published
-advisories (probed: no exploitable path found).
+covers about a fifth of the code, and some dependencies are behind their patched versions.
 
 | ID   | Sev | Finding                                                                     | Fix                   |
 | ---- | --- | --------------------------------------------------------------------------- | --------------------- |
-| M-01 | P2  | `hono` / `@hono/node-server` / `dompurify` have published advisories        | #85                   |
+| M-01 | P2  | `hono` / `@hono/node-server` / `dompurify` behind their patched versions    | #85                   |
 | M-02 | P1  | `prod` has no branch protection; `ci-ok` isn't required                     | Sabari (settings)     |
 | M-03 | P1  | Dependabot has never opened a PR; security updates are off                  | Sabari (settings)     |
 | M-04 | P2  | Neither Docker image is built in CI; Railway is the first to build them     | #86                   |
 | M-05 | P2  | A release of only `slack-bot` fails `pack-npm`, turning the Release run red | Report only (publish) |
 | M-06 | P2  | The release PR never runs CI (`RELEASE_PLEASE_TOKEN` missing)               | Sabari (secret)       |
 | M-07 | P2  | Typecheck covers 32 files; `packages/` isn't in `tsconfig.json` at all      | #87 (step 1)          |
-| M-08 | P2  | Transitive `cross-spawn` (critical, Windows-only) and `ws` (high, DoS)      | #85                   |
+| M-08 | P2  | Transitive `cross-spawn` and `ws` behind their patched versions             | #85                   |
 | M-09 | P2  | Docs drift (wrong numbers, missing env vars, missing release component)     | #95                   |
 | M-10 | P2  | Docs disagree on the branch flow (`dev` → `prod` vs straight to `prod`)     | Sabari (decision)     |
 | M-11 | P3  | Dead exports                                                                | #94                   |
@@ -35,33 +34,11 @@ advisories (probed: no exploitable path found).
 
 ## Findings
 
-### M-01 (P2) Server and web dependencies with published advisories
+### M-01 (P2) Dependencies behind their patched versions
 
-`pnpm audit` on `f393696`: 1 critical, 4 high, 7 moderate, 1 low (the critical and three of the highs are M-08).
-
-Shipped in the server image:
-
-- `hono` 4.13.14 (needs ≥ 4.13.16): five advisories. The relevant one is "RegExpRouter skips
-  wildcard middleware for some route sets and for paths with an encoded line terminator": the app
-  applies its CSRF check and `Cache-Control: no-store` as wildcard middleware
-  (`server/app.js:122-133`). Probed against the real app (`app.request`, no CSRF header): every
-  route with a `:param` still runs the middleware when the value holds `%0A`, `%0D`, `%E2%80%A8` or
-  `%E2%80%A9` (403 "Missing request header"). Paths that match no route skip it:
-  `POST /api/bots%0A` gets Hono's bare `404 Not Found` instead of the API's JSON 404 with `no-store`. No
-  bypass of a handler was found, so this is P2, not P1. The others (`mount()`, `csrf()`,
-  `validator('form')`, `css`) cover features the app doesn't use.
-- `@hono/node-server` 2.1.5 (needs ≥ 2.1.6): backslash read as a path separator (bypasses path-based
-  rules at a proxy; Railway's edge has none), and a process crash on `ECONNRESET` during a WebSocket
-  upgrade (the app has no WebSocket routes).
-
-Shipped in the web bundle:
-
-- `dompurify` 3.4.17 (needs ≥ 3.5.0): two `SAFE_FOR_TEMPLATES` bypasses. The app's config
-  (`src/ui/helpers.js:10-17`) doesn't set `SAFE_FOR_TEMPLATES`, so it's not exploitable as used, but
-  this is the HTML sanitiser for user content and should stay current.
-
-Fix: bump all three within their current major, with a test that an encoded-newline path still gets
-the API's middleware.
+`pnpm audit` on `f393696` listed published advisories against `hono`, `@hono/node-server` (server)
+and `dompurify` (web bundle). #85 moves them to current patch releases within their major. The
+assessment is in the private engineering handbook, since this repository is public.
 
 ### M-02 (P1, Sabari) Nothing enforces CI before merging to `prod`
 
@@ -90,7 +67,7 @@ weekly, Docker weekly), yet `gh pr list --author app/dependabot --state all` ret
 
 When the audit started, `GET /dependabot/alerts` answered "Dependabot alerts are disabled for this
 repository", and secret scanning and push protection were off. That's how M-01 went unnoticed. They
-were turned on during the audit (2026-12-10: 13 open alerts, secret scanning and push protection
+were turned on during the audit (2026-12-10: alerts, secret scanning and push protection
 enabled). Still off: `dependabot_security_updates`.
 
 Still to do (Settings → Code security): turn on Dependabot security updates, and check Insights →
@@ -149,16 +126,11 @@ Fix, in steps: add `packages` to `include` and `@ts-check` the shared client (`i
 `config.js`) first, since every client depends on it; then the auth and sync files, one PR each,
 coordinated with lane 3, who own those files.
 
-### M-08 (P2) Transitive advisories outside the server image
+### M-08 (P2) Transitive dependencies behind their patched versions
 
-- `cross-spawn` < 7.1.1 (1 critical, 2 high, all Windows-only command/argument injection) via
-  `@modelcontextprotocol/sdk` (root devDependency, tests only) and
-  `@langchain/mcp-adapters` → `@modelcontextprotocol/client` (Slack bot). Not reachable on the
-  Linux images, but it's a published critical in a dependency the bot runs.
-- `ws` < 8.23.0 (high, memory DoS through unbounded pong replies) via `@slack/socket-mode` and
-  `langsmith` in the Slack bot. The bot's Socket Mode connection is to Slack only.
-
-Fix: update the parents, or a `pnpm.overrides` floor for `cross-spawn` and `ws` where parents lag.
+`cross-spawn` (under eslint, the MCP SDK and the Slack bot's LangChain MCP adapter) and `ws` (under
+the Slack bot's Socket Mode client and langsmith) had published advisories. The ranges their parents
+declare already allow the patched versions, so #85 refreshes them in the lockfile.
 
 ### M-09 (P2) Docs drift
 
