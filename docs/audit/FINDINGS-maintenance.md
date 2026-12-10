@@ -19,7 +19,7 @@ advisories (probed: no exploitable path found).
 | ---- | --- | --------------------------------------------------------------------------- | ---------------------- |
 | M-01 | P2  | `hono` / `@hono/node-server` / `dompurify` have published advisories        | PR: deps security      |
 | M-02 | P1  | `prod` has no branch protection; `ci-ok` isn't required                     | Sabari (settings)      |
-| M-03 | P1  | Dependabot has never opened a PR; alerts and security updates are off       | Sabari (settings)      |
+| M-03 | P1  | Dependabot has never opened a PR; security updates are off                  | Sabari (settings)      |
 | M-04 | P2  | Neither Docker image is built in CI; Railway is the first to build them     | PR: CI docker build    |
 | M-05 | P2  | A release of only `slack-bot` fails `pack-npm`, turning the Release run red | Report only (publish)  |
 | M-06 | P2  | The release PR never runs CI (`RELEASE_PLEASE_TOKEN` missing)               | Sabari (secret)        |
@@ -81,17 +81,20 @@ if it stays):
 - Bypass list: the release-please GitHub App/token only if its release PR can't otherwise pass
   (see M-06).
 
-### M-03 (P1, Sabari) Dependabot has never run
+### M-03 (P1, Sabari) Dependabot has never opened a PR
 
 `.github/dependabot.yml` has been on the default branch since 2026-11-05 (npm weekly, GitHub Actions
 weekly, Docker weekly), yet `gh pr list --author app/dependabot --state all` returns nothing, though
-31 packages are outdated (M-12). Repository security settings: `dependabot_security_updates:
-disabled`; `GET /dependabot/alerts` → "Dependabot alerts are disabled for this repository". That's
-how M-01 went unnoticed.
+31 packages are outdated (M-12).
 
-Turn on (Settings → Code security): Dependency graph, Dependabot alerts, Dependabot security updates,
-and check Insights → Dependency graph → Dependabot for the version-update job's last run and errors.
-Secret scanning and push protection are also off and free on public repositories.
+When the audit started, `GET /dependabot/alerts` answered "Dependabot alerts are disabled for this
+repository", and secret scanning and push protection were off. That's how M-01 went unnoticed. They
+were turned on during the audit (2026-12-10: 13 open alerts, secret scanning and push protection
+enabled). Still off: `dependabot_security_updates`.
+
+Still to do (Settings → Code security): turn on Dependabot security updates, and check Insights →
+Dependency graph → Dependabot for the version-update job's last run and its errors. Weekly version
+updates should have opened PRs for M-12 by now.
 
 ### M-04 (P2) The Docker images are only ever built by Railway
 
