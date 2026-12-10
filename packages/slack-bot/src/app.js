@@ -8,6 +8,7 @@ import { trackerClient } from './tracker.js';
 import { createSudoAgent } from './agent.js';
 import { mcpTools } from './mcp.js';
 import { projectAlerts } from './alerts.js';
+import { moveOldLinks } from './links.js';
 import { directory, people as peopleOf } from './people.js';
 import { openStore } from './store.js';
 import { slackContext } from './slack/context.js';
@@ -77,6 +78,8 @@ export async function startApp(config, { log = console } = {}) {
   // Before any new event, so nothing started now is mistaken for something the last process left:
   // replies it left at "Working on it…" and Confirms it didn't finish are told to the people waiting.
   await later('recovering after a restart', handlers.recover());
+  // Channel links made with `/sudo project` before the tracker kept them, into the tracker.
+  await later('moving channel links into the tracker', moveOldLinks({ api, dir, store, log }));
 
   let health = null;
   if (config.slack.socketMode) {

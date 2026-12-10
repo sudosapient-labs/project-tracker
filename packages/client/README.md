@@ -65,6 +65,10 @@ try {
   colours and icons, repeats, reactions, permission levels, roles, saved view types and filters.
   Add a value here, not in a client.
 
+- `@sudosapient/client/templates`: the project templates the app offers (`TEMPLATES`, `TEMPLATE_IDS`)
+  and the starter tasks a project made from one gets (`starterTasks`), for the app, the server's
+  `POST /projects` `template`, the CLI and the MCP server.
+
 Endpoints, fields and errors are in the workspace's API reference (`/api/docs`) and in
 [docs/api.md](../../docs/api.md).
 

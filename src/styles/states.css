@@ -33,6 +33,15 @@
 .empty-state.sm {
   padding: 28px 16px;
 }
+.empty-state.bare {
+  padding: 0;
+}
+.empty-line {
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  padding: 10px 0;
+  margin: 0;
+}
 .empty-state.err .glyph {
   color: var(--red);
 }

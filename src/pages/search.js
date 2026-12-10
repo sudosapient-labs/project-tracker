@@ -2,7 +2,7 @@
 import { ago, esc } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, allTasks, canSee, memName, pColor, proj, task, visibleProjects } from '../core/store.js';
-import { av, empty, ftOf, hl, pIcon, pStatus, stIcon } from '../ui/helpers.js';
+import { av, empty, ftOf, hl, pIcon, pStatus, stIcon, tabs } from '../ui/helpers.js';
 
 export function searchAll(q) {
   q = (q || '').trim().toLowerCase();
@@ -37,7 +37,15 @@ export function pageSearch() {
       : '';
   return `<div class="page narrow">
     <div class="inwrap" style="margin-bottom:14px">${ic('search', 16)}<input class="input input-lg" id="search-page-q" data-in="searchQ" placeholder="Search tasks, projects, people, files, and comments" value="${esc(q)}" style="padding-left:34px;font-size:15px" aria-label="Search"></div>
-    <div class="tabs" style="margin-bottom:18px">${cats.map(([k, n]) => `<button class="tab ${cat === k ? 'on' : ''}" data-a="set" data-k="searchCat" data-v="${k}">${n}<span class="cnt">${k === 'all' ? total : r[k].length}</span></button>`).join('')}</div>
+    ${tabs(
+      'Results',
+      cats.map(([k, n]) => ({
+        on: cat === k,
+        attrs: `data-a="set" data-k="searchCat" data-v="${k}"`,
+        html: `${n}<span class="cnt">${k === 'all' ? total : r[k].length}</span>`,
+      })),
+      { style: 'margin-bottom:18px' },
+    )}
     ${
       !q
         ? `<div class="row" style="gap:6px;flex-wrap:wrap"><span class="faint" style="font-size:12.5px">Recent:</span>${D()

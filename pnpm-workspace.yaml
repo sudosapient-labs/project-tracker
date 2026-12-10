@@ -5,3 +5,5 @@ allowBuilds:
   better-sqlite3: true
   # A PostHog dependency; its install script only prints a message.
   core-js: false
+  # A Clerk (clerk-js) dependency; its install script only prints a message.
+  browser-tabs-lock: false

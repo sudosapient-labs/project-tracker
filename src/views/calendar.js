@@ -2,7 +2,7 @@
 import { MONL, WD, addD, dayKey, diffD, esc, fmtDate, fmtTime, hasTime, instant, iso, parse, sod, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, allTasks, pColor, proj } from '../core/store.js';
-import { av, prIcon, stIcon } from '../ui/helpers.js';
+import { av, prIcon, seg, stIcon } from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
 import { applyView, viewOf, viewToolbar } from '../shell/view-engine.js';
 
@@ -100,12 +100,13 @@ export function calendarHtml(ts, opt = {}) {
               .join('')}</span>`
           : ''
       }
-      <div class="seg">${[
-        ['month', 'Month'],
-        ['week', 'Week'],
-      ]
-        .map(([k, n]) => `<button class="${mode === k ? 'on' : ''}" data-a="set" data-k="calMode" data-v="${k}">${n}</button>`)
-        .join('')}</div>
+      ${seg(
+        'Calendar range',
+        [
+          ['month', 'Month'],
+          ['week', 'Week'],
+        ].map(([k, n]) => ({ on: mode === k, attrs: `data-a="set" data-k="calMode" data-v="${k}"`, html: n })),
+      )}
     </div>
     ${body}
   </div>`;
@@ -114,5 +115,5 @@ export function pageWsCalendar() {
   const key = 'cal';
   const v = viewOf(key);
   return `<div class="page flush"><div class="ph"><div><h1>Calendar</h1><p>Deadlines and events across every project.</p></div><div class="acts"><button class="btn btn-primary" data-a="newTask">${ic('plus', 14)}New task</button></div></div>
-  ${viewToolbar(key, { group: false })}${calendarHtml(applyView(allTasks(), v), { key, events: true })}</div>`;
+  ${viewToolbar(key, { group: false, sort: false })}${calendarHtml(applyView(allTasks(), v), { key, events: true })}</div>`;
 }

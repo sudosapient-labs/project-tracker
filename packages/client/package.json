@@ -15,7 +15,8 @@
     "./config": "./config.js",
     "./dates": "./dates.js",
     "./values": "./values.js",
-    "./access": "./access.js"
+    "./access": "./access.js",
+    "./templates": "./templates.js"
   },
   "files": [
     "index.js",
@@ -23,6 +24,7 @@
     "dates.js",
     "values.js",
     "access.js",
+    "templates.js",
     "README.md"
   ],
   "engines": {

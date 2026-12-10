@@ -3,8 +3,9 @@ import { esc, plural } from '../core/utils.js';
 import { LOGO, ic } from '../core/icons.js';
 import { S } from '../core/store.js';
 import { effectiveDark } from '../core/theme.js';
-import { TEMPLATES } from '../overlays/modals.js';
+import { TEMPLATES } from '../../packages/client/templates.js';
 import { strengthMeter } from './settings.js';
+import { seg } from '../ui/helpers.js';
 
 export function authShell(inner, topRight = '') {
   return `<div class="auth"><div class="auth-top"><span class="brand">${LOGO(22)}</span><div class="row">${topRight}<button class="ibtn" data-a="toggleDark" data-tip="Toggle theme" aria-label="Toggle theme">${ic(effectiveDark() ? 'sun' : 'moon', 16)}</button></div></div>
@@ -33,6 +34,11 @@ export function renderAuth() {
   if (s === 'boot-error')
     return authShell(
       `<div class="auth-card"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--red);width:44px;height:44px;border-radius:11px">${ic('wifi-off', 20)}</span></div><h1>Can't reach Sudo Sapient</h1><p class="sub">${esc(S.ui.bootError || 'Check your connection and try again.')}</p><button class="btn btn-primary btn-lg btn-block" data-a="retryBoot">Try again</button></div>`,
+    );
+  // Clerk's sign-in or sign-up (actions/clerk.js moves it into the slot after each render).
+  if (s === 'clerk-signin' || s === 'clerk-signup')
+    return authShell(
+      `<div class="auth-clerk col" style="gap:14px;align-items:center">${e.clerk ? `<div class="alert danger" role="alert" style="max-width:400px">${ic('circle-alert', 15)}<span>${esc(e.clerk)}</span></div>` : ''}<div id="clerk-slot"></div></div>`,
     );
   if (s === 'tfa')
     return authShell(
@@ -130,7 +136,11 @@ export function renderOnboarding() {
     ]
       .map(x => opt('team', ...x))
       .join('')}</div>
-    <div class="field"><span class="label">Team size</span><div class="seg" style="width:fit-content">${['Just me', '2-10', '11-50', '51-200', '200+'].map(s => `<button class="${o.size === s ? 'on' : ''}" data-a="onbSet" data-k="size" data-v="${s}">${s}</button>`).join('')}</div></div>${nav()}`;
+    <div class="field"><span class="label">Team size</span>${seg(
+      'Team size',
+      ['Just me', '2-10', '11-50', '51-200', '200+'].map(s => ({ on: o.size === s, attrs: `data-a="onbSet" data-k="size" data-v="${s}"`, html: s })),
+      { style: 'width:fit-content' },
+    )}</div>${nav()}`;
   if (st === 3)
     body = `<h1>Create your first project</h1><p class="sub">Start from a template or a blank project.</p><div class="field"><label class="label" for="o-proj">Project name</label><input class="input input-lg ${icls('proj')}" id="o-proj" data-in="onbProj" value="${esc(o.proj)}" autofocus aria-invalid="${!!S.ui.errors.proj}" aria-describedby="proj-err">${ferr('proj')}</div><div class="tmpls" role="radiogroup">${TEMPLATES.filter(
       t => t.id !== 'blank',

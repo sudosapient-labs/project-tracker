@@ -2,10 +2,13 @@ import { defineConfig } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
 import { icons as lucide } from 'lucide';
+import { PROJECT_ICONS } from './packages/client/values.js';
 
 /* `virtual:icons` exports only the Lucide icons the source actually names, as inline SVG markup,
    so the bundle carries ~170 icons instead of the full set. Any quoted kebab-case token in src/
-   that matches a Lucide icon name is included. */
+   that matches a Lucide icon name is included, plus the project and team icons people pick from
+   (PROJECT_ICONS lives in packages/client, outside src/). Each Lucide icon is a list of
+   [tag, attributes] children of the 24x24 svg. */
 function lucideSubset() {
   const id = 'virtual:icons',
     resolved = '\0' + id;
@@ -27,12 +30,11 @@ function lucideSubset() {
       const text = walk(path.resolve('src'))
         .map(f => fs.readFileSync(f, 'utf8'))
         .join('\n');
-      const names = [...new Set([...text.matchAll(/['"`]([a-z][a-z0-9]*(?:-[a-z0-9]+)*)['"`]/g)].map(m => m[1]))].filter(n => lucide[pascal(n)]).sort();
+      const quoted = [...text.matchAll(/['"`]([a-z][a-z0-9]*(?:-[a-z0-9]+)*)['"`]/g)].map(m => m[1]);
+      const names = [...new Set([...quoted, ...PROJECT_ICONS])].filter(n => lucide[pascal(n)]).sort();
       const out = {};
       for (const n of names) {
-        let node = lucide[pascal(n)];
-        if (node[0] === 'svg') node = node[2];
-        out[n] = node
+        out[n] = lucide[pascal(n)]
           .map(
             ([t, a]) =>
               `<${t} ${Object.entries(a)

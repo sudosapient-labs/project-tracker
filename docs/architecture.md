@@ -376,7 +376,9 @@ endpoints, `sync/` the bootstrap and sync engine, and `lib/` the pieces with no 
 - **Dropdowns:** write a normal `<select class="select">`. `ui/select.js` renders it as the
   design-system menu and keeps the native element as the source of truth.
 - **Icons:** call `ic('name')` with any [Lucide](https://lucide.dev) icon name. The `virtual:icons`
-  plugin in `vite.config.js` bundles only the icons the source names.
+  plugin in `vite.config.js` bundles only the icons the source names, plus every project and team
+  icon in `PROJECT_ICONS` (`packages/client/values.js`). Those are saved in the database, so if a
+  Lucide upgrade renames one, keep the old name drawing (`test/core/icons.test.js` checks both).
 - **Routing:** the URL hash follows navigation (`#project/<key>/list`, `#settings/sessions`, …), so a
   reload keeps your place and back/forward work. While a task is open the hash names it after the
   page (`#project/<key>/list?task=WEB-12`, read by `parseHash` in `src/core/links.js`), so a copied

@@ -3,7 +3,7 @@ import { MOD, clamp, esc, touchUI } from '../core/utils.js';
 import { LOGO, ic } from '../core/icons.js';
 import { PSTAT } from '../core/constants.js';
 import { D, S, allTasks, canSee, pColor, proj, save, task, visibleProjects } from '../core/store.js';
-import { FT, av, hl, stIcon } from '../ui/helpers.js';
+import { FT, av, empty, hl, stIcon, tabs } from '../ui/helpers.js';
 import { effectiveDark } from '../core/theme.js';
 import { go, render } from '../shell/render.js';
 import { sortTasks, viewOf } from '../shell/view-engine.js';
@@ -193,16 +193,18 @@ export function paletteHtml() {
     <div class="pal-in">${ic(pl.mode === 'search' ? 'search' : 'command', 17)}${pl.mode === 'search' ? '<span class="badge" style="flex-shrink:0">Search</span>' : ''}<input id="pal-in" data-in="palQ" value="${esc(pl.q)}" placeholder="${ph}" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-activedescendant="pi-${pl.hl}"><kbd>Esc</kbd></div>
     ${
       pl.mode === 'search'
-        ? `<div class="pal-scope" role="tablist">${[
-            ['all', 'All', 'layers'],
-            ['tasks', 'Tasks', 'circle-check'],
-            ['projects', 'Projects', 'folder'],
-            ['people', 'People', 'users'],
-            ['files', 'Files', 'paperclip'],
-            ['comments', 'Comments', 'message-square'],
-          ]
-            .map(([k, n, i]) => `<button role="tab" class="${pl.scope === k ? 'on' : ''}" data-a="palScope" data-v="${k}">${ic(i, 12)}${n}</button>`)
-            .join('')}</div>`
+        ? tabs(
+            'Search in',
+            [
+              ['all', 'All', 'layers'],
+              ['tasks', 'Tasks', 'circle-check'],
+              ['projects', 'Projects', 'folder'],
+              ['people', 'People', 'users'],
+              ['files', 'Files', 'paperclip'],
+              ['comments', 'Comments', 'message-square'],
+            ].map(([k, n, i]) => ({ on: pl.scope === k, attrs: `data-a="palScope" data-v="${k}"`, html: `${ic(i, 12)}${n}` })),
+            { cls: 'pal-scope', tab: '' },
+          )
         : ''
     }
     <div class="pal-list" id="pal-list" role="listbox">${
@@ -225,7 +227,7 @@ export function paletteHtml() {
                   .join('')}</div>`,
             )
             .join('')
-        : `<div class="empty-state sm"><div class="glyph">${ic('search-x', 18)}</div><h2 class="es-h">No results found</h2><p>Try a different keyword${touchUI() ? '' : ', or press Tab to search everything'}.</p></div>`
+        : empty('search-x', 'No results found', `Try a different keyword${touchUI() ? '' : ', or press Tab to search everything'}.`, '', 'sm')
     }</div>
     <div class="pal-f"><span><kbd>↑</kbd><kbd>↓</kbd>navigate</span><span><kbd>↵</kbd>select</span>${pl.mode === 'cmd' ? '<span><kbd>Tab</kbd>search mode</span>' : '<span><kbd>⌫</kbd>back to commands</span>'}<span class="sp" style="flex:1"></span><span>${LOGO(12)}</span></div>
   </div>`;

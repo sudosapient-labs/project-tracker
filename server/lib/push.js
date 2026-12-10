@@ -2,7 +2,7 @@
 /* Web Push. VAPID keys come from VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY, or are generated once and kept
    in `server_keys` so a plain install works without setup. Sending happens after the database commit
    (see engine.publish); subscriptions the push service reports as gone are deleted. */
-import webpush from 'web-push';
+import { generateVAPIDKeys, sendNotification } from 'web-push';
 
 /* Browsers' push services. The server only ever POSTs to these, so a subscription can't point it
    at an arbitrary host. Chrome/Edge (FCM), Firefox (Mozilla autopush), Safari (Apple), and legacy
@@ -23,11 +23,11 @@ export function pushEndpointAllowed(endpoint) {
   return u.protocol === 'https:' && !u.port && !u.username && !u.password && PUSH_HOSTS.some(re => re.test(u.hostname));
 }
 
-export function createPusher(db, config, log = console, send = (sub, payload, opts) => webpush.sendNotification(sub, payload, opts)) {
+export function createPusher(db, config, log = console, send = sendNotification) {
   let keys = config.vapidPublicKey && config.vapidPrivateKey ? { publicKey: config.vapidPublicKey, privateKey: config.vapidPrivateKey } : null;
   if (!keys) {
     const row = db.get("SELECT value FROM server_keys WHERE name = 'vapid'");
-    keys = row ? JSON.parse(row.value) : webpush.generateVAPIDKeys();
+    keys = row ? JSON.parse(row.value) : generateVAPIDKeys();
     if (!row) db.run("INSERT INTO server_keys (name, value) VALUES ('vapid', ?)", JSON.stringify(keys));
   }
   const vapidDetails = { subject: config.vapidSubject, publicKey: keys.publicKey, privateKey: keys.privateKey };
@@ -50,7 +50,9 @@ export function createPusher(db, config, log = console, send = (sub, payload, op
   }
   const unsubscribe = (userId, endpoint) => db.run('DELETE FROM push_subscriptions WHERE endpoint = ? AND user_id = ?', endpoint, userId);
 
-  /* Deliver to every browser the person subscribed. Never throws; returns the number delivered. */
+  /* Deliver to every browser the person subscribed. Never throws; returns the number delivered.
+     web-push rejects with a WebPushError carrying the push service's statusCode; 404 and 410 mean
+     the subscription is gone. */
   async function notify(userId, message) {
     const subs = db.all('SELECT * FROM push_subscriptions WHERE user_id = ?', userId).filter(s => pushEndpointAllowed(s.endpoint));
     const body = JSON.stringify(message);

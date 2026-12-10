@@ -6,7 +6,7 @@ import { ic, wsLogo } from '../core/icons.js';
 import { timeZones, tzCity } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
 import { D, S, keysRevokedByPasswordChange, me } from '../core/store.js';
-import { av, pIcon } from '../ui/helpers.js';
+import { av, emptyLine, pIcon, seg } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
 import { page404 } from './errors.js';
 import { SHORTCUTS } from '../overlays/modals.js';
@@ -157,11 +157,22 @@ export function zoneSel(attrs, v, none = '') {
     .map(opt)
     .join('')}</optgroup></select>`;
 }
+/* With Clerk on, Clerk keeps the password, two-factor and signed-in devices: Settings → Account opens
+   Clerk's account screen for them (actions/clerk.js). */
+const CLERK_KEEPS = ['password', 'sessions', '2fa'];
+const setNav = () => (S.ui.clerk ? SET_NAV.map(([g, items]) => [g, items.filter(([k]) => !CLERK_KEEPS.includes(k))]) : SET_NAV);
+const clerkAccount = () =>
+  `<div class="sblock" style="margin-top:0"><h2>Sign-in and security</h2><p class="muted" style="font-size:13px">You sign in with <b>${esc(me().email)}</b>. Change your email or password, set up two-factor authentication, and see where you're signed in.</p><button class="btn btn-secondary" data-a="openClerkProfile" id="clerk-profile">${ic('user-cog', 14)}Manage sign-in and security</button></div>`;
 export function pageSettings() {
   const sec = S.ui.params.sec || S.ui.settings || 'appearance';
   const title = SET_NAV.flatMap(g => g[1]).find(x => x[0] === sec) || ['appearance', 'Appearance'];
   return `<div class="set">
-    <nav class="set-nav" aria-label="Settings" data-keep="set-nav">${SET_NAV.map(([g, items]) => `<div class="gh">${g}</div>${items.map(([k, n, i]) => `<button class="sitem ${sec === k ? 'on' : ''}" data-a="go" data-r="settings" data-sec="${k}">${ic(i, 15)}<span>${n}</span></button>`).join('')}`).join('')}</nav>
+    <nav class="set-nav" aria-label="Settings" data-keep="set-nav">${setNav()
+      .map(
+        ([g, items]) =>
+          `<div class="gh">${g}</div>${items.map(([k, n, i]) => `<button class="sitem ${sec === k ? 'on' : ''}" data-a="go" data-r="settings" data-sec="${k}">${ic(i, 15)}<span>${n}</span></button>`).join('')}`,
+      )
+      .join('')}</nav>
     <div class="set-body" data-keep="set:${esc(sec)}"><div class="set-in">${settingsBody(sec, title[1])}</div></div>
   </div>`;
 }
@@ -170,6 +181,8 @@ export function settingsBody(sec, title) {
   const d = D();
   const np = d.notifPrefs;
   const H = lead => `<h1>${title}</h1><p class="lead">${lead}</p>`;
+  if (S.ui.clerk && CLERK_KEEPS.includes(sec))
+    return H('Your password, two-factor authentication and signed-in devices are managed with your sign-in.') + clerkAccount();
   switch (sec) {
     case 'workspace':
       return (
@@ -222,8 +235,30 @@ export function settingsBody(sec, title) {
           .join('')}</div>`,
       )}</div>
       <div class="sblock"><h2>Density</h2>
-        ${srow('Sidebar density', 'Compact fits more projects on screen.', `<div class="seg">${['comfortable', 'compact'].map(k => `<button class="${P.side === k ? 'on' : ''}" data-a="setPref" data-k="side" data-v="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>`)}
-        ${srow('Task display', 'Row height in lists and card padding on boards.', `<div class="seg">${['comfortable', 'compact'].map(k => `<button class="${P.density === k ? 'on' : ''}" data-a="setPref" data-k="density" data-v="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>`)}
+        ${srow(
+          'Sidebar density',
+          'Compact fits more projects on screen.',
+          seg(
+            'Sidebar density',
+            ['comfortable', 'compact'].map(k => ({
+              on: P.side === k,
+              attrs: `data-a="setPref" data-k="side" data-v="${k}"`,
+              html: k[0].toUpperCase() + k.slice(1),
+            })),
+          ),
+        )}
+        ${srow(
+          'Task display',
+          'Row height in lists and card padding on boards.',
+          seg(
+            'Task display',
+            ['comfortable', 'compact'].map(k => ({
+              on: P.density === k,
+              attrs: `data-a="setPref" data-k="density" data-v="${k}"`,
+              html: k[0].toUpperCase() + k.slice(1),
+            })),
+          ),
+        )}
         ${srow(
           'Motion',
           'Reduce animations for drawers, modals, and transitions.',
@@ -324,7 +359,7 @@ export function settingsBody(sec, title) {
           ),
         ) +
         srow('Show completed tasks on boards', '', tog('showDoneBoard', P.showDoneBoard !== false)) +
-        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button><button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button></div></div>`).join('') : `<p class="faint" style="padding:12px 0">No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.</p>`}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
+        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button><button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button></div></div>`).join('') : emptyLine('No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.')}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
       );
     }
     case 'permissions':
@@ -477,20 +512,22 @@ export function settingsBody(sec, title) {
       const owner = me().role === 'Owner';
       return (
         H('Your sign-in email, your data, and closing your account.') +
-        `<div class="sblock"><h2>Email</h2>${
-          S.ui.emailSent
-            ? `<div class="alert info">${ic('mail', 15)}<span>We sent a confirmation link to <b>${esc(S.ui.emailSent)}</b>. You keep signing in with ${esc(me().email)} until you open it.${S.ui.devLink ? ` <button class="link" data-a="openDevLink" id="dev-link">Open the link</button>` : ''}</span></div>`
-            : `<form data-submit="requestEmailChange" class="col" style="gap:14px;max-width:400px"><p class="muted" style="margin:0;font-size:13px">You sign in with <b>${esc(me().email)}</b>. We'll send a link to the new address to confirm it, and sign you out everywhere else.</p>
+        (S.ui.clerk
+          ? clerkAccount()
+          : `<div class="sblock"><h2>Email</h2>${
+              S.ui.emailSent
+                ? `<div class="alert info">${ic('mail', 15)}<span>We sent a confirmation link to <b>${esc(S.ui.emailSent)}</b>. You keep signing in with ${esc(me().email)} until you open it.${S.ui.devLink ? ` <button class="link" data-a="openDevLink" id="dev-link">Open the link</button>` : ''}</span></div>`
+                : `<form data-submit="requestEmailChange" class="col" style="gap:14px;max-width:400px"><p class="muted" style="margin:0;font-size:13px">You sign in with <b>${esc(me().email)}</b>. We'll send a link to the new address to confirm it, and sign you out everywhere else.</p>
         <div class="field"><label class="label" for="em-new">New email</label><input type="email" class="input ${e.emNew ? 'is-error' : ''}" id="em-new" data-in="emailDraft" value="${esc(S.ui.emailDraft || '')}" autocomplete="email">${e.emNew ? `<span class="err">${ic('circle-alert', 12)}${esc(e.emNew)}</span>` : ''}</div>
         <div class="field"><label class="label" for="em-pw">Current password</label><input type="password" class="input ${e.emPw ? 'is-error' : ''}" id="em-pw" data-hold autocomplete="current-password">${e.emPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.emPw)}</span>` : ''}</div>
         <div><button class="btn btn-primary" data-a="requestEmailChange" id="em-save">Change email</button></div></form>`
-        }</div>
-        <div class="sblock"><h2>Your data</h2><p class="muted" style="font-size:13px">Download your profile, preferences, notifications, the tasks assigned to you and your comments as JSON.${owner ? ' As the owner, the file also includes the whole workspace.' : ''}</p><a class="btn btn-secondary" href="/api/me/export" download id="export-btn">${ic('download', 14)}Download my data</a></div>
+            }</div>`) +
+        `<div class="sblock"><h2>Your data</h2><p class="muted" style="font-size:13px">Download your profile, preferences, notifications, the tasks assigned to you and your comments as JSON.${owner ? ' As the owner, the file also includes the whole workspace.' : ''}</p><a class="btn btn-secondary" href="/api/me/export" download id="export-btn">${ic('download', 14)}Download my data</a></div>
         <div class="sblock"><h2>Delete account</h2>${
           owner
             ? `<p class="muted" style="font-size:13px">Owners can't delete their account. Make another member an Owner in <button class="link" data-a="go" data-r="members">Members</button>, then ask them to change your role.</p>`
             : `<form data-submit="deleteAccount" class="col" style="gap:14px;max-width:400px"><p class="muted" style="margin:0;font-size:13px">This removes you from ${esc(D().ws.name)} straight away. Your tasks become unassigned; your comments stay. This can't be undone.</p>
-        <div class="field"><label class="label" for="del-pw">Current password</label><input type="password" class="input ${e.delPw ? 'is-error' : ''}" id="del-pw" data-hold autocomplete="current-password">${e.delPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.delPw)}</span>` : ''}</div>
+        ${S.ui.clerk ? (e.delPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.delPw)}</span>` : '') : `<div class="field"><label class="label" for="del-pw">Current password</label><input type="password" class="input ${e.delPw ? 'is-error' : ''}" id="del-pw" data-hold autocomplete="current-password">${e.delPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.delPw)}</span>` : ''}</div>`}
         <div><button class="btn btn-danger" data-a="deleteAccount" id="del-btn">Delete my account</button></div></form>`
         }</div>`
       );
@@ -521,7 +558,7 @@ function apiSection() {
   <form data-submit="createApiKey" class="sblock" style="margin-top:0"><h2>New key</h2><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
     <div class="field" style="flex:1;min-width:200px"><label class="label" for="api-name">Name</label><input class="input ${err ? 'is-error' : ''}" id="api-name" data-in="apiName" placeholder="e.g. Laptop CLI, Claude" maxlength="60" value="${esc(S.ui.apiName || '')}">${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
     <div class="field"><label class="label" for="api-scope">Access</label><select class="select" id="api-scope" style="width:auto;min-width:150px"><option value="write">Read and write</option><option value="read">Read only</option></select></div>
-    <div class="field" style="min-width:170px"><label class="label" for="api-pw">Your password</label><input type="password" class="input ${S.ui.errors.apiPw ? 'is-error' : ''}" id="api-pw" data-hold autocomplete="current-password">${S.ui.errors.apiPw ? `<span class="err">${ic('circle-alert', 12)}${esc(S.ui.errors.apiPw)}</span>` : ''}</div>
+    ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="api-pw">Your password</label><input type="password" class="input ${S.ui.errors.apiPw ? 'is-error' : ''}" id="api-pw" data-hold autocomplete="current-password">${S.ui.errors.apiPw ? `<span class="err">${ic('circle-alert', 12)}${esc(S.ui.errors.apiPw)}</span>` : ''}</div>`}
     <div class="field"><label class="label" for="api-exp">Expires</label><select class="select" id="api-exp" style="width:auto;min-width:120px"><option value="90">In 90 days</option><option value="30">In 30 days</option><option value="365">In a year</option><option value="">Never</option></select></div>
     <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createApiKey" id="api-create">${ic('plus', 14)}Create key</button></div>
   </div></form>
@@ -537,7 +574,7 @@ function apiSection() {
             );
           })
           .join('')
-      : `<p class="faint" style="padding:12px 0">No keys yet.</p>`
+      : emptyLine('No keys yet.')
   }</div>
   <div class="sblock"><h2>Docs</h2><p class="muted" style="font-size:13px">REST reference and a console to try requests: <a class="link" href="/api/docs" target="_blank" rel="noopener">API docs</a> (<a class="link" href="/api/v1/openapi.json" target="_blank" rel="noopener">OpenAPI</a>). MCP endpoint: <span class="mono" style="user-select:all">${esc(origin)}/api/mcp</span>. Changes made with a key show in Activity as “via” the app that made them.</p></div>`;
 }
@@ -554,7 +591,7 @@ function botsSection() {
   const projPick = (name, on = []) =>
     projects.length
       ? `<div class="row" style="gap:6px 14px;flex-wrap:wrap">${projects.map(p => `<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" class="check" name="${name}" value="${esc(p.id)}" ${on.includes(p.id) ? 'checked' : ''}>${esc(p.name)}</label>`).join('')}</div>`
-      : '<span class="faint" style="font-size:13px">No projects yet.</span>';
+      : emptyLine('No projects yet.');
   const roleSel = (id, v = 'Member') =>
     `<select class="select" id="${id}" style="width:auto;min-width:120px" aria-label="Role">${['Member', 'Guest'].map(r => `<option ${r === v ? 'selected' : ''}>${r}</option>`).join('')}</select>`;
   const who = id => (id ? esc(D().members.find(m => m.id === id)?.name || 'Former member') : 'Former member');
@@ -577,7 +614,7 @@ function botsSection() {
             ),
           )
           .join('')
-      : '<p class="faint" style="padding:8px 0;font-size:13px">No keys yet.</p>';
+      : emptyLine('No keys yet.');
     return `${head}<div class="panel" style="padding:14px;margin:4px 0 12px" id="bot-panel">
       <form data-submit="saveBot" data-id="${esc(b.id)}" class="col" style="gap:12px">
         <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-edit-name">Name</label><input class="input ${e.botEdit ? 'is-error' : ''}" id="bot-edit-name" data-in="botEditName" data-hold maxlength="80" value="${esc(S.ui.botEditName ?? b.name)}">${err('botEdit')}</div>
@@ -589,7 +626,7 @@ function botsSection() {
       <form data-submit="createBotKey" data-id="${esc(b.id)}" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
         <div class="field" style="flex:1;min-width:180px"><label class="label" for="bot-key-name">Key name</label><input class="input ${e.botKey ? 'is-error' : ''}" id="bot-key-name" data-in="botKeyName" data-hold placeholder="e.g. GitHub Actions" maxlength="60" value="${esc(S.ui.botKeyName || '')}">${err('botKey')}</div>
         <div class="field"><span class="label">Access</span><span class="row" style="gap:8px">${keyOpts}</span></div>
-        <div class="field" style="min-width:170px"><label class="label" for="bot-key-pw">Your password</label><input type="password" class="input ${e.botKeyPw ? 'is-error' : ''}" id="bot-key-pw" autocomplete="current-password">${err('botKeyPw')}</div>
+        ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="bot-key-pw">Your password</label><input type="password" class="input ${e.botKeyPw ? 'is-error' : ''}" id="bot-key-pw" autocomplete="current-password">${err('botKeyPw')}</div>`}
         <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createBotKey" data-id="${esc(b.id)}" id="bot-key-create">${ic('plus', 14)}Create key</button></div>
       </form></div>`;
   };
@@ -600,7 +637,7 @@ function botsSection() {
       <div class="row" style="gap:8px"><input class="input mono" id="bot-token" readonly value="${esc(fresh.token)}" style="flex:1" aria-label="New bot key"><button class="btn btn-primary btn-sm" data-a="copyText" data-text="${esc(fresh.token)}">${ic('copy', 13)}Copy</button><button class="btn btn-ghost btn-sm" data-a="dismissBotKey">Done</button></div></div>`
       : ''
   }
-  ${bots.map(row).join('') || '<p class="faint" style="padding:8px 0">No bots yet.</p>'}
+  ${bots.map(row).join('') || emptyLine('No bots yet.')}
   <form data-submit="createBot" class="col" style="gap:12px;margin-top:14px"><h3 style="font-size:13px;margin:0">New bot</h3>
     <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-name">Name</label><input class="input ${e.botName ? 'is-error' : ''}" id="bot-name" data-in="botName" placeholder="e.g. Release Bot" maxlength="80" value="${esc(S.ui.botName || '')}">${err('botName')}</div>
     <div class="field"><label class="label" for="bot-role">Role</label>${roleSel('bot-role')}</div></div>

@@ -1,0 +1,99 @@
+/* Signing in with Clerk: the screen someone signed out sees, and the Frontend API a publishable key
+   names (also what the server's CSP allows). */
+import { describe, expect, it, vi } from 'vitest';
+import './dom-stub.js';
+import { authScreen, clerkFrontendApi, isClerkRoute, signedOutScreen } from '../../src/core/clerk.js';
+import { S } from '../../src/core/store.js';
+import { ApiError } from '../../src/core/api.js';
+import { withClerkToken } from '../../src/actions/clerk.js';
+
+/* A stand-in for clerk-js: a signed-in session whose tokens count up, and its "confirm it's you". */
+const fake = vi.hoisted(() => ({ tokens: 0, reverify: null }));
+vi.mock('@clerk/ui', () => ({ ui: {} }));
+vi.mock('../../src/shell/render.js', () => ({ render() {} }));
+globalThis.location ??= /** @type {any} */ ({ origin: 'http://app.test', pathname: '/', search: '', hash: '', href: 'http://app.test/' });
+vi.mock('@clerk/clerk-js', () => ({
+  Clerk: class {
+    session = { id: 'sess_1', status: 'active', getToken: async () => `token-${++fake.tokens}` };
+    async load() {}
+    addListener() {}
+    __internal_openReverification(props) {
+      fake.reverify = props;
+    }
+  },
+}));
+const key = host => 'pk_live_' + Buffer.from(host + '$').toString('base64');
+const clerk = { publishableKey: key('clerk.example.com') };
+
+describe('Clerk', () => {
+  it('reads the Frontend API host from a publishable key, and nothing else', () => {
+    expect(clerkFrontendApi(key('clerk.example.com'))).toBe('clerk.example.com');
+    expect(clerkFrontendApi('pk_test_' + Buffer.from('happy-otter-12.clerk.accounts.dev$').toString('base64url'))).toBe('happy-otter-12.clerk.accounts.dev');
+    for (const bad of [
+      null,
+      '',
+      'pk_test_local',
+      'sk_test_' + key('a.b').slice(8),
+      key('no-dot'),
+      'pk_live_' + Buffer.from('a.b').toString('base64'),
+      key('a.b; script-src *'),
+    ])
+      expect(clerkFrontendApi(bad)).toBeNull();
+  });
+
+  it('shows the app’s own sign-in and sign-up without Clerk, exactly as before', () => {
+    expect(signedOutScreen('', { workspace: { name: 'W' }, clerk: null })).toBe('login');
+    expect(signedOutScreen('', { workspace: null, clerk: null })).toBe('signup');
+    expect(signedOutScreen('forgot', { workspace: { name: 'W' }, clerk: null })).toBe('forgot');
+    expect(signedOutScreen('project/web', { workspace: { name: 'W' }, clerk: null })).toBe('login');
+    for (const s of ['login', 'signup', 'forgot', 'tfa', 'verify', 'reset']) expect(authScreen(s, null)).toBe(s);
+  });
+
+  it('shows Clerk’s sign-in or sign-up with Clerk on', () => {
+    expect(signedOutScreen('', { workspace: { name: 'W' }, clerk })).toBe('clerk-signin');
+    expect(signedOutScreen('', { workspace: null, clerk })).toBe('clerk-signup');
+    expect(signedOutScreen('signup', { workspace: { name: 'W' }, clerk })).toBe('clerk-signup');
+    expect(signedOutScreen('forgot', { workspace: { name: 'W' }, clerk })).toBe('clerk-signin');
+    // Clerk's own steps in the hash aren't a page to return to.
+    expect(signedOutScreen('/factor-one', { workspace: { name: 'W' }, clerk })).toBe('clerk-signin');
+    expect(isClerkRoute('/sso-callback')).toBe(true);
+    expect(isClerkRoute('project/web')).toBe(false);
+  });
+});
+
+describe('confirming it’s you with Clerk', () => {
+  it('sends as before without Clerk', async () => {
+    S.ui.clerk = null;
+    const sent = [];
+    expect(await withClerkToken(async h => (sent.push(h), 'made'))).toBe('made');
+    expect(sent).toEqual([{}]);
+  });
+
+  it('sends a fresh Clerk token, and when the server asks, has Clerk verify the person and sends again', async () => {
+    S.ui.clerk = { publishableKey: key('clerk.example.com') };
+    const sent = [];
+    const send = async h => {
+      sent.push(h);
+      if (sent.length === 1) throw new ApiError(403, { error: 'Confirm it’s you to continue.', code: 'reverify' });
+      return 'made';
+    };
+    const done = withClerkToken(send);
+    await vi.waitFor(() => expect(fake.reverify).toBeTruthy());
+    expect(fake.reverify.level).toBe('first_factor');
+    fake.reverify.afterVerification();
+    expect(await done).toBe('made');
+    expect(sent).toEqual([{ 'Clerk-Token': 'token-1' }, { 'Clerk-Token': 'token-2' }]);
+  });
+
+  it('gives up when the person closes Clerk’s prompt, and passes other errors on', async () => {
+    S.ui.clerk = { publishableKey: key('clerk.example.com') };
+    fake.reverify = null;
+    const done = withClerkToken(async () => {
+      throw new ApiError(403, { code: 'reverify' });
+    });
+    await vi.waitFor(() => expect(fake.reverify).toBeTruthy());
+    fake.reverify.afterVerificationCancelled();
+    await expect(done).rejects.toThrow(/Confirm it’s you/);
+    await expect(withClerkToken(async () => Promise.reject(new ApiError(400, { error: 'Name the key' })))).rejects.toThrow('Name the key');
+  });
+});

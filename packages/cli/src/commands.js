@@ -8,6 +8,7 @@ import path from 'node:path';
 import { ApiError, seg } from '@sudosapient/client';
 import { dayOf, timeOf } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
+import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 import { showDate } from './clock.js';
 
 export const STATUSES = V.ids(V.STATUSES);
@@ -378,6 +379,7 @@ export const NOUNS = {
                   p.lead ? `lead ${names.get(p.lead) || '?'}` : 'no lead',
                   p.private ? 'private' : 'open to the workspace',
                   `you: ${p.access}`,
+                  p.slackChannel ? `Slack ${p.slackChannel}` : '',
                   p.archived ? 'archived' : '',
                 ]
                   .filter(Boolean)
@@ -396,7 +398,8 @@ export const NOUNS = {
       new: {
         usage:
           'projects new "<name>" [--prefix <KEY>] [-d <text>] [-s <status>] [--lead <who>] [--team <team>] [--start <date>] [--due <date>]\n' +
-          '        [--private] [--icon <icon>] [--color <colour>] [--milestone "Name=date"]... [--members <who,…>] [--perm <level>]',
+          '        [--private] [--icon <icon>] [--color <colour>] [--milestone "Name=date"]... [--members <who,…>] [--perm <level>]\n' +
+          `        [--template <${TEMPLATE_IDS.join('|')}>] (starts it with that template's tasks)`,
         async run(x) {
           const name = x.need(x.args.join(' ').trim(), 'Name the project: sudo-cli projects new "Mobile App"');
           const p = perm(x, x.o.perm);
@@ -404,6 +407,7 @@ export const NOUNS = {
             ...projectBody(x),
             name,
             ...(x.o.prefix ? { key: x.o.prefix } : {}),
+            ...(x.o.template != null ? { template: choice(x, x.o.template, TEMPLATE_IDS, 'Template') } : {}),
             ...(x.o.members ? { members: list(x.o.members).map(m => ({ member: m, ...(p ? { permission: p } : {}) })) } : {}),
           };
           const r = await x.api().post('/projects', body);
@@ -413,10 +417,13 @@ export const NOUNS = {
       edit: {
         usage:
           'projects edit <KEY> [--name <n>] [-d <text>] [-s <status>] [--lead <who|none>] [--team <team|none>] [--start <date|none>]\n' +
-          '        [--due <date|none>] [--private | --public] [--icon <i>] [--color <c>] [--milestone "Name=date"]... (replaces; none clears)',
+          '        [--due <date|none>] [--private | --public] [--icon <i>] [--color <c>] [--milestone "Name=date"]... (replaces; none clears)\n' +
+          '        [--slack <channel id or link|none>]  the Slack channel its activity is posted to',
         async run(x) {
           const k = x.need(x.args[0], 'Which project? sudo-cli projects edit WEB --status risk');
-          const p = await x.api().patch(`/projects/${seg(k)}`, nonEmpty(x, projectBody(x), 'Pass a field, e.g. --status or --due.'));
+          const body = projectBody(x);
+          if (x.o.slack != null) body.slackChannel = orNone(x.o.slack);
+          const p = await x.api().patch(`/projects/${seg(k)}`, nonEmpty(x, body, 'Pass a field, e.g. --status or --due.'));
           x.emit(p, () => x.print(`Updated ${projLine(x, p)}`));
         },
       },

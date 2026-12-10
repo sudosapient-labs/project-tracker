@@ -18,6 +18,7 @@
    it, so a model never works out UTC offsets. The rules are @sudosapient/client/dates'. */
 import { compareDue, dayOf, isOverdue, label, modernZone, parseWhen, timeOf, validZone } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
+import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 
 /** @typedef {ReturnType<typeof import('@sudosapient/client').createClient>} Api */
 
@@ -44,7 +45,7 @@ const { PERMS, REACTIONS } = V;
 /* The icons and colours the app's project and team forms offer (colours by name). The 16 icon
    names would cost the tool list ~600 characters three times over, so a wrong one is refused with
    the list instead (iconArg). */
-const ICON = str('e.g. rocket');
+const ICON = str();
 const COLOR = enm(Object.keys(V.PROJECT_COLORS));
 const MILESTONES = arr(obj({ name: str(), date: str(WHEN) }, ['name']), 'Replaces the list');
 const MAX_UPLOAD = 700 * 1024;
@@ -353,6 +354,7 @@ async function projectSummary(api, ref) {
     due: day(p.due, tz, api),
     private: p.private,
     archived: p.archived,
+    slackChannel: p.slackChannel,
     myAccess: p.access,
     members: (p.members || []).map(id => compact({ name: who.get(id) || id, permission: p.permissions?.[id] })),
     milestones: p.milestones?.map(m => compact({ ...m, date: day(m.date, tz, api) })),
@@ -829,6 +831,7 @@ export const TOOLS = {
         private: BOOL,
         members: arr(obj({ who: str(), permission: enm(PERMS) }, ['who'])),
         milestones: arr(obj({ name: str(), date: str(WHEN) }, ['name'])),
+        template: enm(TEMPLATE_IDS),
       },
       ['name'],
     ),
@@ -861,6 +864,7 @@ export const TOOLS = {
         private: BOOL,
         milestones: MILESTONES,
         archived: BOOL,
+        slackChannel: str('"" for none'),
       },
       ['project'],
     ),
@@ -886,7 +890,17 @@ export const TOOLS = {
             p = archived === cur.archived ? cur : await api.post(`/projects/${seg(cur.key)}/${archived ? 'archive' : 'restore'}`);
           },
         });
-      const view = p => compact({ key: p.key, name: p.name, icon: p.icon, color: p.color, status: p.status, private: p.private, archived: p.archived });
+      const view = p =>
+        compact({
+          key: p.key,
+          name: p.name,
+          icon: p.icon,
+          color: p.color,
+          status: p.status,
+          private: p.private,
+          archived: p.archived,
+          slackChannel: p.slackChannel,
+        });
       const r = await steps(list);
       if (r.ok === false) incomplete(r, p ? { project: view(p) } : {});
       return view(p || (await api.get(`/projects/${seg(project)}`)));

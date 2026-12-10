@@ -56,6 +56,21 @@ role and work), else a newcomer under the same invite / join-link / open sign-up
 With neither key set, Clerk is off and nothing changes. Setting only one stops the server from
 starting.
 
+With Clerk on, `GET /api/auth/session` returns `clerk: { publishableKey }` and the app's sign-in and
+sign-up screens are Clerk's (`@clerk/clerk-js`, loaded only then); Settings → Account opens Clerk's
+account screen in place of the password, two-factor, email and sessions panels, and signing out
+signs out of Clerk too. The Content-Security-Policy then also allows the Frontend API the publishable
+key names, `img.clerk.com`, and Cloudflare's bot check (`challenges.cloudflare.com`).
+
+Clerk then owns passwords, two-factor, email changes and sessions: the app's own endpoints for them
+(`POST /api/auth/signup`, `/login`, `/2fa/verify`, `/forgot`, `/reset`, `/verify`, `/verify/resend`,
+`/password`, `/email`, `/email/confirm`, `/2fa/setup`, `/2fa/enable`, `/2fa/disable`,
+`/sessions/revoke-others` and `DELETE /sessions/:id`) answer `410 clerk_mode`. What used to ask for
+the current password (making an API or bot key, the Owner's two-factor reset, deleting your account)
+instead takes a fresh Clerk session token in a `Clerk-Token` header, for the Clerk user linked to the
+account, whose first factor was verified in the last 10 minutes (its `fva` claim); otherwise it
+answers `403 reverify` and the app has Clerk ask the person to confirm it's them, then retries.
+
 | Variable                       | Default | Meaning                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CLERK_SECRET_KEY`             | none    | The Clerk application's secret key (`sk_live_…` / `sk_test_…`). Used to look up a person's verified email the first time they sign in.                                                                                                                                                                                                                                            |

@@ -2,7 +2,7 @@
 import { $, MON, MONL, addD, dayKey, diffD, esc, fmtDate, fmtDateTime, instant, parse, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { S, allTasks, canSee, pColor, proj, task, taskProg, visibleProjects } from '../core/store.js';
-import { av, empty, stIcon } from '../ui/helpers.js';
+import { av, empty, seg, stIcon } from '../ui/helpers.js';
 import { applyView, groupTasks, viewOf, viewToolbar } from '../shell/view-engine.js';
 import { startOfWeek } from './calendar.js';
 
@@ -11,13 +11,15 @@ import { startOfWeek } from './calendar.js';
 export const tlGroupOf = p => (p && S.ui.tlGroup === 'project' ? 'status' : S.ui.tlGroup);
 export function tlControls(key, p = null) {
   const g = tlGroupOf(p);
-  return `<div class="seg" style="margin-left:4px">${[
-    ['week', 'Weeks'],
-    ['month', 'Months'],
-  ]
-    .map(([k, n]) => `<button class="${S.ui.tlZoom === k ? 'on' : ''}" data-a="set" data-k="tlZoom" data-v="${k}">${n}</button>`)
-    .join('')}</div>
-  <select class="select" style="height:26px;width:auto;font-size:12px;margin-left:4px" data-in="tlGroup" aria-label="Group by">${[
+  return `${seg(
+    'Zoom',
+    [
+      ['week', 'Weeks'],
+      ['month', 'Months'],
+    ].map(([k, n]) => ({ on: S.ui.tlZoom === k, attrs: `data-a="set" data-k="tlZoom" data-v="${k}"`, html: n })),
+    { style: 'margin-left:4px' },
+  )}
+  <select class="select select-sm" style="margin-left:4px" data-in="tlGroup" aria-label="Group by">${[
     ['status', 'Group: Status'],
     ['assignee', 'Group: Assignee'],
     ['project', 'Group: Project'],

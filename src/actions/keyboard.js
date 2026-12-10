@@ -58,6 +58,18 @@ document.addEventListener('keydown', e => {
       return;
     }
   }
+  // Arrow keys move between the tabs of a tab strip (ui/helpers.js tabs()) and choose the one reached.
+  if (t.getAttribute?.('role') === 'tab' && !mod && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+    const all = [...(t.closest('[role="tablist"]')?.querySelectorAll('[role="tab"]:not(:disabled)') || [])];
+    const i = all.indexOf(t);
+    if (i >= 0) {
+      e.preventDefault();
+      const n = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+      all[n].focus();
+      all[n].click();
+      return;
+    }
+  }
   if (pl) {
     const n = pl._flat?.length || 0;
     if (e.key === 'ArrowDown') {

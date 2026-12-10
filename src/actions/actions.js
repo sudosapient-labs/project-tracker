@@ -29,18 +29,21 @@ import { descMark, fileType, fsize, richHtml } from '../ui/helpers.js';
 import { plainDescText, textToHtml } from '../core/rich-text.js';
 import { effectiveDark } from '../core/theme.js';
 import { mutate, toast } from '../ui/toast.js';
-import { post, upload } from '../core/api.js';
+import { api, post, upload } from '../core/api.js';
+import { withClerkToken } from './clerk.js';
 import { autosize, focusKey, fxSet, go, render } from '../shell/render.js';
 import { applyRemote, commit, onSync, restoreSnapshot, retryNow, takeSnapshot } from '../shell/sync.js';
 import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
 import { viewOf } from '../shell/view-engine.js';
 import { rowPlace } from '../components/task-list.js';
-import { TEMPLATES, closeModal, openModal, popModal } from '../overlays/modals.js';
+import { closeModal, openModal, popModal } from '../overlays/modals.js';
+import { TEMPLATES, starterTasks, templateIcon, templateOf } from '../../packages/client/templates.js';
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
 import { projectKey } from '../core/project-key.js';
+import { slackChannelOf } from '../../packages/client/values.js';
 
 export const A = {},
   IN = {},
@@ -1483,7 +1486,17 @@ A.editProject = el => {
   const p = proj(el.dataset.id);
   S.ui.pop = null;
   const kept = takeForm('project', p.id);
-  S.ui.pform = kept || { name: p.name, desc: p.desc, icon: p.icon, color: p.color, team: p.team, lead: p.lead, due: p.due, tmpl: 'blank' };
+  S.ui.pform = kept || {
+    name: p.name,
+    desc: p.desc,
+    icon: p.icon,
+    color: p.color,
+    team: p.team,
+    lead: p.lead,
+    due: p.due,
+    slack: p.slackChannel || '',
+    tmpl: 'blank',
+  };
   // What the window opened with: saving sends only what was changed here (see submitProject).
   if (!kept) S.ui.pform.opened = { ...S.ui.pform };
   S.ui.errors = {};
@@ -1499,12 +1512,15 @@ IN.pform = el => {
     S.ui.errors.pname = null;
     render();
   }
+  if (el.dataset.f === 'slack' && S.ui.errors.pslack) {
+    S.ui.errors.pslack = null;
+    render();
+  }
 };
 A.pformSet = el => {
   S.ui.pform[el.dataset.f] = el.dataset.v;
   if (el.dataset.f === 'tmpl') {
-    const t = TEMPLATES.find(x => x.id === el.dataset.v);
-    if (t && S.ui.pform.icon === 'folder') S.ui.pform.icon = t.icon === 'file' ? 'folder' : t.icon;
+    if (templateOf(el.dataset.v) && S.ui.pform.icon === 'folder') S.ui.pform.icon = templateIcon(el.dataset.v);
   }
   render();
 };
@@ -1530,18 +1546,7 @@ export function createProject(f, tmplId) {
   D().projects.push(p);
   D().projOrder.unshift(p.id);
   D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: p.id, at: Date.now(), extra: '' });
-  const tm = TEMPLATES.find(t => t.id === tmplId);
-  (tm?.tasks || []).forEach((title, i) =>
-    createTask({
-      project: p.id,
-      title,
-      status: i === 0 ? 'todo' : 'backlog',
-      assignee: i === 0 ? D().me : null,
-      priority: i === 0 ? 'high' : 'medium',
-      due: dOff(5 + i * 5),
-      start: dOff(i * 5),
-    }),
-  );
+  for (const t of starterTasks(tmplId, D().me, dOff(0))) createTask({ ...t, project: p.id });
   return p;
 }
 A.submitProject = () => {
@@ -1560,6 +1565,18 @@ A.submitProject = () => {
     // meanwhile keeps their value.
     const patch = {};
     for (const k of ['name', 'desc', 'icon', 'color', 'team', 'lead', 'due']) if (f[k] !== f.opened[k]) patch[k] = f[k];
+    if ((f.slack || '') !== (f.opened.slack || '')) {
+      const ch = slackChannelOf(f.slack);
+      const other = ch && D().projects.find(x => x.id !== p.id && x.slackChannel === ch);
+      S.ui.errors.pslack =
+        ch === undefined ? 'Paste the channel’s link from Slack, or its id (C0123ABCD).' : other ? `That channel is already linked to ${other.name}.` : null;
+      if (S.ui.errors.pslack) {
+        render();
+        $('#p-slack')?.focus();
+        return;
+      }
+      patch.slackChannel = ch;
+    }
     // A new lead joins the project (added to the members as they are now).
     if ('lead' in patch && !p.members.includes(f.lead)) patch.members = [...p.members, f.lead];
     if (mutate(() => Object.assign(p, patch))) {
@@ -1849,6 +1866,23 @@ A.reset2fa = el => {
   const m = mem(el.dataset.id);
   S.ui.pop = null;
   if (!m) return;
+  // With Clerk on, Clerk confirms it's the Owner instead of their password (withClerkToken).
+  if (S.ui.clerk)
+    return confirmDlg({
+      title: `Reset two-factor for ${m.name}?`,
+      body: `${esc(m.name)} is signed out everywhere and gets an email.`,
+      ok: 'Reset two-factor',
+      danger: true,
+      icon: 'shield-off',
+      run: async () => {
+        try {
+          await withClerkToken(headers => api('POST', `/api/members/${encodeURIComponent(m.id)}/reset-2fa`, {}, { headers }));
+          toast(`Two-factor turned off for ${m.name}`);
+        } catch (e) {
+          toast(e.message, { kind: 'err' });
+        }
+      },
+    });
   openModal({
     type: 'prompt',
     title: `Reset two-factor for ${m.name}`,
@@ -2337,7 +2371,7 @@ export const EMAIL_RE = /^\S+@\S+\.\S+$/;
 A.onbSet = el => {
   S.ui.onbData[el.dataset.k] = el.dataset.v;
   if (el.dataset.k === 'tmpl') {
-    const t = TEMPLATES.find(x => x.id === el.dataset.v);
+    const t = templateOf(el.dataset.v);
     if (t && !S.ui.onbData.projTouched) S.ui.onbData.proj = t.name === 'Website' ? 'Website Launch' : t.name;
   }
   render();
@@ -2403,11 +2437,11 @@ A.onbFinish = () => {
       D().ws = { name: o.ws.trim(), c: '#5A67D8' };
     }
     S.prefs.defaultTab = { kanban: 'board', list: 'list', timeline: 'timeline', table: 'table' }[o.team] || 'board';
-    const tm = TEMPLATES.find(t => t.id === o.tmpl) || TEMPLATES[2];
+    const tm = templateOf(o.tmpl) || TEMPLATES[2];
     p = createProject(
       {
         name: o.proj.trim() || tm.name,
-        icon: tm.icon === 'file' ? 'folder' : tm.icon,
+        icon: templateIcon(tm.id),
         color: 'indigo',
         team: me().team,
         lead: D().me,

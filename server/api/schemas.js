@@ -5,7 +5,8 @@
 import { z } from 'zod';
 import { PCOLORS, PICONS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
 import { PERMS } from '../../src/core/access.js';
-import { FILTER_FIELDS, FILTER_OPS, LABELS, VIEW_TYPES, ids } from '../../packages/client/values.js';
+import { FILTER_FIELDS, FILTER_OPS, LABELS, VIEW_TYPES, ids, slackChannelOf } from '../../packages/client/values.js';
+import { TEMPLATES, TEMPLATE_IDS } from '../../packages/client/templates.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { DEFAULT_NOTIF_PREFS } from '../notify.js';
 import { checkWhen } from '../../packages/client/dates.js';
@@ -195,6 +196,7 @@ export const Project = named(
     color: z.string(),
     team: z.string().describe('Team id, or empty'),
     milestones: z.array(z.object({ name: z.string(), date: z.string().nullable().describe(WHEN_OUT) })),
+    slackChannel: z.string().nullable().describe('Id of the Slack channel its activity is posted to'),
     favorite: z.boolean(),
     access: z
       .enum(['view', 'comment', 'edit', 'full', 'none'])
@@ -549,10 +551,26 @@ export const ProjectCreate = z
       .array(z.object({ member: who, permission: z.enum(PERMS).optional() }))
       .max(1000)
       .describe('People to list on it, besides you'),
+    template: z
+      .enum(TEMPLATE_IDS)
+      .describe(
+        `Start it with a template's tasks (and its icon, unless \`icon\` is sent), as the app's New project does: ${TEMPLATES.map(t => `\`${t.id}\` (${t.name}, ${t.tasks.length} tasks)`).join(', ')}`,
+      ),
   })
   .partial()
   .required({ name: true });
-export const ProjectUpdate = z.strictObject(projectFields).partial();
+export const ProjectUpdate = z
+  .strictObject({
+    ...projectFields,
+    slackChannel: z
+      .string()
+      .nullable()
+      .refine(v => slackChannelOf(v) !== undefined, 'Give the Slack channel’s id (C0123ABCD) or its link')
+      .describe(
+        'Slack channel (id or link) the Slack bot posts its activity to and files tasks from; null for none. One channel per project; Members who can edit it.',
+      ),
+  })
+  .partial();
 export const ProjectShare = z.strictObject({ permission: z.enum(PERMS).optional().describe('Default: Guests Can comment, others Can edit') });
 
 export const TeamCreate = z.strictObject({

@@ -696,11 +696,20 @@ describe('every noun', () => {
       'view',
     );
     expect(made.out).toMatch(/^Created MOB Mobile App\nhttp:\/\/app\.test\/#project\/mob/);
+    expect(J(await bob('projects', 'new', 'Blog', '--template', 'mkt', '--json'))).toMatchObject({ icon: 'megaphone', openTasks: 6 });
+    const unknown = await bob('projects', 'new', 'Nope', '--template', 'kanban');
+    expect(unknown.code).toBe(2);
+    expect(unknown.err).toContain('Template is one of blank, product, web, mkt, design, software, personal.');
     expect((await bob('projects', 'edit', 'MOB', '-s', 'risk', '--private')).out).toBe('Updated MOB      Mobile App\n');
     const show = (await bob('projects', 'show', 'MOB')).out;
     expect(show).toContain('risk · lead Bob Lee · private · you: full');
     expect(show).toContain('People: Bob Lee (Full access), Ada Owner (Can view)');
     expect(show).toContain('◆ Beta 2026-12-01');
+    expect((await bob('projects', 'edit', 'MOB', '--slack', 'https://sudo.slack.com/archives/C0123ABCD')).code).toBe(0);
+    expect((await bob('projects', 'show', 'MOB')).out).toContain('Slack C0123ABCD');
+    expect((await bob('projects', 'edit', 'MOB', '--slack', '#general')).code).not.toBe(0);
+    await bob('projects', 'edit', 'MOB', '--slack', 'none');
+    expect(J(await bob('projects', 'show', 'MOB', '--json')).slackChannel).toBeNull();
     expect((await bob('projects', 'share', 'MOB', 'ada@example.com', '--perm', 'edit')).out).toBe('Shared MOB with ada@example.com (Can edit)\n');
     expect(J(await bob('projects', 'show', 'MOB', '--json')).permissions).toMatchObject({ [adaId]: 'Can edit' });
     expect((await bob('projects', 'unshare', 'MOB', 'ada@example.com')).code).toBe(0);

@@ -3,7 +3,7 @@ import { ago, compareDue, esc, fmtDate, minsAgo } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PSTAT } from '../core/constants.js';
 import { S, TM, canManage, canSee, mem, progressOf, tasksOf, visibleProjects } from '../core/store.js';
-import { av, avStack, empty, pIcon, pStatus, progBar } from '../ui/helpers.js';
+import { av, avStack, empty, pIcon, pStatus, progBar, tabs } from '../ui/helpers.js';
 
 /* A project card. A tap anywhere on it opens the project (the card's data-a); for a keyboard or a
    screen reader the name is the link that opens it, beside the card's menu button. The card isn't a
@@ -58,12 +58,10 @@ export function pageProjects() {
     <div class="ph"><div><h1>Projects</h1><p>${visibleProjects().filter(p => p.status !== 'complete').length} active · ${visibleProjects().filter(p => p.status === 'complete').length} completed</p></div><div class="acts"><button class="btn btn-primary" data-a="newProject">${ic('plus', 14)}New project</button></div></div>
     <div class="row" style="margin-bottom:16px;flex-wrap:wrap;gap:8px">
       <div class="inwrap">${ic('search', 13)}<input class="input search-sm" id="proj-q" data-in="projQ" placeholder="Search projects" value="${esc(u.projQ || '')}" aria-label="Search projects"></div>
-      <select class="select" style="height:26px;width:auto;font-size:12px" data-in="projStatus" aria-label="Filter by status"><option value="all">All statuses</option>${Object.entries(
-        PSTAT,
-      )
+      <select class="select select-sm" data-in="projStatus" aria-label="Filter by status"><option value="all">All statuses</option>${Object.entries(PSTAT)
         .map(([k, v]) => `<option value="${k}" ${st === k ? 'selected' : ''}>${v.name}</option>`)
         .join('')}</select>
-      <select class="select" style="height:26px;width:auto;font-size:12px" data-in="projSort" aria-label="Sort">${[
+      <select class="select select-sm" data-in="projSort" aria-label="Sort">${[
         ['recent', 'Recently active'],
         ['name', 'Name'],
         ['due', 'Due date'],
@@ -72,16 +70,19 @@ export function pageProjects() {
         .map(([k, n]) => `<option value="${k}" ${sort === k ? 'selected' : ''}>Sort: ${n}</option>`)
         .join('')}</select>
       <span class="sp"></span>
-      <div class="seg" role="tablist" aria-label="Layout">${[
-        ['grid', 'Grid', 'layout-grid'],
-        ['list', 'List', 'list'],
-        ['table', 'Table', 'table-2'],
-      ]
-        .map(
-          ([k, n, i]) =>
-            `<button class="${view === k ? 'on' : ''}" data-a="set" data-k="projView" data-v="${k}" aria-label="${n}">${ic(i, 13)}<span class="hide-m">${n}</span></button>`,
-        )
-        .join('')}</div>
+      ${tabs(
+        'Layout',
+        [
+          ['grid', 'Grid', 'layout-grid'],
+          ['list', 'List', 'list'],
+          ['table', 'Table', 'table-2'],
+        ].map(([k, n, i]) => ({
+          on: view === k,
+          attrs: `data-a="set" data-k="projView" data-v="${k}" aria-label="${n}"`,
+          html: `${ic(i, 13)}<span class="hide-m">${n}</span>`,
+        })),
+        { cls: 'seg', tab: '' },
+      )}
     </div>
     ${body}
   </div>`;

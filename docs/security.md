@@ -38,6 +38,18 @@ How Sudo Sapient protects accounts and data. Production behaviour applies whenev
   two-factor on or off, or deleting the account. Links sent to an old address stop working once the
   email changes.
 
+## Sign-in with Clerk
+
+- With Clerk configured ([configuration](configuration.md#sign-in-with-clerk)), Clerk handles
+  passwords, two-factor, email verification and changes, and its sessions; the app's own endpoints for
+  them answer `410`. The app opens its own session (the cookie above) only from a Clerk session token
+  it verifies, and ends it when Clerk reports that session ended.
+- Actions that otherwise ask for the current password need a recent Clerk verification instead: a
+  Clerk session token (`Clerk-Token` header) for the same person, with a first-factor verification in
+  the last 10 minutes. A signed-in browser alone, or someone else's token, gets `403 reverify`.
+- The Content-Security-Policy allows Clerk's Frontend API, `img.clerk.com` and Cloudflare's bot check
+  only while Clerk is on.
+
 ## Sign-in throttling and device cookies
 
 - Auth endpoints are rate-limited per client IP (an IPv6 client per /64; see `TRUST_PROXY`), e.g. 10 sign-ins a minute, 10

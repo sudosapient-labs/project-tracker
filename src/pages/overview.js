@@ -3,7 +3,7 @@ import { compareDue, diffD, esc, fmtDate, parse, relDate, today } from '../core/
 import { ic } from '../core/icons.js';
 import { STATUSES } from '../core/constants.js';
 import { D, allTasks, canSee, isOver, mem, pColor, progressOf, tasksOf, visibleProjects } from '../core/store.js';
-import { av, pIcon, pStatus, progBar, stIcon } from '../ui/helpers.js';
+import { av, emptyLine, pIcon, pStatus, progBar, stIcon } from '../ui/helpers.js';
 
 export function pageOverview() {
   const ps = visibleProjects().filter(canSee);
@@ -62,7 +62,7 @@ export function pageOverview() {
             .join('')}
         </div></section>
         <section class="panel"><div class="panel-h"><h2>Upcoming milestones</h2></div><div class="panel-b">
-          ${ms.map(m => `<div class="row" style="height:32px;font-size:13px;cursor:pointer" data-a="go" data-r="project" data-id="${m.p.id}" data-tab="timeline"><span style="width:9px;height:9px;transform:rotate(45deg);background:${pColor(m.p)};border-radius:2px;flex-shrink:0;margin:0 3px"></span><span class="grow trunc">${esc(m.name)} <span class="faint">· ${esc(m.p.name)}</span></span><span class="num muted">${relDate(m.date)}</span></div>`).join('') || '<div class="faint">No upcoming milestones</div>'}
+          ${ms.map(m => `<div class="row" style="height:32px;font-size:13px;cursor:pointer" data-a="go" data-r="project" data-id="${m.p.id}" data-tab="timeline"><span style="width:9px;height:9px;transform:rotate(45deg);background:${pColor(m.p)};border-radius:2px;flex-shrink:0;margin:0 3px"></span><span class="grow trunc">${esc(m.name)} <span class="faint">· ${esc(m.p.name)}</span></span><span class="num muted">${relDate(m.date)}</span></div>`).join('') || emptyLine('No upcoming milestones')}
         </div></section>
       </div>
     </div>

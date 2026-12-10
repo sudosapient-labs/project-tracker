@@ -2,7 +2,7 @@
 import { ago, esc } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, memName, task } from '../core/store.js';
-import { FT, av, empty, fileInput, filePrev, fileType, ftOf } from '../ui/helpers.js';
+import { FT, av, empty, fileInput, filePrev, fileType, ftOf, tabs } from '../ui/helpers.js';
 
 export function filesHtml(pid) {
   const u = S.ui;
@@ -15,13 +15,11 @@ export function filesHtml(pid) {
   const view = u.fileView;
   return `<div class="toolbar">
       <div class="inwrap">${ic('search', 13)}<input class="input search-sm" id="file-q" data-in="fileQ" placeholder="Search files" value="${esc(u.fileQ || '')}" aria-label="Search files"></div>
-      <select class="select" style="height:26px;width:auto;font-size:12px" data-in="fileType" aria-label="Filter by type"><option value="all">All types</option>${Object.entries(
-        FT,
-      )
+      <select class="select select-sm" data-in="fileType" aria-label="Filter by type"><option value="all">All types</option>${Object.entries(FT)
         .filter(([k]) => k !== 'other')
         .map(([k, v]) => `<option value="${k}" ${ft === k ? 'selected' : ''}>${v.n}</option>`)
         .join('')}</select>
-      <select class="select" style="height:26px;width:auto;font-size:12px" data-in="fileSort" aria-label="Sort">${[
+      <select class="select select-sm" data-in="fileSort" aria-label="Sort">${[
         ['date', 'Newest'],
         ['name', 'Name'],
         ['type', 'Type'],
@@ -29,12 +27,14 @@ export function filesHtml(pid) {
         .map(([k, n]) => `<option value="${k}" ${sort === k ? 'selected' : ''}>Sort: ${n}</option>`)
         .join('')}</select>
       <span class="sp"></span>
-      <div class="seg">${[
-        ['grid', 'layout-grid'],
-        ['list', 'list'],
-      ]
-        .map(([k, i]) => `<button class="${view === k ? 'on' : ''}" data-a="set" data-k="fileView" data-v="${k}" aria-label="${k} view">${ic(i, 13)}</button>`)
-        .join('')}</div>
+      ${tabs(
+        'Layout',
+        [
+          ['grid', 'Grid', 'layout-grid'],
+          ['list', 'List', 'list'],
+        ].map(([k, n, i]) => ({ on: view === k, attrs: `data-a="set" data-k="fileView" data-v="${k}" aria-label="${n}"`, html: ic(i, 13) })),
+        { cls: 'seg', tab: '' },
+      )}
       <label class="btn btn-primary btn-sm" style="cursor:pointer">${ic('upload', 13)}Upload${fileInput(`data-in="uploadFiles" data-project="${pid}"`)}</label>
     </div>
     <div class="page wide" style="padding-top:16px">

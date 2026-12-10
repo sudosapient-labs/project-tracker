@@ -701,6 +701,20 @@ describe('everything else the app does', () => {
     return r.data;
   };
 
+  it('create_project starts a project from a template with its tasks, and refuses an unknown one', async () => {
+    const { t, ada } = await workspace();
+    const mcp = await hosted(t, await apiKey(ada));
+    expect(TOOLS.create_project.inputSchema.properties.template.enum).toContain('software');
+    const p = await ok(mcp, 'create_project', { name: 'Engine', template: 'software' });
+    const tasks = await ok(mcp, 'list_tasks', { project: p.key });
+    expect(tasks.map(x => x.title).sort()).toEqual(
+      ['Technical spec', 'Set up repo & CI', 'Implement core API', 'Write tests', 'Code review', 'Deploy to staging'].sort(),
+    );
+    const bad = await call(mcp, 'create_project', { name: 'Nope', template: 'kanban' });
+    expect(bad.isError).toBe(true);
+    expect(bad.text).toMatch(/template/);
+  });
+
   it('projects: create, update, share, duplicate, delete; subtasks; comments; delete and undelete', async () => {
     const { t, ada } = await workspace();
     const mcp = await hosted(t, await apiKey(ada));
@@ -711,8 +725,13 @@ describe('everything else the app does', () => {
     });
     const shared = await ok(mcp, 'share_project', { project: 'MA', add: [{ who: 'Gus Guest', permission: 'Can view' }] });
     expect(shared.members).toEqual(expect.arrayContaining([{ name: 'Gus Guest', permission: 'Can view' }]));
+    // Its Slack channel, from a channel link; "" unlinks it.
+    expect(await ok(mcp, 'update_project', { project: 'MA', slackChannel: 'https://sudo.slack.com/archives/C0123ABCD' })).toMatchObject({
+      slackChannel: 'C0123ABCD',
+    });
     const summary = await ok(mcp, 'summarise_project', { project: 'MA' });
-    expect(summary).toMatchObject({ status: 'risk', myAccess: 'full', milestones: [{ name: 'Beta', date: '2026-12-01' }] });
+    expect(summary).toMatchObject({ status: 'risk', myAccess: 'full', slackChannel: 'C0123ABCD', milestones: [{ name: 'Beta', date: '2026-12-01' }] });
+    expect((await ok(mcp, 'update_project', { project: 'MA', slackChannel: '' })).slackChannel).toBeUndefined();
     expect((await ok(mcp, 'share_project', { project: 'MA', remove: ['Gus Guest'] })).members.map(m => m.name)).toEqual(['Ada Owner']);
     expect(await ok(mcp, 'update_project', { project: 'MA', archived: true })).toMatchObject({ archived: true });
     expect((await ok(mcp, 'list_projects', {})).map(x => x.key)).not.toContain('MA');
@@ -1262,9 +1281,9 @@ describe('context budget', () => {
     // about 4,100 tokens for a write key's 35 tools (4,400 with the 3 admin tools an Owner's or
     // Admin's key also gets), ~3,900 characters of it the four explicit annotations on each tool. A
     // read key's 14 tools stay much smaller. Projects' and teams' icon and colour (audit P2-1) added ~600,
-    // and a cursor on the list tools (paging) ~100.
-    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_600);
-    expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(19_000);
+    // a cursor on the list tools (paging) ~100, and a project's Slack channel ~60.
+    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_700);
+    expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(19_100);
     expect(JSON.stringify(toolsFor({ scope: 'read' })).length).toBeLessThanOrEqual(5_000);
   });
 

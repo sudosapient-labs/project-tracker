@@ -192,6 +192,60 @@ export async function checkPassword(limit, user, pw) {
   else limit.hit(passwordFailKey(user.email), LOGIN_FAILS, LOGIN_FAIL_MS);
   return ok;
 }
+/* With Clerk on, Clerk owns passwords, two-factor, email and sessions: the app's own endpoints for
+   them answer 410 (routes below), and what used to ask for the current password asks for a recent
+   Clerk verification instead (confirmIdentity). */
+export const CLERK_MODE = { error: 'Sign-in is managed by Clerk on this server. Use Settings → Account.', code: 'clerk_mode' };
+const CLERK_OWNS = [
+  'POST /signup',
+  'POST /login',
+  'POST /2fa/verify',
+  'POST /forgot',
+  'POST /reset',
+  'POST /verify',
+  'POST /verify/resend',
+  'POST /password',
+  'POST /email',
+  'POST /email/confirm',
+  'POST /2fa/setup',
+  'POST /2fa/enable',
+  'POST /2fa/disable',
+  'POST /sessions/revoke-others',
+  'DELETE /sessions/:id',
+];
+const clerkOwns = (method, path) =>
+  CLERK_OWNS.some(r => {
+    const [m, p] = r.split(' ');
+    return m === method && new RegExp('^' + p.replace(/:\w+/g, '[^/]+') + '$').test(path);
+  });
+
+/* How recently (minutes) the person must have verified their first factor with Clerk for an action
+   that used to ask for the password. */
+export const REVERIFY_MINUTES = 10;
+const REVERIFY = { error: 'Confirm it’s you to continue.', code: 'reverify' };
+/* The `password` an action asks for: required without Clerk; with Clerk, none (a Clerk-Token header
+   instead, see confirmIdentity). */
+export const currentPassword = (c, message = 'Enter your current password') =>
+  c.var.clerk ? z.string().max(200).optional() : z.string().min(1, message).max(200);
+/* Null when the person proved it's them, else the error response. Without Clerk: their current
+   password. With Clerk: a fresh Clerk session token in the `Clerk-Token` header, for the Clerk user
+   linked to this account, showing a first-factor verification within REVERIFY_MINUTES (its `fva`);
+   otherwise 403 `reverify`, and the app asks Clerk to verify them again. */
+export async function confirmIdentity(c, limit, password, opts) {
+  const { clerk, db, auth } = c.var;
+  if (!clerk) return passwordError(c, limit, password, opts);
+  const token = c.req.header('clerk-token');
+  let s;
+  try {
+    s = token ? await clerk.verify(token) : null;
+  } catch {
+    s = null;
+  }
+  const linked = s && db.get('SELECT clerk_user_id FROM users WHERE id = ?', auth.user.id)?.clerk_user_id;
+  const first = s?.fva?.[0];
+  if (!s || !linked || linked !== s.userId || !(first >= 0 && first <= REVERIFY_MINUTES)) return c.json(REVERIFY, 403);
+  return null;
+}
 /* checkPassword as a route answers it: null when the password is right, else the error response. */
 export async function passwordError(c, limit, pw, { field = 'password', error = 'Your password is incorrect.' } = {}) {
   const ok = await checkPassword(limit, c.var.auth.user, pw);
@@ -205,6 +259,7 @@ export async function passwordError(c, limit, pw, { field = 'password', error = 
 
 export function authRoutes({ limit }) {
   const r = new Hono();
+  r.use('*', (c, next) => (c.var.clerk && clerkOwns(c.req.method, c.req.path.replace(/^\/api\/auth/, '')) ? c.json(CLERK_MODE, 410) : next()));
 
   const sessionState = c => {
     const { db, repo, config } = c.var;
@@ -222,6 +277,8 @@ export function authRoutes({ limit }) {
           }
         : null,
       workspace: ws ? { name: ws.name, onboarded: ws.onboarded } : null,
+      // Signing in with Clerk: the app shows Clerk's sign-in with this key (public by design).
+      clerk: config.clerk ? { publishableKey: config.clerk.publishableKey } : null,
     };
   };
   const devLink = (c, link) => (c.var.config.exposeEmailLinks ? { devLink: link } : {});
@@ -707,12 +764,12 @@ export function authRoutes({ limit }) {
 
   /* Delete your own account. Owners hand the workspace to someone else first. */
   r.post('/account/delete', limit('account-delete', 5, 10 * MIN), requireAuth('account'), async c => {
-    const b = await parseBody(c, z.object({ password: z.string().min(1, 'Enter your password').max(200) }));
+    const b = await parseBody(c, z.object({ password: currentPassword(c, 'Enter your password') }));
     if (b.error) return b.error;
     const { member } = c.var.auth;
     if (member.role === 'Owner')
       return c.json({ error: 'Owners can’t delete their account. Make someone else an Owner and ask them to change your role first.', code: 'owner' }, 400);
-    const wrong = await passwordError(c, limit, b.data.password);
+    const wrong = await confirmIdentity(c, limit, b.data.password);
     if (wrong) return wrong;
     // Re-checked as it's removed: the session may have ended, or this person become an Owner, meanwhile.
     if (!currentAuthSamePassword(c.var.db, c.var.auth) || !c.var.engine.removeAccount(c.var.auth)) return c.json(GONE, 401);

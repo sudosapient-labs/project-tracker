@@ -8,6 +8,7 @@ import { av, fileInput, filePrev, fileUrl, ftOf, lbl, prPill, stPill } from '../
 import { focusKey, render } from '../shell/render.js';
 import { teamModal } from '../features/teams.js';
 import { dropForm } from '../actions/drafts.js';
+import { TEMPLATES } from '../../packages/client/templates.js';
 
 export function openModal(m) {
   S.ui.modalOpeners = S.ui.modalOpeners || [];
@@ -124,51 +125,14 @@ export function taskModal(m, H) {
     <span class="faint hide-m" style="font-size:11.5px"><kbd>${MOD}</kbd> <kbd>↵</kbd></span>
     <button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="submitTask" id="f-submit">${m.edit ? 'Save changes' : 'Create task'}</button></div>`;
 }
-export const TEMPLATES = [
-  { id: 'blank', name: 'Blank project', icon: 'file', desc: 'Start from scratch', tasks: [] },
-  {
-    id: 'product',
-    name: 'Product Development',
-    icon: 'target',
-    desc: 'Discovery to launch',
-    tasks: ['Define problem statement', 'User research plan', 'Write PRD', 'Design exploration', 'Build MVP', 'Beta launch'],
-  },
-  {
-    id: 'web',
-    name: 'Website',
-    icon: 'globe',
-    desc: 'IA, design, build, launch',
-    tasks: ['Sitemap & information architecture', 'Wireframes', 'Visual design', 'Build page templates', 'Content migration', 'QA & launch'],
-  },
-  {
-    id: 'mkt',
-    name: 'Marketing Campaign',
-    icon: 'megaphone',
-    desc: 'Brief, assets, channels',
-    tasks: ['Campaign brief', 'Audience research', 'Creative assets', 'Channel plan', 'Launch campaign', 'Performance report'],
-  },
-  {
-    id: 'design',
-    name: 'Design Project',
-    icon: 'palette',
-    desc: 'Discovery to handoff',
-    tasks: ['Discovery workshop', 'Moodboard', 'Concept directions', 'Refinement', 'Developer handoff'],
-  },
-  {
-    id: 'software',
-    name: 'Software Development',
-    icon: 'code',
-    desc: 'Spec, build, ship',
-    tasks: ['Technical spec', 'Set up repo & CI', 'Implement core API', 'Write tests', 'Code review', 'Deploy to staging'],
-  },
-  {
-    id: 'personal',
-    name: 'Personal Project',
-    icon: 'heart',
-    desc: 'Plan your own goals',
-    tasks: ['Brain dump ideas', 'Pick top 3 priorities', 'Schedule focus time', 'Weekly review'],
-  },
-];
+/* Where the Slack bot posts the project's activity and files tasks from by default. Guests can't
+   change it (the server says the same). A private project's work is only posted to a private
+   channel; the bot checks that with Slack. */
+function slackField(p, f) {
+  const err = S.ui.errors.pslack;
+  const off = me().role === 'Guest';
+  return `<div class="field"><label class="label" for="p-slack">Slack channel</label><input class="input ${err ? 'is-error' : ''}" id="p-slack" data-in="pform" data-f="slack" value="${esc(f.slack || '')}" placeholder="Channel link or id, e.g. C0123ABCD" ${off ? 'disabled' : ''} aria-invalid="${!!err}" aria-describedby="p-slack-hint">${err ? `<span class="err" role="alert">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}<span class="hint" id="p-slack-hint">New tasks, status changes, assignments and comments are posted there, and the Slack bot files tasks from it into this project. Copy the channel’s link from Slack, and invite the bot to the channel.${p.private ? ' This project is private, so the bot only posts to a private channel.' : ''}</span></div>`;
+}
 export function projectModal(m, H) {
   const f = S.ui.pform;
   const err = S.ui.errors.pname;
@@ -200,6 +164,7 @@ export function projectModal(m, H) {
         .join('')}</select></div>
       <div class="field" style="flex:1;min-width:150px"><label class="label" for="p-due">Target date</label><input type="date" class="input" id="p-due" data-in="pform" data-f="due" value="${dayKey(f.due)}"></div>
     </div>
+    ${m.edit ? slackField(proj(m.edit), f) : ''}
     ${m.edit ? '' : `<div class="field"><span class="label">Template</span><div class="tmpls" role="radiogroup">${TEMPLATES.map(t => `<button type="button" role="radio" aria-checked="${f.tmpl === t.id}" class="opt ${f.tmpl === t.id ? 'on' : ''}" data-a="pformSet" data-f="tmpl" data-v="${t.id}" style="padding:10px">${ic(t.icon, 16)}<b style="font-size:12.5px">${t.name}</b><span>${t.tasks.length ? t.tasks.length + ' starter tasks' : t.desc}</span></button>`).join('')}</div></div>`}
   </form>
   <div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="submitProject">${m.edit ? 'Save changes' : 'Create project'}</button></div>`;
@@ -246,7 +211,7 @@ export function shareModal(m, H) {
           if (!x) return '';
           const perm = permOf(x);
           return `<div class="row" style="height:44px">${av(id, 'md', false)}<div class="grow"><div style="font-weight:500;font-size:13px">${esc(x.name)}${id === D().me ? ' <span class="faint" style="font-weight:400">(you)</span>' : ''}</div><div class="faint" style="font-size:11.5px">${esc(x.email)}${id === p.lead ? ' · Project lead' : ''}</div></div>
-          ${id === p.lead || !edit ? `<span class="muted" style="font-size:12.5px;padding-right:8px">${perm}</span>` : `<select class="select" style="width:auto;height:26px;font-size:12px;border-color:transparent;background-color:transparent" data-in="sharePerm" data-id="${p.id}" data-mid="${id}" aria-label="Permission for ${esc(x.name)}">${PERMS.map(q => `<option ${q === perm ? 'selected' : ''}>${q}</option>`).join('')}<option value="__remove">Remove access</option></select>`}</div>`;
+          ${id === p.lead || !edit ? `<span class="muted" style="font-size:12.5px;padding-right:8px">${perm}</span>` : `<select class="select select-sm" style="border-color:transparent;background-color:transparent" data-in="sharePerm" data-id="${p.id}" data-mid="${id}" aria-label="Permission for ${esc(x.name)}">${PERMS.map(q => `<option ${q === perm ? 'selected' : ''}>${q}</option>`).join('')}<option value="__remove">Remove access</option></select>`}</div>`;
         })
         .join('')}
     </div>
