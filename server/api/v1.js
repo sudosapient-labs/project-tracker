@@ -112,6 +112,7 @@ const views = (config, me, favs, keyOf, clock, reader) => ({
     color: p.color || '',
     team: p.team || '',
     milestones: (p.milestones || []).map(m => ({ name: m.name, date: m.date ?? null })),
+    slackChannel: p.slackChannel ?? null,
     favorite: favs().projects.has(p.id),
     access: LEVEL[projectLevel(p, me)],
     openTasks: counts?.get(p.id)?.open || 0,

@@ -83,6 +83,7 @@ const OPTIONS = {
   name: { type: 'string' },
   lead: { type: 'string' },
   team: { type: 'string' },
+  slack: { type: 'string' },
   private: { type: 'boolean' },
   public: { type: 'boolean' },
   milestone: { type: 'string', multiple: true },

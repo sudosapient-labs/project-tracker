@@ -41,6 +41,7 @@ import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
 import { projectKey } from '../core/project-key.js';
+import { slackChannelOf } from '../../packages/client/values.js';
 
 export const A = {},
   IN = {},
@@ -1483,7 +1484,17 @@ A.editProject = el => {
   const p = proj(el.dataset.id);
   S.ui.pop = null;
   const kept = takeForm('project', p.id);
-  S.ui.pform = kept || { name: p.name, desc: p.desc, icon: p.icon, color: p.color, team: p.team, lead: p.lead, due: p.due, tmpl: 'blank' };
+  S.ui.pform = kept || {
+    name: p.name,
+    desc: p.desc,
+    icon: p.icon,
+    color: p.color,
+    team: p.team,
+    lead: p.lead,
+    due: p.due,
+    slack: p.slackChannel || '',
+    tmpl: 'blank',
+  };
   // What the window opened with: saving sends only what was changed here (see submitProject).
   if (!kept) S.ui.pform.opened = { ...S.ui.pform };
   S.ui.errors = {};
@@ -1560,6 +1571,18 @@ A.submitProject = () => {
     // meanwhile keeps their value.
     const patch = {};
     for (const k of ['name', 'desc', 'icon', 'color', 'team', 'lead', 'due']) if (f[k] !== f.opened[k]) patch[k] = f[k];
+    if ((f.slack || '') !== (f.opened.slack || '')) {
+      const ch = slackChannelOf(f.slack);
+      const other = ch && D().projects.find(x => x.id !== p.id && x.slackChannel === ch);
+      S.ui.errors.pslack =
+        ch === undefined ? 'Paste the channel’s link from Slack, or its id (C0123ABCD).' : other ? `That channel is already linked to ${other.name}.` : null;
+      if (S.ui.errors.pslack) {
+        render();
+        $('#p-slack')?.focus();
+        return;
+      }
+      patch.slackChannel = ch;
+    }
     // A new lead joins the project (added to the members as they are now).
     if ('lead' in patch && !p.members.includes(f.lead)) patch.members = [...p.members, f.lead];
     if (mutate(() => Object.assign(p, patch))) {

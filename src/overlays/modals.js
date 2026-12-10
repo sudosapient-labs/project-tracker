@@ -169,6 +169,14 @@ export const TEMPLATES = [
     tasks: ['Brain dump ideas', 'Pick top 3 priorities', 'Schedule focus time', 'Weekly review'],
   },
 ];
+/* Where the Slack bot posts the project's activity and files tasks from by default. Guests can't
+   change it (the server says the same). A private project's work is only posted to a private
+   channel; the bot checks that with Slack. */
+function slackField(p, f) {
+  const err = S.ui.errors.pslack;
+  const off = me().role === 'Guest';
+  return `<div class="field"><label class="label" for="p-slack">Slack channel</label><input class="input ${err ? 'is-error' : ''}" id="p-slack" data-in="pform" data-f="slack" value="${esc(f.slack || '')}" placeholder="Channel link or id, e.g. C0123ABCD" ${off ? 'disabled' : ''} aria-invalid="${!!err}" aria-describedby="p-slack-hint">${err ? `<span class="err" role="alert">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}<span class="hint" id="p-slack-hint">New tasks, status changes, assignments and comments are posted there, and the Slack bot files tasks from it into this project. Copy the channel’s link from Slack, and invite the bot to the channel.${p.private ? ' This project is private, so the bot only posts to a private channel.' : ''}</span></div>`;
+}
 export function projectModal(m, H) {
   const f = S.ui.pform;
   const err = S.ui.errors.pname;
@@ -200,6 +208,7 @@ export function projectModal(m, H) {
         .join('')}</select></div>
       <div class="field" style="flex:1;min-width:150px"><label class="label" for="p-due">Target date</label><input type="date" class="input" id="p-due" data-in="pform" data-f="due" value="${dayKey(f.due)}"></div>
     </div>
+    ${m.edit ? slackField(proj(m.edit), f) : ''}
     ${m.edit ? '' : `<div class="field"><span class="label">Template</span><div class="tmpls" role="radiogroup">${TEMPLATES.map(t => `<button type="button" role="radio" aria-checked="${f.tmpl === t.id}" class="opt ${f.tmpl === t.id ? 'on' : ''}" data-a="pformSet" data-f="tmpl" data-v="${t.id}" style="padding:10px">${ic(t.icon, 16)}<b style="font-size:12.5px">${t.name}</b><span>${t.tasks.length ? t.tasks.length + ' starter tasks' : t.desc}</span></button>`).join('')}</div></div>`}
   </form>
   <div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="submitProject">${m.edit ? 'Save changes' : 'Create project'}</button></div>`;
