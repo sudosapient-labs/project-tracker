@@ -1,7 +1,7 @@
 /* =====================================================================
    OVERLAYS: drawer, modals, popovers, context menus, command palette
    ===================================================================== */
-import { MOD, ago, diffD, esc, fmtDateTime, fmtTime, isPast, parse, relDate, today } from '../core/utils.js';
+import { ago, diffD, esc, fmtDateTime, fmtTime, isPast, MOD, parse, plural, relDate, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, canEdit, commentsOf, isOver, memName, pColor, people, proj, roAttr, task } from '../core/store.js';
 import { av, botBadge, descMark, fileInput, filePrev, fileType, fmtComment, ftOf, lbl, progBar, richHtml } from '../ui/helpers.js';
@@ -36,7 +36,7 @@ export function renderLayer() {
 /* ---------------- TASK DRAWER ---------------- */
 function overdueText(due) {
   const n = -diffD(parse(due), today());
-  return n >= 1 ? `Overdue by ${n} day${n > 1 ? 's' : ''}` : `Overdue since ${fmtTime(due)}`;
+  return n >= 1 ? `Overdue by ${plural(n, 'day')}` : `Overdue since ${fmtTime(due)}`;
 }
 export function drawerHtml(t) {
   const p = proj(t.project);

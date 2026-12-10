@@ -1,5 +1,5 @@
 /* ---------- HOME ---------- */
-import { DAY, MONL, WDL, diffD, esc, fmtDate, parse, timeOf, today } from '../core/utils.js';
+import { DAY, diffD, esc, fmtDate, MONL, parse, plural, timeOf, today, WDL } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, allTasks, canSee, isOver, pColor, progressOf, proj, visibleProjects } from '../core/store.js';
 import { av, avStack, empty, pIcon, pStatus, prIcon, progBar } from '../ui/helpers.js';
@@ -71,7 +71,7 @@ export function pageHome() {
               .join('')}</div>
             <button class="ibtn ibtn-sm" data-a="go" data-r="mytasks" data-tip="Open My Tasks" aria-label="Open My Tasks">${ic('arrow-up-right', 15)}</button></div></div>
           ${cur.length ? cur.map(t => miniRow(t, { av: false })).join('') : empty(...HOME_EMPTY[tab], '', 'sm')}
-          ${lists[tab].length > 7 ? `<button class="addrow" style="padding-left:14px;border-top:1px solid var(--divider);border-bottom:0" data-a="go" data-r="mytasks">View all ${lists[tab].length} tasks ${ic('arrow-right', 13)}</button>` : ''}
+          ${lists[tab].length > 7 ? `<button class="addrow" style="padding-left:14px;border-top:1px solid var(--divider);border-bottom:0" data-a="go" data-r="mytasks">View all ${plural(lists[tab].length, 'task')} ${ic('arrow-right', 13)}</button>` : ''}
         </section>
         <section class="panel">
           <div class="panel-h"><h2>Project progress</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="projects">All projects</button></div></div>

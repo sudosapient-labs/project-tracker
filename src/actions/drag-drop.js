@@ -1,5 +1,5 @@
 /* ---------- drag & drop ---------- */
-import { $, $$, dayKey, diffD, fmtDateTime, parse, shiftD, withDay } from '../core/utils.js';
+import { $, $$, dayKey, diffD, fmtDateTime, parse, plural, shiftD, withDay } from '../core/utils.js';
 import { PR, ST } from '../core/constants.js';
 import { D, S, canEdit, proj, save, task } from '../core/store.js';
 import { mutate, toast } from '../ui/toast.js';
@@ -291,7 +291,7 @@ document.addEventListener('pointerdown', e => {
       return;
     }
     updateTask(t.id, { due: shiftD(t.due, days), start: t.start ? shiftD(t.start, days) : null });
-    toast(`Moved “${t.title}” ${Math.abs(days)} day${Math.abs(days) > 1 ? 's' : ''} ${days > 0 ? 'later' : 'earlier'}`, { ms: 2200 });
+    toast(`Moved “${t.title}” ${plural(Math.abs(days), 'day')} ${days > 0 ? 'later' : 'earlier'}`, { ms: 2200 });
   };
   addEventListener('pointermove', mv);
   addEventListener('pointerup', up);

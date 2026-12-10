@@ -1,5 +1,5 @@
 /* ---------- BOARD ---------- */
-import { esc } from '../core/utils.js';
+import { esc, plural } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PR, STATUSES } from '../core/constants.js';
 import { S, commentsOf, memName, pColor, proj, roAttr } from '../core/store.js';
@@ -24,7 +24,7 @@ export function kcard(t, opt = {}) {
       <button class="m" data-a="pop" data-pop="priority" data-id="${t.id}" data-tip="${PR[t.priority].name}" aria-label="Priority: ${PR[t.priority].name}">${prIcon(t.priority, 13)}</button>
       ${t.due ? `<button class="m" data-a="pop" data-pop="date" data-field="due" data-id="${t.id}" aria-label="Due date">${dueHtml(t)}</button>` : ''}
       ${t.recur ? `<span class="m" data-tip="Repeats ${esc(String(t.recur).toLowerCase())}">${ic('repeat', 12)}</span>` : ''}
-      ${cc ? `<span class="m" aria-label="${cc} comments">${ic('message-square', 12)}${cc}</span>` : ''}
+      ${cc ? `<span class="m" aria-label="${plural(cc, 'comment')}">${ic('message-square', 12)}${cc}</span>` : ''}
       ${ac ? `<span class="m" aria-label="${ac} attachments">${ic('paperclip', 12)}${ac}</span>` : ''}
       <button class="m who" data-a="pop" data-pop="assignee" data-id="${t.id}" aria-label="Assignee">${av(t.assignee, 'sm', false)}${t.assignee && memName(t.assignee) !== 'Former member' ? `<span class="kcard-who">${esc(memName(t.assignee).split(' ')[0])}</span>` : ''}</button>
     </div>

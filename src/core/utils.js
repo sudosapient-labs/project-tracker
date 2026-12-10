@@ -118,6 +118,8 @@ export function relDate(s) {
   if (day) return t ? `${day} ${t}` : day;
   return t ? `${fmtDate(s)}, ${t}` : fmtDate(s);
 }
+/* A count with its noun: 1 task, 0 tasks, 2 people. */
+export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 export function ago(ts) {
   const m = Math.round((Date.now() - ts) / 6e4);
   if (m < 1) return 'just now';
