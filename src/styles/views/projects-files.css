@@ -323,19 +323,9 @@
   color: var(--text);
 }
 
-/* Projects table view: keep each row on one line; the panel scrolls sideways. */
-.ptable th,
-.ptable td {
-  white-space: nowrap;
-}
-
-/* Overview → Portfolio: every column fits the panel. The numbers, dates and status stay on one
-   line; a long lead's name is cut short, and a project's name takes up to two lines and is cut
-   short after that (hover shows both). */
-.portfolio th,
-.portfolio td {
-  white-space: nowrap;
-}
+/* Overview → Portfolio: on a desktop every column fits the panel. The numbers, dates and status stay
+   on one line (.dtable); a long lead's name is cut short, and a project's name takes up to two lines
+   and is cut short after that (hover shows both). */
 .portfolio td:first-child {
   /* The name takes whatever the other columns leave, so the table never outgrows the panel. */
   width: 100%;
@@ -351,6 +341,12 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  /* Too narrow to fit: the name keeps a readable width and the table scrolls in its wrapper. */
+  .portfolio .pname {
+    min-width: 140px;
+  }
 }
 .portfolio .prog {
   flex: none;

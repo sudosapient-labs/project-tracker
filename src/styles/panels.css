@@ -123,3 +123,44 @@
   left: 0;
   right: 0;
 }
+
+/* Data tables (Home, Overview, Projects, Files, Members). Cells stay on one line; when the table is
+   wider than its box (a phone), the .dtable-wrap around it scrolls sideways, not the page. */
+.dtable-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.dtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.dtable th,
+.dtable td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  white-space: nowrap;
+}
+.dtable th {
+  font-weight: 500;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+.dtable th:first-child,
+.dtable td:first-child {
+  padding-left: 14px;
+}
+.dtable th:last-child,
+.dtable td:last-child {
+  padding-right: 14px;
+}
+.dtable .ctr {
+  text-align: center;
+}
+.dtable .end {
+  text-align: right;
+}
+.dtable tr[data-a] {
+  cursor: pointer;
+}

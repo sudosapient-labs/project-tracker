@@ -140,6 +140,7 @@
     0 0 0 2px var(--surface),
     0 0 0 4px var(--c);
 }
+/* The role permissions matrix (a tick per role, centred). Other tables use .dtable. */
 .perm-t {
   width: 100%;
   border-collapse: collapse;
@@ -150,10 +151,12 @@
   padding: 9px 8px;
   border-bottom: 1px solid var(--divider);
   text-align: center;
+  white-space: nowrap;
 }
 .perm-t th:first-child,
 .perm-t td:first-child {
   text-align: left;
+  padding-left: 14px;
 }
 .perm-t th {
   font-weight: 500;
