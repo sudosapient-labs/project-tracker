@@ -101,7 +101,7 @@ overdue and next tasks are still the soonest due across all of them.
 | `update_task`             | Any field; `archived` archives or restores                                              | destructive, idempotent |
 | `complete_task`           |                                                                                         | destructive, idempotent |
 | `assign`                  | To a name, email or `me`; `""` unassigns                                                | destructive, idempotent |
-| `edit_subtasks`           | Add, change, remove, or promote one to a task                                           | destructive             |
+| `edit_subtasks`           | Add, change (title, done, assignee, due, note), remove, or promote one to a task        | destructive             |
 | `comment`                 | `@Name` mentions notify                                                                 | destructive             |
 | `manage_comment`          | Edit, delete, react, unreact                                                            | destructive, idempotent |
 | `delete`                  | A task (undo for 10 minutes) or a whole project                                         | destructive, idempotent |

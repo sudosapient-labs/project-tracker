@@ -78,7 +78,7 @@ const views = (config, me, favs, keyOf, clock, reader) => ({
     start: t.start ?? null,
     labels: t.labels || [],
     estimate: t.estimate ?? null,
-    subtasks: (t.subtasks || []).map(s => ({ id: s.id, title: s.title, done: !!s.done, assignee: s.assignee ?? null, due: s.due ?? null })),
+    subtasks: (t.subtasks || []).map(s => ({ id: s.id, title: s.title, done: !!s.done, assignee: s.assignee ?? null, due: s.due ?? null, note: s.note || '' })),
     dependsOn: t.deps || [],
     recurrence: t.recur ?? null,
     // Uploaded files by the address a key can fetch (as in /files), not the app's cookie-only one.
@@ -602,6 +602,7 @@ export function v1Routes({ limit, uploads }) {
         title: s.title,
         done: !!s.done,
         ...(s.assignee != null ? { assignee: findMember(x, s.assignee, 'subtasks').id } : {}),
+        ...(s.note ? { note: s.note } : {}),
       }));
       const t = newTask(x, { ...b, project: p.id, assignee, desc: descOf(b), subtasks, recur: b.recurrence ?? null });
       t.deps = b.dependsOn ? depsOf(x, t, b.dependsOn) : [];

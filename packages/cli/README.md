@@ -68,7 +68,7 @@ sudo-cli tasks --json | jq '.[].key'
 sudo-cli tasks edit WEB-212 --status review --label bug,frontend --repeat weekly --depends WEB-200
 sudo-cli tasks archive WEB-212 · tasks restore · tasks dup · tasks fav · tasks rm · tasks undelete <id>
 sudo-cli subtask add WEB-212 "Write tests" -a grace   # ids come from sudo-cli show WEB-212
-sudo-cli subtask done WEB-212 <id> · subtask edit · subtask rm · subtask promote
+sudo-cli subtask done WEB-212 <id> · subtask edit (--title, -a, --due, --note) · subtask rm · subtask promote
 sudo-cli comment edit <id> "…" · comment rm <id> · comment undelete <id> · react <id> 👍 · unreact <id> 👍
 sudo-cli projects new "Mobile App" --prefix MOB --private --members grace --perm edit
 sudo-cli projects edit MOB --status risk --due 2026-12-01 --milestone "Beta=2026-11-20"

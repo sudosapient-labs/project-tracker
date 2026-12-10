@@ -119,7 +119,14 @@ export const Revoked = named(
 
 export const Subtask = named(
   'Subtask',
-  z.object({ id: z.string(), title: z.string(), done: z.boolean(), assignee: z.string().nullable(), due: z.string().nullable().describe(WHEN_OUT) }),
+  z.object({
+    id: z.string(),
+    title: z.string(),
+    done: z.boolean(),
+    assignee: z.string().nullable(),
+    due: z.string().nullable().describe(WHEN_OUT),
+    note: z.string().describe('Plain-text note; "" when there is none'),
+  }),
   'A checklist item of a task.',
 );
 
@@ -308,7 +315,16 @@ export const TaskCreate = z
   .strictObject({
     project: ref.describe('Project id or key'),
     ...fields,
-    subtasks: z.array(z.object({ title: z.string().trim().min(1).max(500), done: z.boolean().optional(), assignee: ref.nullable().optional() })).max(200),
+    subtasks: z
+      .array(
+        z.object({
+          title: z.string().trim().min(1).max(500),
+          done: z.boolean().optional(),
+          assignee: ref.nullable().optional(),
+          note: z.string().max(10_000).optional(),
+        }),
+      )
+      .max(200),
   })
   .partial()
   .required({ project: true, title: true });
@@ -592,6 +608,7 @@ export const SubtaskCreate = z.strictObject({
   done: z.boolean().optional(),
   assignee: who.nullable().optional(),
   due: date.nullable().optional(),
+  note: z.string().max(10_000).optional().describe('Plain-text note; "" clears it'),
 });
 export const SubtaskUpdate = SubtaskCreate.partial();
 

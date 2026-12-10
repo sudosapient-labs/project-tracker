@@ -289,13 +289,14 @@ export const NOUNS = {
       done: { usage: 'subtask done <KEY> <id>', run: x => subPatch(x, { done: true }, 'Done') },
       undo: { usage: 'subtask undo <KEY> <id>             mark not done', run: x => subPatch(x, { done: false }, 'Reopened') },
       edit: {
-        usage: 'subtask edit <KEY> <id> [--title <t>] [-a <who|none>] [--due <date|none>]',
+        usage: 'subtask edit <KEY> <id> [--title <t>] [-a <who|none>] [--due <date|none>] [--note <text|none>]',
         run: x => {
           const b = {};
           if (x.o.title != null) b.title = x.o.title;
           if (x.o.assignee != null) b.assignee = orNone(x.o.assignee);
           if (x.o.due != null) b.due = x.date(x.o.due);
-          return subPatch(x, nonEmpty(x, b, 'Pass --title, -a or --due.'), 'Updated');
+          if (x.o.note != null) b.note = orNone(x.o.note) ?? '';
+          return subPatch(x, nonEmpty(x, b, 'Pass --title, -a, --due or --note.'), 'Updated');
         },
       },
       rm: {

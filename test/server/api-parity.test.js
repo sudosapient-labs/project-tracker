@@ -260,6 +260,18 @@ describe('tasks', () => {
       ['completed subtask on', '“Spec”'],
       ['assigned a subtask on', 'to Bob Lee'],
     ]);
+    // A note, as the app saves it: read and written through the API, "" clears it, and (as in the app)
+    // no activity line.
+    const lines = acts(t).length;
+    const noteOf = r => r.body.subtasks.find(s => s.id === sid).note;
+    expect(noteOf(await api.patch(`/tasks/${b.body.key}/subtasks/${sid}`, { note: 'Ask Bob first\nthen merge' }))).toBe('Ask Bob first\nthen merge');
+    expect(t.repo.get('tasks', b.body.id).subtasks.find(s => s.id === sid).note).toBe('Ask Bob first\nthen merge');
+    expect(noteOf(await api.get(`/tasks/${b.body.key}`))).toBe('Ask Bob first\nthen merge');
+    expect(noteOf(await api.patch(`/tasks/${b.body.key}/subtasks/${sid}`, { note: '' }))).toBe('');
+    expect(acts(t).length).toBe(lines);
+    const withNote = await api.post(`/tasks/${b.body.key}/subtasks`, { title: 'Docs', note: 'README too' });
+    expect(withNote.body.subtasks.at(-1)).toMatchObject({ title: 'Docs', note: 'README too' });
+    await api.del(`/tasks/${b.body.key}/subtasks/${withNote.body.subtasks.at(-1).id}`);
     const del = await api.del(`/tasks/${b.body.key}/subtasks/${sid}`);
     expect(del.body.subtasks.map(s => s.title)).toEqual(['Code', 'Test']);
 

@@ -260,7 +260,7 @@ async function taskDetail(api, ref) {
     favorite: t.favorite,
     dependsOn: (t.dependsOn || []).map(deps).filter(Boolean),
     description: t.description.length > 2000 ? t.description.slice(0, 2000) + '…' : t.description,
-    subtasks: t.subtasks.map(s => compact({ id: s.id, title: s.title, done: s.done, assignee: who.get(s.assignee), due: day(s.due, tz, api) })),
+    subtasks: t.subtasks.map(s => compact({ id: s.id, title: s.title, done: s.done, assignee: who.get(s.assignee), due: day(s.due, tz, api), note: s.note })),
     attachments: (t.attachments || []).map(a => compact({ id: a.id, name: a.name, size: a.size })),
     comments: comments.data.map(c =>
       compact({
@@ -686,7 +686,7 @@ export const TOOLS = {
       {
         key: KEY,
         add: arr(str(), 'Titles'),
-        update: arr(obj({ id: str(), title: str(), done: BOOL, assignee: str(), due: DATE }, ['id'])),
+        update: arr(obj({ id: str(), title: str(), done: BOOL, assignee: str(), due: DATE, note: str(' clears') }, ['id'])),
         remove: arr(str(), 'Subtask ids'),
         promote: str('Subtask id'),
       },
@@ -716,7 +716,9 @@ export const TOOLS = {
       const [t, who, tz] = await Promise.all([read(api.get(`/tasks/${seg(key)}`)), read(names(api)), tzOf(api)]);
       const now = t && {
         key: t.key,
-        subtasks: t.subtasks.map(s => compact({ id: s.id, title: s.title, done: s.done, assignee: (who || byId).get(s.assignee), due: day(s.due, tz, api) })),
+        subtasks: t.subtasks.map(s =>
+          compact({ id: s.id, title: s.title, done: s.done, assignee: (who || byId).get(s.assignee), due: day(s.due, tz, api), note: s.note }),
+        ),
       };
       if (!r.ok) incomplete(r, now ? { now } : {});
       // Everything went through; if the task can't be read back now, say what was done instead.

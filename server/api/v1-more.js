@@ -468,6 +468,8 @@ export function registerMore(h) {
       next.due = b.due;
       acts.push(['set a subtask due date on', whenFields(x, 'set a subtask due date on', b.due)]);
     }
+    // As in the app, a note is saved without an activity line.
+    if (b.note !== undefined && (s.note || '') !== b.note) next.note = b.note;
     return { next, acts };
   };
 
@@ -489,7 +491,7 @@ export function registerMore(h) {
   route('patch', '/tasks/{ref}/subtasks/{id}', {
     id: 'updateSubtask',
     tag: 'Tasks',
-    summary: 'Change a subtask (title, done, assignee, due)',
+    summary: 'Change a subtask (title, done, assignee, due, note)',
     params: S.SubtaskParams,
     body: S.SubtaskUpdate,
     ok: ok(S.Task),

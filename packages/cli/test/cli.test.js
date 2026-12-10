@@ -608,6 +608,11 @@ describe('every noun', () => {
     expect((await ada('subtask', 'done', 'WEB-202', sid)).out).toBe('Done “Write tests” on WEB-202\n');
     const shown = (await ada('show', 'WEB-202')).out;
     expect(shown).toContain(`  [x] Write tests · Bob Lee  ${sid}`);
+    expect((await ada('subtask', 'edit', 'WEB-202', sid, '--note', 'Unit and e2e')).code).toBe(0);
+    expect((await ada('show', 'WEB-202')).out).toContain(`  [x] Write tests · Bob Lee  ${sid}\n      Unit and e2e`);
+    expect(J(await ada('show', 'WEB-202', '--json')).subtasks[0].note).toBe('Unit and e2e');
+    await ada('subtask', 'edit', 'WEB-202', sid, '--note', 'none');
+    expect(J(await ada('show', 'WEB-202', '--json')).subtasks[0].note).toBe('');
     expect((await ada('subtask', 'promote', 'WEB-202', sid)).out).toMatch(/^Converted to WEB-203 Write tests/);
 
     await ada('comment', 'WEB-202', 'First');
