@@ -27,6 +27,7 @@ const server = serve({ fetch: app.fetch, port: config.port, hostname: config.hos
       `[api] WARNING: RESEND_API_KEY is not set, so no email is sent: verification, password reset and invite emails are lost. Only recipient and subject are logged${config.logEmailLinks ? ', plus the link (LOG_EMAIL_LINKS=true)' : ''}.`,
     );
   else if (!config.resendApiKey) console.info('[api] RESEND_API_KEY not set: emails are logged to this console instead of sent');
+  if (config.clerk) console.info(`[api] Sign-in with Clerk is on for ${config.clerk.authorizedParties.join(', ')}`);
   if (!config.secretKey && config.prod) console.warn('[api] WARNING: SECRET_KEY is not set, so two-factor secrets are stored unencrypted.');
   if (!config.android.packageName !== !config.android.fingerprints.length)
     console.warn(

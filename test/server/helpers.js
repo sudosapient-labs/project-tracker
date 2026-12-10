@@ -6,13 +6,16 @@ import { loadConfig } from '../../server/config.js';
 import { openDb } from '../../server/db.js';
 import { createApp } from '../../server/app.js';
 import { totpAt } from '../../server/lib/crypto.js';
+import { createClerk } from '../../server/lib/clerk.js';
 
 export function setup(env = {}, deps = {}) {
   const uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-up-'));
   const config = loadConfig({ NODE_ENV: 'test', DISABLE_RATE_LIMIT: 'true', UPLOAD_DIR: uploadDir, APP_URL: 'http://app.test', ...env });
   const db = openDb(':memory:');
   const quiet = { info() {}, error() {} };
-  const ctx = createApp({ db, config, log: deps.log || quiet, pushSend: deps.pushSend || (async () => {}) });
+  // `clerkUser`: stands in for Clerk's user lookup (the only call to Clerk; tokens are checked for real).
+  const clerk = deps.clerkUser ? createClerk(config.clerk, { getUser: deps.clerkUser }) : undefined;
+  const ctx = createApp({ db, config, log: deps.log || quiet, pushSend: deps.pushSend || (async () => {}), ...(clerk ? { clerk } : {}) });
   return {
     ...ctx,
     db,

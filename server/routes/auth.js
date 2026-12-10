@@ -145,6 +145,30 @@ export const disableTwoFactor = (db, userId) =>
    api/bots.js) are never returned: they have no password and can't sign in or recover one. */
 const personByEmail = (db, em) => db.get("SELECT * FROM users WHERE email = ? AND kind = 'person'", em);
 
+/* The member record for someone joining as `em`, saved; call inside the transaction that makes their
+   account. The first account creates the workspace and is its Owner. An invited address (and the role
+   it was invited with) is claimed only by someone who proved they own it (`ownsInvite`: its invite
+   link, or an address Clerk verified); otherwise a join link or open sign-up makes a Member. Throws
+   { status: 403, code } when none applies. */
+export function admitMember({ repo, config }, { name, em, ownsInvite, joinOk }) {
+  let member;
+  if (!repo.workspace()) {
+    repo.saveWorkspace({ name: '', c: '#5A67D8', onboarded: false });
+    for (const t of TEAMS_SEED) repo.put('teams', { ...t });
+    member = { id: newId('m'), name, email: em, role: 'Owner', team: '', title: '', c: avatarColor(em), status: 'active', last: 0, tz: '' };
+  } else {
+    const invited = repo.all('members', "WHERE lower(json_extract(data, '$.email')) = ?", em)[0];
+    if (invited && invited.status === 'invited') {
+      if (!ownsInvite) throw Object.assign(new Error('invite-required'), { status: 403, code: 'invite_required' });
+      member = { ...invited, name, status: 'active', last: 0 };
+    } else if (config.allowOpenSignup || joinOk)
+      member = { id: newId('m'), name, email: em, role: 'Member', team: '', title: '', c: avatarColor(em), status: 'active', last: 0, tz: '' };
+    else throw Object.assign(new Error('invite-only'), { status: 403 });
+  }
+  repo.put('members', member);
+  return member;
+}
+
 /* Whether another account or member already has `em`. */
 const emailTaken = ({ db }, em, exceptId) =>
   !!db.get('SELECT 1 FROM users WHERE email = ? AND id != ?', em, exceptId) ||
@@ -242,26 +266,8 @@ export function authRoutes({ limit }) {
     let out;
     try {
       out = db.tx(() => {
-        let ws = repo.workspace();
         const now = Date.now();
-        let member;
-        if (!ws) {
-          // First account: create the workspace and make this person its Owner.
-          ws = { name: '', c: '#5A67D8', onboarded: false };
-          repo.saveWorkspace(ws);
-          for (const t of TEAMS_SEED) repo.put('teams', { ...t });
-          member = { id: newId('m'), name, email: em, role: 'Owner', team: '', title: '', c: avatarColor(em), status: 'active', last: 0, tz: '' };
-        } else {
-          const invited = repo.all('members', "WHERE lower(json_extract(data, '$.email')) = ?", em)[0];
-          // An invited address (and the role it was invited with) is only claimed through its invite link.
-          if (invited && invited.status === 'invited') {
-            if (!inviteOk) throw Object.assign(new Error('invite-required'), { status: 403, code: 'invite_required' });
-            member = { ...invited, name, status: 'active', last: 0 };
-          } else if (config.allowOpenSignup || joinOk)
-            member = { id: newId('m'), name, email: em, role: 'Member', team: '', title: '', c: avatarColor(em), status: 'active', last: 0, tz: '' };
-          else throw Object.assign(new Error('invite-only'), { status: 403 });
-        }
-        repo.put('members', member);
+        const member = admitMember(c.var, { name, em, ownsInvite: !!inviteOk, joinOk });
         db.run(
           'INSERT INTO users (id, email, password_hash, email_verified_at, created_at) VALUES (?, ?, ?, ?, ?)',
           member.id,
@@ -374,6 +380,75 @@ export function authRoutes({ limit }) {
     if (!signedIn) return c.json({ error: 'Incorrect email or password.' }, 401);
     limit.refund(failKey);
     return c.json({ ...sessionState(c), twoFactor: !!user.totp_enabled });
+  });
+
+  /* ---------- sign in with Clerk ---------- */
+  /* Exchange a Clerk session token for the app's own session (lib/clerk.js). The person is the one
+     linked to that Clerk user; else the account with the email Clerk verified, which is then linked
+     (how existing accounts move to Clerk); else someone joining, by sign-up's rules: an invite to
+     that address, a join link or open sign-up, and the first account needs the setup token. */
+  r.post('/clerk', limit('clerk', 30, MIN), async c => {
+    const { db, repo, engine, setup, clerk } = c.var;
+    if (!clerk) return c.json({ error: 'Signing in with Clerk isn’t set up on this server.', code: 'clerk_off' }, 404);
+    const b = await parseBody(c, z.object({ token: z.string().min(1).max(8192), join: z.string().max(200).optional(), setup: z.string().max(200).optional() }));
+    if (b.error) return b.error;
+    let s;
+    try {
+      s = await clerk.verify(b.data.token);
+    } catch {
+      return c.json({ error: 'Your sign-in couldn’t be confirmed. Sign in again.', code: 'unauthenticated' }, 401);
+    }
+    const linked = () => db.get("SELECT * FROM users WHERE clerk_user_id = ? AND kind = 'person'", s.userId);
+    const who = linked() ? null : await clerk.person(s.userId);
+    if (who && !who.email) return c.json({ error: 'Verify your email address to continue.', code: 'unverified' }, 403);
+    if (who && !repo.workspace() && setup.token && !sameSecret(b.data.setup, setup.token))
+      return c.json({ error: 'Open the setup link from the server log to create the first account.', code: 'setup_required' }, 403);
+    const joinOk = !!findJoinToken(db, repo, b.data.join);
+    let joined = null;
+    let dropped = [];
+    try {
+      db.tx(() => {
+        const now = Date.now();
+        let user = linked() || (who && personByEmail(db, who.email));
+        if (user && user.clerk_user_id && user.clerk_user_id !== s.userId) throw Object.assign(new Error('clerk-conflict'), { status: 409 });
+        if (user && !user.clerk_user_id && !user.email_verified_at) {
+          // Nobody had proved this address: whoever signed up with it may not be the person Clerk just
+          // verified. Their password, two-factor, keys and sessions go before the account is handed over.
+          db.run(
+            "UPDATE users SET password_hash = NULL, totp_secret = NULL, totp_enabled = 0, totp_last_step = NULL, recovery_codes = '[]' WHERE id = ?",
+            user.id,
+          );
+          db.run('DELETE FROM api_keys WHERE user_id = ?', user.id);
+          db.run("UPDATE auth_tokens SET used_at = ? WHERE user_id = ? AND used_at IS NULL AND kind IN ('reset', 'verify', 'email')", now, user.id);
+          dropped = db.all('SELECT id FROM sessions WHERE user_id = ?', user.id).map(x => x.id);
+          db.run('DELETE FROM sessions WHERE user_id = ?', user.id);
+        }
+        if (user) db.run('UPDATE users SET clerk_user_id = ?, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?', s.userId, now, user.id);
+        else {
+          // Linked a moment ago and removed since, or an address only a bot has: nothing to join as.
+          if (!who || db.get('SELECT 1 FROM users WHERE email = ?', who.email)) throw Object.assign(new Error('invite-only'), { status: 403 });
+          joined = admitMember(c.var, { name: who.name, em: who.email, ownsInvite: true, joinOk });
+          db.run(
+            'INSERT INTO users (id, email, password_hash, email_verified_at, created_at, clerk_user_id) VALUES (?, ?, NULL, ?, ?, ?)',
+            joined.id,
+            who.email,
+            now,
+            now,
+            s.userId,
+          );
+          user = { id: joined.id };
+        }
+        // Clerk did any second factor; the app's own session starts signed in.
+        createSession(c, db, user.id, { remember: true, clerkSessionId: s.sessionId });
+      });
+    } catch (e) {
+      if (e.status === 409) return c.json({ error: 'This email is already linked to another sign-in. Ask an admin for help.', code: 'clerk_conflict' }, 409);
+      if (e.status === 403) return inviteOnly(c);
+      throw e;
+    }
+    dropped.forEach(id => engine.disconnectSession(id));
+    if (joined) engine.publish([{ c: 'members', id: joined.id, v: joined }]);
+    return c.json(sessionState(c), joined ? 201 : 200);
   });
 
   r.post('/2fa/verify', limit('2fa', 10, MIN), requireAuth('session'), async c => {
