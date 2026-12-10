@@ -1,7 +1,7 @@
 /* The public API's parity with the app (/api/v1, v1-more.js): every write builds the app's records and
    activity lines and goes through the sync engine, so permissions, notifications and live updates
    are the app's; a key acts as its person, admin powers included. */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { PW, account, apiKey, keyClient, setup } from './helpers.js';
 
 const project = (id, key, extra = {}) => ({
@@ -182,6 +182,41 @@ describe('projects', () => {
     expect((await api.post('/projects/MA/restore')).body.archived).toBe(false);
     expect((await api.del('/projects/MA')).body.deleted).toBe(true);
     expect(t.db.get('SELECT COUNT(*) n FROM tasks WHERE project_id = ?', r.body.id).n).toBe(0);
+  });
+
+  it('creates a project from a template with its starter tasks, on the caller’s clock', async () => {
+    const { t, bob, key } = await workspace();
+    const api = await key(bob);
+    // 00:30 on Nov 10 in India, still Nov 9 in UTC.
+    vi.useFakeTimers({ now: Date.parse('2026-11-09T19:00:00Z'), toFake: ['Date'] });
+    let r;
+    try {
+      r = await api.post('/projects', { name: 'Launch', template: 'design' }, { 'sudo-time-zone': 'Asia/Kolkata' });
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(r.status).toBe(201);
+    expect(r.body).toMatchObject({ key: 'LAU', icon: 'palette', start: '2026-11-10', openTasks: 5 });
+    const tasks = (await api.get('/tasks?project=LAU')).body.data.sort((a, b) => a.key.localeCompare(b.key));
+    expect(tasks.map(x => [x.key, x.title, x.status, x.priority, x.assignee, x.start, x.due])).toEqual([
+      ['LAU-201', 'Discovery workshop', 'todo', 'high', 'mbob', '2026-11-10', '2026-11-15'],
+      ['LAU-202', 'Moodboard', 'backlog', 'medium', null, '2026-11-15', '2026-11-20'],
+      ['LAU-203', 'Concept directions', 'backlog', 'medium', null, '2026-11-20', '2026-11-25'],
+      ['LAU-204', 'Refinement', 'backlog', 'medium', null, '2026-11-25', '2026-11-30'],
+      ['LAU-205', 'Developer handoff', 'backlog', 'medium', null, '2026-11-30', '2026-12-05'],
+    ]);
+    expect(
+      acts(t)
+        .slice(-6)
+        .map(a => a.verb),
+    ).toEqual(['created project', ...Array(5).fill('created')]);
+
+    // An icon sent wins over the template's; blank makes no tasks; an unknown template is refused.
+    expect((await api.post('/projects', { name: 'Site', template: 'web', icon: 'rocket' })).body).toMatchObject({ icon: 'rocket', openTasks: 6 });
+    expect((await api.post('/projects', { name: 'Empty', template: 'blank' })).body).toMatchObject({ icon: 'folder', openTasks: 0 });
+    const bad = await api.post('/projects', { name: 'Nope', template: 'kanban' });
+    expect(bad).toMatchObject({ status: 400, body: { field: 'template' } });
+    expect((await api.get('/projects')).body.data.map(p => p.name)).not.toContain('Nope');
   });
 
   it('lets an Owner recover a private project they aren’t in, without seeing its work', async () => {

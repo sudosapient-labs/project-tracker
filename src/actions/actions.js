@@ -37,7 +37,8 @@ import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
 import { viewOf } from '../shell/view-engine.js';
 import { rowPlace } from '../components/task-list.js';
-import { TEMPLATES, closeModal, openModal, popModal } from '../overlays/modals.js';
+import { closeModal, openModal, popModal } from '../overlays/modals.js';
+import { TEMPLATES, starterTasks, templateIcon, templateOf } from '../../packages/client/templates.js';
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
@@ -1519,8 +1520,7 @@ IN.pform = el => {
 A.pformSet = el => {
   S.ui.pform[el.dataset.f] = el.dataset.v;
   if (el.dataset.f === 'tmpl') {
-    const t = TEMPLATES.find(x => x.id === el.dataset.v);
-    if (t && S.ui.pform.icon === 'folder') S.ui.pform.icon = t.icon === 'file' ? 'folder' : t.icon;
+    if (templateOf(el.dataset.v) && S.ui.pform.icon === 'folder') S.ui.pform.icon = templateIcon(el.dataset.v);
   }
   render();
 };
@@ -1546,18 +1546,7 @@ export function createProject(f, tmplId) {
   D().projects.push(p);
   D().projOrder.unshift(p.id);
   D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: p.id, at: Date.now(), extra: '' });
-  const tm = TEMPLATES.find(t => t.id === tmplId);
-  (tm?.tasks || []).forEach((title, i) =>
-    createTask({
-      project: p.id,
-      title,
-      status: i === 0 ? 'todo' : 'backlog',
-      assignee: i === 0 ? D().me : null,
-      priority: i === 0 ? 'high' : 'medium',
-      due: dOff(5 + i * 5),
-      start: dOff(i * 5),
-    }),
-  );
+  for (const t of starterTasks(tmplId, D().me, dOff(0))) createTask({ ...t, project: p.id });
   return p;
 }
 A.submitProject = () => {
@@ -2382,7 +2371,7 @@ export const EMAIL_RE = /^\S+@\S+\.\S+$/;
 A.onbSet = el => {
   S.ui.onbData[el.dataset.k] = el.dataset.v;
   if (el.dataset.k === 'tmpl') {
-    const t = TEMPLATES.find(x => x.id === el.dataset.v);
+    const t = templateOf(el.dataset.v);
     if (t && !S.ui.onbData.projTouched) S.ui.onbData.proj = t.name === 'Website' ? 'Website Launch' : t.name;
   }
   render();
@@ -2448,11 +2437,11 @@ A.onbFinish = () => {
       D().ws = { name: o.ws.trim(), c: '#5A67D8' };
     }
     S.prefs.defaultTab = { kanban: 'board', list: 'list', timeline: 'timeline', table: 'table' }[o.team] || 'board';
-    const tm = TEMPLATES.find(t => t.id === o.tmpl) || TEMPLATES[2];
+    const tm = templateOf(o.tmpl) || TEMPLATES[2];
     p = createProject(
       {
         name: o.proj.trim() || tm.name,
-        icon: tm.icon === 'file' ? 'folder' : tm.icon,
+        icon: templateIcon(tm.id),
         color: 'indigo',
         team: me().team,
         lead: D().me,

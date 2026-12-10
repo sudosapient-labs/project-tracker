@@ -696,6 +696,10 @@ describe('every noun', () => {
       'view',
     );
     expect(made.out).toMatch(/^Created MOB Mobile App\nhttp:\/\/app\.test\/#project\/mob/);
+    expect(J(await bob('projects', 'new', 'Blog', '--template', 'mkt', '--json'))).toMatchObject({ icon: 'megaphone', openTasks: 6 });
+    const unknown = await bob('projects', 'new', 'Nope', '--template', 'kanban');
+    expect(unknown.code).toBe(2);
+    expect(unknown.err).toContain('Template is one of blank, product, web, mkt, design, software, personal.');
     expect((await bob('projects', 'edit', 'MOB', '-s', 'risk', '--private')).out).toBe('Updated MOB      Mobile App\n');
     const show = (await bob('projects', 'show', 'MOB')).out;
     expect(show).toContain('risk · lead Bob Lee · private · you: full');

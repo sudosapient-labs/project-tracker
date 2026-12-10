@@ -18,6 +18,7 @@
    it, so a model never works out UTC offsets. The rules are @sudosapient/client/dates'. */
 import { compareDue, dayOf, isOverdue, label, modernZone, parseWhen, timeOf, validZone } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
+import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 
 /** @typedef {ReturnType<typeof import('@sudosapient/client').createClient>} Api */
 
@@ -44,7 +45,7 @@ const { PERMS, REACTIONS } = V;
 /* The icons and colours the app's project and team forms offer (colours by name). The 16 icon
    names would cost the tool list ~600 characters three times over, so a wrong one is refused with
    the list instead (iconArg). */
-const ICON = str('e.g. rocket');
+const ICON = str();
 const COLOR = enm(Object.keys(V.PROJECT_COLORS));
 const MILESTONES = arr(obj({ name: str(), date: str(WHEN) }, ['name']), 'Replaces the list');
 const MAX_UPLOAD = 700 * 1024;
@@ -830,6 +831,7 @@ export const TOOLS = {
         private: BOOL,
         members: arr(obj({ who: str(), permission: enm(PERMS) }, ['who'])),
         milestones: arr(obj({ name: str(), date: str(WHEN) }, ['name'])),
+        template: enm(TEMPLATE_IDS),
       },
       ['name'],
     ),

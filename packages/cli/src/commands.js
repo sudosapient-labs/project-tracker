@@ -8,6 +8,7 @@ import path from 'node:path';
 import { ApiError, seg } from '@sudosapient/client';
 import { dayOf, timeOf } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
+import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 import { showDate } from './clock.js';
 
 export const STATUSES = V.ids(V.STATUSES);
@@ -397,7 +398,8 @@ export const NOUNS = {
       new: {
         usage:
           'projects new "<name>" [--prefix <KEY>] [-d <text>] [-s <status>] [--lead <who>] [--team <team>] [--start <date>] [--due <date>]\n' +
-          '        [--private] [--icon <icon>] [--color <colour>] [--milestone "Name=date"]... [--members <who,…>] [--perm <level>]',
+          '        [--private] [--icon <icon>] [--color <colour>] [--milestone "Name=date"]... [--members <who,…>] [--perm <level>]\n' +
+          `        [--template <${TEMPLATE_IDS.join('|')}>] (starts it with that template's tasks)`,
         async run(x) {
           const name = x.need(x.args.join(' ').trim(), 'Name the project: sudo-cli projects new "Mobile App"');
           const p = perm(x, x.o.perm);
@@ -405,6 +407,7 @@ export const NOUNS = {
             ...projectBody(x),
             name,
             ...(x.o.prefix ? { key: x.o.prefix } : {}),
+            ...(x.o.template != null ? { template: choice(x, x.o.template, TEMPLATE_IDS, 'Template') } : {}),
             ...(x.o.members ? { members: list(x.o.members).map(m => ({ member: m, ...(p ? { permission: p } : {}) })) } : {}),
           };
           const r = await x.api().post('/projects', body);
