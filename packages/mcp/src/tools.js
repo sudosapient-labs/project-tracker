@@ -32,12 +32,14 @@ const enm = (values, description) => ({ enum: values, ...(description ? { descri
 // not on every property that takes one.
 const KEY = str();
 // What a start or due argument takes (read by dateArg below; the instructions say whose clock).
-const WHEN = 'YYYY-MM-DD, or YYYY-MM-DD HH:MM for a time';
+const WHEN = 'YYYY-MM-DD[ HH:MM]';
 const DATE = str(WHEN + '; "" clears');
 const STATUS = V.ids(V.STATUSES);
 const PRIORITY = V.ids(V.PRIORITIES);
 const RECUR = [...V.RECUR, 'none'];
 const PSTATUS = V.ids(V.PROJECT_STATUSES);
+// The labels the app shows; the API refuses any other.
+const LABEL = enm(V.ids(V.LABELS));
 const { PERMS, REACTIONS } = V;
 /* The icons and colours the app's project and team forms offer (colours by name). The 16 icon
    names would cost the tool list ~600 characters three times over, so a wrong one is refused with
@@ -624,7 +626,7 @@ export const TOOLS = {
         priority: enm(PRIORITY),
         due: str(WHEN),
         start: str(WHEN),
-        labels: arr(str()),
+        labels: arr(LABEL),
         estimate: str(),
         recurrence: enm(RECUR),
         dependsOn: arr(KEY, 'Task keys it waits on'),
@@ -654,7 +656,7 @@ export const TOOLS = {
         start: DATE,
         description: str(),
         project: str('Move to'),
-        labels: arr(str(), 'Replaces the list'),
+        labels: arr(LABEL, 'Replaces the list'),
         estimate: str(),
         recurrence: enm(RECUR),
         dependsOn: arr(KEY, 'Replaces the list'),

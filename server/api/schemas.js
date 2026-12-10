@@ -5,7 +5,7 @@
 import { z } from 'zod';
 import { PCOLORS, PICONS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
 import { PERMS } from '../../src/core/access.js';
-import { FILTER_FIELDS, FILTER_OPS, VIEW_TYPES } from '../../packages/client/values.js';
+import { FILTER_FIELDS, FILTER_OPS, LABELS, VIEW_TYPES, ids } from '../../packages/client/values.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { DEFAULT_NOTIF_PREFS } from '../notify.js';
 import { checkWhen } from '../../packages/client/dates.js';
@@ -23,6 +23,19 @@ const named = (id, schema, description) => {
 
 const STATUS = z.enum(STATUSES.map(s => s.id));
 const PRIORITY = z.enum(PRIOS.map(p => p.id));
+// The app's labels only (packages/client/values.js): any other would be saved but never shown.
+// Case-insensitive, stored lower case. Labels saved before this stay, but sending them back is refused.
+const LABEL_IDS = ids(LABELS);
+const LABEL_LIST = z
+  .array(z.string().trim().toLowerCase())
+  .max(20)
+  .superRefine((v, ctx) => {
+    const bad = v.filter(l => !LABEL_IDS.includes(l));
+    if (bad.length)
+      ctx.addIssue({ code: 'custom', message: `${bad.join(', ')} ${bad.length > 1 ? 'aren’t labels' : 'isn’t a label'}. Use ${LABEL_IDS.join(', ')}.` });
+  })
+  .overwrite(v => [...new Set(v)])
+  .describe(`Each one of: ${LABEL_IDS.join(', ')} (any case)`);
 // A start or due (packages/client/dates.js): 'YYYY-MM-DD' (all day), or an ISO date-time with a zone
 // (timed), stored and returned as UTC ('2026-11-09T18:29:00.000Z'). A date-time without a zone is
 // refused: it would be a different moment depending on whose clock read it. The day must exist:
@@ -306,7 +319,7 @@ const fields = {
   assignee: ref.nullable().describe('Member id, email, name or "me"; null to unassign'),
   due: date.nullable(),
   start: date.nullable().describe(`${WHEN}. A start later than the due moves to the due, when the task is created or its due changes`),
-  labels: z.array(z.string().max(40)).max(20),
+  labels: LABEL_LIST,
   estimate: z.string().max(20).nullable(),
   recurrence: z.enum(RECUR).nullable().describe('Daily, Weekly, Every 2 weeks or Monthly; null for none'),
   dependsOn: z.array(ref).max(100).describe('Task ids or keys this one waits on; replaces the list'),
