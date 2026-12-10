@@ -160,7 +160,7 @@ describe('projects', () => {
     expect((await api.put('/projects/MA/members/gus@example.com', { permission: 'Can comment' })).body.permissions.mgus).toBe('Can comment');
     expect((await gusApi.get('/projects/MA')).body.access).toBe('comment');
 
-    await api.post('/tasks', { project: 'MA', title: 'Ship it', assignee: 'gus@example.com' });
+    const ship = (await api.post('/tasks', { project: 'MA', title: 'Ship it', assignee: 'gus@example.com' })).body;
     const dup = await api.post('/projects/MA/duplicate');
     expect(dup.body).toMatchObject({ name: 'Mobile App copy', status: 'planning', openTasks: 1 });
     // The copy is open to the workspace and doesn't list Gus, so the copied task is unassigned.
@@ -170,8 +170,13 @@ describe('projects', () => {
     // A copy of a private project stays private: copying can't open its work to the workspace.
     const privDup = await (await key(gus)).post('/projects/MA/duplicate');
     expect(privDup.status).toBe(403);
+    await api.post(`/tasks/${ship.key}/subtasks`, { title: 'Sign', assignee: 'gus@example.com' });
     const sec = await api.post('/projects/MA/duplicate');
     expect(sec.body.private).toBe(true);
+    // Gus can open MA but not its private copy: the copied task and subtask are left unassigned
+    // rather than refused (and lost from the copy).
+    const [secTask] = (await api.get(`/tasks?project=${sec.body.key}`)).body.data;
+    expect(secTask).toMatchObject({ title: 'Ship it', assignee: null, subtasks: [{ title: 'Sign', assignee: null }] });
     expect((await api.post('/projects/MA/archive')).body.archived).toBe(true);
     expect((await api.get('/projects')).body.data.map(p => p.key)).not.toContain('MA');
     expect((await api.post('/projects/MA/restore')).body.archived).toBe(false);
