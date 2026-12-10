@@ -122,6 +122,15 @@ textarea,
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* An upload control is a label around a visually hidden file input (fileInput in ui/helpers.js),
+   so the input stays in the tab order; the label shows its focus. */
+label:has(> .file-in) {
+  position: relative;
+}
+label:has(> .file-in:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
 kbd,
 .kbd {
   font-family: var(--mono);
