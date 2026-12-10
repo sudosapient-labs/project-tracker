@@ -332,8 +332,19 @@
   min-width: 96px;
   white-space: normal;
 }
+/* Seven columns in half of a 1280px page: the cells sit a little closer than other tables', and a
+   lead's first name is cut after about eight letters ("Margaret"), so a long one can't push the
+   table past the panel. */
+.portfolio th:not(:first-child),
+.portfolio td:not(:first-child) {
+  padding-left: 6px;
+}
+.portfolio th:not(:last-child),
+.portfolio td:not(:last-child) {
+  padding-right: 6px;
+}
 .portfolio td:nth-child(2) .trunc {
-  max-width: 72px;
+  max-width: 56px;
 }
 .portfolio .pname {
   display: -webkit-box;

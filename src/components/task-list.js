@@ -20,13 +20,16 @@ export function rowPlace(el) {
   const i = rows.indexOf(row);
   return { group, lkey, up: rows[i - 1]?.dataset.taskRow || null, down: rows[i + 1]?.dataset.taskRow || null };
 }
+/* Label and grid track of each list column. Due fits the longest date ("Sep 30, 2027, 12:30 PM") and
+   reads as in the Table (both use relDate). Project takes a share of spare room so a long name isn't
+   cut short beside empty space; every row uses the same template, so the columns still line up. */
 export const LCOLS = {
   status: ['Status', '126px'],
   assignee: ['Assignee', '150px'],
   priority: ['Priority', '108px'],
-  due: ['Due date', '150px'],
+  due: ['Due', '184px'],
   labels: ['Labels', '168px'],
-  project: ['Project', '160px'],
+  project: ['Project', 'minmax(160px,0.5fr)'],
 };
 export function cellStatus(t) {
   return `<button class="pillbtn" data-a="pop" data-pop="status" data-id="${t.id}" aria-label="Status: ${ST[t.status].name}">${stPill(t.status)}</button>`;
