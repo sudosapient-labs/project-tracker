@@ -11,6 +11,7 @@ import { isSealed, seal, token } from './lib/crypto.js';
 import { createMailer } from './lib/mailer.js';
 import { createPusher } from './lib/push.js';
 import { CLERK_WEBHOOK, createClerk } from './lib/clerk.js';
+import { clerkFrontendApi } from '../src/core/clerk.js';
 import { rateLimiter } from './lib/rate-limit.js';
 import { csrfGuard } from './auth.js';
 import { createEngine } from './sync/engine.js';
@@ -39,6 +40,22 @@ export function clientIp(c, hops) {
         .filter(Boolean)
     : [];
   return (fwd[Math.max(0, fwd.length - hops)] || sock || 'local').replace(/^::ffff:/, '');
+}
+
+/* What Clerk's sign-in (clerk-js, only with Clerk on) loads in the page: its Frontend API (named by
+   the publishable key) for scripts and requests, avatars from img.clerk.com, and Cloudflare's bot
+   check (a script and a frame) with its worker. Nothing extra without Clerk. */
+const TURNSTILE = 'https://challenges.cloudflare.com';
+export function clerkSources(clerk) {
+  const fapi = clerk && clerkFrontendApi(clerk.publishableKey);
+  if (!fapi) return { script: [], connect: [], img: [], frame: [], worker: [] };
+  return {
+    script: [`https://${fapi}`, TURNSTILE],
+    connect: [`https://${fapi}`],
+    img: ['https://img.clerk.com'],
+    frame: [TURNSTILE],
+    worker: ["'self'", 'blob:'],
+  };
 }
 
 export function createApp({ db, config, log = console, pushSend, clerk = createClerk(config.clerk) }) {
@@ -88,15 +105,17 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
       log.info?.(`[http] ${c.req.method} ${p} ${c.res.status} ${Math.round(performance.now() - t)}ms`);
     });
   // Served files carry their own sandboxing CSP (routes/files.js); everything else gets the app's.
+  const clerkCsp = clerkSources(config.clerk);
   const appHeaders = secureHeaders({
     contentSecurityPolicy: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
+      scriptSrc: ["'self'", ...clerkCsp.script],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:', 'blob:'],
+      imgSrc: ["'self'", 'data:', 'blob:', ...clerkCsp.img],
       // PostHog (src/core/analytics.js): its events and its settings for the project.
-      connectSrc: ["'self'", 'https://us.i.posthog.com', 'https://us-assets.i.posthog.com'],
+      connectSrc: ["'self'", 'https://us.i.posthog.com', 'https://us-assets.i.posthog.com', ...clerkCsp.connect],
+      ...(config.clerk ? { frameSrc: clerkCsp.frame, workerSrc: clerkCsp.worker } : {}),
       frameAncestors: ["'none'"],
       // Markup that slips into the page still can't re-point relative URLs, post forms elsewhere or
       // load plugins.

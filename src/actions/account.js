@@ -9,6 +9,11 @@ import { toast } from '../ui/toast.js';
 import { render } from '../shell/render.js';
 import { A, EMAIL_RE, busy, confirmDlg } from './actions.js';
 import { signedOut } from './session.js';
+import { openClerkProfile } from './clerk.js';
+
+/* With Clerk on, Clerk's account screen stands in for the password, two-factor, email and sessions
+   panels. */
+A.openClerkProfile = () => openClerkProfile().catch(err => toast(`Couldn't open your account settings. ${err.message}`, { kind: 'err' }));
 
 A.savePassword = async () => {
   const e = (S.ui.errors = {});

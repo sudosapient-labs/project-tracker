@@ -37,8 +37,8 @@ import {
 } from '../shell/sync.js';
 import { A, EMAIL_RE, confirmDlg } from './actions.js';
 import { disablePushHere, onPushChange, refreshPush } from './push.js';
-
-const AUTH_SCREENS = ['login', 'signup', 'forgot'];
+import { SIGNED_OUT_SCREENS as AUTH_SCREENS, authScreen, isClerkRoute, isClerkScreen, signedOutScreen } from '../core/clerk.js';
+import { clerkSignOut, onClerkSignIn } from './clerk.js';
 const changes = n => (n === 1 ? '1 change' : `${n} changes`);
 
 /* ---------- loading the workspace ---------- */
@@ -249,10 +249,12 @@ async function route(s, hash = '', msg) {
       /* storage blocked: the tabs still check with the server when they wake */
     }
   S.ui.wsName = s.workspace?.name || '';
+  S.ui.clerk = s.clerk || null;
   if (!s.user) {
-    // Remember a deep link opened while signed out, and go there after signing in.
-    if (hash && !AUTH_SCREENS.includes(hash)) S.ui.returnTo = hash;
-    S.ui.auth = AUTH_SCREENS.includes(hash) ? hash : s.workspace ? 'login' : 'signup';
+    // Remember a deep link opened while signed out, and go there after signing in (not one of
+    // Clerk's own steps, #/factor-one).
+    if (hash && !AUTH_SCREENS.includes(hash) && !isClerkRoute(hash)) S.ui.returnTo = hash;
+    S.ui.auth = signedOutScreen(hash, s);
     render();
     return;
   }
@@ -265,8 +267,9 @@ async function route(s, hash = '', msg) {
   await enter(hash, msg);
 }
 
+/* With Clerk on, its sign-in and sign-up stand in for the app's (see core/clerk.js). */
 function show(screen) {
-  S.ui.auth = screen;
+  S.ui.auth = authScreen(screen, S.ui.clerk);
   S.ui.errors = {};
   render();
   setTimeout(() => $('.auth input')?.focus(), 20);
@@ -282,6 +285,7 @@ export async function boot() {
   const [kind, token] = hash.split('/');
   try {
     let s = await get('/api/auth/session');
+    S.ui.clerk = s.clerk || null;
     if (kind === 'verify' && token) {
       clearHash();
       try {
@@ -629,6 +633,7 @@ async function leave() {
   await disablePushHere();
   try {
     await post('/api/auth/logout');
+    await clerkSignOut();
   } catch (e) {
     // Already signed out (401) is fine; otherwise stay, with everything still queued.
     if (e.status !== 401) {
@@ -669,6 +674,7 @@ async function sessionEnded() {
 }
 
 onSync({ signedOut: sessionEnded, otherUser, stillMe, resync: reload });
+onClerkSignIn(s => route(s, '', `Signed in as ${s.user.email}`));
 onPushChange(render);
 
 /* ---------- onboarding ---------- */
@@ -695,6 +701,13 @@ A.onbExit = async () => {
    (#reset/…) boots with its token; any other opens in place. Back and forward between the app's
    own entries also change it: those have a state, and the popstate handler routed them. */
 addEventListener('hashchange', () => {
+  // Clerk's sign-in keeps its steps in the hash (#/factor-one); its links to #signup / #login switch
+  // between its sign-in and sign-up.
+  if (isClerkScreen(S.ui.auth)) {
+    const h = location.hash.slice(1);
+    if (AUTH_SCREENS.includes(h)) show(h);
+    return;
+  }
   if (/^#(verify|reset|invite|join|setup|email)\//.test(location.hash)) boot();
   else if (!history.state) openLink(location.hash.slice(1));
 });

@@ -65,6 +65,9 @@ export const S = {
   ui: {
     fx: {},
     auth: null,
+    // Signing in with Clerk: the server's `clerk` from /api/auth/session (core/clerk.js), else null.
+    /** @type {{ publishableKey: string } | null} */
+    clerk: null,
     authStep: 'login',
     onb: 0,
     onbData: { use: 'product', team: 'kanban', size: '2-10', ws: '', proj: 'Website Launch', tmpl: 'web', invites: '' },
