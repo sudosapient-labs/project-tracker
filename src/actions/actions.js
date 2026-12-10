@@ -24,7 +24,7 @@ import {
 import { PR, PSTAT, RECUR_DAYS, ST, tzCity } from '../core/constants.js';
 import { whenAct } from '../core/activity.js';
 import { projectCopy } from '../core/duplicate.js';
-import { D, S, allTasks, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
+import { D, S, allTasks, canManage, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
 import { descMark, fileType, fsize, richHtml } from '../ui/helpers.js';
 import { plainDescText, textToHtml } from '../core/rich-text.js';
 import { effectiveDark } from '../core/theme.js';
@@ -1653,6 +1653,9 @@ A.restoreProject = el => {
 A.delProject = el => {
   const p = proj(el.dataset.id);
   S.ui.pop = null;
+  // Only someone who may delete the project deletes its tasks and files: the server refuses the
+  // project but would take each task and file delete on its own.
+  if (!p || !canManage(p)) return toast('Only admins and people with full access can delete a project.', { kind: 'err' });
   const n = tasksOf(p.id).length;
   confirmDlg({
     title: `Delete ${p.name}?`,

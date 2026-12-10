@@ -5,7 +5,7 @@ import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
 import { timeZones, tzCity } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
-import { D, S, keysRevokedByPasswordChange, me } from '../core/store.js';
+import { D, S, canManage, keysRevokedByPasswordChange, me } from '../core/store.js';
 import { av, emptyLine, errAttrs, fieldErr, pIcon, seg } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
 import { page404 } from './errors.js';
@@ -359,7 +359,7 @@ export function settingsBody(sec, title) {
           ),
         ) +
         srow('Show completed tasks on boards', '', tog('showDoneBoard', P.showDoneBoard !== false)) +
-        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button><button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button></div></div>`).join('') : emptyLine('No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.')}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
+        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button>${canManage(p) ? `<button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button>` : ''}</div></div>`).join('') : emptyLine('No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.')}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
       );
     }
     case 'permissions':
