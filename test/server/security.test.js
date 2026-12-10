@@ -393,3 +393,17 @@ describe('C18 abuse limits', () => {
     expect(statuses).toEqual([200, 200, 200, 429]);
   });
 });
+
+describe('API middleware runs on every /api path', () => {
+  it('applies the API headers and checks to unusual paths too', async () => {
+    const t = setup();
+    for (const path of ['/api/bots', '/api/files', '/api/auth/signup', '/api/workspace/members/x/reset-2fa']) {
+      for (const end of ['%0A', '%0D', '%E2%80%A8', '%E2%80%A9']) {
+        const res = await t.app.request(`http://app.test${path}${end}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+        expect(res.status, path + end).toBe(403);
+        expect(await res.json(), path + end).toEqual({ error: 'Missing request header.' });
+        expect(res.headers.get('cache-control'), path + end).toBe('no-store');
+      }
+    }
+  });
+});
