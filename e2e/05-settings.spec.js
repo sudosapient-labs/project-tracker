@@ -148,7 +148,7 @@ test('two-factor authentication: set up with an authenticator code, required at 
   await expect(page.getByRole('heading', { name: 'Two-factor authentication' })).toBeVisible();
   await page.fill('#t-code', '123456');
   await page.click('#tfa-btn');
-  await expect(page.locator('#code-err')).toBeVisible();
+  await expect(page.locator('#t-code-err')).toBeVisible();
   // Each code works once: the one that turned 2FA on is spent, so use the next time step's.
   await page.fill('#t-code', totpAt(secret, Date.now() + 30_000));
   await page.click('#tfa-btn');

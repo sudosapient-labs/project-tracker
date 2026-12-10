@@ -6,7 +6,7 @@ import { ic, wsLogo } from '../core/icons.js';
 import { timeZones, tzCity } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
 import { D, S, keysRevokedByPasswordChange, me } from '../core/store.js';
-import { av, emptyLine, pIcon, seg } from '../ui/helpers.js';
+import { av, emptyLine, errAttrs, fieldErr, pIcon, seg } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
 import { page404 } from './errors.js';
 import { SHORTCUTS } from '../overlays/modals.js';
@@ -190,7 +190,7 @@ export function settingsBody(sec, title) {
         `
       <form data-submit="saveWorkspace">
       <div class="sblock" style="margin-top:0"><div class="row" style="gap:14px;margin-bottom:18px">${wsLogo(d.ws, 52)}<div><div class="label" style="margin-bottom:6px">Workspace icon</div><div class="swatches">${['#2F2E2A', '#5A67D8', '#3B82C4', '#23918A', '#C54B78', '#C48A1E'].map(c => `<button type="button" class="sw ${d.ws.c === c ? 'on' : ''}" style="--c:${c};width:22px;height:22px" data-a="wsColor" data-v="${c}" aria-label="Color ${c}"></button>`).join('')}</div></div></div>
-      <div class="col" style="gap:14px;max-width:440px"><div class="field"><label class="label" for="ws-name">Workspace name</label><input class="input ${S.ui.errors.wsname ? 'is-error' : ''}" id="ws-name" data-in="wsForm" data-f="name" data-hold value="${esc(S.ui.wsForm?.name ?? d.ws.name)}" aria-invalid="${!!S.ui.errors.wsname}" aria-describedby="ws-name-err">${S.ui.errors.wsname ? `<span class="err" id="ws-name-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.wsname)}</span>` : ''}</div>
+      <div class="col" style="gap:14px;max-width:440px"><div class="field"><label class="label" for="ws-name">Workspace name</label><input class="input ${S.ui.errors.wsname ? 'is-error' : ''}" id="ws-name" ${errAttrs('ws-name', S.ui.errors.wsname)} data-in="wsForm" data-f="name" data-hold value="${esc(S.ui.wsForm?.name ?? d.ws.name)}">${fieldErr('ws-name', S.ui.errors.wsname)}</div>
       <div><button class="btn btn-primary" data-a="saveWorkspace" id="ws-save">Save changes</button></div></div></div></form>
       <div class="sblock">${srow(
         'Workspace time zone',
@@ -407,7 +407,7 @@ export function settingsBody(sec, title) {
         H('How you appear to others in the workspace.') +
         `<form data-submit="saveProfile" class="col" style="gap:16px;max-width:440px">
       <div class="row" style="gap:14px">${av(d.me, 'xl', false)}<div><div class="label" style="margin-bottom:6px">Avatar color</div><div class="swatches">${['#5A67D8', '#C54B78', '#3B82C4', '#23918A', '#C48A1E', '#8662C9'].map(c => `<button type="button" class="sw ${me().c === c ? 'on' : ''}" style="--c:${c};width:22px;height:22px" data-a="avColor" data-v="${c}" aria-label="Color"></button>`).join('')}</div></div></div>
-      <div class="field"><label class="label" for="pf-name">Full name</label><input class="input ${err ? 'is-error' : ''}" id="pf-name" data-in="profileForm" data-f="name" data-hold value="${esc(S.ui.profileForm?.name ?? P.name)}">${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
+      <div class="field"><label class="label" for="pf-name">Full name</label><input class="input ${err ? 'is-error' : ''}" id="pf-name" ${errAttrs('pf-name', err)} data-in="profileForm" data-f="name" data-hold value="${esc(S.ui.profileForm?.name ?? P.name)}">${fieldErr('pf-name', err)}</div>
       <div class="field"><label class="label" for="pf-title">Title</label><input class="input" id="pf-title" data-in="profileForm" data-f="title" data-hold value="${esc(S.ui.profileForm?.title ?? P.title)}"></div>
       <div class="field"><label class="label" for="pf-email">Email</label><input class="input" id="pf-email" value="${esc(me().email)}" disabled><span class="hint">Change your sign-in email in <button type="button" class="link" data-a="go" data-r="settings" data-sec="account">Account</button>.</span></div>
       <div><button class="btn btn-primary" data-a="saveProfile" id="pf-save">Save profile</button></div></form>`
@@ -465,9 +465,9 @@ export function settingsBody(sec, title) {
       return (
         H("Use a long password you don't use anywhere else.") +
         `${S.ui.pwDone ? `<div class="alert ok" style="margin-bottom:14px">${ic('circle-check', 15)}<span>Password updated. Your other sessions were signed out${S.ui.pwRevoked ? ` and ${S.ui.pwRevoked === 1 ? 'your API key was' : `${S.ui.pwRevoked} API keys were`} revoked` : ''}.</span></div>` : ''}<form data-submit="savePassword" class="col" style="gap:14px;max-width:400px">
-      <div class="field"><label class="label" for="pw-cur">Current password</label><input type="password" class="input ${e.pwCur ? 'is-error' : ''}" id="pw-cur" data-hold autocomplete="current-password">${e.pwCur ? `<span class="err">${ic('circle-alert', 12)}${esc(e.pwCur)}</span>` : ''}</div>
-      <div class="field"><label class="label" for="pw-new">New password</label><input type="password" class="input ${e.pwNew ? 'is-error' : ''}" id="pw-new" data-in="pwStrength" value="${esc(pw)}" autocomplete="new-password">${strengthMeter(pw)}${e.pwNew ? `<span class="err">${ic('circle-alert', 12)}${esc(e.pwNew)}</span>` : '<span class="hint">At least 10 characters with a number or symbol.</span>'}</div>
-      <div class="field"><label class="label" for="pw-conf">Confirm new password</label><input type="password" class="input ${e.pwConf ? 'is-error' : ''}" id="pw-conf" data-hold autocomplete="new-password">${e.pwConf ? `<span class="err">${ic('circle-alert', 12)}${esc(e.pwConf)}</span>` : ''}</div>
+      <div class="field"><label class="label" for="pw-cur">Current password</label><input type="password" class="input ${e.pwCur ? 'is-error' : ''}" id="pw-cur" ${errAttrs('pw-cur', e.pwCur)} data-hold autocomplete="current-password">${fieldErr('pw-cur', e.pwCur)}</div>
+      <div class="field"><label class="label" for="pw-new">New password</label><input type="password" class="input ${e.pwNew ? 'is-error' : ''}" id="pw-new" ${errAttrs('pw-new', e.pwNew)} data-in="pwStrength" value="${esc(pw)}" autocomplete="new-password">${strengthMeter(pw)}${fieldErr('pw-new', e.pwNew) || '<span class="hint">At least 10 characters with a number or symbol.</span>'}</div>
+      <div class="field"><label class="label" for="pw-conf">Confirm new password</label><input type="password" class="input ${e.pwConf ? 'is-error' : ''}" id="pw-conf" ${errAttrs('pw-conf', e.pwConf)} data-hold autocomplete="new-password">${fieldErr('pw-conf', e.pwConf)}</div>
       <div><button class="btn btn-primary" data-a="savePassword" id="pw-save">Update password</button>${revoking ? `<span class="hint" style="display:block;margin-top:8px">This also revokes ${revoking === 1 ? 'your API key' : `your ${revoking} API keys`}${botKeysMine ? ', including bot keys you made' : ''}. Make new ones in Settings → API afterwards.</span>` : ''}</div></form>`
       );
     }
@@ -495,15 +495,15 @@ export function settingsBody(sec, title) {
                 : `<p class="muted" style="font-size:13px">Your recovery codes were shown when you turned this on. To get new ones, turn two-factor authentication off and on again.</p>`
             }<div style="margin-top:14px">${
               S.ui.tfaOff
-                ? `<form data-submit="confirmDisable2fa" class="col" style="gap:10px;max-width:400px"><div class="field"><label class="label" for="tfa-off">Your password, or a code from your authenticator app</label><input type="password" class="input ${S.ui.errors.tfaOff ? 'is-error' : ''}" id="tfa-off" data-hold autocomplete="current-password" autofocus>${S.ui.errors.tfaOff ? `<span class="err">${ic('circle-alert', 12)}${esc(S.ui.errors.tfaOff)}</span>` : ''}</div><div class="row"><button class="btn btn-danger" data-a="confirmDisable2fa" id="tfa-off-btn">Turn off</button><button type="button" class="btn btn-ghost" data-a="cancelDisable2fa">Cancel</button></div></form>`
+                ? `<form data-submit="confirmDisable2fa" class="col" style="gap:10px;max-width:400px"><div class="field"><label class="label" for="tfa-off">Your password, or a code from your authenticator app</label><input type="password" class="input ${S.ui.errors.tfaOff ? 'is-error' : ''}" id="tfa-off" ${errAttrs('tfa-off', S.ui.errors.tfaOff)} data-hold autocomplete="current-password" autofocus>${fieldErr('tfa-off', S.ui.errors.tfaOff)}</div><div class="row"><button class="btn btn-danger" data-a="confirmDisable2fa" id="tfa-off-btn">Turn off</button><button type="button" class="btn btn-ghost" data-a="cancelDisable2fa">Cancel</button></div></form>`
                 : `<button class="btn btn-danger-ghost" data-a="disable2fa">Turn off two-factor authentication</button>`
             }</div></div>`
           : S.ui.tfaSetup
             ? `<div class="panel" style="padding:18px;display:flex;gap:20px;flex-wrap:wrap"><div style="width:148px;height:148px;padding:8px;background:#fff;border-radius:8px;border:1px solid var(--border);flex:none" role="img" aria-label="QR code for your authenticator app">${S.ui.tfaSetup.qr.replace('<svg', '<svg width="130" height="130"')}</div>
-        <div class="grow col" style="gap:10px;min-width:220px"><div><b>1. Scan the QR code</b><div class="muted" style="font-size:13px">Use 1Password, Authy, or Google Authenticator.</div></div><div><b>2. Enter the 6-digit code</b></div><form data-submit="verify2fa" class="row"><input class="input mono ${S.ui.errors.tfa ? 'is-error' : ''}" id="tfa-code" data-hold inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="width:130px;letter-spacing:.2em;font-size:15px" autofocus><button class="btn btn-primary" data-a="verify2fa" id="tfa-verify">Verify</button><button type="button" class="btn btn-ghost" data-a="cancel2fa">Cancel</button></form>${S.ui.errors.tfa ? `<span class="err">${ic('circle-alert', 12)}${esc(S.ui.errors.tfa)}</span>` : `<span class="hint">Can't scan it? Enter this key instead: <span class="mono" style="user-select:all">${esc(S.ui.tfaSetup.secret.replace(/(.{4})/g, '$1 ').trim())}</span></span>`}</div></div>`
+        <div class="grow col" style="gap:10px;min-width:220px"><div><b>1. Scan the QR code</b><div class="muted" style="font-size:13px">Use 1Password, Authy, or Google Authenticator.</div></div><div><b>2. Enter the 6-digit code</b></div><form data-submit="verify2fa" class="row"><input class="input mono ${S.ui.errors.tfa ? 'is-error' : ''}" id="tfa-code" ${errAttrs('tfa-code', S.ui.errors.tfa)} data-hold inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="width:130px;letter-spacing:.2em;font-size:15px" autofocus><button class="btn btn-primary" data-a="verify2fa" id="tfa-verify">Verify</button><button type="button" class="btn btn-ghost" data-a="cancel2fa">Cancel</button></form>${fieldErr('tfa-code', S.ui.errors.tfa) || `<span class="hint">Can't scan it? Enter this key instead: <span class="mono" style="user-select:all">${esc(S.ui.tfaSetup.secret.replace(/(.{4})/g, '$1 ').trim())}</span></span>`}</div></div>`
             : `<div class="panel" style="padding:18px" ><div class="row" style="gap:14px;align-items:flex-start"><span class="ftype" style="--c:var(--amber);width:36px;height:36px">${ic('shield-alert', 18)}</span><div class="grow"><b>Two-factor authentication is off</b><p class="muted" style="margin:4px 0 12px;font-size:13px">Protect your account with a code from an authenticator app in addition to your password.</p>${
                 S.ui.tfaAsk
-                  ? `<form data-submit="setup2fa" class="col" style="gap:10px;max-width:400px"><div class="field"><label class="label" for="tfa-pw">Your current password</label><input type="password" class="input ${S.ui.errors.tfaPw ? 'is-error' : ''}" id="tfa-pw" data-hold autocomplete="current-password" autofocus>${S.ui.errors.tfaPw ? `<span class="err">${ic('circle-alert', 12)}${esc(S.ui.errors.tfaPw)}</span>` : ''}</div><div class="row"><button class="btn btn-primary" data-a="setup2fa" id="tfa-setup">Continue</button><button type="button" class="btn btn-ghost" data-a="cancel2fa">Cancel</button></div></form>`
+                  ? `<form data-submit="setup2fa" class="col" style="gap:10px;max-width:400px"><div class="field"><label class="label" for="tfa-pw">Your current password</label><input type="password" class="input ${S.ui.errors.tfaPw ? 'is-error' : ''}" id="tfa-pw" ${errAttrs('tfa-pw', S.ui.errors.tfaPw)} data-hold autocomplete="current-password" autofocus>${fieldErr('tfa-pw', S.ui.errors.tfaPw)}</div><div class="row"><button class="btn btn-primary" data-a="setup2fa" id="tfa-setup">Continue</button><button type="button" class="btn btn-ghost" data-a="cancel2fa">Cancel</button></div></form>`
                   : `<button class="btn btn-primary" data-a="ask2fa" id="tfa-setup">Set up two-factor authentication</button>`
               }</div></div></div>`)
       );
@@ -518,8 +518,8 @@ export function settingsBody(sec, title) {
               S.ui.emailSent
                 ? `<div class="alert info">${ic('mail', 15)}<span>We sent a confirmation link to <b>${esc(S.ui.emailSent)}</b>. You keep signing in with ${esc(me().email)} until you open it.${S.ui.devLink ? ` <button class="link" data-a="openDevLink" id="dev-link">Open the link</button>` : ''}</span></div>`
                 : `<form data-submit="requestEmailChange" class="col" style="gap:14px;max-width:400px"><p class="muted" style="margin:0;font-size:13px">You sign in with <b>${esc(me().email)}</b>. We'll send a link to the new address to confirm it, and sign you out everywhere else.</p>
-        <div class="field"><label class="label" for="em-new">New email</label><input type="email" class="input ${e.emNew ? 'is-error' : ''}" id="em-new" data-in="emailDraft" value="${esc(S.ui.emailDraft || '')}" autocomplete="email">${e.emNew ? `<span class="err">${ic('circle-alert', 12)}${esc(e.emNew)}</span>` : ''}</div>
-        <div class="field"><label class="label" for="em-pw">Current password</label><input type="password" class="input ${e.emPw ? 'is-error' : ''}" id="em-pw" data-hold autocomplete="current-password">${e.emPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.emPw)}</span>` : ''}</div>
+        <div class="field"><label class="label" for="em-new">New email</label><input type="email" class="input ${e.emNew ? 'is-error' : ''}" id="em-new" ${errAttrs('em-new', e.emNew)} data-in="emailDraft" value="${esc(S.ui.emailDraft || '')}" autocomplete="email">${fieldErr('em-new', e.emNew)}</div>
+        <div class="field"><label class="label" for="em-pw">Current password</label><input type="password" class="input ${e.emPw ? 'is-error' : ''}" id="em-pw" ${errAttrs('em-pw', e.emPw)} data-hold autocomplete="current-password">${fieldErr('em-pw', e.emPw)}</div>
         <div><button class="btn btn-primary" data-a="requestEmailChange" id="em-save">Change email</button></div></form>`
             }</div>`) +
         `<div class="sblock"><h2>Your data</h2><p class="muted" style="font-size:13px">Download your profile, preferences, notifications, the tasks assigned to you and your comments as JSON.${owner ? ' As the owner, the file also includes the whole workspace.' : ''}</p><a class="btn btn-secondary" href="/api/me/export" download id="export-btn">${ic('download', 14)}Download my data</a></div>
@@ -527,7 +527,7 @@ export function settingsBody(sec, title) {
           owner
             ? `<p class="muted" style="font-size:13px">Owners can't delete their account. Make another member an Owner in <button class="link" data-a="go" data-r="members">Members</button>, then ask them to change your role.</p>`
             : `<form data-submit="deleteAccount" class="col" style="gap:14px;max-width:400px"><p class="muted" style="margin:0;font-size:13px">This removes you from ${esc(D().ws.name)} straight away. Your tasks become unassigned; your comments stay. This can't be undone.</p>
-        ${S.ui.clerk ? (e.delPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.delPw)}</span>` : '') : `<div class="field"><label class="label" for="del-pw">Current password</label><input type="password" class="input ${e.delPw ? 'is-error' : ''}" id="del-pw" data-hold autocomplete="current-password">${e.delPw ? `<span class="err">${ic('circle-alert', 12)}${esc(e.delPw)}</span>` : ''}</div>`}
+        ${S.ui.clerk ? fieldErr('del-pw', e.delPw) : `<div class="field"><label class="label" for="del-pw">Current password</label><input type="password" class="input ${e.delPw ? 'is-error' : ''}" id="del-pw" ${errAttrs('del-pw', e.delPw)} data-hold autocomplete="current-password">${fieldErr('del-pw', e.delPw)}</div>`}
         <div><button class="btn btn-danger" data-a="deleteAccount" id="del-btn">Delete my account</button></div></form>`
         }</div>`
       );
@@ -556,9 +556,9 @@ function apiSection() {
       : ''
   }
   <form data-submit="createApiKey" class="sblock" style="margin-top:0"><h2>New key</h2><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
-    <div class="field" style="flex:1;min-width:200px"><label class="label" for="api-name">Name</label><input class="input ${err ? 'is-error' : ''}" id="api-name" data-in="apiName" placeholder="e.g. Laptop CLI, Claude" maxlength="60" value="${esc(S.ui.apiName || '')}">${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
+    <div class="field" style="flex:1;min-width:200px"><label class="label" for="api-name">Name</label><input class="input ${err ? 'is-error' : ''}" id="api-name" ${errAttrs('api-name', err)} data-in="apiName" placeholder="e.g. Laptop CLI, Claude" maxlength="60" value="${esc(S.ui.apiName || '')}">${fieldErr('api-name', err)}</div>
     <div class="field"><label class="label" for="api-scope">Access</label><select class="select" id="api-scope" style="width:auto;min-width:150px"><option value="write">Read and write</option><option value="read">Read only</option></select></div>
-    ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="api-pw">Your password</label><input type="password" class="input ${S.ui.errors.apiPw ? 'is-error' : ''}" id="api-pw" data-hold autocomplete="current-password">${S.ui.errors.apiPw ? `<span class="err">${ic('circle-alert', 12)}${esc(S.ui.errors.apiPw)}</span>` : ''}</div>`}
+    ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="api-pw">Your password</label><input type="password" class="input ${S.ui.errors.apiPw ? 'is-error' : ''}" id="api-pw" ${errAttrs('api-pw', S.ui.errors.apiPw)} data-hold autocomplete="current-password">${fieldErr('api-pw', S.ui.errors.apiPw)}</div>`}
     <div class="field"><label class="label" for="api-exp">Expires</label><select class="select" id="api-exp" style="width:auto;min-width:120px"><option value="90">In 90 days</option><option value="30">In 30 days</option><option value="365">In a year</option><option value="">Never</option></select></div>
     <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createApiKey" id="api-create">${ic('plus', 14)}Create key</button></div>
   </div></form>
@@ -595,7 +595,6 @@ function botsSection() {
   const roleSel = (id, v = 'Member') =>
     `<select class="select" id="${id}" style="width:auto;min-width:120px" aria-label="Role">${['Member', 'Guest'].map(r => `<option ${r === v ? 'selected' : ''}>${r}</option>`).join('')}</select>`;
   const who = id => (id ? esc(D().members.find(m => m.id === id)?.name || 'Former member') : 'Former member');
-  const err = k => (e[k] ? `<span class="err">${ic('circle-alert', 12)}${esc(e[k])}</span>` : '');
   const row = b => {
     const m = b.id === open;
     const head = srow(
@@ -617,16 +616,16 @@ function botsSection() {
       : emptyLine('No keys yet.');
     return `${head}<div class="panel" style="padding:14px;margin:4px 0 12px" id="bot-panel">
       <form data-submit="saveBot" data-id="${esc(b.id)}" class="col" style="gap:12px">
-        <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-edit-name">Name</label><input class="input ${e.botEdit ? 'is-error' : ''}" id="bot-edit-name" data-in="botEditName" data-hold maxlength="80" value="${esc(S.ui.botEditName ?? b.name)}">${err('botEdit')}</div>
+        <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-edit-name">Name</label><input class="input ${e.botEdit ? 'is-error' : ''}" id="bot-edit-name" ${errAttrs('bot-edit-name', e.botEdit)} data-in="botEditName" data-hold maxlength="80" value="${esc(S.ui.botEditName ?? b.name)}">${fieldErr('bot-edit-name', e.botEdit)}</div>
         <div class="field"><label class="label" for="bot-edit-role">Role</label>${roleSel('bot-edit-role', b.role)}</div></div>
         <div class="field"><span class="label">Projects</span>${projPick('bot-edit-proj', b.projects)}<span class="hint">Set Can view or Can comment for it in each project’s share dialog, as for a person.</span></div>
         <div class="row"><button class="btn btn-primary btn-sm" data-a="saveBot" data-id="${esc(b.id)}" id="bot-save">Save</button><span class="sp"></span><button type="button" class="btn btn-danger-ghost btn-sm" data-a="removeBot" data-id="${esc(b.id)}">Remove bot</button></div>
       </form>
       <h3 style="font-size:13px;margin:16px 0 4px">Keys</h3>${keys}
       <form data-submit="createBotKey" data-id="${esc(b.id)}" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
-        <div class="field" style="flex:1;min-width:180px"><label class="label" for="bot-key-name">Key name</label><input class="input ${e.botKey ? 'is-error' : ''}" id="bot-key-name" data-in="botKeyName" data-hold placeholder="e.g. GitHub Actions" maxlength="60" value="${esc(S.ui.botKeyName || '')}">${err('botKey')}</div>
+        <div class="field" style="flex:1;min-width:180px"><label class="label" for="bot-key-name">Key name</label><input class="input ${e.botKey ? 'is-error' : ''}" id="bot-key-name" ${errAttrs('bot-key-name', e.botKey)} data-in="botKeyName" data-hold placeholder="e.g. GitHub Actions" maxlength="60" value="${esc(S.ui.botKeyName || '')}">${fieldErr('bot-key-name', e.botKey)}</div>
         <div class="field"><span class="label">Access</span><span class="row" style="gap:8px">${keyOpts}</span></div>
-        ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="bot-key-pw">Your password</label><input type="password" class="input ${e.botKeyPw ? 'is-error' : ''}" id="bot-key-pw" autocomplete="current-password">${err('botKeyPw')}</div>`}
+        ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="bot-key-pw">Your password</label><input type="password" class="input ${e.botKeyPw ? 'is-error' : ''}" id="bot-key-pw" ${errAttrs('bot-key-pw', e.botKeyPw)} autocomplete="current-password">${fieldErr('bot-key-pw', e.botKeyPw)}</div>`}
         <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createBotKey" data-id="${esc(b.id)}" id="bot-key-create">${ic('plus', 14)}Create key</button></div>
       </form></div>`;
   };
@@ -639,7 +638,7 @@ function botsSection() {
   }
   ${bots.map(row).join('') || emptyLine('No bots yet.')}
   <form data-submit="createBot" class="col" style="gap:12px;margin-top:14px"><h3 style="font-size:13px;margin:0">New bot</h3>
-    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-name">Name</label><input class="input ${e.botName ? 'is-error' : ''}" id="bot-name" data-in="botName" placeholder="e.g. Release Bot" maxlength="80" value="${esc(S.ui.botName || '')}">${err('botName')}</div>
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-name">Name</label><input class="input ${e.botName ? 'is-error' : ''}" id="bot-name" ${errAttrs('bot-name', e.botName)} data-in="botName" placeholder="e.g. Release Bot" maxlength="80" value="${esc(S.ui.botName || '')}">${fieldErr('bot-name', e.botName)}</div>
     <div class="field"><label class="label" for="bot-role">Role</label>${roleSel('bot-role')}</div></div>
     <div class="field"><span class="label">Projects</span>${projPick('bot-proj')}<span class="hint">As a Member it also sees every project open to the workspace; as a Guest only these.</span></div>
     <div><button class="btn btn-primary" data-a="createBot" id="bot-create">${ic('bot', 14)}Create bot</button></div>

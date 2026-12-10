@@ -4,7 +4,7 @@ import { ic } from '../core/icons.js';
 import { PCOLORS, PICONS } from '../core/constants.js';
 import { D, S, canManage, canSee, me, mem, memName, pColor, proj, task, teamsList } from '../core/store.js';
 import { PERMS, isAdminRole, projectLevel } from '../core/access.js';
-import { av, fileInput, filePrev, fileUrl, ftOf, lbl, prPill, stPill } from '../ui/helpers.js';
+import { av, errAttrs, fieldErr, fileInput, filePrev, fileUrl, ftOf, lbl, prPill, stPill } from '../ui/helpers.js';
 import { focusKey, render } from '../shell/render.js';
 import { teamModal } from '../features/teams.js';
 import { dropForm } from '../actions/drafts.js';
@@ -72,7 +72,7 @@ export function modalHtml(m) {
     case 'prompt':
       return wrap(
         'sm',
-        `${H(esc(m.title))}<form class="modal-b" data-submit="promptSubmit"><div class="field"><label class="label" for="prompt-in">${esc(m.label)}</label><input class="input ${S.ui.errors.prompt ? 'is-error' : ''}" id="prompt-in" data-in="promptIn" ${m.password ? 'type="password" autocomplete="current-password"' : ''} value="${esc(m.value || '')}" autofocus aria-invalid="${!!S.ui.errors.prompt}" aria-describedby="prompt-in-err">${S.ui.errors.prompt ? `<span class="err" id="prompt-in-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.prompt)}</span>` : m.sub ? `<span class="hint">${esc(m.sub)}</span>` : ''}</div></form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="promptSubmit">${esc(m.ok || 'Save')}</button></div>`,
+        `${H(esc(m.title))}<form class="modal-b" data-submit="promptSubmit"><div class="field"><label class="label" for="prompt-in">${esc(m.label)}</label><input class="input ${S.ui.errors.prompt ? 'is-error' : ''}" id="prompt-in" data-in="promptIn" ${m.password ? 'type="password" autocomplete="current-password"' : ''} value="${esc(m.value || '')}" autofocus ${errAttrs('prompt-in', S.ui.errors.prompt)}>${fieldErr('prompt-in', S.ui.errors.prompt) || (m.sub ? `<span class="hint">${esc(m.sub)}</span>` : '')}</div></form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="promptSubmit">${esc(m.ok || 'Save')}</button></div>`,
       );
     case 'shortcuts':
       return wrap('lg', shortcutsModal(H));
@@ -83,7 +83,7 @@ export function modalHtml(m) {
     case 'saveView':
       return wrap(
         'sm',
-        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input ${S.ui.errors.svname ? 'is-error' : ''}" id="sv-name" data-in="svform" data-f="name" value="${esc(S.ui.svform?.name || '')}" placeholder="e.g. Design review queue" autofocus aria-invalid="${!!S.ui.errors.svname}" aria-describedby="sv-name-err">${S.ui.errors.svname ? `<span class="err" id="sv-name-err">${ic('circle-alert', 12)}${esc(S.ui.errors.svname)}</span>` : ''}</div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type" data-in="svform" data-f="type">${['list', 'board', 'table'].map(t => `<option value="${t}" ${(S.ui.svform?.type || 'list') === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div>${m.nf ? `<div class="hint">${plural(m.nf, 'filter')} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
+        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input ${S.ui.errors.svname ? 'is-error' : ''}" id="sv-name" ${errAttrs('sv-name', S.ui.errors.svname)} data-in="svform" data-f="name" value="${esc(S.ui.svform?.name || '')}" placeholder="e.g. Design review queue" autofocus>${fieldErr('sv-name', S.ui.errors.svname)}</div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type" data-in="svform" data-f="type">${['list', 'board', 'table'].map(t => `<option value="${t}" ${(S.ui.svform?.type || 'list') === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div>${m.nf ? `<div class="hint">${plural(m.nf, 'filter')} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
       );
   }
   return '';
@@ -97,7 +97,7 @@ export function taskModal(m, H) {
   const err = S.ui.errors.title;
   return `${H(m.edit ? 'Edit task' : 'New task', m.edit ? `<span class="mono">${esc(task(m.edit)?.key)}</span>` : '')}
   <form class="modal-b" data-submit="submitTask" style="gap:12px">
-    <div class="field"><label class="sr" for="f-title">Task name</label><input class="input input-lg ${err ? 'is-error' : ''}" id="f-title" data-in="form" data-f="title" value="${esc(f.title)}" placeholder="Task name" autofocus aria-invalid="${!!err}" aria-describedby="f-title-err" style="font-size:15px;font-weight:500">${err ? `<span class="err" id="f-title-err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
+    <div class="field"><label class="sr" for="f-title">Task name</label><input class="input input-lg ${err ? 'is-error' : ''}" id="f-title" ${errAttrs('f-title', err)} data-in="form" data-f="title" value="${esc(f.title)}" placeholder="Task name" autofocus style="font-size:15px;font-weight:500">${fieldErr('f-title', err)}</div>
     ${
       m.edit && f.descOrig === null
         ? // A formatted description would lose its lists and links in a textarea; edit it in the drawer.
@@ -140,7 +140,7 @@ export function projectModal(m, H) {
   <form class="modal-b" data-submit="submitProject">
     <div class="row" style="gap:10px;align-items:flex-start">
       <button type="button" class="picon lg" style="--c:${PCOLORS[f.color]};cursor:default;flex-shrink:0;margin-top:22px" aria-hidden="true" tabindex="-1">${ic(f.icon, 18)}</button>
-      <div class="field grow"><label class="label" for="p-name">Project name</label><input class="input ${err ? 'is-error' : ''}" id="p-name" data-in="pform" data-f="name" value="${esc(f.name)}" placeholder="e.g. Website Redesign" autofocus aria-invalid="${!!err}">${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}</div>
+      <div class="field grow"><label class="label" for="p-name">Project name</label><input class="input ${err ? 'is-error' : ''}" id="p-name" ${errAttrs('p-name', err)} data-in="pform" data-f="name" value="${esc(f.name)}" placeholder="e.g. Website Redesign" autofocus>${fieldErr('p-name', err)}</div>
     </div>
     <div class="field"><label class="label" for="p-desc">Description</label><textarea class="textarea" id="p-desc" data-in="pform" data-f="desc" rows="2" placeholder="What is this project about?">${esc(f.desc)}</textarea></div>
     <div class="row" style="gap:16px;align-items:flex-start;flex-wrap:wrap">
@@ -180,9 +180,9 @@ export function shareModal(m, H) {
   <div class="modal-b">
     ${
       edit
-        ? `<form class="col" style="gap:6px" data-submit="shareInvite"><div class="row" style="gap:6px"><div class="grow"><label class="sr" for="share-in">Invite by email</label><input class="input ${S.ui.errors.share ? 'is-error' : ''}" id="share-in" placeholder="Add people by name or email" value="${esc(S.ui.shareQ || '')}" data-in="shareQ" autofocus aria-invalid="${!!S.ui.errors.share}" aria-describedby="share-in-err"></div>
+        ? `<form class="col" style="gap:6px" data-submit="shareInvite"><div class="row" style="gap:6px"><div class="grow"><label class="sr" for="share-in">Invite by email</label><input class="input ${S.ui.errors.share ? 'is-error' : ''}" id="share-in" placeholder="Add people by name or email" value="${esc(S.ui.shareQ || '')}" data-in="shareQ" autofocus ${errAttrs('share-in', S.ui.errors.share)}></div>
       <select class="select" id="share-perm" style="width:132px" aria-label="Permission">${PERMS.map(x => `<option ${x === 'Can edit' ? 'selected' : ''}>${x}</option>`).join('')}</select>
-      <button class="btn btn-primary" data-a="shareInvite" type="button">Invite</button></div>${S.ui.errors.share ? `<span class="err" id="share-in-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.share)}</span>` : ''}</form>`
+      <button class="btn btn-primary" data-a="shareInvite" type="button">Invite</button></div>${fieldErr('share-in', S.ui.errors.share)}</form>`
         : ''
     }
     ${
@@ -228,7 +228,7 @@ export function inviteModal(m, H) {
   const err = S.ui.errors.invite;
   return `${H('Invite to ' + esc(D().ws.name), 'Invited people get an email with a link to join.')}
   <form class="modal-b" data-submit="submitInvite">
-    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus aria-invalid="${!!err}">${esc((S.ui.inviteForm?.emails ?? S.ui.inviteDraft) || '')}</textarea>${err ? `<span class="err">${ic('circle-alert', 12)}${esc(err)}</span>` : '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
+    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" ${errAttrs('inv-emails', err)} data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus>${esc((S.ui.inviteForm?.emails ?? S.ui.inviteDraft) || '')}</textarea>${fieldErr('inv-emails', err) || '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
     <div class="row" style="gap:12px"><div class="field grow"><label class="label" for="inv-role">Role</label><select class="select" id="inv-role" data-in="inviteForm" data-f="role">${['Member', 'Admin', 'Guest'].map(r => `<option ${r === (S.ui.inviteForm?.role || 'Member') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
     <div class="field grow"><label class="label" for="inv-team">Team</label><select class="select" id="inv-team" data-in="inviteForm" data-f="team">${teamsList()
       .map(t => `<option value="${t.id}" ${t.id === S.ui.inviteForm?.team ? 'selected' : ''}>${esc(t.name)}</option>`)

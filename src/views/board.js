@@ -3,7 +3,7 @@ import { esc, plural } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PR, STATUSES } from '../core/constants.js';
 import { S, commentsOf, memName, pColor, proj, roAttr } from '../core/store.js';
-import { av, dueHtml, lbl, prIcon, progBar, stIcon } from '../ui/helpers.js';
+import { av, dueHtml, errAttrs, fieldErr, lbl, prIcon, progBar, stIcon } from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
 
 /* A board card. A tap anywhere on it opens the task (the card's data-a); for a keyboard or a screen
@@ -45,7 +45,7 @@ export function boardHtml(ts, key, opt = {}) {
         ${col.map(t => kcard(t, { showProj: !opt.project })).join('')}
         ${
           comp
-            ? `<div class="composer">${S.ui.errors.composer ? `<span class="err" id="composer-err" role="alert">${ic('circle-alert', 12)}${esc(S.ui.errors.composer)}</span>` : ''}<textarea id="composer-in" class="${S.ui.errors.composer ? 'is-error' : ''}" data-in="composer" data-key-enter="commitComposer" placeholder="Task name" rows="2" aria-label="New task name" aria-invalid="${!!S.ui.errors.composer}" aria-describedby="composer-err">${esc(S.ui.composer.text || '')}</textarea><div class="row"><span class="faint khint" style="font-size:11px">Enter to add · Esc to cancel</span><span class="sp"></span><button class="btn btn-sm btn-ghost" data-a="cancelComposer">Cancel</button><button class="btn btn-sm btn-primary" data-a="commitComposer">Add</button></div></div>`
+            ? `<div class="composer">${fieldErr('composer-in', S.ui.errors.composer)}<textarea id="composer-in" class="${S.ui.errors.composer ? 'is-error' : ''}" data-in="composer" data-key-enter="commitComposer" placeholder="Task name" rows="2" aria-label="New task name" ${errAttrs('composer-in', S.ui.errors.composer)}>${esc(S.ui.composer.text || '')}</textarea><div class="row"><span class="faint khint" style="font-size:11px">Enter to add · Esc to cancel</span><span class="sp"></span><button class="btn btn-sm btn-ghost" data-a="cancelComposer">Cancel</button><button class="btn btn-sm btn-primary" data-a="commitComposer">Add</button></div></div>`
             : `<button class="addcard" data-a="startComposer" data-ctx="${key}" data-group="${s.id}" data-gb='${JSON.stringify({ status: s.id, ...(opt.project ? { project: opt.project } : {}) })}'>${ic('plus', 14)}Add task</button>`
         }
       </div>

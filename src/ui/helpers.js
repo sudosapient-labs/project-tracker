@@ -83,6 +83,17 @@ export function empty(icon, title, text, btn = '', cls = '', level = 2) {
 export const emptyLine = text => `<p class="empty-line">${esc(text)}</p>`;
 /* Only the glyph, above a full-page state that has its own heading (404, 403, failed to load). */
 export const stateGlyph = (icon, cls = '') => `<div class="empty-state bare ${cls}"><div class="glyph">${ic(icon, 20)}</div></div>`;
+/* A form field's error, keyed by the input's id: `fieldErr` is the message under the field (read out
+   as it appears) and `errAttrs` the input's attributes that point at it. Both are empty when there's
+   no error, so the input never names an id that isn't on the page. */
+export const errAttrs = (id, msg) => (msg ? `aria-invalid="true" aria-describedby="${id}-err"` : '');
+export const fieldErr = (id, msg) => (msg ? `<span class="err" id="${id}-err" role="alert">${ic('circle-alert', 12)}${esc(msg)}</span>` : '');
+/* After a submit that failed, after the render that shows why: focus the first field with an error,
+   in the open dialog if there is one. */
+export function focusFirstError() {
+  const el = /** @type {HTMLElement | null} */ (document.querySelector('#layer [aria-invalid="true"]') || document.querySelector('#app [aria-invalid="true"]'));
+  el?.focus();
+}
 export function hl(text, q) {
   if (!q) return esc(text);
   const i = text.toLowerCase().indexOf(q.toLowerCase());

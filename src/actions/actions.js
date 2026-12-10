@@ -31,7 +31,7 @@ import { effectiveDark } from '../core/theme.js';
 import { mutate, toast } from '../ui/toast.js';
 import { api, post, upload } from '../core/api.js';
 import { withClerkToken } from './clerk.js';
-import { autosize, focusKey, fxSet, go, render } from '../shell/render.js';
+import { autosize, focusKey, fxSet, go, render, renderErrors } from '../shell/render.js';
 import { applyRemote, commit, onSync, restoreSnapshot, retryNow, takeSnapshot } from '../shell/sync.js';
 import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
@@ -1807,12 +1807,12 @@ A.submitInvite = () => {
   const bad = list.filter(e => !/^\S+@\S+\.\S+$/.test(e));
   if (!list.length) {
     S.ui.errors.invite = 'Enter at least one email address';
-    render();
+    renderErrors();
     return;
   }
   if (bad.length) {
     S.ui.errors.invite = `${bad[0]} isn't a valid email address`;
-    render();
+    renderErrors();
     return;
   }
   busy('inv-submit', async () => {
@@ -1842,7 +1842,7 @@ A.submitInvite = () => {
     const errs = await commit();
     if (errs.length) {
       S.ui.errors.invite = errs[0];
-      render();
+      renderErrors();
       return;
     }
     S.ui.modals.pop();
@@ -2293,8 +2293,7 @@ A.saveWorkspace = () => {
   const n = ($('#ws-name')?.value ?? S.ui.wsForm?.name ?? '').trim();
   if (!n) {
     S.ui.errors.wsname = 'Give the workspace a name';
-    render();
-    $('#ws-name')?.focus();
+    renderErrors();
     return;
   }
   S.ui.errors.wsname = null;
@@ -2314,7 +2313,7 @@ A.saveProfile = () => {
   const n = ($('#pf-name')?.value ?? S.ui.profileForm?.name ?? '').trim();
   if (!n) {
     S.ui.errors.pname2 = 'Enter your name';
-    render();
+    renderErrors();
     return;
   }
   S.ui.errors.pname2 = null;

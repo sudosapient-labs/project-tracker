@@ -6,7 +6,7 @@ import { $, esc } from '../core/utils.js';
 import { D, S, keysRevokedByPasswordChange } from '../core/store.js';
 import { api, del, get, post } from '../core/api.js';
 import { toast } from '../ui/toast.js';
-import { render } from '../shell/render.js';
+import { render, renderErrors } from '../shell/render.js';
 import { A, EMAIL_RE, busy, confirmDlg } from './actions.js';
 import { signedOut } from './session.js';
 import { openClerkProfile, withClerkToken } from './clerk.js';
@@ -24,7 +24,7 @@ A.savePassword = async () => {
   if (!cur) e.pwCur = 'Enter your current password';
   if (nw.length < 10 || !/[0-9\W]/.test(nw)) e.pwNew = 'Use at least 10 characters, including a number or symbol';
   if (nw !== cf) e.pwConf = "Passwords don't match";
-  if (Object.keys(e).length) return render();
+  if (Object.keys(e).length) return renderErrors();
   try {
     const revoked = keysRevokedByPasswordChange();
     const r = await busy('pw-save', () => post('/api/auth/password', { current: cur, password: nw }));
@@ -39,7 +39,7 @@ A.savePassword = async () => {
     toast('Password updated');
   } catch (err) {
     S.ui.errors = { [err.field === 'current' ? 'pwCur' : 'pwNew']: err.message };
-    render();
+    renderErrors();
   }
 };
 
@@ -99,7 +99,7 @@ A.setup2fa = async () => {
   S.ui.recoveryCodes = null;
   if (!password) {
     S.ui.errors.tfaPw = 'Enter your current password';
-    return render();
+    return renderErrors();
   }
   try {
     S.ui.tfaSetup = await busy('tfa-setup', () => post('/api/auth/2fa/setup', { password }));
@@ -108,7 +108,7 @@ A.setup2fa = async () => {
     setTimeout(() => $('#tfa-code')?.focus(), 0);
   } catch (err) {
     S.ui.errors.tfaPw = err.message;
-    render();
+    renderErrors();
   }
 };
 A.cancel2fa = () => {
@@ -121,7 +121,7 @@ A.verify2fa = async () => {
   const v = $('#tfa-code').value.trim();
   if (!/^\d{6}$/.test(v)) {
     S.ui.errors.tfa = 'Enter the 6-digit code from your app';
-    render();
+    renderErrors();
     return;
   }
   try {
@@ -134,7 +134,7 @@ A.verify2fa = async () => {
     toast('Two-factor authentication enabled');
   } catch (err) {
     S.ui.errors.tfa = err.message;
-    render();
+    renderErrors();
     $('#tfa-code')?.select();
   }
 };
@@ -154,7 +154,7 @@ A.confirmDisable2fa = async () => {
   const v = ($('#tfa-off')?.value || '').trim();
   if (!v) {
     S.ui.errors = { tfaOff: 'Enter your password or a code from your authenticator app' };
-    return render();
+    return renderErrors();
   }
   // Six digits or a recovery code (XXXX-XXXX) is a code; anything else is the password.
   const body = /^(\d{6}|[A-Z0-9]{4}-[A-Z0-9]{4})$/i.test(v.replace(/\s/g, '')) ? { code: v } : { password: v };
@@ -166,7 +166,7 @@ A.confirmDisable2fa = async () => {
     toast('Two-factor authentication turned off');
   } catch (err) {
     S.ui.errors = { tfaOff: err.message };
-    render();
+    renderErrors();
   }
 };
 
@@ -179,7 +179,7 @@ A.requestEmailChange = async () => {
   if (!EMAIL_RE.test(em)) e.emNew = 'Enter a valid email, like name@company.com';
   if (!pw) e.emPw = 'Enter your current password';
   if (Object.keys(e).length) {
-    render();
+    renderErrors();
     return;
   }
   try {
@@ -189,7 +189,7 @@ A.requestEmailChange = async () => {
     render();
   } catch (err) {
     S.ui.errors = { [err.field === 'password' ? 'emPw' : 'emNew']: err.message };
-    render();
+    renderErrors();
   }
 };
 A.deleteAccount = async () => {
@@ -197,7 +197,7 @@ A.deleteAccount = async () => {
   // With Clerk on, Clerk confirms it's them instead (withClerkToken).
   if (!pw && !S.ui.clerk) {
     S.ui.errors = { delPw: 'Enter your current password' };
-    return render();
+    return renderErrors();
   }
   confirmDlg({
     title: 'Delete your account?',
@@ -211,7 +211,7 @@ A.deleteAccount = async () => {
         signedOut('Your account was deleted.');
       } catch (err) {
         S.ui.errors = { delPw: err.message };
-        render();
+        renderErrors();
       }
     },
   });

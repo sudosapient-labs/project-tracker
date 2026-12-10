@@ -4,7 +4,23 @@
 import { ago, diffD, esc, fmtDateTime, fmtTime, isPast, MOD, parse, plural, relDate, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, canEdit, commentsOf, isOver, memName, pColor, people, proj, roAttr, task } from '../core/store.js';
-import { av, botBadge, descMark, emptyLine, fileInput, filePrev, fileType, fmtComment, ftOf, lbl, progBar, richHtml, tabs } from '../ui/helpers.js';
+import {
+  av,
+  botBadge,
+  descMark,
+  emptyLine,
+  errAttrs,
+  fieldErr,
+  fileInput,
+  filePrev,
+  fileType,
+  fmtComment,
+  ftOf,
+  lbl,
+  progBar,
+  richHtml,
+  tabs,
+} from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
 import { actExtra } from '../core/activity.js';
 import { cellAssignee, cellDue, cellPrio, cellProject, cellStatus } from '../components/task-list.js';
@@ -125,8 +141,8 @@ export function drawerHtml(t) {
             ? `
           ${cs.length ? cs.map(commentHtml).join('') : emptyLine('No comments yet. Start the conversation.')}
           <div class="row" style="align-items:flex-start;gap:10px;margin-top:8px">${av(D().me, 'md', false)}<div class="grow" style="position:relative">
-            <div class="cbox"><textarea class="${u.errors.comment ? 'is-error' : ''}" id="d-cmt" data-in="draft" data-id="${t.id}" data-key-mod-enter="postComment" placeholder="Leave a comment… type @ to mention" aria-label="Comment" rows="2" data-autosize aria-invalid="${!!u.errors.comment}" aria-describedby="d-cmt-err">${esc(u.drafts[t.id] || '')}</textarea>
-            ${u.errors.comment ? `<span class="err" id="d-cmt-err" role="alert">${ic('circle-alert', 12)}${esc(u.errors.comment)}</span>` : ''}
+            <div class="cbox"><textarea class="${u.errors.comment ? 'is-error' : ''}" id="d-cmt" data-in="draft" data-id="${t.id}" data-key-mod-enter="postComment" placeholder="Leave a comment… type @ to mention" aria-label="Comment" rows="2" data-autosize ${errAttrs('d-cmt', u.errors.comment)}>${esc(u.drafts[t.id] || '')}</textarea>
+            ${fieldErr('d-cmt', u.errors.comment)}
             <div class="row"><button class="ibtn ibtn-xs" data-a="insertAt" data-id="${t.id}" data-tip="Mention someone" aria-label="Mention">${ic('at-sign', 14)}</button><label class="ibtn ibtn-xs" data-tip="Attach file" style="cursor:pointer">${ic('paperclip', 14)}${fileInput(`aria-label="Attach file" data-in="uploadFiles" data-task="${t.id}" data-project="${t.project}"`)}</label><span class="sp"></span><span class="faint hide-m" style="font-size:11px">${MOD}+Enter</span><button class="btn btn-primary btn-sm" data-a="postComment" data-id="${t.id}">Comment</button></div></div>
             ${ment.length ? `<div class="pop" style="position:absolute;top:auto;bottom:calc(100% + 4px);left:0">${ment.map(m => `<button class="mi" data-a="pickMention" data-id="${t.id}" data-name="${esc(m.name)}">${av(m.id, 'sm', false)}${esc(m.name)}<span class="r">${esc(m.title)}</span></button>`).join('')}</div>` : ''}
           </div></div>`

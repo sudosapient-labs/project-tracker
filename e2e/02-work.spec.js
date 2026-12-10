@@ -37,7 +37,7 @@ test('create a project and tasks, and everything survives a reload', async ({ pa
   await page.locator('.tab[data-tab="board"]').click();
   await page.locator('.addcard[data-a="startComposer"]').first().click();
   await page.locator('[data-a="commitComposer"]').click();
-  await expect(page.locator('#composer-err')).toContainText('Give the task a name');
+  await expect(page.locator('#composer-in-err')).toContainText('Give the task a name');
   await page.locator('[data-a="cancelComposer"]').click();
   await page.locator('.tab[data-tab="list"]').click();
   await synced(page);

@@ -6,6 +6,7 @@ import { D, S, mem, proj, task, team } from '../core/store.js';
 import { parseHash, withTask } from '../core/links.js';
 import { applyPrefs } from '../core/theme.js';
 import { enhanceSelects, selectMenu } from '../ui/select.js';
+import { focusFirstError } from '../ui/helpers.js';
 import { renderShell } from './layout.js';
 import { PTABS } from '../pages/project.js';
 import { tlAfter } from '../views/timeline.js';
@@ -285,6 +286,11 @@ export function render() {
   afterRender();
   layers.sync();
   showUrl();
+}
+/* Show the errors a failed submit just set and move focus to the first field that has one. */
+export function renderErrors() {
+  render();
+  focusFirstError();
 }
 export function afterRender() {
   placeClerk();

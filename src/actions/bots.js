@@ -6,7 +6,7 @@ import { D, S, me } from '../core/store.js';
 import { api, del, get, patch, post } from '../core/api.js';
 import { withClerkToken } from './clerk.js';
 import { toast } from '../ui/toast.js';
-import { render } from '../shell/render.js';
+import { render, renderErrors } from '../shell/render.js';
 import { A, busy, confirmDlg } from './actions.js';
 
 const admin = () => ['Owner', 'Admin'].includes(me()?.role);
@@ -36,7 +36,7 @@ A.createBot = async () => {
   S.ui.botName = name;
   if (!name) {
     S.ui.errors.botName = 'Name the bot, e.g. “Release Bot”';
-    return render();
+    return renderErrors();
   }
   try {
     const b = await busy('bot-create', () => post('/api/bots', { name, role: $('#bot-role').value, projects: checked('bot-proj') }));
@@ -48,7 +48,7 @@ A.createBot = async () => {
     $('#bot-key-name')?.focus();
   } catch (err) {
     S.ui.errors.botName = err.message;
-    render();
+    renderErrors();
   }
 };
 
@@ -66,7 +66,7 @@ A.saveBot = async el => {
   S.ui.errors = {};
   if (!name) {
     S.ui.errors.botEdit = 'Name the bot, e.g. “Release Bot”';
-    return render();
+    return renderErrors();
   }
   try {
     put(
@@ -77,7 +77,7 @@ A.saveBot = async el => {
     toast('Bot saved');
   } catch (err) {
     S.ui.errors.botEdit = err.message;
-    render();
+    renderErrors();
   }
 };
 
@@ -112,7 +112,7 @@ A.createBotKey = async el => {
   S.ui.botKeyName = name;
   if (!name) S.ui.errors.botKey = 'Name the key, e.g. “GitHub Actions”';
   if (!password && !S.ui.clerk) S.ui.errors.botKeyPw = 'Enter your current password';
-  if (Object.keys(S.ui.errors).length) return render();
+  if (Object.keys(S.ui.errors).length) return renderErrors();
   const exp = $('#bot-key-exp').value;
   try {
     const body = { name, ...(S.ui.clerk ? {} : { password }), scope: $('#bot-key-scope').value, expiresInDays: exp ? Number(exp) : null };
@@ -124,7 +124,7 @@ A.createBotKey = async el => {
     $('#bot-token')?.select();
   } catch (err) {
     S.ui.errors[err.field === 'password' && !S.ui.clerk ? 'botKeyPw' : 'botKey'] = err.message;
-    render();
+    renderErrors();
   }
 };
 
