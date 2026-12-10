@@ -379,6 +379,10 @@ svg.logo {
 .page.wide {
   max-width: none;
 }
+/* Pages read top to bottom (feeds, search, archive): one column width for all of them. */
+.page.narrow {
+  max-width: 820px;
+}
 .page.flush {
   padding: 0;
   max-width: none;
