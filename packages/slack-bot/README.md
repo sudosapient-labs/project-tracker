@@ -39,8 +39,9 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
 - **For the person who asked.** Each Slack user is mapped to a tracker member by their Slack email,
   but only people of the bot's own Slack workspace (or its Enterprise Grid org): someone from
   another organisation in a shared (Slack Connect) channel can put any address on their profile, so
-  they're never matched by it, only linked by hand. Every tracker tool checks that member's access, even where the bot has more: they only see
-  projects they could open in the app, only edit where they could edit (Guests comment), and "me"
+  they're never matched by it, only linked by hand. Every tracker tool checks that member's access,
+  even where the bot has more: they only see projects they could open in the app, only edit where
+  they could edit (their share-dialog level, such as "Can view" or "Can comment", counts), and "me"
   means them. Their identity comes from Slack, never from what a message claims. People who can't
   be matched get an explanation only they can see.
 - **Linking by hand.** When someone's Slack email differs from their tracker email, or they're from
@@ -77,8 +78,6 @@ and easy to archive.
 
 **Known gaps.**
 
-- `/api/v1` doesn't expose the per-person levels set in a project's share dialog, so someone listed
-  as "Can view" counts as an editor here (the roadmap closes it with delegated access).
 - The mapping trusts your Slack workspace: its admin, who can change someone's Slack email, changes
   which tracker member they're matched to.
 - Conversations and their checkpoints aren't pruned or summarised yet; very long threads will

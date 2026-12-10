@@ -55,6 +55,10 @@ try {
   `validZone` says whether something is a time zone (an IANA name such as `Asia/Dubai`, not an
   offset) and gives it spelled one way (`asia/dubai` → `Asia/Dubai`), and `modernZone` also gives an old name under today's (`Asia/Calcutta` → `Asia/Kolkata`):
   the same check the server makes.
+- `@sudosapient/client/access`: the one definition of what a person may do in a project, shared
+  with the app and the server. `projectLevel(project, member, perms)` gives 0 (none), `VIEW`,
+  `COMMENT`, `EDIT` or `FULL`; pass an `/api/v1` project's `permissions` as `perms` (the share
+  dialog's `PERMS`: "Can view", "Can comment", "Can edit", "Full access").
 
 - `@sudosapient/client/values`: the values a field can hold, defined once for the app, the server,
   the CLI, the MCP server and the Slack bot: task statuses, priorities and labels, project statuses,
