@@ -143,8 +143,9 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
   function applyOp(ctx, op, favs) {
     const { c, id, k } = op;
     if (DOCS.has(c)) return applyDoc(ctx, op);
-    const rule = RULES[c];
-    if (!rule || !COLLS[c]) throw new Reject(`Unknown collection ${c}.`, 400);
+    // Own keys only: a name like `toString` or `constructor` is inherited by every object.
+    const rule = Object.hasOwn(RULES, c) && Object.hasOwn(COLLS, c) ? RULES[c] : null;
+    if (!rule) throw new Reject(`Unknown collection ${c}.`, 400);
     if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) throw new Reject('Invalid id.', 400);
     const before = getFor(c, id, ctx.uid);
 
@@ -321,7 +322,7 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
     if (!op || typeof op !== 'object') return null;
     if (op.c === 'ws') return repo.workspace();
     if (PERSONAL_DOCS.has(op.c)) return repo.userState(me.id)[op.c];
-    if (!COLLS[op.c] || typeof op.id !== 'string') return null;
+    if (!Object.hasOwn(COLLS, op.c) || typeof op.id !== 'string') return null;
     return project(op.c, visible(op.c, getFor(op.c, op.id, me.id), me), favs);
   }
 

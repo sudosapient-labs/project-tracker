@@ -79,3 +79,22 @@ describe('sync guards', () => {
     expect(mine.body.results[0].ok).toBe(true);
   });
 });
+
+describe('collection names', () => {
+  it('refuses a name every object inherits, like `toString`, as an unknown collection', async () => {
+    const t = setup();
+    const ada = (await account(t)).c;
+    const unknown = await ada.sync([{ c: 'nope', id: 'x1', k: 'put', v: {} }]);
+    expect(unknown.status).toBeLessThan(500);
+    for (const c of ['toString', 'constructor', '__proto__', 'hasOwnProperty']) {
+      const r = await ada.sync([{ c, id: 'x1', k: 'put', v: {} }]);
+      expect({ c, status: r.status, body: JSON.stringify(r.body).replaceAll(c, 'nope') }).toEqual({
+        c,
+        status: unknown.status,
+        body: JSON.stringify(unknown.body),
+      });
+    }
+    // The workspace still takes ordinary writes afterwards.
+    expect((await ada.sync([put('projects', project('p1', 'WEB'))])).status).toBe(200);
+  });
+});
