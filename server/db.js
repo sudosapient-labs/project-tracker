@@ -52,7 +52,7 @@ export function migrate(db, dir = MIGRATIONS) {
       db.exec('COMMIT');
     } catch (e) {
       db.exec('ROLLBACK');
-      throw new Error(`Migration ${f} failed: ${e.message}`);
+      throw new Error(`Migration ${f} failed: ${e.message}`, { cause: e });
     } finally {
       db.exec('PRAGMA foreign_keys = ON');
     }

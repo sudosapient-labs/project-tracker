@@ -67,7 +67,7 @@ export function slackContext(slack, { botUserId, botName }) {
        `except` (the request itself, which the agent gets separately, and the bot's placeholder).
        Returns { transcript }. */
     async thread(channel, threadTs, { since = null, except = [] } = {}) {
-      let messages = [];
+      let messages;
       try {
         const r = await slack.conversations.replies({ channel, ts: threadTs, limit: 200 });
         messages = r.messages || [];

@@ -162,7 +162,7 @@ export async function turnOnPushHere() {
   if (pushHere.busy) return null; // a second tap while the first is still working
   pushHere.busy = true;
   rerender();
-  let state = 'failed';
+  let state;
   try {
     state = await enablePush({ prompt: true });
   } finally {

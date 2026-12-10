@@ -536,7 +536,7 @@ export function v1Routes({ limit, uploads }) {
       if (q.updatedSince) {
         // Unix ms; a day, from its start on the caller's clock; or a date-time with its zone (one
         // without is refused, as everywhere in the API: it would be a different moment for each reader).
-        let since = NaN;
+        let since;
         if (/^\d+$/.test(q.updatedSince)) since = Number(q.updatedSince);
         else {
           const c = checkWhen(q.updatedSince);
