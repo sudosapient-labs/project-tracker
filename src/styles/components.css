@@ -156,6 +156,74 @@
     inset: -6px;
   }
 }
+/* Touch: small controls get a tap area of about 40px, drawn by a pseudo-element so they look the
+   same. Each area is fitted to where the control sits and stops short of its neighbours (at most
+   half the gap), so a tap near a control never lands on the one beside it: one larger area for
+   every control made taps land on the wrong one (docs/audit/FINDINGS-ui-ux.md #19). */
+@media (pointer: coarse) {
+  .proj-h [data-a='toggleFavProj']::after,
+  .proj-h .row > .ibtn-sm::after,
+  [data-a='markAllRead']::after,
+  .cal [data-a='calNav'].ibtn::after,
+  .kcard .hacts [data-a='ctxBtn']::after,
+  .toggle::before {
+    content: '';
+    position: absolute;
+  }
+  /* 26px on its own: 7px all round. */
+  .proj-h [data-a='toggleFavProj']::after {
+    inset: -7px;
+  }
+  /* 26px, 4px apart: taller, and 2px (half the gap) sideways. */
+  .proj-h .row > .ibtn-sm::after {
+    inset: -7px -2px;
+  }
+  /* 8px right of the Unread switch's label: half the gap on that side. */
+  [data-a='markAllRead']::after {
+    inset: -7px -7px -7px -4px;
+  }
+  /* Previous and Next touch: taller, and outward only. */
+  .cal [data-a='calNav'][data-d='-1']::after {
+    inset: -7px 0 -7px -7px;
+  }
+  .cal [data-a='calNav'][data-d='1']::after {
+    inset: -7px -7px -7px 0;
+  }
+  /* A card's "…" (34px on a phone), 1px from the card's own small buttons: up, down and right. */
+  .kcard .hacts [data-a='ctxBtn']::after {
+    inset: -3px -3px -3px 0;
+  }
+  /* A 30×18 switch: 40×40 (its ::after is the knob). */
+  .toggle::before {
+    inset: -11px -5px;
+  }
+  /* The drawer's fields sit 6px apart, too close for larger areas: taller rows, 40px pills. */
+  .drawer .kv > dt {
+    height: 46px;
+  }
+  .drawer .kv > dd {
+    min-height: 46px;
+  }
+  .drawer .kv > dd > .pillbtn {
+    min-height: 40px !important; /* over the inline min-height of Labels and Blocked by */
+  }
+}
+/* A list row's checkbox on a phone (rows are at least 44px there): 40px tall, out to the row's
+   edge on the left and half the gap to the title on the right. */
+@media (pointer: coarse) and (max-width: 640px) {
+  .tlist .trow .check::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 40px;
+    left: -10px;
+    right: -4px;
+    transform: translateY(-50%);
+  }
+  .tlist .trow .check {
+    position: relative;
+  }
+}
 .ibtn:disabled {
   opacity: 0.4;
   pointer-events: none;
@@ -449,6 +517,21 @@
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.08),
     0 0 0 1px var(--border);
+}
+
+/* Touch (see the tap areas above): segments are 2px apart, and a wrapped toolbar puts other controls
+   a few px above them, so the buttons are taller themselves and the area adds only the segment
+   control's own padding. */
+@media (pointer: coarse) {
+  .seg button {
+    position: relative;
+    height: 36px;
+  }
+  .seg button::after {
+    content: '';
+    position: absolute;
+    inset: -2px 0;
+  }
 }
 
 /* tabs */
