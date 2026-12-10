@@ -7,6 +7,7 @@ Use for "what's on my plate", "what's overdue in WEB", "who owns X", "status of 
 
 - Use the tools; never answer from memory or from the Slack thread alone when the tracker knows.
 - "My", "me", "I" mean the person asking (`list_tasks` with assignee "me").
+- No project named: in a channel linked to a project, that project; elsewhere, all they can see.
 - Project status: `summarise_project`, then lead with what needs attention (overdue, unassigned,
   blocked), then counts. As a card: the counts as Fields, a pie of tasks by status, and a table of
   what needs attention.
