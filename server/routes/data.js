@@ -30,6 +30,8 @@ export function saveState({ repo, engine }, uid, { prefs, views, collapsed }) {
   if (prefs) {
     // Name and title live on the member record; prefs only mirrors them.
     const { name, title, ...rest } = prefs;
+    // A zone as the zone database spells it ('asia/kolkata' → 'Asia/Kolkata').
+    if (validTz(rest.tz)) rest.tz = validTz(rest.tz);
     patch.prefs = { ...repo.userState(uid).prefs, ...rest };
   }
   if (views) patch.views = views;

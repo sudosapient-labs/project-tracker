@@ -33,7 +33,8 @@ const RULES = [
    Only these files may: the app's one browser-zone helper, and the CLI's and MCP server's fallback
    for a server too old to say the person's zone. */
 const MACHINE_ZONE_OK = new Set(['src/core/clock.js', 'packages/cli/src/clock.js', 'packages/mcp/src/tools.js']);
-const MACHINE_ZONE = [{ what: 'the machine’s time zone', re: /resolvedOptions\(\)\.timeZone|\bDEFAULT_TZ\b/ }];
+// Not a formatter given its zone ({ timeZone: v }), whose resolvedOptions name that zone (validZone).
+const MACHINE_ZONE = [{ what: 'the machine’s time zone', re: /(?<!\{\s*timeZone:\s*[\w.]+\s*\}\))\.resolvedOptions\(\)\.timeZone|\bDEFAULT_TZ\b/ }];
 // Where code runs for someone other than the machine's owner: the server and the shared packages.
 const SERVER_SIDE = ['server', 'packages/cli/src', 'packages/mcp/src', 'packages/slack-bot/src', 'packages/client'];
 const LOCAL_TIME = [

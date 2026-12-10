@@ -259,6 +259,30 @@ describe('updatedSince on the caller’s clock', () => {
   });
 });
 
+describe('a zone in any letter case', () => {
+  it('reads Sudo-Time-Zone as that zone, and saves a zone as the zone database spells it', async () => {
+    const { ada, api } = await workspace();
+    vi.useFakeTimers({ now: Date.parse('2026-11-09T19:00:00Z'), toFake: ['Date'] });
+    try {
+      // 00:30 on Nov 10 in India, still Nov 9 in UTC (Ada has no zone saved: UTC).
+      await api.post('/tasks', { project: 'WEB', title: 'Early Tuesday' });
+    } finally {
+      vi.useRealTimers();
+    }
+    const titles = async h => (await api.get('/tasks?updatedSince=2026-11-10', h)).body.data.map(t => t.title);
+    expect(await titles()).toEqual([]);
+    for (const zone of ['Asia/Kolkata', 'aSiA/kOlKaTa', 'ASIA/KOLKATA']) expect(await titles({ 'sudo-time-zone': zone })).toEqual(['Early Tuesday']);
+
+    const r = await api.patch('/me/preferences', { preferences: { tz: 'aSiA/kOlKaTa' } });
+    expect(r.body).toMatchObject({ preferences: { tz: 'Asia/Kolkata' }, timeZone: 'Asia/Kolkata', timeZoneSource: 'person' });
+    expect(await titles()).toEqual(['Early Tuesday']);
+    // The app's own save, too.
+    await ada.put('/api/me/state', { prefs: { tz: 'europe/berlin' } });
+    expect((await api.get('/me/preferences')).body.preferences.tz).toBe('Europe/Berlin');
+    expect((await api.patch('/workspace', { timeZone: 'asia/dubai' })).body.timeZone).toBe('Asia/Dubai');
+  });
+});
+
 describe('migration 014', () => {
   const db = () => {
     const d = new DatabaseSync(':memory:');

@@ -75,29 +75,43 @@ const RENAMED = /** @type {Record<string, string>} */ ({
   'Pacific/Truk': 'Pacific/Chuuk',
   'Pacific/Ponape': 'Pacific/Pohnpei',
 });
-/** @type {Map<string, boolean>} */
+/** Zone names as spelled, by their lowercase ('asia/dubai' → 'Asia/Dubai'). @type {Map<string, string> | undefined} */
+let zoneSpelling;
+const spelled = (/** @type {string} */ lc) => {
+  if (!zoneSpelling) {
+    const ids = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
+    zoneSpelling = new Map([...ids, ...Object.entries(RENAMED).flat(), 'UTC'].map(id => [id.toLowerCase(), id]));
+  }
+  return zoneSpelling.get(lc);
+};
+/** What validZone said, by the name's lowercase. @type {Map<string, string | null>} */
 const zoneChecked = new Map();
 /**
- * `v` when it names a time zone this engine knows (an IANA name like 'Asia/Dubai', or 'UTC'), else
- * null. Never a fallback: the caller decides whose clock to use instead.
+ * The zone `v` names, spelled as the zone database spells it ('asia/dubai' → 'Asia/Dubai'), when
+ * this engine knows it (an IANA name like 'Asia/Dubai', or 'UTC'), else null. Never a fallback: the
+ * caller decides whose clock to use instead. One spelling per zone, so what's keyed by a zone (the
+ * formatters below, saved preferences) doesn't grow with the ways of writing it.
  * @param {unknown} v
  * @returns {string | null}
  */
 export function validZone(v) {
   // Offsets ('+05:30') aren't zones: they don't follow daylight saving.
   if (typeof v !== 'string' || !v || v.length > 64 || /^[+-]/.test(v)) return null;
-  let ok = zoneChecked.get(v);
-  if (ok === undefined) {
+  // Engines take a zone in any letter case.
+  const lc = v.toLowerCase();
+  let tz = zoneChecked.get(lc);
+  if (tz === undefined) {
     try {
-      new Intl.DateTimeFormat('en-US', { timeZone: v });
-      ok = true;
+      // The engine's own name for it, for a link not in its list ('US/Eastern' → 'America/New_York').
+      const canonical = new Intl.DateTimeFormat('en-US', { timeZone: v }).resolvedOptions().timeZone;
+      tz = spelled(lc) || canonical;
     } catch {
-      ok = false; // not a zone this engine knows
+      tz = null; // not a zone this engine knows
     }
     // Bounded: these can come from requests.
-    if (zoneChecked.size < 1000) zoneChecked.set(v, ok);
+    if (zoneChecked.size < 1000) zoneChecked.set(lc, tz);
   }
-  return ok ? v : null;
+  return tz;
 }
 /**
  * A zone under its current name ('Asia/Calcutta' → 'Asia/Kolkata'); null when it isn't one.
