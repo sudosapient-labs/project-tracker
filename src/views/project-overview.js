@@ -3,7 +3,7 @@ import { byDay, diffD, esc, fmtDate, parse, plural, today } from '../core/utils.
 import { ic } from '../core/icons.js';
 import { STATUSES } from '../core/constants.js';
 import { D, TM, isOver, mem, pColor, progressOf, task, tasksOf } from '../core/store.js';
-import { av, avStack, empty, pStatus, stIcon } from '../ui/helpers.js';
+import { av, avStack, empty, emptyLine, pStatus, stIcon } from '../ui/helpers.js';
 import { sortTasks } from '../shell/view-engine.js';
 import { actHtml, miniRow } from '../components/task-list.js';
 
@@ -47,9 +47,9 @@ export function projOverview(p) {
               const n = diffD(parse(m.date), today());
               return `<div class="row" style="height:32px;font-size:13px"><span style="width:9px;height:9px;transform:rotate(45deg);border-radius:2px;flex-shrink:0;margin:0 3px;background:${n < 0 ? 'var(--green)' : pColor(p)}"></span><span class="grow trunc ${n < 0 ? 'faint' : ''}">${esc(m.name)}</span><span class="num muted">${fmtDate(m.date)}</span></div>`;
             })
-            .join('') || '<span class="faint">No milestones yet</span>'
+            .join('') || emptyLine('No milestones yet')
         }</div></section>
-        <section class="panel"><div class="panel-h"><h2>Recent activity</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="project" data-id="${p.id}" data-tab="activity">View all</button></div></div><div class="panel-b feed">${acts.map(a => actHtml(a)).join('') || '<span class="faint">No activity yet</span>'}</div></section>
+        <section class="panel"><div class="panel-h"><h2>Recent activity</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="project" data-id="${p.id}" data-tab="activity">View all</button></div></div><div class="panel-b feed">${acts.map(a => actHtml(a)).join('') || emptyLine('No activity yet')}</div></section>
       </div>
     </div>
   </div>`;

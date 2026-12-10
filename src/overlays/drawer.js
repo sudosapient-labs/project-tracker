@@ -4,7 +4,7 @@
 import { ago, diffD, esc, fmtDateTime, fmtTime, isPast, MOD, parse, plural, relDate, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, canEdit, commentsOf, isOver, memName, pColor, people, proj, roAttr, task } from '../core/store.js';
-import { av, botBadge, descMark, fileInput, filePrev, fileType, fmtComment, ftOf, lbl, progBar, richHtml } from '../ui/helpers.js';
+import { av, botBadge, descMark, emptyLine, fileInput, filePrev, fileType, fmtComment, ftOf, lbl, progBar, richHtml } from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
 import { actExtra } from '../core/activity.js';
 import { cellAssignee, cellDue, cellPrio, cellProject, cellStatus } from '../components/task-list.js';
@@ -124,7 +124,7 @@ export function drawerHtml(t) {
         ${
           tab === 'comments'
             ? `
-          ${cs.length ? cs.map(commentHtml).join('') : `<p class="faint" style="font-size:13px;margin:10px 0">No comments yet. Start the conversation.</p>`}
+          ${cs.length ? cs.map(commentHtml).join('') : emptyLine('No comments yet. Start the conversation.')}
           <div class="row" style="align-items:flex-start;gap:10px;margin-top:8px">${av(D().me, 'md', false)}<div class="grow" style="position:relative">
             <div class="cbox"><textarea class="${u.errors.comment ? 'is-error' : ''}" id="d-cmt" data-in="draft" data-id="${t.id}" data-key-mod-enter="postComment" placeholder="Leave a comment… type @ to mention" aria-label="Comment" rows="2" data-autosize aria-invalid="${!!u.errors.comment}" aria-describedby="d-cmt-err">${esc(u.drafts[t.id] || '')}</textarea>
             ${u.errors.comment ? `<span class="err" id="d-cmt-err" role="alert">${ic('circle-alert', 12)}${esc(u.errors.comment)}</span>` : ''}

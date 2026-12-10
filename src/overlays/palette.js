@@ -3,7 +3,7 @@ import { MOD, clamp, esc, touchUI } from '../core/utils.js';
 import { LOGO, ic } from '../core/icons.js';
 import { PSTAT } from '../core/constants.js';
 import { D, S, allTasks, canSee, pColor, proj, save, task, visibleProjects } from '../core/store.js';
-import { FT, av, hl, stIcon } from '../ui/helpers.js';
+import { FT, av, empty, hl, stIcon } from '../ui/helpers.js';
 import { effectiveDark } from '../core/theme.js';
 import { go, render } from '../shell/render.js';
 import { sortTasks, viewOf } from '../shell/view-engine.js';
@@ -225,7 +225,7 @@ export function paletteHtml() {
                   .join('')}</div>`,
             )
             .join('')
-        : `<div class="empty-state sm"><div class="glyph">${ic('search-x', 18)}</div><h2 class="es-h">No results found</h2><p>Try a different keyword${touchUI() ? '' : ', or press Tab to search everything'}.</p></div>`
+        : empty('search-x', 'No results found', `Try a different keyword${touchUI() ? '' : ', or press Tab to search everything'}.`, '', 'sm')
     }</div>
     <div class="pal-f"><span><kbd>↑</kbd><kbd>↓</kbd>navigate</span><span><kbd>↵</kbd>select</span>${pl.mode === 'cmd' ? '<span><kbd>Tab</kbd>search mode</span>' : '<span><kbd>⌫</kbd>back to commands</span>'}<span class="sp" style="flex:1"></span><span>${LOGO(12)}</span></div>
   </div>`;
