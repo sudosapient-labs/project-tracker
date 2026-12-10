@@ -1,21 +1,36 @@
+import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
+import { WebPushError, generateRequestDetails } from 'web-push';
 import { loadConfig } from '../../server/config.js';
 import { openDb } from '../../server/db.js';
 import { createPusher } from '../../server/lib/push.js';
 import { runReminders } from '../../server/jobs.js';
 import { account, setup } from './helpers.js';
 
-const sub = n => ({ endpoint: `https://fcm.googleapis.com/fcm/send/${n}`, keys: { p256dh: 'BKey' + n, auth: 'auth' + n } });
+/* A browser's push subscription, with real keys so web-push can encrypt to it. */
+const browserKeys = new Map();
+const sub = n => {
+  if (!browserKeys.has(n)) {
+    const ecdh = crypto.createECDH('prime256v1');
+    ecdh.generateKeys();
+    browserKeys.set(n, { p256dh: ecdh.getPublicKey('base64url'), auth: crypto.randomBytes(16).toString('base64url') });
+  }
+  return { endpoint: `https://fcm.googleapis.com/fcm/send/${n}`, keys: browserKeys.get(n) };
+};
 
-/* Owner plus Bob (invited, signed up), with a push-service stand-in that records deliveries. */
-async function pair(statuses = []) {
+/* Owner plus Bob (invited, signed up), with a push-service stand-in that records deliveries. The
+   stand-in builds the real request with web-push (VAPID signature, payload encryption, headers),
+   so only the HTTPS call is skipped; a status in `statuses` is the push service's reply, which
+   web-push reports as a WebPushError. */
+async function pair(statuses = [], deps = {}) {
   const sent = [];
-  const pushSend = async (s, payload) => {
-    sent.push({ endpoint: s.endpoint, msg: JSON.parse(payload) });
+  const pushSend = async (s, payload, opts) => {
+    const req = generateRequestDetails(s, payload, opts);
+    sent.push({ endpoint: s.endpoint, msg: JSON.parse(payload), headers: req.headers, body: req.body });
     const code = statuses.shift();
-    if (code) throw Object.assign(new Error('gone'), { statusCode: code });
+    if (code) throw new WebPushError('Received unexpected response code', code, {}, '', s.endpoint);
   };
-  const t = setup({}, { pushSend });
+  const t = setup({}, { pushSend, ...deps });
   const ada = await account(t);
   await ada.c.sync([
     {
@@ -81,6 +96,22 @@ describe('web push', () => {
     expect(sent[0].msg).toMatchObject({ title: 'Ada Owner assigned you WEB-201: Hero', body: 'High priority', url: '/#task/WEB-201' });
   });
 
+  it('signs each push with the server VAPID key and encrypts it for the browser', async () => {
+    const { bob, sent, assign, flush } = await pair();
+    const publicKey = (await bob.get('/api/push/key')).body.publicKey;
+    await bob.post('/api/push/subscriptions', sub(1));
+    await assign('t1');
+    await flush();
+    expect(sent).toHaveLength(1);
+    const { headers, body } = sent[0];
+    expect(headers).toMatchObject({ TTL: 86400, Urgency: 'normal', 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream' });
+    expect(headers.Authorization).toMatch(new RegExp(`^vapid t=[\\w-]+\\.[\\w-]+\\.[\\w-]+, k=${publicKey}$`));
+    const claims = JSON.parse(Buffer.from(headers.Authorization.split(/[ .]/)[2], 'base64url').toString());
+    expect(claims).toMatchObject({ aud: 'https://fcm.googleapis.com', sub: 'mailto:admin@localhost' });
+    expect(Buffer.isBuffer(body) && body.length).toBeGreaterThan(JSON.stringify(sent[0].msg).length);
+    expect(body.includes('WEB-201')).toBe(false);
+  });
+
   it('respects the Push preference and forgets subscriptions the push service says are gone', async () => {
     const { bob, sent, assign, flush, t } = await pair([410]);
     await bob.post('/api/push/subscriptions', sub(1));
@@ -94,6 +125,22 @@ describe('web push', () => {
     await assign('t2');
     await flush();
     expect(sent).toHaveLength(1);
+  });
+
+  it('forgets a subscription on 404 or 410, and keeps it (logging the failure) on other errors', async () => {
+    const errors = [];
+    const { bob, sent, assign, flush, t } = await pair([404, 500], { log: { info() {}, error: m => errors.push(m) } });
+    await bob.post('/api/push/subscriptions', sub(1));
+    await assign('t1');
+    await flush();
+    expect(t.db.get('SELECT COUNT(*) n FROM push_subscriptions').n).toBe(0);
+
+    await bob.post('/api/push/subscriptions', sub(2));
+    await assign('t2');
+    await flush();
+    expect(sent.map(s => s.endpoint)).toEqual([sub(1).endpoint, sub(2).endpoint]);
+    expect(t.db.all('SELECT endpoint FROM push_subscriptions').map(r => r.endpoint)).toEqual([sub(2).endpoint]);
+    expect(errors).toEqual([expect.stringMatching(/^\[push\] https:\/\/fcm\.googleapis\.com\/fcm\/send\/2.* failed: 500 Received unexpected response code$/)]);
   });
 
   it('a signed-out browser stops receiving pushes', async () => {
