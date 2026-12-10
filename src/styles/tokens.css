@@ -32,6 +32,8 @@
   --green: #25754b;
   --amber: #8f5e0e;
   --red: #b23c30;
+  /* Text and marks on a --red fill (danger buttons, the urgent icon). */
+  --on-red: #ffffff;
   --blue: #3570c4;
   --violet: #7652c2;
   --teal: #1e8580;
@@ -119,6 +121,7 @@
     --green: #5cba86;
     --amber: #d8a443;
     --red: #e57d70;
+    --on-red: #12131c;
     --blue: #72a5ea;
     --violet: #a98deb;
     --teal: #58c0b6;
@@ -159,6 +162,7 @@
   --green: #5cba86;
   --amber: #d8a443;
   --red: #e57d70;
+  --on-red: #12131c;
   --blue: #72a5ea;
   --violet: #a98deb;
   --teal: #58c0b6;
