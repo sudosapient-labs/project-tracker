@@ -467,6 +467,8 @@ export const RULES = {
       const editable = before.by === ctx.uid ? ['text', 're'] : ['re'];
       if (keys.some(k => !editable.includes(k))) throw new Reject('You can only edit your own comments.');
       if (!mine(before.re, cm.re)) throw new Reject('You can only add or remove your own reactions.');
+      // Each person reacts once per emoji: the count is the list's length.
+      if (cm.re) cm.re = Object.fromEntries(Object.entries(cm.re).map(([e, who]) => [e, [...new Set(who)]]));
       return cm;
     },
     remove(ctx, cm) {
