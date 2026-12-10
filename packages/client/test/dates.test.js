@@ -118,6 +118,17 @@ describe('time zones', () => {
       expect(D.validZone(v)).toBe(null);
     expect(D.validZone('x'.repeat(65))).toBe(null);
   });
+  it('spells a zone one way, however it was written', () => {
+    for (const v of ['aSiA/kOlKaTa', 'asia/kolkata', 'ASIA/KOLKATA']) expect(D.validZone(v)).toBe('Asia/Kolkata');
+    expect(D.validZone('america/new_york')).toBe('America/New_York');
+    expect(D.validZone('america/port-au-prince')).toBe('America/Port-au-Prince');
+    expect(D.validZone('utc')).toBe('UTC');
+    expect(D.validZone('etc/gmt+5')).toBe('Etc/GMT+5');
+    // An old name stays itself (modernZone renames it), in any case.
+    expect(D.validZone('asia/calcutta')).toBe('Asia/Calcutta');
+    expect(D.modernZone('ASIA/CALCUTTA')).toBe('Asia/Kolkata');
+    expect(D.validZone('aSiA/kOlKaTa ')).toBe(null);
+  });
   it('gives today’s name for an old one, and checks it the same way', () => {
     expect(D.modernZone('Asia/Calcutta')).toBe('Asia/Kolkata');
     expect(D.modernZone('Europe/Kiev')).toBe('Europe/Kyiv');
