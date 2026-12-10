@@ -2,10 +2,12 @@
    and from the agent's conversation checkpoints:
 
    - people:   Slack user → tracker member (matched by email, or linked by a tracker admin)
-   - channels: Slack channel → the tracker project it's about (`/sudo project WEB`)
-   - alerts:   channels that get a message for each new task and change in their project
-               (`/sudo alerts on`); `since` and `seen` are where the last check got to in its
-               activity, so a restart neither repeats nor misses anything
+   - channels: Slack channel → tracker project, from `/sudo project WEB` before the tracker kept
+               these links (links.js moves them there)
+   - alerts:   channels that get a message for each new task and change in their project (on
+               when a channel is linked; `off` after `/sudo alerts off`); `since` and `seen` are
+               where the last check got to in its activity, so a restart neither repeats nor
+               misses anything
    - threads:  task ↔ Slack thread it was created from or linked to (for synced threads later)
    - confirmations: changes waiting for a Confirm button. Each card has its own id, and names the
                conversation and the exact interrupts it shows, who asked, and where it was posted.
@@ -99,7 +101,10 @@ CREATE TABLE IF NOT EXISTS runs (
 
 /* Columns added after a table was first made: CREATE TABLE IF NOT EXISTS leaves a table from an
    older version as it was, so they're added to it here. */
-const ADDED = { confirmations: ['taken_at INTEGER', 'taken_by TEXT', 'approve INTEGER', 'resumed_at INTEGER'] };
+const ADDED = {
+  confirmations: ['taken_at INTEGER', 'taken_by TEXT', 'approve INTEGER', 'resumed_at INTEGER'],
+  alerts: ['off INTEGER NOT NULL DEFAULT 0'],
+};
 
 export function openStore(file = ':memory:') {
   if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -140,6 +145,7 @@ export function openStore(file = ':memory:') {
     slackUserOf: memberId => one('SELECT slack_user FROM people WHERE member_id = ? ORDER BY manual DESC, checked_at DESC', memberId)?.slack_user || null,
 
     channelProject: channel => one('SELECT project FROM channels WHERE channel = ?', channel)?.project || null,
+    channelLinks: () => all('SELECT channel, project FROM channels ORDER BY set_at'),
     setChannelProject: (channel, project, setBy, now = Date.now()) =>
       project
         ? run(
@@ -212,19 +218,21 @@ export function openStore(file = ':memory:') {
     endRun: (channel, ts) => run('DELETE FROM runs WHERE channel = ? AND ts = ?', channel, ts),
     runs: () => all('SELECT * FROM runs ORDER BY started_at'),
 
-    /* Alerts start from now: turning them on doesn't post what happened before. */
+    /* Alerts start from now: turning them on doesn't post what happened before. `off`: kept, but
+       nothing is posted (`/sudo alerts off` in a linked channel). */
     alertsOf: channel => one('SELECT * FROM alerts WHERE channel = ?', channel) || null,
     alerts: () => all('SELECT * FROM alerts ORDER BY set_at').map(r => ({ ...r, seen: JSON.parse(r.seen) })),
-    setAlerts: (channel, project, setBy, now = Date.now()) =>
+    setAlerts: (channel, project, setBy, now = Date.now(), { off = false } = {}) =>
       project
         ? run(
-            `INSERT INTO alerts (channel, project, since, seen, set_by, set_at) VALUES (?, ?, ?, '[]', ?, ?)
-             ON CONFLICT (channel) DO UPDATE SET project = excluded.project, since = excluded.since, seen = '[]', set_by = excluded.set_by, set_at = excluded.set_at`,
+            `INSERT INTO alerts (channel, project, since, seen, set_by, set_at, off) VALUES (?, ?, ?, '[]', ?, ?, ?)
+             ON CONFLICT (channel) DO UPDATE SET project = excluded.project, since = excluded.since, seen = '[]', set_by = excluded.set_by, set_at = excluded.set_at, off = excluded.off`,
             channel,
             project,
             now,
             setBy,
             now,
+            off ? 1 : 0,
           )
         : run('DELETE FROM alerts WHERE channel = ?', channel),
     /* The newest entry posted (its time), and the ids at that time, so one saved in the same

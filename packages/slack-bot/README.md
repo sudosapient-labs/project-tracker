@@ -12,23 +12,23 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
 
 ## What it does
 
-| In Slack                         | What happens                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `@Sudo Tracker file this for me` | Reads the thread, checks for duplicates, creates well-formed tasks in the channel's project, links the thread to them          |
-| `@Sudo Tracker mark WEB-12 done` | Holds the change and posts **Confirm / Cancel**; only the person who asked can decide, and the card acts only on what it shows |
-| `@Sudo Tracker what's overdue?`  | Answers from the tracker, within what the person can see                                                                       |
-| `@Sudo Tracker status of WEB?`   | Lists, breakdowns and workload come as a card under the reply: Slack's native table and charts, key numbers, a header          |
-| DM the bot                       | The same agent, privately; flat DMs share one conversation per day, DM threads their own                                       |
-| Follow-up mention in a thread    | Continues that person's conversation, with only the thread's new messages added (each person in a thread has their own)        |
-| Task cards under replies         | **Complete**, **Assign to me** and **Status**, acting as whoever clicks                                                        |
-| Message ⋯ → **Create task**      | A modal prefilled from the message (title, description, project, assignee, priority, due date and time)                        |
-| `/sudo new <title>`              | The same modal; `/sudo <title>` works too                                                                                      |
-| `/sudo my`, `/sudo search …`     | Your open tasks, or tasks matching words (only you see the answer)                                                             |
-| `/sudo project WEB`              | Links the channel to a project: tasks filed there default to it (`/sudo project none` unlinks); Members who can edit it        |
-| `/sudo alerts on`                | Posts each new task and change in the linked project to the channel, grouped per task, every 30 s (`/sudo alerts off` stops)   |
-| `/sudo guidance …`               | Instructions the agent follows, for the workspace or one channel (`/sudo guidance channel …`); tracker Owners/Admins set them  |
-| `/sudo link`                     | Shows how your Slack account maps to the tracker; admins can link someone by hand (see below)                                  |
-| Pasting a task or project link   | A preview with status, assignee and due date, if the person who pasted it can open it and it may be shown in that channel      |
+| In Slack                         | What happens                                                                                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `@Sudo Tracker file this for me` | Reads the thread, checks for duplicates, creates well-formed tasks in the channel's project, links the thread to them               |
+| `@Sudo Tracker mark WEB-12 done` | Holds the change and posts **Confirm / Cancel**; only the person who asked can decide, and the card acts only on what it shows      |
+| `@Sudo Tracker what's overdue?`  | Answers from the tracker, within what the person can see                                                                            |
+| `@Sudo Tracker status of WEB?`   | Lists, breakdowns and workload come as a card under the reply: Slack's native table and charts, key numbers, a header               |
+| DM the bot                       | The same agent, privately; flat DMs share one conversation per day, DM threads their own                                            |
+| Follow-up mention in a thread    | Continues that person's conversation, with only the thread's new messages added (each person in a thread has their own)             |
+| Task cards under replies         | **Complete**, **Assign to me** and **Status**, acting as whoever clicks                                                             |
+| Message ⋯ → **Create task**      | A modal prefilled from the message (title, description, project, assignee, priority, due date and time)                             |
+| `/sudo new <title>`              | The same modal; `/sudo <title>` works too                                                                                           |
+| `/sudo my`, `/sudo search …`     | Your open tasks, or tasks matching words (only you see the answer)                                                                  |
+| `/sudo project WEB`              | Links the channel to a project, as its settings in the app do: tasks filed there go to it, its activity is posted there (see below) |
+| `/sudo alerts off`               | Stops posting the linked project's new tasks and changes, grouped per task every 30 s (`/sudo alerts on` starts again)              |
+| `/sudo guidance …`               | Instructions the agent follows, for the workspace or one channel (`/sudo guidance channel …`); tracker Owners/Admins set them       |
+| `/sudo link`                     | Shows how your Slack account maps to the tracker; admins can link someone by hand (see below)                                       |
+| Pasting a task or project link   | A preview with status, assignee and due date, if the person who pasted it can open it and it may be shown in that channel           |
 
 ## Who it acts as
 
@@ -55,7 +55,8 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
 - **Private projects stay out of shared channels.** Replies, task cards and link previews in a
   channel are seen by everyone in it, not just the person who asked. So a private project's work is
   only discussed in a DM with the bot, or in a private channel linked to that project
-  (`/sudo project KEY`). Elsewhere the bot says it can't discuss it there. `/sudo my` and
+  (`/sudo project KEY`, or the project's settings in the app). A private project linked to a channel
+  that isn't private (from the app or the API, which can't ask Slack) gets no posts there. Elsewhere the bot says it can't discuss it there. `/sudo my` and
   `/sudo search` answer only you, so they include everything you can open.
 - **The tracker still enforces the bot's own access.** Put the bot on the private projects it
   should serve. It can never see more than its own member can.
@@ -301,3 +302,13 @@ tracker, without Slack. It runs as the people `scripts/seed-staging.js` makes, c
 - a Guest refused without a confirmation.
 
 It archives what it created.
+
+## Channel links
+
+A channel's link to a project is kept in the tracker (a project's `slackChannel`), so it's the same
+whether it was set in the app, the API, MCP, the CLI or `/sudo project`, and a channel is linked to
+at most one project. Links made with `/sudo project` before the tracker kept them are moved there
+when the bot starts; one the tracker won't take (the bot can't edit that project) keeps working
+from the bot's own store. `/sudo project none` unlinks; Members who can edit the project link it,
+and a private project only to a private channel. Invite the bot to a linked channel so it can post
+there.

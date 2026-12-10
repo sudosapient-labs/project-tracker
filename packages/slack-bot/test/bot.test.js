@@ -453,7 +453,9 @@ describe('/sudo', () => {
     expect(await run(h, 'search hidden', 'UBEA')).toContain('Nothing matches');
     expect(await run(h, 'project sec', 'UBEA')).toContain('There’s no project “sec” you can open.');
     expect(await run(h, 'project web', 'UBEA')).toContain('Linked this channel to *WEB');
-    expect(h.store.channelProject('C1')).toBe('WEB');
+    // The link is the tracker's, as the app's Project settings show it.
+    expect((await w.api.get('/projects/WEB')).slackChannel).toBe('C1');
+    expect(await run(h, 'project', 'UBEA')).toContain('This channel is linked to *WEB*');
   });
 
   it('my lists the soonest due even with more open tasks than it reads', async () => {
@@ -581,7 +583,7 @@ describe('/sudo', () => {
     const w = await tracker();
     const h = await harness(w);
     expect(await run(h, 'project web', 'UGUS')).toBe('Guests can’t change which project a channel is linked to.');
-    expect(h.store.channelProject('C1')).toBeNull();
+    expect((await w.api.get('/projects/WEB')).slackChannel).toBeNull();
     expect(await run(h, 'project web', 'UBEA')).toContain('Linked this channel to *WEB');
   });
 });

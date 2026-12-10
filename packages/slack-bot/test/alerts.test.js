@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { fakeSlack, harness, tracker } from './helpers.js';
 import { projectAlerts } from '../src/alerts.js';
 import { directory } from '../src/people.js';
+import { moveOldLinks } from '../src/links.js';
 import { slackContext } from '../src/slack/context.js';
 
 const run = async (h, text, { user = 'UADA', channel = 'C1' } = {}) => {
@@ -93,23 +94,100 @@ describe('project alerts', () => {
   it('follow the channel’s link, and a private project’s go only to a private channel linked to it', async () => {
     const { w, h, alerts, posts } = await setup({ G1: { name: 'sec-team' } });
     await run(h, 'project ops');
-    await run(h, 'alerts on');
-    expect(await run(h, 'project web')).toContain('Alerts are now for WEB');
+    expect(await run(h, 'project web')).toContain('Linked this channel to *WEB');
     await w.api.post('/tasks', { project: 'OPS', title: 'Ops work' });
     await w.api.post('/tasks', { project: 'WEB', title: 'Web work' });
     await alerts.tick();
     expect(posts()).toHaveLength(1);
     expect(posts()[0].text).toContain('Web work');
-    expect(await run(h, 'project none')).toContain('Its alerts are off too');
+    expect(await run(h, 'project none')).toContain('aren’t posted here any more');
+    await w.api.post('/tasks', { project: 'WEB', title: 'After unlinking' });
+    await alerts.tick();
+    expect(posts()).toHaveLength(1);
 
-    expect(await run(h, 'project sec', { channel: 'C2' })).toContain('Linked this channel to *SEC');
-    expect(await run(h, 'alerts on', { channel: 'C2' })).toContain('can only go to a private channel');
-    await run(h, 'project sec', { channel: 'G1' });
-    expect(await run(h, 'alerts on', { channel: 'G1' })).toContain('Alerts are on');
+    // A private project isn't linked to a public channel from Slack.
+    expect(await run(h, 'project sec', { channel: 'C2' })).toContain('can only be linked to a private channel');
+    expect((await w.api.get('/projects/SEC')).slackChannel).toBeNull();
+    expect(await run(h, 'project sec', { channel: 'G1' })).toContain('Linked this channel to *SEC');
     await w.api.post('/tasks', { project: 'SEC', title: 'Secret work' });
     await alerts.tick();
     expect(posts().at(-1)).toMatchObject({ channel: 'G1' });
     expect(posts().at(-1).text).toContain('Secret work');
+  });
+
+  it('post to a channel linked in the app, from then, until turned off: new tasks, status, assignment, comments', async () => {
+    const { w, h, alerts, posts } = await setup();
+    const before = await w.api.post('/tasks', { project: 'WEB', title: 'Before the link' });
+    // Linked in the tracker (Project settings, the API, MCP or the CLI), not from Slack.
+    await w.api.patch('/projects/WEB', { slackChannel: 'C9' });
+    await alerts.tick();
+    expect(posts()).toHaveLength(0);
+    expect(await run(h, 'alerts', { channel: 'C9' })).toContain('Alerts are on');
+
+    const t = await w.api.post('/tasks', { project: 'WEB', title: 'Fix the login loop' });
+    await w.api.patch(`/tasks/${t.key}`, { status: 'progress', assignee: 'mbea' });
+    await w.api.post(`/tasks/${t.key}/comments`, { text: 'On it' });
+    await alerts.tick();
+    const text = posts()
+      .map(p => p.text)
+      .join('\n');
+    expect(posts().every(p => p.channel === 'C9')).toBe(true);
+    expect(text).toContain(`🆕 New task in *Project WEB*: *<http://app.test/#task/${t.key}|${t.key} Fix the login loop>*`);
+    expect(text).toContain('moved it from To Do to In Progress');
+    expect(text).toContain('assigned it to Bea Member');
+    expect(text).toContain('commented on it');
+    expect(text).not.toContain(before.title);
+
+    const n = posts().length;
+    expect(await run(h, 'alerts off', { channel: 'C9' })).toContain('Alerts are off');
+    await w.api.patch(`/tasks/${t.key}`, { status: 'done' });
+    await alerts.tick();
+    expect(posts()).toHaveLength(n);
+    // Off stays off: the link is still there, and the next check doesn't turn them back on.
+    await alerts.tick();
+    expect(await run(h, 'alerts', { channel: 'C9' })).toContain('Alerts are off');
+    expect(await run(h, 'alerts on', { channel: 'C9' })).toContain('Alerts are on');
+  });
+
+  it('never post a private project linked to a public channel in the app', async () => {
+    const { w, alerts, posts } = await setup();
+    // The tracker can't ask Slack whether a channel is private; the bot does, before posting.
+    await w.api.patch('/projects/SEC', { slackChannel: 'C7' });
+    await alerts.tick();
+    await w.api.post('/tasks', { project: 'SEC', title: 'Secret work' });
+    await alerts.tick();
+    expect(posts()).toHaveLength(0);
+  });
+
+  it('move links made with /sudo project before the tracker kept them, keeping their alerts as they were', async () => {
+    const { w, h, alerts, posts } = await setup();
+    // Two old links: C1 with alerts on, C2 without.
+    h.store.setChannelProject('C1', 'OPS', 'x');
+    h.store.setAlerts('C1', 'OPS', 'x');
+    h.store.setChannelProject('C2', 'WEB', 'x');
+    const log = { info() {}, warn: e => Promise.reject(e) };
+    await moveOldLinks({ api: w.api, dir: directory(w.api, { ttl: 0 }), store: h.store, log });
+    expect((await w.api.get('/projects/OPS')).slackChannel).toBe('C1');
+    expect((await w.api.get('/projects/WEB')).slackChannel).toBe('C2');
+    expect(h.store.channelLinks()).toEqual([]);
+
+    await w.api.post('/tasks', { project: 'OPS', title: 'Ops work' });
+    await w.api.post('/tasks', { project: 'WEB', title: 'Web work' });
+    await alerts.tick();
+    expect(posts().map(p => [p.channel, p.text.includes('Ops work')])).toEqual([['C1', true]]);
+    expect(await run(h, 'alerts', { channel: 'C2' })).toContain('Alerts are off');
+  });
+
+  it('keep an old link the tracker won’t take working from the bot', async () => {
+    const { w, h } = await setup();
+    // The bot can only view SEC, so it can't link it in the tracker.
+    h.store.setChannelProject('G5', 'SEC', 'x');
+    const p = await w.api.get('/projects/SEC');
+    expect((await w.ada.sync([{ c: 'projects', id: p.id, k: 'patch', v: { perms: { ...p.permissions, [w.botId]: 'Can view' } } }])).status).toBe(200);
+    await moveOldLinks({ api: w.api, dir: directory(w.api, { ttl: 0 }), store: h.store, log: { info() {}, warn() {} } });
+    expect((await w.api.get('/projects/SEC')).slackChannel).toBeNull();
+    expect(h.store.channelLinks()).toEqual([{ channel: 'G5', project: 'SEC' }]);
+    expect(await run(h, 'project', { channel: 'G5' })).toContain('linked to *SEC*');
   });
 
   it('Guests can’t turn them on', async () => {

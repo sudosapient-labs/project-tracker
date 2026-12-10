@@ -1,9 +1,12 @@
-/* Project alerts: a channel that's linked to a project and has alerts on (`/sudo alerts on`) gets a
-   message for each new task and each change to one, read from the project's activity in the
-   tracker every `every` ms. Several changes to one task since the last check are one message.
-   The bot reads the activity with its own key, so the project must be one it can open, and a
-   private project's alerts go only to a private channel linked to it (shownHere). */
+/* Project alerts: a channel linked to a project (links.js) gets a message for each new task and
+   each change to one (status, assignee, due, comments, files, …), read from the project's activity
+   in the tracker every `every` ms. Linking a channel turns them on, from then; `/sudo alerts off`
+   turns them off and `/sudo alerts on` back on. Several changes to one task since the last check are
+   one message. The bot reads the activity with its own key, so the project must be one it can open,
+   and a private project's alerts go only to a private channel linked to it (shownHere), whoever
+   linked it and however. */
 import { shownHere } from './people.js';
+import { channelProject } from './links.js';
 import { esc, when } from './slack/format.js';
 
 export const ALERT_EVERY = 30_000;
@@ -72,13 +75,26 @@ export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log 
   /* One check of every channel with alerts on. Each channel's place is saved after its messages
      are posted, so a failure part way through tries again next time instead of skipping. */
   async function tick() {
+    try {
+      await follow();
+    } catch (e) {
+      log.error('reading channel links failed', e);
+      return;
+    }
     for (const a of store.alerts()) {
       try {
+        const linked = await channelProject(dir, store, a.channel);
+        // The channel was unlinked or linked elsewhere: its place goes too, so linking it again
+        // starts from then instead of posting everything in between.
+        if (linked !== a.project) {
+          store.setAlerts(a.channel, null);
+          continue;
+        }
         const project = await dir.project(a.project);
-        // Not if the bot can no longer open the project, or the channel was linked elsewhere.
-        if (!project || store.channelProject(a.channel) !== a.project) continue;
+        // Not while they're off, or if the bot can no longer open the project.
+        if (a.off || !project) continue;
         const ch = await reader.channel(a.channel);
-        if (!shownHere(project, { dm: ch.dm, private: ch.private, project: store.channelProject(a.channel) })) continue;
+        if (!shownHere(project, { dm: ch.dm, private: ch.private, project: linked })) continue;
         const { entries, more } = await fresh(a);
         if (!entries.length) continue;
         const texts = await messages(project, entries);
@@ -91,6 +107,12 @@ export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log 
         log.error(`alerts for ${a.channel} failed`, e);
       }
     }
+  }
+
+  /* Alerts for each channel linked in the tracker, from when the link is first seen. */
+  async function follow() {
+    for (const p of await dir.projects())
+      if (p.slackChannel && !p.archived && store.alertsOf(p.slackChannel)?.project !== p.key) store.setAlerts(p.slackChannel, p.key, 'link');
   }
 
   let timer = null;
