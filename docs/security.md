@@ -177,7 +177,9 @@ open` only opens (or prints) a link on the workspace's own origin.
 
 - Every response carries a strict CSP: scripts only from the app, `base-uri 'none'`,
   `form-action 'self'`, `object-src 'none'`, `frame-ancestors 'none'` (styles and fonts also allow
-  Google Fonts), and `X-Frame-Options: DENY` to match.
+  Google Fonts), and `X-Frame-Options: DENY` to match. Requests from the page (`connect-src`) go only
+  to the app and PostHog's US endpoints: product analytics, on the live site only
+  (`src/core/analytics.js`), with every text and input masked and people kept anonymous.
 - Every `/api` response, file downloads included, carries `Cache-Control: no-store`, so no data
   is kept in the browser's cache or a shared one; signing out also sends
   `Clear-Site-Data: "cache"`.

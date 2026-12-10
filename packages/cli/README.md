@@ -106,7 +106,7 @@ That includes what others did: `activity` shows a due someone in India set for 6
 when you're in Dubai, and `events` shows their 10:00 event at 08:30. An event's `--date` takes the
 same words, and a time with it sets the event's (`events new Standup --date "fri 10am"`); it, `--time`,
 `--from` and `--to` are read on your clock too.
-`--json` keeps the API's values, where a time is in UTC. Set `SUDO_PROJECT=WEB` to skip `-p`. Exit codes: `0` ok, `1` the API refused (the
+`--json` keeps the API's values, where a time is in UTC. Set `SUDO_PROJECT=WEB` to skip `-p`, and `NO_COLOR` to turn off dim and bold text. Exit codes: `0` ok, `1` the API refused (the
 message says why; with `--json` it's `{ error, code }` on stderr), `2` a usage error.
 
 **Several keys at once** (`done`, `tasks rm`, `tasks archive`, `restore`, `fav`, `unfav`,

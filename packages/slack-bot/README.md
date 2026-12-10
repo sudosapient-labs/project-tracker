@@ -153,25 +153,27 @@ Mode, so no public domain is needed.
 
 ## Configuration
 
-| Variable                 | Default                     | What                                                                                                                                                 |
-| ------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SUDO_URL`               | (required)                  | The tracker's base URL                                                                                                                               |
-| `SUDO_API_KEY`           | (required)                  | The bot member's **Read and write** key                                                                                                              |
-| `SLACK_BOT_TOKEN`        | (required)                  | `xoxb-…`                                                                                                                                             |
-| `SLACK_APP_TOKEN`        | (required in Socket Mode)   | `xapp-…` with `connections:write`                                                                                                                    |
-| `SLACK_SOCKET_MODE`      | `true`                      | `false` to serve Slack's HTTP requests on `HOST:PORT` (needs `SLACK_SIGNING_SECRET`)                                                                 |
-| `LLM_PROXY_BASE_URL`     | (none)                      | The LLM proxy (Anthropic API at its root, OpenAI's at `/v1`); `SLACK_BOT_LLM_BASE_URL` overrides it, and without either `ANTHROPIC_BASE_URL` is used |
-| `LLM_PROXY_API_KEY`      | (none)                      | The proxy's key; `SLACK_BOT_LLM_API_KEY` overrides it, and without either `ANTHROPIC_API_KEY` is used                                                |
-| `SLACK_BOT_MODEL`        | `anthropic:claude-opus-5-5` | A LangChain `provider:model`; other providers go through `initChatModel` and need their own `@langchain/<provider>` package and key                  |
-| `SLACK_BOT_EFFORT`       | `medium`                    | Anthropic effort: `low` answers faster, `high` thinks harder                                                                                         |
-| `SLACK_BOT_MAX_TOKENS`   | `16000`                     | Per model call                                                                                                                                       |
-| `SLACK_BOT_CONFIRM`      | `edits`                     | What waits for Confirm: `edits` (changes to existing tasks), `all` (every write) or `none`                                                           |
-| `SLACK_BOT_TIMEZONE`     | `UTC`                       | Optional. Only the last fallback for whose clock, when the tracker doesn't say a person's zone (an older server); see **Whose clock** below          |
-| `SLACK_BOT_MCP_SERVERS`  | (none)                      | Read-only knowledge sources over MCP, as JSON: `{"sudopedia":{"url":"http://<tailnet-ip>:8765/mcp","tools":["get_context","search","read"]}}`        |
-| `SLACK_BOT_UNFURL_HOSTS` | `SUDO_URL`'s host           | Comma list of hosts whose task and project links get previews                                                                                        |
-| `SLACK_BOT_DATA_DIR`     | `./data`                    | Where `slack-bot.db` (mappings, links, confirmations) and `slack-bot-checkpoints.db` (conversations) live                                            |
-| `SLACK_BOT_NAME`         | `Sudo Tracker`              | What it calls itself                                                                                                                                 |
-| `PORT`                   | (none)                      | In Socket Mode, serves only `GET /health` (for the host's health check), on `HOST` (default `0.0.0.0`)                                               |
+| Variable                 | Default                                           | What                                                                                                                                                           |
+| ------------------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SUDO_URL`               | (required)                                        | The tracker's base URL                                                                                                                                         |
+| `SUDO_API_KEY`           | (required)                                        | The bot member's **Read and write** key                                                                                                                        |
+| `SLACK_BOT_TOKEN`        | (required)                                        | `xoxb-…`                                                                                                                                                       |
+| `SLACK_APP_TOKEN`        | (required in Socket Mode)                         | `xapp-…` with `connections:write`                                                                                                                              |
+| `SLACK_SOCKET_MODE`      | `true`                                            | `false` to serve Slack's HTTP requests on `HOST:PORT` (needs `SLACK_SIGNING_SECRET`)                                                                           |
+| `SLACK_SIGNING_SECRET`   | (required without Socket Mode)                    | The Slack app's signing secret, to verify Slack's HTTP requests                                                                                                |
+| `HOST`                   | `127.0.0.1` (HTTP mode), `0.0.0.0` (health check) | Where Slack's HTTP requests, or in Socket Mode `GET /health`, are served                                                                                       |
+| `LLM_PROXY_BASE_URL`     | (none)                                            | The LLM proxy (Anthropic API at its root, OpenAI's at `/v1`); `SLACK_BOT_LLM_BASE_URL` overrides it, and without either `ANTHROPIC_BASE_URL` is used           |
+| `LLM_PROXY_API_KEY`      | (none)                                            | The proxy's key; `SLACK_BOT_LLM_API_KEY` overrides it, and without either `ANTHROPIC_API_KEY` is used                                                          |
+| `SLACK_BOT_MODEL`        | `anthropic:claude-opus-5-5`                       | A LangChain `provider:model`; other providers go through `initChatModel` and need their own `@langchain/<provider>` package and key                            |
+| `SLACK_BOT_EFFORT`       | `medium`                                          | Anthropic effort: `low` answers faster, `high` thinks harder                                                                                                   |
+| `SLACK_BOT_MAX_TOKENS`   | `16000`                                           | Per model call                                                                                                                                                 |
+| `SLACK_BOT_CONFIRM`      | `edits`                                           | What waits for Confirm: `edits` (changes to existing tasks), `all` (every write) or `none`                                                                     |
+| `SLACK_BOT_TIMEZONE`     | `UTC`                                             | Optional. Only the last fallback for whose clock, when the tracker doesn't say a person's zone (an older server); see **Whose clock** below                    |
+| `SLACK_BOT_MCP_SERVERS`  | (none)                                            | Read-only knowledge sources over MCP, as JSON: `{"sudopedia":{"url":"http://<tailnet-ip>:8765/mcp","tools":["get_context","search","read"]}}`                  |
+| `SLACK_BOT_UNFURL_HOSTS` | `SUDO_URL`'s host                                 | Comma list of hosts whose task and project links get previews                                                                                                  |
+| `SLACK_BOT_DATA_DIR`     | `./data`                                          | Where `slack-bot.db` (mappings, links, confirmations) and `slack-bot-checkpoints.db` (conversations) live                                                      |
+| `SLACK_BOT_NAME`         | `Sudo Tracker`                                    | What it calls itself                                                                                                                                           |
+| `PORT`                   | (none)                                            | In Socket Mode, serves only `GET /health` (for the host's health check), on `HOST` (default `0.0.0.0`); without Socket Mode, Slack's requests (default `3000`) |
 
 ## How it works
 

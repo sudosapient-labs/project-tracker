@@ -26,7 +26,7 @@ node packages/mcp/scripts/results.js     # tool results vs raw API responses
 | Idempotency-Key, cursors, `{ error, code, field }`, RateLimit / 429                | `api.test.js › API conventions`                                                                                                                                                       |
 | OpenAPI 3.1 served and in sync                                                     | `api.test.js › OpenAPI`: every `$ref` resolves, and real responses from every GET endpoint parse against the documented schemas (strictly: no undocumented fields)                    |
 | CLI arguments, dates, happy path                                                   | `packages/cli/test/cli.test.js` (login saves a 0600 config, `new` / `tasks` / `comment` / `assign` / `done` / `show` / `open` / `--json`, every step logged "via CLI")                |
-| MCP tool text stays small                                                          | `mcp.test.js › context budget` fails if any description passes 100 characters or `tools/list` passes 3,900                                                                            |
+| MCP tool text stays small                                                          | `mcp.test.js › context budget` fails if any description passes 100 characters or `tools/list` passes 17,000 (Read and write key), 18,500 (Owner or Admin) or 5,000 (Read only)        |
 | Impossible dates refused (`2026-02-31` → 400 `due`)                                | `api.test.js › refuses dates that don’t exist, which would otherwise break repeating tasks`                                                                                           |
 | Key names can't inject control / bidi characters into "via"                        | `api.test.js › labels changes with the key’s name when the client sends no label, and the app can’t forge one`                                                                        |
 | One person's keys share one rate limit; each MCP batch message counts              | `api.test.js › limits each person’s keys together, …`; `mcp.test.js › limits protocol messages per person too, counting each message in a batch`                                      |
@@ -83,6 +83,10 @@ Checklist for the open tab (nothing reloaded):
 
 What an assistant loads before doing anything: `tools/list`, plus resources and the one-line server
 instructions. Characters ÷ 4 ≈ tokens.
+
+The measurements below are from the first release, when the server had 11 tools (6 for a Read only
+key). It now has 38; [the MCP README](../packages/mcp/README.md) has today's sizes, and
+`node packages/mcp/scripts/budget.js [--read-only | --admin]` measures them.
 
 **Trim pass.** The first working version already had one-line descriptions. The pass then removed
 per-property prose that repeated across tools ("Task key, e.g. WEB-12" on six tools, "Project key" on

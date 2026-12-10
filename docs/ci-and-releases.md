@@ -25,8 +25,10 @@ addresses (`REQUIRE_EMAIL_VERIFICATION=false`), so test accounts need no mailbox
 member. Its services can be stopped between test sessions (Railway → staging → service → Remove
 deployment) and redeployed when needed.
 
-Branch protection is by convention for now (it needs a paid plan to enforce): don't push to `dev`
-or `prod` directly, and wait for the `ci-ok` check before merging.
+Branch protection is by convention for now: don't push to `dev` or `prod` directly, and wait for the
+`ci-ok` check before merging. The repository is public, so GitHub enforces rulesets for free: one on
+`prod` (and `dev`) that requires a pull request and the `ci-ok` check, and blocks force pushes and
+deletion, would make the convention a rule.
 
 ### The `main` → `prod` rename
 
@@ -59,14 +61,15 @@ pr-title ─────┘
 | `pr-title`  | the PR title is a Conventional Commit (pull requests only)                              |
 | `ci-ok`     | passes when all of the above passed; this is the one check to require                   |
 
-The jobs run in parallel apart from `e2e`, which waits for `build`. When branch protection becomes
-available, require only `ci-ok`.
+The jobs run in parallel apart from `e2e`, which waits for `build`. Branch protection should require
+only `ci-ok`.
 
 ### Type checking
 
 The code is plain JavaScript, so `tsc` checks only files that start with `// @ts-check`
-(`checkJs` is off in `tsconfig.json`). That covers `server/` outside routes and scripts, plus
-`src/core/`. To bring a file under the check, add the line, run `pnpm typecheck` and fix what it
+(`checkJs` is off in `tsconfig.json`). `git grep -l '^// @ts-check'` lists them: most of `server/` and
+`src/core/`, but not yet the routes, the REST handlers (`server/api/v1*.js`), `server/app.js` or
+`server/sync/engine.js`. To bring a file under the check, add the line, run `pnpm typecheck` and fix what it
 reports. Don't add it to a file without fixing the errors.
 
 ## Releases
@@ -110,6 +113,10 @@ npm org (free plan), so anyone can install them. The CLI and MCP server also run
 npm packages ship their source, so their code is readable. They hold only API client code (calls to the documented `/api/v1`), none of the server.
 They stay `UNLICENSED` with no license file: visible, but all rights reserved.
 
+- `packages/slack-bot` is a fourth release-please component (`slack-bot-vX.Y.Z`, its own
+  `CHANGELOG.md`), but it's private: it runs from its own Docker image and is never published to npm.
+  A release that carries only the bot still starts the npm jobs below, and `pack-npm` then fails with
+  nothing to pack.
 - release-please treats each one as a component with its own version, `CHANGELOG.md` and tag
   (`client-vX.Y.Z`, `cli-vX.Y.Z`, `mcp-vX.Y.Z`). A commit counts for a package when it touches files in
   that package's folder; the app (`.`) ignores commits that only touch `packages/`. The same release PR
