@@ -126,7 +126,9 @@ is `YYYY-MM-DD` for all day, or an ISO 8601 date-time **with a zone** for a time
 (`2026-11-09T23:59+05:30` or `…Z`); a date-time without a zone is refused, since it would be a
 different moment on different clocks. Times are stored and returned in UTC
 (`2026-11-09T18:29:00.000Z`): show them in the reader's time zone, not by cutting the string. See
-[dates and times](architecture.md#dates-and-times).
+[dates and times](architecture.md#dates-and-times). As in the app, a task's start that's later than
+its due moves to the due when the task is created or its due changes (an all-day value is its whole
+day on your clock).
 
 **Time zones.** Each person's dates are read on one clock: their own zone, else the workspace's,
 else UTC ([whose clock](architecture.md#whose-clock)). Every Member, `GET /me` and

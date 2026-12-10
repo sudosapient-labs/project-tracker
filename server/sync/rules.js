@@ -10,7 +10,7 @@ import { cleanCheckedRich, richTextProblem } from '../lib/rich-text.js';
 import { RICH_MS_PER_REQUEST } from './budget.js';
 import { mentioned, notify } from '../notify.js';
 import { issueToken } from '../routes/auth.js';
-import { dayOf, fromWallClock, isCanonical, label, timeOf } from '../../packages/client/dates.js';
+import { dayOf, fromWallClock, instant, isCanonical, label, timeOf } from '../../packages/client/dates.js';
 import { clockOf } from '../lib/clock.js';
 import { LIFECYCLE, createdStatus, settleStatus } from './task-status.js';
 
@@ -300,6 +300,14 @@ export function removeMemberCascade(ctx, m) {
   ctx.db.run('UPDATE auth_tokens SET used_at = ? WHERE (email = ? OR user_id = ?) AND used_at IS NULL', ctx.now, m.email, m.id);
 }
 
+/* A start later than the due moves to the due, on create and when the due changes, whoever writes it
+   (app, API, MCP, CLI). An all-day value is its whole day on the writer's clock. */
+const startByDue = (ctx, t) => {
+  if (!t.start || !t.due) return;
+  const { tz } = clockOf(ctx.repo, ctx.uid);
+  if (instant(t.start, tz) > instant(t.due, tz, true)) t.start = t.due;
+};
+
 export const RULES = {
   tasks: {
     scope: v => v.project,
@@ -313,6 +321,7 @@ export const RULES = {
       t.desc = richDesc(ctx, t.desc, t.project);
       settleAttachments(ctx, t);
       settleKey(ctx, t, p);
+      startByDue(ctx, t);
       createdStatus(ctx, t);
       if (t.assignee) notify(ctx, t.assignee, 'assign', { type: 'assign', task: t.id, text: 'assigned you', snippet: dueSnippet(ctx, t, t.assignee) }, t);
       return t;
@@ -328,6 +337,7 @@ export const RULES = {
       if (moved || keys.includes('assignee')) needAssignee(ctx, p, t.assignee);
       if (moved || keys.includes('subtasks')) needSubAssignees(ctx, p, t, moved ? null : before);
       if (keys.includes('desc')) t.desc = richDesc(ctx, t.desc, t.project);
+      if (keys.includes('due')) startByDue(ctx, t);
       if (moved) moveTaskRecords(ctx, t, before.project);
       // Every save re-checks attachments, so older records with foreign links heal too.
       settleAttachments(ctx, t);
