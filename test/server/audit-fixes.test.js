@@ -101,6 +101,37 @@ describe('H1 rich text is bounded before it is sanitised', () => {
     expect(t.repo.get('tasks', 't1').desc).toBe(desc);
   });
 
+  describe('when the server stalls while checking a description', () => {
+    /* Every clock read jumps 600 ms, past the 500 ms rich-text budget, as a GC pause or a busy
+       machine does between the two reads around a check. */
+    const stalled = async f => {
+      const real = performance.now.bind(performance);
+      let skew = 0;
+      const spy = vi.spyOn(performance, 'now').mockImplementation(() => real() + (skew += 600));
+      try {
+        return await f();
+      } finally {
+        spy.mockRestore();
+      }
+    };
+
+    it('still says why a refused description was refused', async () => {
+      const { t, ada } = await workspace();
+      await ada.sync([put('projects', project('p1'))]);
+      const r = await stalled(() => ada.sync([put('tasks', task('t1', 'p1', { desc: 'a'.repeat(100_001) }))]));
+      expect(r.body.results[0]).toMatchObject({ ok: false, status: 400, error: 'desc: Keep it under 100,000 characters.' });
+      expect(t.repo.get('tasks', 't1')).toBeNull();
+    });
+
+    it('refuses a valid description that took longer than the budget', async () => {
+      const { t, ada } = await workspace();
+      await ada.sync([put('projects', project('p1'))]);
+      const r = await stalled(() => ada.sync([put('tasks', task('t1', 'p1', { desc: '<p>fine</p>' }))]));
+      expect(r.body.results[0]).toMatchObject({ ok: false, status: 413, error: 'desc: This description takes too long to process. Simplify its formatting.' });
+      expect(t.repo.get('tasks', 't1')).toBeNull();
+    });
+  });
+
   it('applies the same bound to descriptionHtml through the API', async () => {
     const { t, ada } = await workspace();
     await ada.sync([put('projects', project('p1'))]);
