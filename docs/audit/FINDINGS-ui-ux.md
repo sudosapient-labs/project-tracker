@@ -328,5 +328,8 @@ on fields whose state is already written on every keystroke.
   `ubuntu-latest` runner (Ubuntu 26.04): `Unable to locate package fonts-unifont`, `xfonts-cyrillic`
   and others (`.github/workflows/ci.yml:68`). Seen on #84 (a docs-only PR); a re-run on another
   runner passes (lane 4).
+- CI: `packages/slack-bot/test/alerts.test.js` ("post each new task and its changes … once")
+  sometimes sees 3 posts where it expects 2 (line 65). It failed once on #84 (docs only) and passed 5
+  of 5 times locally on the same prod commit, so it looks timing-dependent (Slack bot / lane 4).
 - Exports nothing imports: `ROUTE_ICONS` (`src/shell/render.js:38`), `zonedMs`, `toDate`, and about
   60 exports used only in their own file (lane 4).
