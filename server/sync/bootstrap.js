@@ -3,7 +3,7 @@
    the client swaps its data source without changing how anything renders. */
 import { listSessions } from '../auth.js';
 import { canSee, memberFor, projectFor } from './rules.js';
-import { DEFAULT_NOTIF_PREFS } from '../notify.js';
+import { DEFAULT_NOTIF_PREFS, NOTIF_VISIBLE } from '../notify.js';
 import { listKeys } from '../api/keys.js';
 import { listBots } from '../api/bots.js';
 import { isAdminRole } from '../../src/core/access.js';
@@ -61,7 +61,9 @@ export function bootstrap({ db, repo }, auth) {
       tasks: repo.all('tasks', `WHERE ${IN} ORDER BY created_at, rowid`, vis).map(t => ({ ...t, fav: favs.tasks.has(t.id) })),
       comments: repo.all('comments', `WHERE ${IN} ORDER BY created_at, rowid`, vis),
       activity: repo.all('activity', `WHERE ${OPT} ORDER BY created_at DESC, rowid DESC LIMIT ${ACTIVITY_LIMIT}`, vis),
-      notifs: db.all('SELECT data FROM notifications WHERE user_id = ? ORDER BY created_at DESC LIMIT ?', uid, NOTIF_LIMIT).map(r => JSON.parse(r.data)),
+      notifs: db
+        .all(`SELECT data FROM notifications WHERE user_id = ? AND (${NOTIF_VISIBLE}) ORDER BY created_at DESC LIMIT ?`, uid, vis, NOTIF_LIMIT)
+        .map(r => JSON.parse(r.data)),
       files: repo.all('files', `WHERE ${OPT} ORDER BY created_at DESC, rowid DESC`, vis),
       events: repo.all('events', `WHERE ${OPT} ORDER BY created_at, rowid`, vis),
       projOrder: [...unplaced, ...known],

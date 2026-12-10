@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { account, setup } from './helpers.js';
+import { account, apiKey, keyClient, setup } from './helpers.js';
 import { runDigests, runReminders } from '../../server/jobs.js';
 
 const P = { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] };
@@ -178,5 +178,31 @@ describe('scheduled jobs', () => {
     expect(digest.body_text).toContain('since your last digest');
     // Tuesday's starts where Monday's ended.
     expect(runDigests(t, mon9 + 24 * H)).toBe(0);
+  });
+});
+
+describe('notifications about projects someone can no longer see', () => {
+  it('leave their inbox in the app and the API, and come back with access', async () => {
+    const { t, ada, bob, notifs } = await pair();
+    const sec = { ...P, id: 'p2', key: 'SEC', name: 'Secret', private: true, members: ['mbob'] };
+    await ada.sync([{ c: 'projects', id: 'p2', k: 'put', v: sec }]);
+    await ada.sync([
+      { c: 'tasks', id: 't1', k: 'put', v: T('t1', { assignee: 'mbob' }) },
+      { c: 'tasks', id: 't2', k: 'put', v: T('t2', { key: 'SEC-1', project: 'p2', title: 'Acquire Initech', assignee: 'mbob' }) },
+    ]);
+    const api = keyClient(t.app, await apiKey(bob));
+    const inbox = async () => (await api.get('/notifications')).body.data.map(n => n.task);
+    expect((await notifs(bob)).map(n => n.task).sort()).toEqual(['t1', 't2']);
+    expect((await inbox()).sort()).toEqual(['t1', 't2']);
+    const hidden = (await notifs(bob)).find(n => n.task === 't2').id;
+
+    await ada.sync([{ c: 'projects', id: 'p2', k: 'patch', v: { members: [] } }]);
+    expect((await notifs(bob)).map(n => n.task)).toEqual(['t1']);
+    expect(await inbox()).toEqual(['t1']);
+    expect((await api.patch(`/notifications/${hidden}`, { read: true })).status).toBe(404);
+    expect((await api.post('/notifications/read-all', {})).body).toEqual({ updated: 1 });
+
+    await ada.sync([{ c: 'projects', id: 'p2', k: 'patch', v: { members: ['mbob'] } }]);
+    expect((await inbox()).sort()).toEqual(['t1', 't2']);
   });
 });
