@@ -15,22 +15,23 @@ Dependabot has never run, the Docker images Railway deploys are never built by C
 covers about a fifth of the code, and the server ships web-framework versions with published
 advisories (probed: no exploitable path found).
 
-| ID   | Sev | Finding                                                                     | Fix                    |
-| ---- | --- | --------------------------------------------------------------------------- | ---------------------- |
-| M-01 | P2  | `hono` / `@hono/node-server` / `dompurify` have published advisories        | PR: deps security      |
-| M-02 | P1  | `prod` has no branch protection; `ci-ok` isn't required                     | Sabari (settings)      |
-| M-03 | P1  | Dependabot has never opened a PR; security updates are off                  | Sabari (settings)      |
-| M-04 | P2  | Neither Docker image is built in CI; Railway is the first to build them     | PR: CI docker build    |
-| M-05 | P2  | A release of only `slack-bot` fails `pack-npm`, turning the Release run red | Report only (publish)  |
-| M-06 | P2  | The release PR never runs CI (`RELEASE_PLEASE_TOKEN` missing)               | Sabari (secret)        |
-| M-07 | P2  | Typecheck covers 32 files; `packages/` isn't in `tsconfig.json` at all      | PR: typecheck packages |
-| M-08 | P2  | Transitive `cross-spawn` (critical, Windows-only) and `ws` (high, DoS)      | PR: deps security      |
-| M-09 | P2  | Docs drift (wrong numbers, missing env vars, missing release component)     | PR: docs drift         |
-| M-10 | P2  | Docs disagree on the branch flow (`dev` → `prod` vs straight to `prod`)     | Sabari (decision)      |
-| M-11 | P3  | Dead exports                                                                | PR: dead code          |
-| M-12 | P3  | Outdated dependencies, several majors behind                                | Later, one PR each     |
-| M-13 | P3  | 40 remote branches, 37 already merged; auto-delete is off                   | Sabari (settings)      |
-| M-14 | P3  | Unit tests time out on a loaded machine (15 s budget)                       | Note                   |
+| ID   | Sev | Finding                                                                     | Fix                   |
+| ---- | --- | --------------------------------------------------------------------------- | --------------------- |
+| M-01 | P2  | `hono` / `@hono/node-server` / `dompurify` have published advisories        | #85                   |
+| M-02 | P1  | `prod` has no branch protection; `ci-ok` isn't required                     | Sabari (settings)     |
+| M-03 | P1  | Dependabot has never opened a PR; security updates are off                  | Sabari (settings)     |
+| M-04 | P2  | Neither Docker image is built in CI; Railway is the first to build them     | #86                   |
+| M-05 | P2  | A release of only `slack-bot` fails `pack-npm`, turning the Release run red | Report only (publish) |
+| M-06 | P2  | The release PR never runs CI (`RELEASE_PLEASE_TOKEN` missing)               | Sabari (secret)       |
+| M-07 | P2  | Typecheck covers 32 files; `packages/` isn't in `tsconfig.json` at all      | #87 (step 1)          |
+| M-08 | P2  | Transitive `cross-spawn` (critical, Windows-only) and `ws` (high, DoS)      | #85                   |
+| M-09 | P2  | Docs drift (wrong numbers, missing env vars, missing release component)     | #95                   |
+| M-10 | P2  | Docs disagree on the branch flow (`dev` → `prod` vs straight to `prod`)     | Sabari (decision)     |
+| M-11 | P3  | Dead exports                                                                | #94                   |
+| M-12 | P3  | Outdated dependencies, several majors behind                                | Later, one PR each    |
+| M-13 | P3  | 40 remote branches, 37 already merged; auto-delete is off                   | Sabari (settings)     |
+| M-14 | P3  | Unit tests time out on a loaded machine (15 s budget)                       | Note                  |
+| M-15 | P1  | CI flake: a refused description's reason replaced by a wall-clock timeout   | #82                   |
 
 ## Findings
 
@@ -199,7 +200,7 @@ fixes. Decide one flow; the docs PR will then make all four places say it, and `
 
 Exported and used nowhere, not even in their own file (`git grep` across the repo, tests included):
 
-- `src/core/utils.js:11` `$$`, `:81` `zonedMs`, `:90` `toDate`
+- `src/core/utils.js:81` `zonedMs`, `:90` `toDate` (`$$` at `:11`, first reported dead, has 28 uses)
 - `src/shell/render.js:38` `ROUTE_ICONS`
 - `packages/slack-bot/src/tools.js:376` `WRITE_TOOLS`
 - `server/api/bots.js:15` `isBotAddress` (and `server/lib/mailer.js:21` repeats its regex),
@@ -252,6 +253,15 @@ Turn on Settings → General → "Automatically delete head branches" (currently
 auth tests and spawned MCP/CLI processes. Not a CI problem; worth knowing before reading a local red
 run as a regression.
 
+### M-15 (P1) CI flake: a stall turns a refused description's reason into a timeout
+
+PR #80 (docs only) failed `test` at `test/server/audit-fixes.test.js:83`: a 100,001-character
+description came back 413 "takes too long to process" instead of 400 "Keep it under 100,000
+characters". `richDesc` (`server/sync/rules.js`) times its checks on the wall clock against a 500 ms
+budget and threw the timeout before the check's own refusal; a GC pause after the test's previous
+2 MB request is enough to cross it. Fixed in #82: a description the checks refused keeps its reason
+(the time still counts against the request), with tests that simulate the stall.
+
 ## Deploy and release wiring (asked to report)
 
 - **Merging to `prod` deploys.** Railway's `production` environment watches `prod` and deploys each
@@ -300,6 +310,7 @@ Found while auditing; not fixed here.
 
 **Lane 1 (UI):**
 
-- The production build warns of chunks over 500 kB: `dist/assets/module.full.no-external-*.js` is
-  868 kB minified (PostHog's full bundle, #74), next to a 474 kB app chunk. Worth loading analytics
-  lazily after first paint.
+- The production build warns of a chunk over 500 kB: `dist/assets/module.full.no-external-*.js`
+  (868 kB minified) is PostHog's full bundle. It's already its own lazily imported chunk, loaded
+  only on the live host (`src/core/analytics.js`), so this is a warning to silence
+  (`build.chunkSizeWarningLimit` or a `manualChunks` note), not a load-time cost for most pages.
