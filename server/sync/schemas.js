@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { FILTER_FIELDS, PCOLORS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { isCanonical } from '../../packages/client/dates.js';
+import { FILTER_OPS, VIEW_TYPES } from '../../packages/client/values.js';
 
 const id = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/, 'Invalid id');
 const ref = id.nullable().optional();
@@ -25,7 +26,7 @@ const fileUrl = z
   .string()
   .max(300)
   .regex(/^\/api\/files\/[A-Za-z0-9_-]{1,64}\/\S*$/, 'Invalid file link');
-const filter = z.object({ f: z.enum(FILTER_FIELDS), op: z.enum(['is', 'not']), v: z.array(z.string().max(64)).max(200) });
+const filter = z.object({ f: z.enum(FILTER_FIELDS), op: z.enum(FILTER_OPS), v: z.array(z.string().max(64)).max(200) });
 
 const subtask = z.looseObject({ id, title: text(500), done: z.boolean(), assignee: ref, due: date, note: text(10000).optional() });
 const attachment = z.looseObject({ id, name: text(255), type: z.enum(FILE_TYPES), size: text(20), by: ref, at: ts, url: fileUrl.optional() });
@@ -130,7 +131,7 @@ export const SCHEMAS = {
     time: z.string().regex(/^(\d{2}:\d{2})?$/, 'Invalid time'),
     project: ref,
   }),
-  savedViews: z.looseObject({ id, project: id, name: text(80).min(1), type: z.enum(['list', 'board', 'table']), filters: z.array(filter).max(50) }),
+  savedViews: z.looseObject({ id, project: id, name: text(80).min(1), type: z.enum(VIEW_TYPES), filters: z.array(filter).max(50) }),
 };
 
 export const DOC_SCHEMAS = {

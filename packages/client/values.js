@@ -1,0 +1,83 @@
+// @ts-check
+/* The values a field can hold, defined once for the app, the server, the CLI, the MCP server and
+   the Slack bot. What each one looks like on screen (colours, icons) stays in the app
+   (src/core/constants.js); which values exist, and their names, are here. */
+
+/** @param {readonly { id: string }[]} list */
+export const ids = list => list.map(x => x.id);
+
+export const STATUSES = [
+  { id: 'backlog', name: 'Backlog' },
+  { id: 'todo', name: 'To Do' },
+  { id: 'progress', name: 'In Progress' },
+  { id: 'review', name: 'Review' },
+  { id: 'done', name: 'Done' },
+];
+/* `w`: weight when sorting by priority, most urgent first. */
+export const PRIORITIES = [
+  { id: 'urgent', name: 'Urgent', w: 4 },
+  { id: 'high', name: 'High', w: 3 },
+  { id: 'medium', name: 'Medium', w: 2 },
+  { id: 'low', name: 'Low', w: 1 },
+  { id: 'none', name: 'No priority', w: 0 },
+];
+export const LABELS = [
+  { id: 'design', name: 'Design' },
+  { id: 'frontend', name: 'Frontend' },
+  { id: 'backend', name: 'Backend' },
+  { id: 'research', name: 'Research' },
+  { id: 'content', name: 'Content' },
+  { id: 'bug', name: 'Bug' },
+  { id: 'qa', name: 'QA' },
+  { id: 'growth', name: 'Growth' },
+];
+export const PROJECT_STATUSES = [
+  { id: 'planning', name: 'Planning' },
+  { id: 'active', name: 'In Progress' },
+  { id: 'risk', name: 'At Risk' },
+  { id: 'hold', name: 'On Hold' },
+  { id: 'complete', name: 'Completed' },
+];
+/* A project's colour: name → hex. */
+export const PROJECT_COLORS = {
+  indigo: '#5A67D8',
+  blue: '#3B82C4',
+  violet: '#8662C9',
+  teal: '#23918A',
+  rose: '#C54B78',
+  amber: '#C48A1E',
+  green: '#3D8E5F',
+  slate: '#6B7280',
+};
+/* A project's icon: Lucide icon names. */
+export const PROJECT_ICONS = [
+  'globe',
+  'smartphone',
+  'megaphone',
+  'rocket',
+  'component',
+  'building-2',
+  'layout-grid',
+  'palette',
+  'code',
+  'briefcase',
+  'target',
+  'layers',
+  'zap',
+  'heart',
+  'folder',
+  'sparkles',
+];
+/* How a task repeats; completing a repeating task schedules the next one. */
+export const RECUR = ['Daily', 'Weekly', 'Every 2 weeks', 'Monthly'];
+/* Comment reactions. */
+export const REACTIONS = ['👍', '🎉', '❤️', '👀', '🚀', '✅'];
+/* Project permission levels, lowest first (the share dialog's choices). */
+export const PERMS = ['Can view', 'Can comment', 'Can edit', 'Full access'];
+/* Workspace roles; a bot is only ever a Member or a Guest. */
+export const ROLES = ['Owner', 'Admin', 'Member', 'Guest'];
+export const BOT_ROLES = ['Member', 'Guest'];
+/* Saved views: how they show their tasks, and what a filter can test. */
+export const VIEW_TYPES = ['list', 'board', 'table'];
+export const FILTER_FIELDS = ['status', 'assignee', 'priority', 'due', 'project', 'labels', 'created', 'updated'];
+export const FILTER_OPS = ['is', 'not'];

@@ -6,14 +6,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ApiError, seg } from '@sudosapient/client';
 import { dayOf, timeOf } from '@sudosapient/client/dates';
+import * as V from '@sudosapient/client/values';
 import { showDate } from './clock.js';
 
-export const STATUSES = ['backlog', 'todo', 'progress', 'review', 'done'];
-export const PRIORITIES = ['urgent', 'high', 'medium', 'low', 'none'];
-const PROJECT_STATUSES = ['planning', 'active', 'risk', 'hold', 'complete'];
-const RECUR = ['Daily', 'Weekly', 'Every 2 weeks', 'Monthly'];
-const PERMS = { view: 'Can view', comment: 'Can comment', edit: 'Can edit', full: 'Full access' };
-const ROLES = ['Owner', 'Admin', 'Member', 'Guest'];
+export const STATUSES = V.ids(V.STATUSES);
+export const PRIORITIES = V.ids(V.PRIORITIES);
+const PROJECT_STATUSES = V.ids(V.PROJECT_STATUSES);
+const { RECUR, ROLES } = V;
+/* `--perm view|comment|edit|full`: short names for the permission levels, lowest first. */
+const PERMS = Object.fromEntries(['view', 'comment', 'edit', 'full'].map((k, i) => [k, V.PERMS[i]]));
 const REACTIONS = { thumbsup: '👍', '+1': '👍', tada: '🎉', heart: '❤️', eyes: '👀', rocket: '🚀', check: '✅' };
 const FILTER_FIELDS = ['status', 'assignee', 'priority', 'due', 'project', 'labels', 'created', 'updated'];
 const TYPES = {
@@ -914,7 +915,7 @@ export const NOUNS = {
           const v = await x.api().post('/views', {
             project,
             name,
-            ...(x.o.type ? { type: choice(x, x.o.type, ['list', 'board', 'table'], 'Type') } : {}),
+            ...(x.o.type ? { type: choice(x, x.o.type, V.VIEW_TYPES, 'Type') } : {}),
             filters: (x.o.filter || []).map(f => filterOf(x, f)),
           });
           x.emit(v, () => x.print(`Saved view ${x.bold(v.name)} ${x.dim(v.id)}`));
@@ -926,7 +927,7 @@ export const NOUNS = {
           const id = x.need(x.args[0], 'Which view id?');
           const b = {};
           if (x.o.name != null) b.name = x.o.name;
-          if (x.o.type != null) b.type = choice(x, x.o.type, ['list', 'board', 'table'], 'Type');
+          if (x.o.type != null) b.type = choice(x, x.o.type, V.VIEW_TYPES, 'Type');
           if (x.o.filter != null) b.filters = x.o.filter.some(f => /^none$/i.test(f)) ? [] : x.o.filter.map(f => filterOf(x, f));
           const v = await x.api().patch(`/views/${seg(id)}`, nonEmpty(x, b, 'Pass --name, --type or --filter.'));
           x.emit(v, () => x.print(`Updated view ${x.bold(v.name)}`));
@@ -1231,7 +1232,7 @@ function teamBody(x) {
 }
 function botBody(x) {
   const b = {};
-  if (x.o.role != null) b.role = choice(x, x.o.role, ['Member', 'Guest'], 'A bot’s role');
+  if (x.o.role != null) b.role = choice(x, x.o.role, V.BOT_ROLES, 'A bot’s role');
   if (x.o.projects != null) b.projects = /^none$/i.test(x.o.projects) ? [] : list(x.o.projects);
   return b;
 }
