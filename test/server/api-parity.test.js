@@ -193,6 +193,18 @@ describe('projects', () => {
     expect(p.body.key).toBe('HUSH');
   });
 
+  it('makes a new project’s key as the app does: up to three initials, then an X while it’s taken', async () => {
+    const { ada, key } = await workspace();
+    const api = await key(ada);
+    const made = async name => (await api.post('/projects', { name })).body.key;
+    expect(await made('Mobile App Delivery Team')).toBe('MAD');
+    expect(await made('Mobile Ads Desk')).toBe('MADX');
+    expect(await made('2027')).toBe('PRJ');
+    expect(await made('Zebra')).toBe('ZEB');
+    // A copy's name is "<name> copy", and its key is made the same way.
+    expect((await api.post('/projects/MAD/duplicate')).body.key).toBe('MADXX');
+  });
+
   it('request access answers the same whether or not the project exists, and notifies the lead', async () => {
     const { t, bob, gus, key, adaId } = await workspace();
     const api = await key(bob);

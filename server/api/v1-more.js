@@ -19,6 +19,7 @@ import { MAX_BOTS, createBot, getBot, listBots, updateBot } from './bots.js';
 import { revokeKey } from './keys.js';
 import * as S from './schemas.js';
 import { dayOf, fromWallClock, instant } from '../../packages/client/dates.js';
+import { projectKey } from '../../src/core/project-key.js';
 
 export function registerMore(h) {
   const {
@@ -96,25 +97,8 @@ export function registerMore(h) {
     if (!t) throw new ApiFail(400, `No team matches “${ref}”.`, 'invalid_request', field);
     return t;
   };
-  /* The app's key for a new project: initials of its name (or its first letters), unique. */
-  const makeKey = (x, name) => {
-    let k =
-      name
-        .split(/\s+/)
-        .map(w => w[0] || '')
-        .join('')
-        .toUpperCase()
-        .replace(/[^A-Z]/g, '') || '';
-    if (k.length < 2)
-      k =
-        name
-          .replace(/[^A-Za-z]/g, '')
-          .slice(0, 3)
-          .toUpperCase() || 'PRJ';
-    k = k.slice(0, 8);
-    while (x.projects.some(p => p.key === k)) k += 'X';
-    return k;
-  };
+  // The app's key for a new project (src/core/project-key.js).
+  const makeKey = (x, name) => projectKey(name, k => x.projects.some(p => p.key === k));
   const milestones = list => (list || []).map(m => ({ name: m.name, date: m.date ?? null }));
   /* The fields of a project create or update, as the record stores them. */
   function projectFields(x, b) {

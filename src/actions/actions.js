@@ -20,6 +20,7 @@ import { TEMPLATES, closeModal, openModal, popModal } from '../overlays/modals.j
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
+import { projectKey } from '../core/project-key.js';
 
 export const A = {},
   IN = {},
@@ -1487,23 +1488,7 @@ A.pformSet = el => {
   }
   render();
 };
-export function makeKey(name) {
-  let k = name
-    .split(/\s+/)
-    .map(w => w[0] || '')
-    .join('')
-    .toUpperCase()
-    .replace(/[^A-Z]/g, '')
-    .slice(0, 3);
-  if (k.length < 2)
-    k =
-      name
-        .replace(/[^A-Za-z]/g, '')
-        .slice(0, 3)
-        .toUpperCase() || 'PRJ';
-  while (D().projects.some(p => p.key === k)) k += 'X';
-  return k;
-}
+export const makeKey = name => projectKey(name, k => D().projects.some(p => p.key === k));
 export function createProject(f, tmplId) {
   const p = {
     id: uid('p'),
