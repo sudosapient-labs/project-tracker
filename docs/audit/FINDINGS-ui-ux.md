@@ -22,37 +22,38 @@ confirm dialog everywhere.
 
 ## Summary
 
-| #   | Sev | Finding                                                                   | Fix                     |
-| --- | --- | ------------------------------------------------------------------------- | ----------------------- |
-| 1   | P1  | Unknown links never show the 404 page                                     | PR "unknown routes 404" |
-| 2   | P1  | Workspace Activity is out of order (Earlier above This week)              | PR "activity order"     |
-| 3   | P1  | Project Files and Activity tabs shrink to their content (1 narrow column) | PR "project tab width"  |
-| 4   | P1  | Phone: the bulk-action bar is under the bottom nav and off screen         | PR "phone bulk bar"     |
-| 5   | P2  | Phone: list rows drop the due date (deliberate; decision)                 | later (decision)        |
-| 6   | P1  | Compact task rows show two status circles                                 | PR "one status control" |
-| 7   | P1  | File uploads can't be reached with the keyboard                           | PR "keyboard uploads"   |
-| 8   | P1  | Keyboard focus in menus is invisible (1.09:1)                             | PR "menu focus ring"    |
-| 9   | P2  | Danger buttons and urgent icon fail contrast in dark (2.8:1)              | PR "danger contrast"    |
-| 10  | P2  | Server error messages rendered without `esc()`                            | PR "escape errors"      |
-| 11  | P2  | Phone: tooltips stick after a tap; palette shows keyboard hints           | PR "touch hover"        |
-| 12  | P2  | Page left edge and width differ page to page (5 different edges)          | PR "page widths"        |
-| 13  | P2  | Segments and tabs announce no selected state; broken tab roles            | later                   |
-| 14  | P2  | Settings/account field errors are silent to screen readers                | later                   |
-| 15  | P2  | Due dates written two ways (List vs Table); List cells clip with room     | later                   |
-| 16  | P2  | Inbox and Notifications: two feeds, counts disagree                       | later (decision)        |
-| 17  | P2  | Toolbar controls built three ways; inert "Sort" on calendars              | later                   |
-| 18  | P2  | Wide tables squeezed on phones; generic tables borrow `.perm-t`           | later                   |
-| 19  | P2  | Phone tap targets under 40px; checkboxes ~14px                            | later                   |
-| 20  | P2  | Phone tab strips give no hint there is more                               | later                   |
-| 21  | P2  | Project timeline's "Group: Project" label lies                            | later                   |
-| 22  | P2  | Empty states built three ways; field errors built three ways              | later                   |
-| 23  | P2  | 812 inline `style=""` attributes; type scale bypassed 145 times           | later                   |
-| 24  | P2  | Hard-coded palettes copy or contradict tokens; dark neutrals collide      | later                   |
-| 25  | P2  | Phone: keyboard may cover the New task sheet (unverified on device)       | later                   |
-| 26  | P3  | Smaller items (see list)                                                  | later                   |
+| #   | Sev | Finding                                                                   | Fix                            |
+| --- | --- | ------------------------------------------------------------------------- | ------------------------------ |
+| 1   | P1  | Unknown links never show the 404 page                                     | #97                            |
+| 2   | P1  | Workspace Activity is out of order (Earlier above This week)              | #98                            |
+| 3   | P1  | Project Files and Activity tabs shrink to their content (1 narrow column) | #99                            |
+| 4   | P1  | Phone: the bulk-action bar is under the bottom nav and off screen         | #104                           |
+| 5   | P2  | Phone: list rows drop the due date (deliberate; decision)                 | later (decision)               |
+| 6   | P1  | Compact task rows show two status circles                                 | #100                           |
+| 7   | P1  | File uploads can't be reached with the keyboard                           | another thread                 |
+| 8   | P1  | Keyboard focus in menus is invisible (1.09:1)                             | #101                           |
+| 9   | P2  | Danger buttons and urgent icon fail contrast in dark (2.8:1)              | #102                           |
+| 10  | P2  | Server error messages rendered without `esc()`                            | #103                           |
+| 11  | P2  | Phone: tooltips stick after a tap; palette shows keyboard hints           | #106                           |
+| 12  | P2  | Page left edge and width differ page to page (5 different edges)          | #105                           |
+| 13  | P2  | Segments and tabs announce no selected state; broken tab roles            | another thread (#122)          |
+| 14  | P2  | Settings/account field errors are silent to screen readers                | another thread                 |
+| 15  | P2  | Due dates written two ways (List vs Table); List cells clip with room     | another thread (#124)          |
+| 16  | P2  | Inbox and Notifications: two feeds, counts disagree                       | later (decision)               |
+| 17  | P2  | Toolbar controls built three ways; inert "Sort" on calendars              | another thread (#130)          |
+| 18  | P2  | Wide tables squeezed on phones; generic tables borrow `.perm-t`           | another thread                 |
+| 19  | P2  | Phone tap targets under 40px; checkboxes ~14px                            | another thread                 |
+| 20  | P2  | Phone tab strips give no hint there is more                               | another thread                 |
+| 21  | P2  | Project timeline's "Group: Project" label lies                            | another thread (#128)          |
+| 22  | P2  | Empty states built three ways; field errors built three ways              | another thread                 |
+| 23  | P2  | 812 inline `style=""` attributes; type scale bypassed 145 times           | later                          |
+| 24  | P2  | Hard-coded palettes copy or contradict tokens; dark neutrals collide      | later                          |
+| 25  | P2  | Phone: keyboard may cover the New task sheet (unverified on device)       | later                          |
+| 26  | P3  | Smaller items (see list)                                                  | "1 projects": #112; rest later |
 
-"later" means not scheduled in this round of PRs; they stay open here. The PR column is updated as
-PRs merge.
+"later" means not scheduled in this round of PRs; they stay open here. "another thread" means a
+separate audit thread took the item over; the number in brackets is that thread's pull request.
+The other numbers are this thread's pull requests, merged by 2026-12-10 (#112 when it merges).
 
 ## P1
 
