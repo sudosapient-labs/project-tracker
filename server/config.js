@@ -35,6 +35,28 @@ function androidApp(env) {
   return { packageName, fingerprints };
 }
 
+/* Sign-in through Clerk (server/lib/clerk.js): on with both keys, off with neither; one without the
+   other stops the server from starting rather than leaving sign-in half set up. The app's own origin
+   is always an authorized party (a token minted for another site isn't accepted here). */
+function clerkConfig(env, appUrl) {
+  const secretKey = (env.CLERK_SECRET_KEY || '').trim();
+  const publishableKey = (env.CLERK_PUBLISHABLE_KEY || '').trim();
+  if (!secretKey && !publishableKey) return null;
+  if (!/^sk_(test|live)_\S+$/.test(secretKey) || !/^pk_(test|live)_\S+$/.test(publishableKey))
+    throw new Error('Set both CLERK_SECRET_KEY (sk_…) and CLERK_PUBLISHABLE_KEY (pk_…) from the same Clerk application, or neither.');
+  const extra = (env.CLERK_AUTHORIZED_PARTIES || '')
+    .split(',')
+    .map(s => s.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+  return {
+    secretKey,
+    publishableKey,
+    // The PEM public key (Clerk → API keys → JWT public key): checks tokens without calling Clerk.
+    jwtKey: (env.CLERK_JWT_KEY || '').replace(/\\n/g, '\n').trim(),
+    authorizedParties: [...new Set([new URL(appUrl).origin, ...extra])],
+  };
+}
+
 export function loadConfig(env = process.env) {
   const nodeEnv = env.NODE_ENV || 'production';
   const dev = nodeEnv === 'development' || nodeEnv === 'test';
@@ -88,6 +110,8 @@ export function loadConfig(env = process.env) {
     rateLimit: env.DISABLE_RATE_LIMIT !== 'true',
     // Requests per minute for each person's API keys together (/api/v1 and /api/mcp), counted in this process.
     apiRateLimit: Math.max(1, Math.floor(Number(env.API_RATE_LIMIT) || 120)),
+    // CLERK_SECRET_KEY, CLERK_PUBLISHABLE_KEY, CLERK_JWT_KEY, CLERK_AUTHORIZED_PARTIES; null when Clerk is off.
+    clerk: clerkConfig(env, env.APP_URL || 'http://localhost:5173'),
     // ANDROID_PACKAGE_NAME and ANDROID_CERT_FINGERPRINTS: served as /.well-known/assetlinks.json
     // when both are set.
     android: androidApp(env),

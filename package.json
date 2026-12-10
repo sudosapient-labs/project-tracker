@@ -27,6 +27,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "@clerk/backend": "3.33.1",
     "@hono/node-server": "^2.1.11",
     "@sudosapient/client": "workspace:*",
     "hono": "^4.13.24",

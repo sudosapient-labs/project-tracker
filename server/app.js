@@ -10,6 +10,7 @@ import { createRepo } from './repo.js';
 import { isSealed, seal, token } from './lib/crypto.js';
 import { createMailer } from './lib/mailer.js';
 import { createPusher } from './lib/push.js';
+import { createClerk } from './lib/clerk.js';
 import { rateLimiter } from './lib/rate-limit.js';
 import { csrfGuard } from './auth.js';
 import { createEngine } from './sync/engine.js';
@@ -40,7 +41,7 @@ export function clientIp(c, hops) {
   return (fwd[Math.max(0, fwd.length - hops)] || sock || 'local').replace(/^::ffff:/, '');
 }
 
-export function createApp({ db, config, log = console, pushSend }) {
+export function createApp({ db, config, log = console, pushSend, clerk = createClerk(config.clerk) }) {
   const repo = createRepo(db);
   const mailer = createMailer(db, config, log);
   const pusher = createPusher(db, config, log, pushSend);
@@ -74,7 +75,7 @@ export function createApp({ db, config, log = console, pushSend }) {
       );
     }
     c.set('ip', clientIp(c, config.trustProxy));
-    Object.entries({ db, repo, config, mailer, engine, pusher, setup, log }).forEach(([k, v]) => c.set(k, v));
+    Object.entries({ db, repo, config, mailer, engine, pusher, setup, log, clerk }).forEach(([k, v]) => c.set(k, v));
     return next();
   });
   if (config.prod)

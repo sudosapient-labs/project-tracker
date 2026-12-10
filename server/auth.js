@@ -13,13 +13,13 @@ const REMEMBER_MS = 30 * DAY;
 const SESSION_MS = DAY;
 const TOUCH_MS = 60_000;
 
-export function createSession(c, db, userId, { remember = true, pending2fa = false } = {}) {
+export function createSession(c, db, userId, { remember = true, pending2fa = false, clerkSessionId = null } = {}) {
   const raw = token();
   const now = Date.now();
   const ttl = remember ? REMEMBER_MS : SESSION_MS;
   const id = newId('se');
   db.run(
-    'INSERT INTO sessions (id, token_hash, user_id, user_agent, ip, pending_2fa, created_at, last_seen_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    'INSERT INTO sessions (id, token_hash, user_id, user_agent, ip, pending_2fa, created_at, last_seen_at, expires_at, clerk_session_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     id,
     sha256(raw),
     userId,
@@ -29,6 +29,7 @@ export function createSession(c, db, userId, { remember = true, pending2fa = fal
     now,
     now,
     now + ttl,
+    clerkSessionId,
   );
   c.set('sessionToken', raw);
   setCookie(c, COOKIE, raw, {
