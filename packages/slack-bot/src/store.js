@@ -3,7 +3,7 @@
 
    - people:   Slack user → tracker member (matched by email, or linked by a tracker admin)
    - channels: Slack channel → tracker project, from `/sudo project WEB` before the tracker kept
-               these links (links.js moves them there)
+               these links (links.js moves them there; `kept`: one it couldn't, which stays here)
    - alerts:   channels that get a message for each new task and change in their project (on
                when a channel is linked; `off` after `/sudo alerts off`); `since` and `seen` are
                where the last check got to in its activity, so a restart neither repeats nor
@@ -104,6 +104,7 @@ CREATE TABLE IF NOT EXISTS runs (
 const ADDED = {
   confirmations: ['taken_at INTEGER', 'taken_by TEXT', 'approve INTEGER', 'resumed_at INTEGER'],
   alerts: ['off INTEGER NOT NULL DEFAULT 0'],
+  channels: ['kept INTEGER NOT NULL DEFAULT 0'],
 };
 
 export function openStore(file = ':memory:') {
@@ -145,7 +146,9 @@ export function openStore(file = ':memory:') {
     slackUserOf: memberId => one('SELECT slack_user FROM people WHERE member_id = ? ORDER BY manual DESC, checked_at DESC', memberId)?.slack_user || null,
 
     channelProject: channel => one('SELECT project FROM channels WHERE channel = ?', channel)?.project || null,
-    channelLinks: () => all('SELECT channel, project FROM channels ORDER BY set_at'),
+    channelLinks: () => all('SELECT channel, project, kept FROM channels ORDER BY set_at'),
+    /* An old link the tracker didn't take: it stays here, and isn't offered to the tracker again. */
+    keepChannelLink: channel => run('UPDATE channels SET kept = 1 WHERE channel = ?', channel),
     setChannelProject: (channel, project, setBy, now = Date.now()) =>
       project
         ? run(

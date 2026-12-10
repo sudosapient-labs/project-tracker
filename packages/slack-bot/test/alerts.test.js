@@ -159,6 +159,37 @@ describe('project alerts', () => {
     expect(posts()).toHaveLength(0);
   });
 
+  it('treat a channel Slack won’t describe as public, so a private project isn’t posted there', async () => {
+    const { w, slack, alerts, posts } = await setup();
+    const info = slack.conversations.info;
+    slack.conversations.info = args => (args.channel === 'G8' ? Promise.reject(new Error('ratelimited')) : info(args));
+    await w.api.patch('/projects/SEC', { slackChannel: 'G8' });
+    await alerts.tick();
+    await w.api.post('/tasks', { project: 'SEC', title: 'Secret work' });
+    await alerts.tick();
+    expect(posts()).toHaveLength(0);
+  });
+
+  it('keep every old link when several channels shared a project, and offer each to the tracker once', async () => {
+    const { w, h, alerts, posts } = await setup();
+    h.store.setChannelProject('C1', 'OPS', 'x', 1);
+    h.store.setChannelProject('C2', 'OPS', 'x', 2);
+    h.store.setAlerts('C2', 'OPS', 'x');
+    const warned = [];
+    const move = () => moveOldLinks({ api: w.api, dir: directory(w.api, { ttl: 0 }), store: h.store, log: { info() {}, warn: m => warned.push(m) } });
+    await move();
+    expect((await w.api.get('/projects/OPS')).slackChannel).toBe('C1');
+    expect(await run(h, 'project', { channel: 'C2' })).toContain('linked to *OPS*');
+    expect(warned).toHaveLength(1);
+    await move();
+    expect(warned).toHaveLength(1);
+
+    // C2's alerts carry on as they were.
+    await w.api.post('/tasks', { project: 'OPS', title: 'Ops work' });
+    await alerts.tick();
+    expect(posts().map(p => p.channel)).toEqual(['C2']);
+  });
+
   it('move links made with /sudo project before the tracker kept them, keeping their alerts as they were', async () => {
     const { w, h, alerts, posts } = await setup();
     // Two old links: C1 with alerts on, C2 without.
@@ -186,7 +217,7 @@ describe('project alerts', () => {
     expect((await w.ada.sync([{ c: 'projects', id: p.id, k: 'patch', v: { perms: { ...p.permissions, [w.botId]: 'Can view' } } }])).status).toBe(200);
     await moveOldLinks({ api: w.api, dir: directory(w.api, { ttl: 0 }), store: h.store, log: { info() {}, warn() {} } });
     expect((await w.api.get('/projects/SEC')).slackChannel).toBeNull();
-    expect(h.store.channelLinks()).toEqual([{ channel: 'G5', project: 'SEC' }]);
+    expect(h.store.channelLinks()).toEqual([{ channel: 'G5', project: 'SEC', kept: 1 }]);
     expect(await run(h, 'project', { channel: 'G5' })).toContain('linked to *SEC*');
   });
 

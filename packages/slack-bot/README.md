@@ -307,8 +307,9 @@ It archives what it created.
 
 A channel's link to a project is kept in the tracker (a project's `slackChannel`), so it's the same
 whether it was set in the app, the API, MCP, the CLI or `/sudo project`, and a channel is linked to
-at most one project. Links made with `/sudo project` before the tracker kept them are moved there
-when the bot starts; one the tracker won't take (the bot can't edit that project) keeps working
-from the bot's own store. `/sudo project none` unlinks; Members who can edit the project link it,
+at most one project. Links made with `/sudo project` before the tracker kept them are offered to
+the tracker once, when the bot starts. One it can't take (the bot can't edit that project, or the
+project already has a channel: the old links let several channels share one) keeps working from the
+bot's own store, and the log says so. `/sudo project none` unlinks; Members who can edit the project link it,
 and a private project only to a private channel. Invite the bot to a linked channel so it can post
 there.
