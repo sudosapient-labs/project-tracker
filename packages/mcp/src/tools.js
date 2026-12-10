@@ -353,6 +353,7 @@ async function projectSummary(api, ref) {
     due: day(p.due, tz, api),
     private: p.private,
     archived: p.archived,
+    slackChannel: p.slackChannel,
     myAccess: p.access,
     members: (p.members || []).map(id => compact({ name: who.get(id) || id, permission: p.permissions?.[id] })),
     milestones: p.milestones?.map(m => compact({ ...m, date: day(m.date, tz, api) })),
@@ -861,6 +862,7 @@ export const TOOLS = {
         private: BOOL,
         milestones: MILESTONES,
         archived: BOOL,
+        slackChannel: str('"" for none'),
       },
       ['project'],
     ),
@@ -886,7 +888,17 @@ export const TOOLS = {
             p = archived === cur.archived ? cur : await api.post(`/projects/${seg(cur.key)}/${archived ? 'archive' : 'restore'}`);
           },
         });
-      const view = p => compact({ key: p.key, name: p.name, icon: p.icon, color: p.color, status: p.status, private: p.private, archived: p.archived });
+      const view = p =>
+        compact({
+          key: p.key,
+          name: p.name,
+          icon: p.icon,
+          color: p.color,
+          status: p.status,
+          private: p.private,
+          archived: p.archived,
+          slackChannel: p.slackChannel,
+        });
       const r = await steps(list);
       if (r.ok === false) incomplete(r, p ? { project: view(p) } : {});
       return view(p || (await api.get(`/projects/${seg(project)}`)));

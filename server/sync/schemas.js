@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { FILTER_FIELDS, PCOLORS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { isCanonical } from '../../packages/client/dates.js';
-import { FILTER_OPS, VIEW_TYPES } from '../../packages/client/values.js';
+import { FILTER_OPS, SLACK_CHANNEL, VIEW_TYPES } from '../../packages/client/values.js';
 
 const id = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/, 'Invalid id');
 const ref = id.nullable().optional();
@@ -80,6 +80,8 @@ export const SCHEMAS = {
     seq: z.number().int().nonnegative().optional(),
     archived: z.boolean().optional(),
     archivedAt: ts.nullable().optional(),
+    // The Slack channel its activity is posted to (rules.js settleSlackChannel).
+    slackChannel: z.string().regex(SLACK_CHANNEL, 'Enter a Slack channel id or link').nullable().optional(),
   }),
   members: z.looseObject({
     id,

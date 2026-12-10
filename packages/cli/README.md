@@ -72,6 +72,7 @@ sudo-cli subtask done WEB-212 <id> · subtask edit (--title, -a, --due, --note) 
 sudo-cli comment edit <id> "…" · comment rm <id> · comment undelete <id> · react <id> 👍 · unreact <id> 👍
 sudo-cli projects new "Mobile App" --prefix MOB --private --members grace --perm edit
 sudo-cli projects edit MOB --status risk --due 2026-12-01 --milestone "Beta=2026-11-20"
+sudo-cli projects edit MOB --slack https://acme.slack.com/archives/C0123ABCD   # --slack none unlinks
 sudo-cli projects share MOB grace@example.com --perm comment · projects unshare MOB grace
 sudo-cli projects show · archive · restore · dup · rm · request-access · fav · order WEB MOB
 sudo-cli teams new Platform --members grace,ada · teams edit · teams rm

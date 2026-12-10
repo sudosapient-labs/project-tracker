@@ -254,6 +254,18 @@ function moveTaskRecords(ctx, t, from) {
     }
 }
 
+/* A project's Slack channel, where the Slack bot posts its activity and files tasks by default.
+   The same people set it as can link a channel from Slack (`/sudo project`): Members and up who can
+   edit the project. One channel serves one project (a unique index backs this up, migration 022),
+   so the bot never has to guess which project a channel means. Whether a private project's work
+   may be shown in the channel is the bot's to check with Slack, which only it can ask. */
+function settleSlackChannel(ctx, p) {
+  p.slackChannel ||= null;
+  notGuest(ctx, 'link projects to Slack channels');
+  const other = p.slackChannel && ctx.db.get("SELECT 1 FROM projects WHERE json_extract(data, '$.slackChannel') = ? AND id <> ?", p.slackChannel, p.id);
+  if (other) throw new Reject('That Slack channel is already linked to another project. Unlink it there first.', 409);
+}
+
 /* Project settings: changing them needs full access (or Owner/Admin). */
 const SETTINGS_KEYS = ['members', 'private', 'access', 'perms', 'lead', 'archived', 'archivedAt'];
 const validPerms = perms => Object.fromEntries(Object.entries(perms || {}).filter(([, v]) => PERMS.includes(v)));
@@ -400,6 +412,7 @@ export const RULES = {
       p.members = [...new Set([ctx.uid, ...(p.members || [])])].filter(m => ctx.repo.get('members', m));
       p.perms = { ...validPerms(p.perms), [ctx.uid]: 'Full access' };
       settlePrivacy(p, 'private' in p ? ['private'] : ['access']);
+      if (p.slackChannel) settleSlackChannel(ctx, p);
       p.last = 0;
       return p;
     },
@@ -411,6 +424,7 @@ export const RULES = {
       if (keys.includes('lead')) needMember(ctx, p.lead, 'project lead');
       if (keys.includes('members')) p.members = [...new Set(p.members)].filter(m => ctx.repo.get('members', m));
       if (keys.includes('perms')) p.perms = validPerms(p.perms);
+      if (keys.includes('slackChannel')) settleSlackChannel(ctx, p);
       settlePrivacy(p, keys);
       // People gaining or losing sight of the project need its tasks, files and comments re-sent.
       if (settings.length) for (const m of ctx.repo.all('members')) if (canSee(before, m) !== canSee(p, m)) ctx.resync.add(m.id);

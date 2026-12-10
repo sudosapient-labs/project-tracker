@@ -378,6 +378,7 @@ export const NOUNS = {
                   p.lead ? `lead ${names.get(p.lead) || '?'}` : 'no lead',
                   p.private ? 'private' : 'open to the workspace',
                   `you: ${p.access}`,
+                  p.slackChannel ? `Slack ${p.slackChannel}` : '',
                   p.archived ? 'archived' : '',
                 ]
                   .filter(Boolean)
@@ -413,10 +414,13 @@ export const NOUNS = {
       edit: {
         usage:
           'projects edit <KEY> [--name <n>] [-d <text>] [-s <status>] [--lead <who|none>] [--team <team|none>] [--start <date|none>]\n' +
-          '        [--due <date|none>] [--private | --public] [--icon <i>] [--color <c>] [--milestone "Name=date"]... (replaces; none clears)',
+          '        [--due <date|none>] [--private | --public] [--icon <i>] [--color <c>] [--milestone "Name=date"]... (replaces; none clears)\n' +
+          '        [--slack <channel id or link|none>]  the Slack channel its activity is posted to',
         async run(x) {
           const k = x.need(x.args[0], 'Which project? sudo-cli projects edit WEB --status risk');
-          const p = await x.api().patch(`/projects/${seg(k)}`, nonEmpty(x, projectBody(x), 'Pass a field, e.g. --status or --due.'));
+          const body = projectBody(x);
+          if (x.o.slack != null) body.slackChannel = orNone(x.o.slack);
+          const p = await x.api().patch(`/projects/${seg(k)}`, nonEmpty(x, body, 'Pass a field, e.g. --status or --due.'));
           x.emit(p, () => x.print(`Updated ${projLine(x, p)}`));
         },
       },

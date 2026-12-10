@@ -10,6 +10,7 @@
 import { PCOLORS, PSTAT, validTz } from '../../src/core/constants.js';
 import { EDIT, canSeeProject, projectLevel } from '../../src/core/access.js';
 import { projectCopy } from '../../src/core/duplicate.js';
+import { slackChannelOf } from '../../packages/client/values.js';
 import { newId } from '../lib/crypto.js';
 import { RESTORE_MS } from '../sync/engine.js';
 import { HOUR, INVITES_PER_HOUR, projectFor } from '../sync/rules.js';
@@ -118,6 +119,7 @@ export function registerMore(h) {
       f.access = b.private ? 'private' : 'workspace';
     }
     if (b.milestones !== undefined) f.milestones = milestones(b.milestones);
+    if (b.slackChannel !== undefined) f.slackChannel = slackChannelOf(b.slackChannel);
     return f;
   }
 
