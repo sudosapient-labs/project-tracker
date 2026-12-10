@@ -17,6 +17,7 @@ test('files can be chosen from the keyboard: Tab reaches each upload button and 
   await page.keyboard.press('Enter');
   expect((await chooser).isMultiple()).toBe(true);
 
+  await page.locator('.tab[data-tab="list"]').click();
   await page.locator('[data-a="newTask"]').first().click();
   const attach = page.locator('.modal input[type=file]');
   await attach.focus();
