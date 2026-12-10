@@ -25,6 +25,10 @@ let shadow = null;
 let queue = [];
 /* Queued ops pagehide has sent with keepalive: they stay queued until answered, but are sealed. */
 const keptAlive = new WeakSet();
+/* Ops sent once already, whose answer never came (offline, 5xx, 429): the server may have saved
+   them. A later edit isn't folded into one of them, since a create the server already has is
+   skipped when it comes again (see `new`); it goes as a patch of its own. */
+const resent = new WeakSet();
 let inflight = [];
 let flushing = false;
 let retryT = null;
@@ -191,7 +195,8 @@ export function collect(send = true) {
         restoring.delete(key);
         gone.delete(key);
         if (!was) {
-          enqueue({ c, id: e.id, k: 'put', v: clone(e) });
+          // `new`: a create. Sent again after an answer that never came, it changes nothing.
+          enqueue({ c, id: e.id, k: 'put', v: clone(e), new: true });
           sh.set(e.id, fields(e));
           continue;
         }
@@ -277,6 +282,7 @@ function enqueue(op) {
     !tail.restore &&
     !tail.read &&
     !keptAlive.has(tail) &&
+    !resent.has(tail) &&
     op.k === 'patch' &&
     tail.c === op.c &&
     tail.id === op.id &&
@@ -466,6 +472,7 @@ export async function flush() {
         queue.unshift(...ops);
         flushBytes = Math.max(64_000, Math.floor(flushBytes / 4));
       } else if (e.offline || e.status >= 500 || e.status === 429) {
+        for (const op of ops) resent.add(op);
         queue.unshift(...ops);
         offline();
       } else {
@@ -601,8 +608,8 @@ export function reloaded(ok) {
    without keepalive would be cancelled with the page, so it's stopped and goes first. Nothing
    leaves the queue until the server confirms it: the page may only be going into the
    back/forward cache, or be offline, and then the queue must still be there when it comes back.
-   Sending an op twice is harmless (a put becomes an update, a delete of something gone does
-   nothing). */
+   Sending an op twice is harmless (a create the server already has changes nothing, a delete of
+   something gone does nothing). */
 const KEEPALIVE_BYTES = 60_000;
 const enc = new TextEncoder();
 const bytes = s => enc.encode(s).length;
