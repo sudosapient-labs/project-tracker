@@ -43,17 +43,22 @@ export function clientIp(c, hops) {
 }
 
 /* What Clerk's sign-in (clerk-js, only with Clerk on) loads in the page: its Frontend API (named by
-   the publishable key) for scripts and requests, avatars from img.clerk.com, and Cloudflare's bot
-   check (a script and a frame) with its worker. Nothing extra without Clerk. */
+   the publishable key) for scripts and requests, avatars from img.clerk.com, Cloudflare's bot
+   check (a script and a frame) with its worker, and Clerk Protect's device check (on by default:
+   without its script Clerk refuses every sign-up with a 403). Nothing extra without Clerk. */
 const TURNSTILE = 'https://challenges.cloudflare.com';
+// Clerk Protect: its script and checks come from hosts under protect.clerk.com (cdn., specter., a
+// per-instance probe host), the probes on several ports (a host alone in CSP means 443).
+const PROTECT = 'https://*.protect.clerk.com';
+const PROTECT_ANY_PORT = 'https://*.protect.clerk.com:*';
 export function clerkSources(clerk) {
   const fapi = clerk && clerkFrontendApi(clerk.publishableKey);
   if (!fapi) return { script: [], connect: [], img: [], frame: [], worker: [] };
   return {
-    script: [`https://${fapi}`, TURNSTILE],
-    connect: [`https://${fapi}`],
+    script: [`https://${fapi}`, TURNSTILE, PROTECT],
+    connect: [`https://${fapi}`, PROTECT, PROTECT_ANY_PORT],
     img: ['https://img.clerk.com'],
-    frame: [TURNSTILE],
+    frame: [TURNSTILE, PROTECT],
     worker: ["'self'", 'blob:'],
   };
 }

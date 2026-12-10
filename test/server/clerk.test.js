@@ -181,16 +181,17 @@ describe('signing in with Clerk', () => {
           .map(([k, ...v]) => [k, v]),
       );
     const on = await policy(clerkSetup({}));
-    expect(on['script-src']).toEqual(["'self'", 'https://clerk.app.test', 'https://challenges.cloudflare.com']);
-    expect(on['connect-src']).toContain('https://clerk.app.test');
+    expect(on['script-src']).toEqual(["'self'", 'https://clerk.app.test', 'https://challenges.cloudflare.com', 'https://*.protect.clerk.com']);
+    expect(on['connect-src']).toEqual(expect.arrayContaining(['https://clerk.app.test', 'https://*.protect.clerk.com', 'https://*.protect.clerk.com:*']));
     expect(on['img-src']).toContain('https://img.clerk.com');
-    expect(on['frame-src']).toEqual(['https://challenges.cloudflare.com']);
+    expect(on['frame-src']).toEqual(['https://challenges.cloudflare.com', 'https://*.protect.clerk.com']);
     expect(on['worker-src']).toEqual(["'self'", 'blob:']);
     expect(on['frame-ancestors']).toEqual(["'none'"]);
 
     const off = await policy(setup());
     expect(off['script-src']).toEqual(["'self'"]);
     expect(off['connect-src']).not.toContain('https://clerk.app.test');
+    expect(off['script-src']).not.toContain('https://*.protect.clerk.com');
     expect(off['img-src']).not.toContain('https://img.clerk.com');
     expect(off['frame-src']).toBeUndefined();
     expect(off['worker-src']).toBeUndefined();
