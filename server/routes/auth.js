@@ -405,11 +405,24 @@ export function authRoutes({ limit }) {
       return c.json({ error: 'Open the setup link from the server log to create the first account.', code: 'setup_required' }, 403);
     const joinOk = !!findJoinToken(db, repo, b.data.join);
     let joined = null;
+    let dropped = [];
     try {
       db.tx(() => {
         const now = Date.now();
         let user = linked() || (who && personByEmail(db, who.email));
         if (user && user.clerk_user_id && user.clerk_user_id !== s.userId) throw Object.assign(new Error('clerk-conflict'), { status: 409 });
+        if (user && !user.clerk_user_id && !user.email_verified_at) {
+          // Nobody had proved this address: whoever signed up with it may not be the person Clerk just
+          // verified. Their password, two-factor, keys and sessions go before the account is handed over.
+          db.run(
+            "UPDATE users SET password_hash = NULL, totp_secret = NULL, totp_enabled = 0, totp_last_step = NULL, recovery_codes = '[]' WHERE id = ?",
+            user.id,
+          );
+          db.run('DELETE FROM api_keys WHERE user_id = ?', user.id);
+          db.run("UPDATE auth_tokens SET used_at = ? WHERE user_id = ? AND used_at IS NULL AND kind IN ('reset', 'verify', 'email')", now, user.id);
+          dropped = db.all('SELECT id FROM sessions WHERE user_id = ?', user.id).map(x => x.id);
+          db.run('DELETE FROM sessions WHERE user_id = ?', user.id);
+        }
         if (user) db.run('UPDATE users SET clerk_user_id = ?, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?', s.userId, now, user.id);
         else {
           // Linked a moment ago and removed since, or an address only a bot has: nothing to join as.
@@ -433,6 +446,7 @@ export function authRoutes({ limit }) {
       if (e.status === 403) return inviteOnly(c);
       throw e;
     }
+    dropped.forEach(id => engine.disconnectSession(id));
     if (joined) engine.publish([{ c: 'members', id: joined.id, v: joined }]);
     return c.json(sessionState(c), joined ? 201 : 200);
   });

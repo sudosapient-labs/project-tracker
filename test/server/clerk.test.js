@@ -119,6 +119,27 @@ describe('signing in with Clerk', () => {
     }
   });
 
+  it('takes an unverified account from whoever signed up with the address before handing it over', async () => {
+    const t = clerkSetup({ user_eve: { email: 'eve@example.com', first: 'Eve' } });
+    const ada = await account(t);
+    const link = (await ada.c.post('/api/workspace/invite-link')).body;
+    const join = String(link.link || link.url || '').split('#join/')[1];
+    // Someone with the join link signs up as eve@ with a password and never proves the address.
+    const squatter = t.client();
+    const s = await squatter.post('/api/auth/signup', { name: 'Not Eve', email: 'eve@example.com', password: PW, join });
+    expect(s.status).toBe(201);
+    expect(s.body.user.verified).toBe(false);
+
+    // Eve signs in through Clerk, which verified the address: the account is hers alone.
+    const eve = t.client();
+    const r = await exchange(eve, clerkToken({ sub: 'user_eve' }));
+    expect(r.status).toBe(200);
+    expect(r.body.user).toMatchObject({ id: s.body.user.id, verified: true });
+    expect((await squatter.get('/api/bootstrap')).status).toBe(401);
+    expect((await t.client().post('/api/auth/login', { email: 'eve@example.com', password: PW })).status).toBe(401);
+    expect((await eve.get('/api/bootstrap')).status).toBe(200);
+  });
+
   it('won’t link an account already linked to another Clerk user', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com' }, user_imp: { email: 'ada@example.com' } });
     await account(t);
