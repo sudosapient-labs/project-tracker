@@ -20,6 +20,7 @@ import { MERGED, mergeField } from '../../src/core/merge.js';
 import { RICH_MS_PER_REQUEST, RICH_PER_REQUEST } from './budget.js';
 import { cleanRich } from '../lib/rich-text.js';
 import { RULES, canSee, isAdmin, memberFor, projectFor, removeMemberCascade } from './rules.js';
+import { canManageProject } from '../../src/core/access.js';
 
 const PROJECT_SCOPED = new Set(['tasks', 'comments', 'activity', 'files', 'events', 'savedViews']);
 /* How long a deleted record can be restored by Undo (see `restore` in rules.js). */
@@ -140,6 +141,7 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
     return r.data;
   }
 
+  const KEEP_PROJECT = 'Only admins and people with full access can delete a project.';
   function applyOp(ctx, op, favs) {
     const { c, id, k } = op;
     if (DOCS.has(c)) return applyDoc(ctx, op);
@@ -151,6 +153,7 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
 
     if (k === 'del') {
       if (!before) return null;
+      if (before.project && ctx.keptProjects?.has(before.project)) throw new Reject(KEEP_PROJECT);
       rule.remove(ctx, before);
       ctx.keepDeleted(c, before);
       repo.del(c, id);
@@ -254,6 +257,16 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
         }
         ctx = makeCtx(fresh, via);
         favs = repo.favorites(ctx.uid);
+        // A batch deleting a project this person may not delete (the app sends the project's tasks,
+        // files and comments with it) deletes none of what's in it either: refusing only the project
+        // would leave it standing, emptied.
+        ctx.keptProjects = new Set(
+          ops
+            .filter(op => op?.c === 'projects' && op.k === 'del' && typeof op.id === 'string')
+            .map(op => repo.get('projects', op.id))
+            .filter(p => p && !canManageProject(p, ctx.me))
+            .map(p => p.id),
+        );
         // Once an op is deferred (`retry`: over the request's budget), every later op waits for it
         // too, so the batch is never applied out of order (a delete or comment before its record).
         let deferred = null;
