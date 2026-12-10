@@ -36,7 +36,6 @@ const PRIORITY = V.ids(V.PRIORITIES);
 const RECUR = [...V.RECUR, 'none'];
 const PSTATUS = V.ids(V.PROJECT_STATUSES);
 // The labels the app shows; the API refuses any other.
-const LABELS = V.ids(V.LABELS).join(', ');
 const LABEL = enm(V.ids(V.LABELS));
 const { PERMS, REACTIONS } = V;
 /* The icons and colours the app's project and team forms offer (colours by name). The 16 icon
@@ -599,7 +598,7 @@ export const TOOLS = {
         priority: enm(PRIORITY),
         due: str(WHEN),
         start: str(WHEN),
-        labels: arr(LABEL, `Any of: ${LABELS}`),
+        labels: arr(LABEL),
         estimate: str(),
         recurrence: enm(RECUR),
         dependsOn: arr(KEY, 'Task keys it waits on'),
@@ -629,7 +628,7 @@ export const TOOLS = {
         start: DATE,
         description: str(),
         project: str('Move to'),
-        labels: arr(LABEL, `Replaces the list; any of: ${LABELS}`),
+        labels: arr(LABEL, 'Replaces the list'),
         estimate: str(),
         recurrence: enm(RECUR),
         dependsOn: arr(KEY, 'Replaces the list'),
