@@ -5,9 +5,11 @@ on:
     branches: [prod, dev]
   pull_request:
 
-# A newer push to the same PR replaces the run in progress; pushes to prod and dev always run to the end.
+# A newer push to the same PR replaces the run in progress. Each push to prod and dev gets its own run
+# (grouped by commit): sharing one group per branch let a newer merge cancel the queued run of the one
+# before, so a red prod commit could go unchecked.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
