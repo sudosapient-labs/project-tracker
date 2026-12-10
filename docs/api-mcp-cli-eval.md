@@ -36,7 +36,7 @@ node packages/mcp/scripts/results.js     # tool results vs raw API responses
 | Bots: a bot key gets the bot's role and projects, and its own rate limit           | `bots.test.js › a bot key acts with the bot’s role and projects only` (Guest bot, Member bot, Can view / Can comment, private projects, separate budget)                              |
 | Bots: work by a bot key is by the bot; `me.kind`                                   | `bots.test.js › attribution`; `e2e/10-bots.spec.js` (bot made in Settings, its key used, "Release Bot" + Bot badge in the open app's Activity and comments)                           |
 | Bots never sign in, get links, email, notifications or push                        | `bots.test.js › bots never sign in or get mail`                                                                                                                                       |
-| Bots outlive the admin who made the key; removing a bot revokes its keys           | `bots.test.js › lifecycle`                                                                                                                                                            |
+| Bot keys end once their admin leaves or loses Admin; removing a bot revokes keys   | `bots.test.js › lifecycle`                                                                                                                                                            |
 | MCP and CLI work unchanged with a bot key                                          | `mcp.test.js › works unchanged with a bot’s key …`; `cli.test.js › works unchanged with a bot’s key, as the bot`                                                                      |
 
 ## Try it by hand

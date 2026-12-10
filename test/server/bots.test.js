@@ -1,9 +1,11 @@
 /* Bot members (#13): automation with its own role, project access and API keys, which never signs
-   in, gets no email or notifications, and outlives the admin who made its key. */
+   in, gets no email or notifications, and whose keys stop working when the admin who made them can no
+   longer manage bots. */
 import { describe, expect, it } from 'vitest';
 import { PW, account, apiKey, bot, keyClient, setup } from './helpers.js';
 import { issueToken } from '../../server/routes/auth.js';
 import { sha256 } from '../../server/lib/crypto.js';
+import { migrate } from '../../server/db.js';
 
 const project = (id, key, extra = {}) => ({
   id,
@@ -319,26 +321,60 @@ describe('bots never sign in or get mail', () => {
 });
 
 describe('lifecycle', () => {
-  it('removing the admin who made a bot’s key keeps the key; removing the bot revokes its keys', async () => {
+  it('removing the admin who made a bot’s key revokes it; removing the bot revokes its keys', async () => {
     const { t, ada } = await workspace();
     await ada.sync([patch('members', 'mbob', { role: 'Admin' })]);
     const bob = t.client();
     await bob.post('/api/auth/login', { email: 'bob@example.com', password: PW });
     const b = await bot(bob);
+    const adas = await bot(ada, { name: 'Ada Bot' });
     expect(t.db.get('SELECT created_by FROM api_keys WHERE id = ?', b.keyId).created_by).toBe('mbob');
     // Bot keys aren't Bob's personal keys.
     expect((await bob.get('/api/keys')).body).toEqual([]);
+    const api = keyClient(t.app, b.token);
+    expect((await api.get('/me')).status).toBe(200);
 
     await ada.sync([{ c: 'members', id: 'mbob', k: 'del' }]);
-    const api = keyClient(t.app, b.token);
-    expect((await api.get('/me')).body).toMatchObject({ id: b.id, kind: 'bot' });
-    expect(t.db.get('SELECT created_by FROM api_keys WHERE id = ?', b.keyId).created_by).toBeNull();
-    expect((await ada.get('/api/bots')).body[0].keys[0]).toMatchObject({ id: b.keyId, createdBy: null });
-
-    await ada.del(`/api/bots/${b.id}`);
-    expect(t.db.get('SELECT COUNT(*) n FROM api_keys WHERE user_id = ?', b.id).n).toBe(0);
     expect((await api.get('/me')).status).toBe(401);
-    expect((await boot(ada)).members.some(m => m.id === b.id)).toBe(false);
+    expect((await ada.get('/api/bots')).body.find(x => x.id === b.id).keys).toEqual([]);
+    // The bot itself stays, and keys someone else made keep working.
+    expect((await keyClient(t.app, adas.token).get('/me')).body).toMatchObject({ id: adas.id, kind: 'bot' });
+
+    await ada.del(`/api/bots/${adas.id}`);
+    expect(t.db.get('SELECT COUNT(*) n FROM api_keys WHERE user_id = ?', adas.id).n).toBe(0);
+    expect((await keyClient(t.app, adas.token).get('/me')).status).toBe(401);
+    expect((await boot(ada)).members.some(m => m.id === adas.id)).toBe(false);
+  });
+
+  it('an admin who stops being one loses the bot keys they made, not their own keys', async () => {
+    const { t, ada } = await workspace();
+    await ada.sync([patch('members', 'mbob', { role: 'Admin' })]);
+    const bob = t.client();
+    await bob.post('/api/auth/login', { email: 'bob@example.com', password: PW });
+    const b = await bot(bob);
+    const own = await apiKey(bob);
+    expect((await keyClient(t.app, b.token).get('/me')).status).toBe(200);
+
+    expect((await ada.sync([patch('members', 'mbob', { role: 'Member' })])).status).toBe(200);
+    expect((await keyClient(t.app, b.token).get('/me')).status).toBe(401);
+    expect((await keyClient(t.app, own).get('/me')).body).toMatchObject({ id: 'mbob' });
+  });
+
+  it('a migration revokes bot keys made by people already removed or no longer admins', async () => {
+    const { t, ada } = await workspace();
+    const keep = await bot(ada, { name: 'Kept' });
+    const orphan = await bot(ada, { name: 'Orphan' });
+    const demoted = await bot(ada, { name: 'Demoted' });
+    // As saved before this change: the creator removed (NULL) or now a plain Member.
+    t.db.run('UPDATE api_keys SET created_by = NULL WHERE id = ?', orphan.keyId);
+    t.db.run("UPDATE api_keys SET created_by = 'mbob' WHERE id = ?", demoted.keyId);
+    // A saved idempotent reply for a revoked key goes with it (foreign keys are off in migrations).
+    t.db.run("INSERT INTO api_idempotency (key_id, idem_key, fingerprint, status, body, created_at) VALUES (?, 'i1', 'f', 200, '{}', 1)", orphan.keyId);
+    t.db.run("DELETE FROM schema_migrations WHERE name = '019_bot_keys_follow_admin.sql'");
+    migrate(t.db.raw);
+    const live = async k => (await keyClient(t.app, k.token).get('/me')).status;
+    expect([await live(keep), await live(orphan), await live(demoted)]).toEqual([200, 401, 401]);
+    expect(t.db.get('SELECT COUNT(*) n FROM api_idempotency').n).toBe(0);
   });
 
   it('removing a bot from the Members page (sync) revokes its keys too', async () => {

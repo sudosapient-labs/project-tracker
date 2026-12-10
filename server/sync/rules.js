@@ -271,6 +271,12 @@ function deleteFileRow(ctx, f) {
   if (row?.storage_key) ctx.blobGc.add(row.storage_key);
 }
 
+/* The keys someone made for bots stop working when they can no longer manage bots: they're removed,
+   or they stop being an Owner or Admin. Their own personal keys aren't bot keys and stay. */
+export function revokeBotKeysMadeBy(ctx, uid) {
+  ctx.db.run('DELETE FROM api_keys WHERE created_by = ? AND user_id <> ?', uid, uid);
+}
+
 /* Everything that goes when a person leaves (an admin removes them, or they delete their account);
    the caller deletes the member record itself. */
 export function removeMemberCascade(ctx, m) {
@@ -295,6 +301,7 @@ export function removeMemberCascade(ctx, m) {
     ctx.db.run(`DELETE FROM ${t} WHERE user_id = ?`, m.id);
   // Their deleted comments kept for someone else's Undo go too, so nothing they wrote outlives them there.
   ctx.db.run("DELETE FROM recent_deletes WHERE json_extract(data, '$.by') = ?", m.id);
+  revokeBotKeysMadeBy(ctx, m.id);
   ctx.db.run('DELETE FROM users WHERE id = ?', m.id);
   ctx.db.run('INSERT OR IGNORE INTO retired_members (id, retired_at) VALUES (?, ?)', m.id, ctx.now);
   ctx.db.run('UPDATE auth_tokens SET used_at = ? WHERE (email = ? OR user_id = ?) AND used_at IS NULL', ctx.now, m.email, m.id);
@@ -551,8 +558,11 @@ export const RULES = {
         if (before.role === 'Owner' && m.role !== 'Owner' && !ctx.repo.all('members').some(x => x.id !== m.id && x.role === 'Owner'))
           throw new Reject('The workspace needs at least one owner.');
         // Only Owners and Admins may make the join link, so one made by someone who no longer is stops working.
-        if (isAdminRole(before) && !isAdminRole(m))
+        // The same goes for the keys they made for bots.
+        if (isAdminRole(before) && !isAdminRole(m)) {
           ctx.db.run("UPDATE auth_tokens SET used_at = ? WHERE kind = 'join' AND user_id = ? AND used_at IS NULL", ctx.now, before.id);
+          revokeBotKeysMadeBy(ctx, before.id);
+        }
       }
       return m;
     },

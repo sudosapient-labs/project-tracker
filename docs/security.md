@@ -171,9 +171,10 @@ open` only opens (or prints) a link on the workspace's own origin.
   person into one.
 - A bot key acts as the bot (`by` is the bot, never the admin), with the bot's role and projects
   read fresh on each request, and its own `api:<bot id>` rate-limit budget.
-- `api_keys.created_by` records the admin who made a bot's key, as an audit trail only:
-  `ON DELETE SET NULL`, so removing that admin keeps the key. Removing the bot deletes its keys
-  (cascade from its `users` row). An admin changing or resetting their password revokes the bot keys
+- `api_keys.created_by` records the admin who made a bot's key. The key stops working when that
+  admin can no longer manage bots: they're removed, delete their account, or stop being an Owner or
+  Admin (in the same transaction, `revokeBotKeysMadeBy` in `server/sync/rules.js`). Removing the bot
+  deletes its keys (cascade from its `users` row). An admin changing or resetting their password revokes the bot keys
   they made as well as their own, since whoever knew the old password may have made one.
 
 ## Content security

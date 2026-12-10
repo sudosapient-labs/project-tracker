@@ -593,7 +593,7 @@ function botsSection() {
         <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createBotKey" data-id="${esc(b.id)}" id="bot-key-create">${ic('plus', 14)}Create key</button></div>
       </form></div>`;
   };
-  return `<div class="sblock" id="bots"><h2>Bots</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">For release scripts, CI and internal tools. A bot is a member with its own role and projects that acts only through its keys: it can’t sign in, gets no notifications, and its changes show as the bot in Activity. Removing the admin who made a key doesn’t revoke it.</p>
+  return `<div class="sblock" id="bots"><h2>Bots</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">For release scripts, CI and internal tools. A bot is a member with its own role and projects that acts only through its keys: it can’t sign in, gets no notifications, and its changes show as the bot in Activity. A key stops working when the admin who made it is removed or is no longer an Owner or Admin.</p>
   ${
     fresh
       ? `<div class="alert ok" style="margin-bottom:14px;display:block" id="bot-new-key"><div class="row" style="gap:8px;margin-bottom:6px">${ic('circle-check', 15)}<b>Copy “${esc(fresh.key.name)}” for ${esc(fresh.bot)} now. You won’t see it again.</b></div>
