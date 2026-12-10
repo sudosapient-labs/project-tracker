@@ -7,6 +7,10 @@
    `createClerk(config.clerk)` is null when Clerk isn't configured. */
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import { verifyJwt } from '@clerk/backend/jwt';
+import { verifyWebhook } from '@clerk/backend/webhooks';
+
+/* Where Clerk sends its webhooks (Clerk → Webhooks → endpoint URL: APP_URL + this). */
+export const CLERK_WEBHOOK = '/api/auth/clerk/webhook';
 
 /* The `cat` header Clerk puts on session tokens. verifyToken also accepts its JWT-template tokens,
    which anyone signed in can mint with claims of their choosing, so only session tokens are taken. */
@@ -16,11 +20,12 @@ const headerOf = (/** @type {string} */ token) => JSON.parse(Buffer.from(token.s
 /**
  * @typedef {{ userId: string, sessionId: string }} ClerkSession
  * @typedef {{ email: string | null, name: string }} ClerkPerson
- * @typedef {{ verify(token: string): Promise<ClerkSession>, person(userId: string): Promise<ClerkPerson> }} Clerk
+ * @typedef {{ type: string, data: any }} ClerkEvent
+ * @typedef {{ verify(token: string): Promise<ClerkSession>, person(userId: string): Promise<ClerkPerson>, event(request: Request): Promise<ClerkEvent | null> }} Clerk
  */
 
 /**
- * @param {{ secretKey: string, jwtKey: string, authorizedParties: string[] } | null} cfg
+ * @param {{ secretKey: string, jwtKey: string, authorizedParties: string[], webhookSecret: string } | null} cfg
  * @param {{ getUser?: (id: string) => Promise<any> }} [deps] the Clerk Backend API's user lookup (tests stand one in)
  * @returns {Clerk | null}
  */
@@ -53,6 +58,16 @@ export function createClerk(cfg, deps = {}) {
       const email = primary?.verification?.status === 'verified' ? String(primary.emailAddress).trim().toLowerCase() : null;
       const name = [u.firstName, u.lastName].filter(Boolean).join(' ').trim() || u.username || (email ? email.split('@')[0] : '');
       return { email, name: name.slice(0, 80) };
+    },
+    /* A webhook from Clerk (Svix-signed, recent), or null when it isn't one or webhooks aren't set
+       up. */
+    async event(request) {
+      if (!cfg.webhookSecret) return null;
+      try {
+        return await verifyWebhook(request, { signingSecret: cfg.webhookSecret });
+      } catch {
+        return null;
+      }
     },
   };
 }

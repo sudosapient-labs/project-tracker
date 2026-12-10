@@ -54,6 +54,8 @@ function clerkConfig(env, appUrl) {
     // The PEM public key (Clerk → API keys → JWT public key): checks tokens without calling Clerk.
     jwtKey: (env.CLERK_JWT_KEY || '').replace(/\\n/g, '\n').trim(),
     authorizedParties: [...new Set([new URL(appUrl).origin, ...extra])],
+    // Clerk → Webhooks → the endpoint's signing secret (whsec_…), for /api/auth/clerk/webhook.
+    webhookSecret: (env.CLERK_WEBHOOK_SIGNING_SECRET || '').trim(),
   };
 }
 
