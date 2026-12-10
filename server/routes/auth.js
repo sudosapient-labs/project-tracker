@@ -445,9 +445,17 @@ export function authRoutes({ limit }) {
      (how existing accounts move to Clerk); else someone joining, by sign-up's rules: an invite to
      that address, a join link or open sign-up, and the first account needs the setup token. */
   r.post('/clerk', limit('clerk', 30, MIN), async c => {
-    const { db, repo, engine, setup, clerk } = c.var;
+    const { db, repo, engine, setup, clerk, config } = c.var;
     if (!clerk) return c.json({ error: 'Signing in with Clerk isn’t set up on this server.', code: 'clerk_off' }, 404);
-    const b = await parseBody(c, z.object({ token: z.string().min(1).max(8192), join: z.string().max(200).optional(), setup: z.string().max(200).optional() }));
+    const b = await parseBody(
+      c,
+      z.object({
+        token: z.string().min(1).max(8192),
+        join: z.string().max(200).optional(),
+        setup: z.string().max(200).optional(),
+        code: z.string().trim().max(20).optional(),
+      }),
+    );
     if (b.error) return b.error;
     let s;
     try {
@@ -460,6 +468,29 @@ export function authRoutes({ limit }) {
     if (who && !who.email) return c.json({ error: 'Verify your email address to continue.', code: 'unverified' }, 403);
     if (who && !repo.workspace() && setup.token && !sameSecret(b.data.setup, setup.token))
       return c.json({ error: 'Open the setup link from the server log to create the first account.', code: 'setup_required' }, 403);
+    // An account that proved its address and turned on the app's own two-factor is linked to a Clerk
+    // user only with one of its codes: knowing the address (or its mailbox) is one factor, not two.
+    // Once linked, Clerk does the second factor. Checked before the transaction so a wrong code
+    // counts against the account's two-factor lock.
+    const taking = !linked() && who ? personByEmail(db, who.email) : null;
+    if (taking && !taking.clerk_user_id && taking.email_verified_at && taking.totp_enabled) {
+      const now = Date.now();
+      const locked = db.get('SELECT tfa_locked_until t FROM users WHERE id = ?', taking.id).t;
+      if (locked > now) {
+        c.header('Retry-After', String(Math.ceil((locked - now) / 1000)));
+        return c.json({ error: TFA_LOCKED, code: 'two_factor_locked' }, 429);
+      }
+      if (!b.data.code)
+        return c.json(
+          { error: 'This account has two-factor sign-in on. Enter a code from your authenticator app or a recovery code.', code: 'two_factor_required' },
+          401,
+        );
+      if (!useSecondFactor(db, config, taking.id, b.data.code)) {
+        if (tfaFailed(db, taking.id, now)) return c.json({ error: TFA_LOCKED, code: 'two_factor_locked' }, 429);
+        return c.json({ error: "That code didn't work. Check your authenticator app and try again.", code: 'two_factor_required', field: 'code' }, 401);
+      }
+      db.run('UPDATE users SET tfa_failed = 0, tfa_failed_since = NULL, tfa_locked_until = NULL WHERE id = ?', taking.id);
+    }
     const joinOk = !!findJoinToken(db, repo, b.data.join);
     let joined = null;
     let dropped = [];

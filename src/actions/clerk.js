@@ -123,6 +123,22 @@ function forgetPending() {
 /* Clerk has a session: exchange its token for the app's, passing on a join link or the setup token,
    then let the session code route as after any sign-in. A refusal (not invited, address not
    verified) is shown, and Clerk is signed out so another account can be tried. */
+/* An account that had the app's own two-factor on is linked to Clerk only with one of its codes
+   (401 `two_factor_required`), asked for once, when the account first moves to Clerk. A few tries,
+   each with a fresh Clerk token (they last a minute). */
+async function exchangeWithCode(clerk, body) {
+  for (let tries = 0; ; tries++) {
+    try {
+      return await post('/api/auth/clerk', body);
+    } catch (e) {
+      if (e?.code !== 'two_factor_required' || tries >= 3) throw e;
+      const msg = tries ? `${e.message}\n\nEnter a code from your authenticator app or a recovery code.` : e.message;
+      const code = window.prompt(msg);
+      if (!code) throw e;
+      body = { ...body, token: await clerk.session.getToken({ skipCache: true }), code };
+    }
+  }
+}
 let exchanging = null;
 const tried = new Set();
 let onSignedIn = async () => {};
@@ -136,7 +152,8 @@ async function exchange(clerk) {
       const token = await clerk.session.getToken();
       const { join, setup } = pendingTokens();
       forgetPending();
-      const s = await post('/api/auth/clerk', { token, ...(join ? { join } : {}), ...(setup ? { setup } : {}) });
+      const body = { token, ...(join ? { join } : {}), ...(setup ? { setup } : {}) };
+      const s = await exchangeWithCode(clerk, body);
       S.ui.inviteToken = S.ui.joinToken = S.ui.setupToken = S.ui.invite = null;
       if (location.hash.startsWith('#/')) history.replaceState(history.state, '', location.pathname + location.search);
       unmount();

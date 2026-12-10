@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { PW, account, apiKey, keyClient, setup } from './helpers.js';
+import { PW, account, apiKey, code, keyClient, setup } from './helpers.js';
 import { loadConfig } from '../../server/config.js';
 
 /* A Clerk instance of our own: its signing key, and session tokens as Clerk's frontend mints them. */
@@ -57,6 +57,30 @@ describe('signing in with Clerk', () => {
     users.user_ada.email = 'ada.new@example.com';
     const again = await exchange(t.client(), clerkToken({ sid: 'sess_2' }));
     expect(again.body.user.id).toBe(ada.user.id);
+  });
+
+  it('links an account with the app’s own two-factor on only with one of its codes', async () => {
+    const t = clerkSetup({ user_ada: { email: 'ada@example.com', first: 'Ada' } });
+    const ada = await account(t.plain);
+    const s = await ada.c.post('/api/auth/2fa/setup', { password: PW });
+    expect((await ada.c.post('/api/auth/2fa/enable', { code: code(s.body.secret) })).status).toBe(200);
+
+    // The verified address alone opens nothing and links nothing.
+    const c = t.client();
+    expect(await exchange(c, clerkToken())).toMatchObject({ status: 401, body: { code: 'two_factor_required' } });
+    expect(c.session).toBe('');
+    expect((await c.get('/api/bootstrap')).status).toBe(401);
+    expect(await exchange(c, clerkToken(), { code: 'not-a-code' })).toMatchObject({ status: 401, body: { code: 'two_factor_required', field: 'code' } });
+    expect((await c.get('/api/bootstrap')).status).toBe(401);
+    // Still not linked: a later sign-in without a code is asked again.
+    expect(await exchange(t.client(), clerkToken({ sid: 'sess_2' }))).toMatchObject({ status: 401, body: { code: 'two_factor_required' } });
+
+    const ok = await exchange(c, clerkToken(), { code: code(s.body.secret, 1) });
+    expect(ok.status).toBe(200);
+    expect(ok.body.user).toMatchObject({ id: ada.user.id, role: 'Owner', twoFactorPending: false });
+    expect((await c.get('/api/bootstrap')).status).toBe(200);
+    // Linked now: Clerk does the second factor from here on.
+    expect((await exchange(t.client(), clerkToken({ sid: 'sess_3' }))).status).toBe(200);
   });
 
   it('refuses an address Clerk hasn’t verified, and opens no session', async () => {
