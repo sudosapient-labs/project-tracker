@@ -373,5 +373,3 @@ export async function pinDates(ctx, args = {}) {
   }
   return out;
 }
-
-export const WRITE_TOOLS = ['create_task', 'update_task', 'complete_task', 'assign', 'comment', 'link_thread'];

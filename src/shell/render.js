@@ -35,26 +35,6 @@ export const ROUTE_NAMES = {
   states: 'System states',
   archive: 'Archive',
 };
-export const ROUTE_ICONS = {
-  home: 'house',
-  inbox: 'inbox',
-  mytasks: 'circle-check',
-  favorites: 'star',
-  notifications: 'bell',
-  search: 'search',
-  overview: 'layout-dashboard',
-  projects: 'folder-kanban',
-  tasks: 'list-checks',
-  calendar: 'calendar',
-  timeline: 'chart-gantt',
-  members: 'users',
-  activity: 'activity',
-  teams: 'users',
-  settings: 'settings',
-  system: 'component',
-  states: 'layers',
-  archive: 'archive',
-};
 
 /* ---------- URL ↔ route ----------
    #home · #project/web/list · #member/<id> · #team/<id> · #settings/<section>, and the open task
