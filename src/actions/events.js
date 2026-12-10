@@ -3,7 +3,7 @@
    ===================================================================== */
 import { $$ } from '../core/utils.js';
 import { S } from '../core/store.js';
-import { render } from '../shell/render.js';
+import { STRIPS, markStrip, render } from '../shell/render.js';
 import { rowPlace } from '../components/task-list.js';
 import { A, BLUR, DBL, IN, saveDatePop } from './actions.js';
 
@@ -100,7 +100,17 @@ document.addEventListener('mouseover', e => {
   $$('.pi.hl').forEach(x => x.classList.remove('hl'));
   el.classList.add('hl');
 });
+// Sideways tab strips show which ends have more (see markStrip).
+document.addEventListener(
+  'scroll',
+  e => {
+    const el = /** @type {HTMLElement} */ (e.target);
+    if (el.matches?.(STRIPS)) markStrip(el);
+  },
+  { capture: true, passive: true },
+);
 addEventListener('resize', () => {
+  $$(STRIPS).forEach(markStrip);
   if (S.ui.pop) {
     S.ui.pop = null;
     render();

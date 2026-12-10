@@ -351,4 +351,15 @@ function showOpenTabs() {
   }
   // A strip that's gone starts again when it's back.
   for (const k of [...openTabs.keys()]) if (!seen.has(k)) openTabs.delete(k);
+  $$(STRIPS).forEach(markStrip);
+}
+/* Which ends of a sideways strip have more past the edge, as data-more="left", "right" or
+   "left right" (empty when it all fits). The strip fades out on those sides (components.css), so a
+   phone shows there is more to scroll to. Kept up to date on render, scroll and resize (events.js). */
+export const STRIPS = '.tabs, .set-nav';
+export function markStrip(el) {
+  const max = el.scrollWidth - el.clientWidth,
+    x = Math.abs(el.scrollLeft);
+  const more = max > 1 ? [x > 1 && 'left', x < max - 1 && 'right'].filter(Boolean).join(' ') : '';
+  if (el.dataset.more !== more) el.dataset.more = more;
 }
