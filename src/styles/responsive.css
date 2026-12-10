@@ -443,7 +443,9 @@
   /* Keyboard hints (Enter, Esc, a menu item's shortcut) mean nothing without a keyboard. */
   .khint,
   .mi .r > kbd,
-  .pi .r > kbd {
+  .pi .r > kbd,
+  .pal-in > kbd,
+  .pal-f {
     display: none !important;
   }
 }
