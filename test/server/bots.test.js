@@ -368,10 +368,13 @@ describe('lifecycle', () => {
     // As saved before this change: the creator removed (NULL) or now a plain Member.
     t.db.run('UPDATE api_keys SET created_by = NULL WHERE id = ?', orphan.keyId);
     t.db.run("UPDATE api_keys SET created_by = 'mbob' WHERE id = ?", demoted.keyId);
+    // A saved idempotent reply for a revoked key goes with it (foreign keys are off in migrations).
+    t.db.run("INSERT INTO api_idempotency (key_id, idem_key, fingerprint, status, body, created_at) VALUES (?, 'i1', 'f', 200, '{}', 1)", orphan.keyId);
     t.db.run("DELETE FROM schema_migrations WHERE name = '019_bot_keys_follow_admin.sql'");
     migrate(t.db.raw);
     const live = async k => (await keyClient(t.app, k.token).get('/me')).status;
     expect([await live(keep), await live(orphan), await live(demoted)]).toEqual([200, 401, 401]);
+    expect(t.db.get('SELECT COUNT(*) n FROM api_idempotency').n).toBe(0);
   });
 
   it('removing a bot from the Members page (sync) revokes its keys too', async () => {
