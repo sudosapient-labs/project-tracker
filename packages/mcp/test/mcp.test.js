@@ -1133,9 +1133,7 @@ describe('tool arguments', () => {
     expect(await err('create_task', { project: 'WEB', title: 'x', labels: ['bug', 'urgent'] })).toBe(
       'invalid_arguments: labels[1] must be one of: design, frontend, backend, research, content, bug, qa, growth.',
     );
-    expect(TOOLS.update_task.inputSchema.properties.labels.description).toBe(
-      'Replaces the list; any of: design, frontend, backend, research, content, bug, qa, growth',
-    );
+    expect(TOOLS.update_task.inputSchema.properties.labels.items.enum).toEqual(['design', 'frontend', 'backend', 'research', 'content', 'bug', 'qa', 'growth']);
     expect(await err('create_task', { project: 'WEB', title: 42 })).toBe('invalid_arguments: title must be a string, not number.');
     expect(await err('list_my_work', { limit: 2.5 })).toBe('invalid_arguments: limit must be a whole number.');
     expect(t.db.get('SELECT COUNT(*) n FROM tasks').n).toBe(0);
