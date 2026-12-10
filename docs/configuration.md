@@ -47,6 +47,22 @@ without it all fail closed. `pnpm start` and the Docker image set `production`.
 | `REQUIRE_EMAIL_VERIFICATION` | `true`  | New accounts must verify their email before using the workspace. Set `false` only for trusted internal deployments without email.                                                                                                                                                                                                                                                               |
 | `SECRET_KEY`                 | none    | Encrypts two-factor (TOTP) secrets at rest with AES-256-GCM. At least 32 bytes (startup fails otherwise), e.g. `openssl rand -base64 32`. Existing secrets are encrypted the next time the server starts with it. Don't lose or change it: without the same key authenticator codes stop working (recovery codes still do). Unset, secrets are stored unencrypted and production startup warns. |
 
+## Sign-in with Clerk
+
+Sign-in is moving to [Clerk](https://clerk.com). With both keys set, `POST /api/auth/clerk` takes a
+Clerk session token and opens the app's own session for the person: the one linked to that Clerk
+user, else the account whose email Clerk has verified (linked then, so existing people keep their
+role and work), else a newcomer under the same invite / join-link / open sign-up rules as sign-up.
+With neither key set, Clerk is off and nothing changes. Setting only one stops the server from
+starting.
+
+| Variable                   | Default | Meaning                                                                                                                                                 |
+| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CLERK_SECRET_KEY`         | none    | The Clerk application's secret key (`sk_live_…` / `sk_test_…`). Used to look up a person's verified email the first time they sign in.                  |
+| `CLERK_PUBLISHABLE_KEY`    | none    | Its publishable key (`pk_…`), from the same application.                                                                                                |
+| `CLERK_JWT_KEY`            | none    | Its JWT public key (Clerk → API keys → PEM public key), so session tokens are checked without calling Clerk. Unset, Clerk's published keys are fetched. |
+| `CLERK_AUTHORIZED_PARTIES` | none    | Extra origins (comma separated) whose Clerk session tokens are accepted. `APP_URL`'s origin always is.                                                  |
+
 ## Email
 
 | Variable          | Default                             | Meaning                                                                                                                                                                                                                                                                                                                                                         |
