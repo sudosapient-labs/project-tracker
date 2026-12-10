@@ -60,6 +60,33 @@ test('the share dialog makes a project private, and people outside it get the lo
   expect(await charlesErrors()).toEqual([]);
 });
 
+test('a copy of a private project is private too', async () => {
+  await ada.locator('.side [data-r="projects"]').click();
+  await ada.locator('.pcard', { hasText: 'Analytical Engine' }).locator('[data-a="ctxBtn"]').click();
+  await ada.locator('[data-a="dupProject"]').click();
+  await toastWith(ada, 'Duplicated Analytical Engine');
+  await synced(ada);
+
+  await charles.locator('.side [data-r="projects"]').click();
+  const copy = charles.locator('.pcard', { hasText: 'Analytical Engine copy' });
+  await expect(copy).toContainText('Restricted', { timeout: 15000 });
+  await expect(copy).not.toContainText('Mill, store and punched cards.');
+
+  // Put things back for the journeys after this one: the copy goes, Charles is on the locked page.
+  await ada.locator('.pcard', { hasText: 'Analytical Engine copy' }).locator('[data-a="ctxBtn"]').click();
+  await ada.locator('[data-a="delProject"]').click();
+  await ada.locator('#confirm-in').fill('Analytical Engine copy');
+  await ada.locator('.modal [data-a="confirmOk"]').click();
+  await toastWith(ada, 'Deleted Analytical Engine copy');
+  await synced(ada);
+  await expect(copy).toHaveCount(0, { timeout: 15000 });
+  await charles.locator('.pcard', { hasText: 'Analytical Engine' }).click();
+  await expect(charles.getByRole('heading', { name: "You don't have access" })).toBeVisible();
+  await openProject(ada, 'Analytical Engine');
+  expect(await adaErrors()).toEqual([]);
+  expect(await charlesErrors()).toEqual([]);
+});
+
 test('someone who can only view gets the project without editing controls', async () => {
   await share(ada);
   await ada.locator('.modal [data-a="shareInvite"]').click();

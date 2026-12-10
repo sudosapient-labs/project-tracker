@@ -4,6 +4,7 @@
 import { $, $$, addD, dOff, dayKey, esc, fmtDateTime, fmtTime, instant, iso, parse, parseTime, shiftD, today, uid, withDay, withTime } from '../core/utils.js';
 import { PR, PSTAT, RECUR_DAYS, ST, tzCity } from '../core/constants.js';
 import { whenAct } from '../core/activity.js';
+import { projectCopy } from '../core/duplicate.js';
 import { D, S, allTasks, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
 import { descMark, fileType, fsize, richHtml } from '../ui/helpers.js';
 import { plainDescText, textToHtml } from '../core/rich-text.js';
@@ -1580,8 +1581,21 @@ A.dupProject = el => {
   S.ui.pop = null;
   let n;
   mutate(() => {
-    n = createProject({ ...p, name: p.name + ' copy' }, 'blank');
-    tasksOf(p.id).forEach(t => createTask({ ...JSON.parse(JSON.stringify(t)), id: uid('t'), key: undefined, project: n.id, status: 'todo' }));
+    const copy = projectCopy(p, tasksOf(p.id), {
+      id: uid('p'),
+      key: makeKey(p.name + ' copy'),
+      me: D().me,
+      today: dOff(0),
+      now: Date.now(),
+      order: Math.max(0, ...D().tasks.map(t => t.order)) + 1,
+      newTaskId: () => uid('t'),
+      memberOf: mem,
+    });
+    n = copy.project;
+    D().projects.push(n);
+    D().projOrder.unshift(n.id);
+    D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: n.id, at: Date.now(), extra: '' });
+    copy.tasks.forEach(createTask);
   });
   toast(`Duplicated ${p.name}`, { action: 'Open', onAction: () => go('project', { id: n.id }) });
 };

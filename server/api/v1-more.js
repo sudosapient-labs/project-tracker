@@ -9,6 +9,7 @@
    `h` carries v1.js's route table and helpers. */
 import { PCOLORS, PSTAT, validTz } from '../../src/core/constants.js';
 import { EDIT, canSeeProject, projectLevel } from '../../src/core/access.js';
+import { projectCopy } from '../../src/core/duplicate.js';
 import { newId } from '../lib/crypto.js';
 import { RESTORE_MS } from '../sync/engine.js';
 import { HOUR, INVITES_PER_HOUR, projectFor } from '../sync/rules.js';
@@ -247,46 +248,19 @@ export function registerMore(h) {
     ok: ok(S.Project, 201),
     run: (x, { params }) => {
       const src = findProject(x, params.ref, 'ref');
-      const n = {
+      const { project: n, tasks } = projectCopy(src, x.repo.all('tasks', 'WHERE project_id = ? ORDER BY created_at, rowid', src.id), {
         id: newId('p'),
         key: makeKey(x, `${src.name} copy`),
-        name: `${src.name} copy`.slice(0, 120),
-        icon: src.icon,
-        color: src.color,
-        status: 'planning',
-        team: src.team || '',
-        lead: src.lead ?? null,
-        due: src.due ?? null,
-        start: today(x),
-        members: [...new Set([x.me.id, src.lead].filter(Boolean))],
-        desc: src.desc || '',
-        milestones: [],
-        // A copy of a private project stays private, so copying can't open its work to everyone.
-        private: !!src.private,
-        last: 0,
-      };
-      // Assignees who couldn't open the copy are left off (the app would have the change refused).
-      const copy = { ...n, perms: { [x.me.id]: 'Full access' } };
-      const canOpen = id => id == null || canSeeProject(copy, x.repo.get('members', id));
-      const tasks = x.repo.all('tasks', 'WHERE project_id = ? ORDER BY created_at, rowid', src.id).filter(t => !t.archived);
-      const ids = new Map(tasks.map(t => [t.id, newId('t')]));
-      const now = Date.now();
+        me: x.me.id,
+        today: today(x),
+        now: Date.now(),
+        // In the original's order, after every task there is (as the app's copies are).
+        order: h.newTask(x, { title: '' }).order,
+        newTaskId: () => newId('t'),
+        memberOf: id => x.repo.get('members', id),
+      });
       const ops = [put('projects', n), projectAct(x, n, 'created project')];
-      // In the original's order, after every task there is (as the app's copies are).
-      const first = h.newTask(x, { title: '' }).order;
-      for (const [i, t] of tasks.entries()) {
-        const base = h.newTask(x, { ...t, project: n.id, status: 'todo', attachments: [] }, first + i);
-        const c = {
-          ...base,
-          id: ids.get(t.id),
-          assignee: canOpen(t.assignee) ? (t.assignee ?? null) : null,
-          subtasks: (t.subtasks || []).map(s => (canOpen(s.assignee) ? s : { ...s, assignee: null })),
-          deps: (t.deps || []).map(d => ids.get(d)).filter(Boolean),
-          created: now,
-          updated: now,
-        };
-        ops.push(put('tasks', c), actOp(x, c, 'created'));
-      }
+      for (const c of tasks) ops.push(put('tasks', c), actOp(x, c, 'created'));
       ops.push({ c: 'projOrder', k: 'put', v: [n.id, ...sidebarOrder(x)] });
       let saved;
       try {
