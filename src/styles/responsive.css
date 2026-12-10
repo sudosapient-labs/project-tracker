@@ -174,9 +174,10 @@
   .tlist .thead {
     display: none;
   }
-  /* One plain line per task: checkbox, ID, name, the small subtask/comment marks and the menu. The
-     project, status, priority and date pills are left out (the task opens with all of them), so a
-     long list reads at a glance. The checkbox has a column of its own on the left. */
+  /* One plain line per task: checkbox, ID, name, the small subtask/comment marks, the due date
+     and the menu. The project, status, priority and label pills are left out (the task opens with
+     all of them), so a long list reads at a glance. The checkbox has a column of its own on the
+     left. */
   .tlist .trow {
     position: relative;
     display: flex;
@@ -194,6 +195,17 @@
   .tlist .trow .c-meta,
   .tlist .trow .c-lbl {
     display: none;
+  }
+  /* The due date stays, small, before the menu: it's what a list of tasks is read for. A task with
+     no due shows nothing there, not "Set date". */
+  .tlist .trow .c-due:has(.pillbtn:not(.empty)) {
+    display: block;
+    flex-shrink: 0;
+  }
+  .tlist .trow .c-due .pillbtn {
+    height: 26px;
+    padding: 0 6px;
+    font-size: 12px;
   }
   .tlist .trow .c-check {
     position: absolute;

@@ -1001,7 +1001,7 @@ test('a long task title stays on one line on a phone and ends in an ellipsis, an
   expect(await errors()).toEqual([]);
 });
 
-test('list rows on a phone are one plain line, and line up: checkbox, group arrow and + in one column, full width', async ({ page }) => {
+test('list rows on a phone are one plain line, with the due date, and line up: checkbox, group arrow and + in one column, full width', async ({ page }) => {
   const errors = watchErrors(page);
   await signInPhone(page);
   for (const h of [`project/${key}/list`, 'mytasks']) {
@@ -1015,9 +1015,10 @@ test('list rows on a phone are one plain line, and line up: checkbox, group arro
         check: mid(row.querySelector('.c-check input')),
         arrow: mid(document.querySelector('.tlist .grp .ibtn svg')),
         plus: mid(document.querySelector('.tlist .addrow svg')),
-        // No box around a task, and no pill line under its name (they were 88-120px cards).
+        // No box around a task, and no pill line under its name (they were 88-120px cards). The due
+        // date is the one pill kept, on the same line.
         border: getComputedStyle(row).borderTopWidth,
-        pills: [...row.querySelectorAll('.c-meta')].filter(shown).length,
+        pills: [...row.querySelectorAll('.c-meta:not(.c-due)')].filter(shown).length,
         height: row.getBoundingClientRect().height,
         page: document.querySelector('.page').getBoundingClientRect().width,
         screen: innerWidth,
@@ -1031,6 +1032,16 @@ test('list rows on a phone are one plain line, and line up: checkbox, group arro
     // A styled scrollbar took 10px of a touch screen's width, so pages sat off-centre.
     expect(m.page, `${h}: the page is as wide as the screen`).toBe(m.screen);
   }
+  // A task with a due shows it on its line, before the menu; one without shows no "Set date".
+  await visit(page, `project/${key}/list`);
+  const short = row(page, 'Short gear');
+  await expect(short.locator('.c-due')).toHaveText('Today');
+  await expect(short.locator('.c-due .pillbtn')).toBeInViewport({ ratio: 1 });
+  const [due, menu] = [await short.locator('.c-due').boundingBox(), await short.locator('.c-more').boundingBox()];
+  expect(due.x + due.width).toBeLessThanOrEqual(menu.x);
+  expect((await short.boundingBox()).height).toBe(44);
+  await expect(row(page, 'Long gear').locator('.c-due')).toBeVisible();
+  await expect(page.locator('.trow[data-task-row]:has(.c-due .pillbtn.empty) .c-due').first()).toBeHidden();
   expect(await errors()).toEqual([]);
 });
 
