@@ -68,6 +68,12 @@ task and project keys (`WEB-12`, `WEB`) and people by name, email or `me`; resul
 tasks the same way, and give ids only where a later call needs one (comments, subtasks, files,
 events, views, notifications, teams, bots).
 
+Lists come a page at a time (up to 100; `limit` where a tool takes one). A page that isn't the last
+is `{ <items>, nextCursor, more }`: pass `nextCursor` back as `cursor` for the next. The last (or
+only) page is the list alone. `summarise_project` reads up to 500 tasks for its counts; a bigger
+project gets its exact open and done counts and a `note` saying the rest were left out, and its
+overdue and next tasks are still the soonest due across all of them.
+
 **Read** (read-only, idempotent; every key):
 
 | Tool                 | Does                                                                         |
