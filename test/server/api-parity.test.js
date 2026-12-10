@@ -348,6 +348,52 @@ describe('teams and people', () => {
     expect((await api.get('/projects/WEB')).body.team).toBe('');
   });
 
+  it('a long list of people is looked up once per request, by id, email, name or first name', async () => {
+    const { t, ada, gus, key } = await workspace();
+    const N = 300;
+    const ms = Array.from({ length: N }, (_, i) => ({
+      id: 'mp' + i,
+      name: `Pat${i} Lane`,
+      email: `pat${i}@example.com`,
+      role: 'Member',
+      team: '',
+      title: '',
+      c: '#6B7280',
+      status: 'invited',
+      tz: '',
+    }));
+    for (let i = 0; i < N; i += 100) await ada.sync(ms.slice(i, i + 100).map(v => put('members', v)));
+    await ada.sync([put('members', { ...ms[0], id: 'msam1', name: 'Sam One', email: 'sam1@example.com' })]);
+    await ada.sync([put('members', { ...ms[0], id: 'msam2', name: 'Sam Two', email: 'sam2@example.com' })]);
+    const api = await key(ada);
+    // Every way of naming someone: id, email (any case, padded), full name (any case), first name.
+    const refs = Array.from({ length: 1000 }, (_, i) => {
+      const m = ms[i % N];
+      return [m.id, ` ${m.email.toUpperCase()} `, m.name.toUpperCase(), m.name.split(' ')[0].toLowerCase()][i % 4];
+    });
+    const all = t.repo.all;
+    let reads = 0;
+    t.repo.all = (coll, ...rest) => (coll === 'members' && reads++, all.call(t.repo, coll, ...rest));
+    const t0 = performance.now();
+    const tm = await api.post('/teams', { name: 'Everyone', members: refs });
+    const took = performance.now() - t0;
+    t.repo.all = all;
+    expect(tm.status).toBe(201);
+    expect(tm.body.members.sort()).toEqual(ms.map(m => m.id).sort());
+    expect(reads).toBeLessThan(10);
+    expect(took).toBeLessThan(2000);
+    // Still: ambiguity and nobody are errors, and a Guest can't find people by an email they can't see.
+    expect((await api.get('/members/sam')).body).toMatchObject({ code: 'ambiguous', field: 'ref' });
+    expect((await api.get('/members/sam1@example.com')).body.id).toBe('msam1');
+    expect((await api.post('/teams', { name: 'X', members: ['nobody@example.com'] })).body).toMatchObject({
+      code: 'invalid_request',
+      field: 'members',
+    });
+    const guest = await key(gus);
+    expect((await guest.get('/members/Bob%20Lee')).body).toMatchObject({ id: 'mbob', email: '' });
+    expect((await guest.get('/members/bob@example.com')).status).toBe(400);
+  });
+
   it('invites by email, resends, and edits profiles with the app’s limits', async () => {
     const { t, ada, bob, gus, key } = await workspace();
     const api = await key(bob);
