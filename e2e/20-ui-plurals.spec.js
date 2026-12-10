@@ -21,7 +21,7 @@ test('a count of one reads in the singular: 1 member, 1 project', async ({ page,
   await expect(page.locator('.side')).toBeVisible();
   await page.goto('/#teams');
   const card = page.locator('.pcard', { hasText: 'Singular Guild' });
-  await expect(card).toContainText(/\b1 member\b/);
-  await expect(card).toContainText(/\b1 project\b/);
+  // The card's counts sit side by side ("1 member", "1 project"), each in its own span.
+  await expect(card.locator('.foot > span.row')).toHaveText(['1 member', '1 project']);
   expect(await errors()).toEqual([]);
 });
