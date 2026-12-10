@@ -247,13 +247,19 @@ export const TRACKER_TOOLS = [
         .string()
         .optional()
         .describe(DUE + '; "" clears'),
-      description: z.string().optional().describe('Replaces the whole description'),
+      description: z.string().optional().describe('Replaces the whole description; "" clears'),
       project: z.string().optional().describe('Move to this project'),
     }),
-    async (ctx, { key, due, project, ...rest }) => {
+    async (ctx, { key, due, description, project, ...rest }) => {
       const { task } = await taskFor(ctx, key, EDIT);
       if (project) await projectFor(ctx, project, EDIT);
-      const t = await ctx.api.patch(`/tasks/${seg(task.key)}`, compact({ ...rest, project, ...(due !== undefined ? { due: await dueArg(ctx, due) } : {}) }));
+      // Clearing is an empty value, which compact() would drop: due and description go in after it.
+      const body = {
+        ...compact({ ...rest, project }),
+        ...(due !== undefined ? { due: await dueArg(ctx, due) } : {}),
+        ...(description !== undefined ? { description } : {}),
+      };
+      const t = await ctx.api.patch(`/tasks/${seg(task.key)}`, body);
       ctx.touched.push(t.key);
       return brief(t, await names(ctx), null, await tzIn(ctx));
     },
