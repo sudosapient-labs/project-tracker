@@ -1,5 +1,5 @@
 /* ---------- OVERVIEW ---------- */
-import { dayBucket, diffD, esc, fmtDate, parse, today } from '../core/utils.js';
+import { byDay, diffD, esc, fmtDate, parse, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { STATUSES } from '../core/constants.js';
 import { D, TM, isOver, mem, pColor, progressOf, task, tasksOf } from '../core/store.js';
@@ -59,12 +59,10 @@ export function projActivity(p) {
   const cs = D()
     .comments.filter(c => task(c.task)?.project === p.id)
     .map(c => ({ id: c.id, by: c.by, verb: 'commented on', task: c.task, project: p.id, at: c.at, extra: '' }));
-  const all = [...as, ...cs].sort((a, b) => b.at - a.at);
-  const b = {};
-  all.forEach(a => (b[dayBucket(a.at)] ||= []).push(a));
+  const all = [...as, ...cs];
   return `<div class="page" style="max-width:780px;padding-top:18px">${
     all.length
-      ? Object.entries(b)
+      ? byDay(all)
           .map(([k, list]) => `<div class="day-h">${k}</div><div class="feed lined">${list.map(a => actHtml(a)).join('')}</div>`)
           .join('')
       : empty('activity', 'No activity yet', 'Changes to this project will appear here.')

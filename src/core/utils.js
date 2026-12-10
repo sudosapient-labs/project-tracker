@@ -132,10 +132,20 @@ export function ago(ts) {
   return fmtDate(dayKey(ts));
 }
 export const minsAgo = m => Date.now() - m * 6e4;
-export function dayBucket(ts) {
+function dayBucket(ts) {
   const n = diffD(parse(dayKey(ts)), today());
   if (n === 0) return 'Today';
   if (n === -1) return 'Yesterday';
   if (n > -7) return 'This week';
   return 'Earlier';
+}
+/* Feed items (anything with an `at` moment) newest first, in day groups: [['Today', items], …]. */
+export function byDay(items) {
+  const groups = new Map();
+  for (const x of [...items].sort((a, b) => b.at - a.at)) {
+    const k = dayBucket(x.at);
+    if (groups.has(k)) groups.get(k).push(x);
+    else groups.set(k, [x]);
+  }
+  return [...groups];
 }

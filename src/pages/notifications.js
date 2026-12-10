@@ -1,5 +1,5 @@
 /* ---------- NOTIFICATIONS ---------- */
-import { ago, dayBucket, esc } from '../core/utils.js';
+import { ago, byDay, esc } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, proj, task } from '../core/store.js';
 import { empty, fmtComment } from '../ui/helpers.js';
@@ -7,13 +7,9 @@ import { notifIcon, notifText } from './inbox.js';
 
 export function pageNotifications() {
   const f = S.ui.notifFilter;
-  let ns = D()
-    .notifs.slice()
-    .sort((a, b) => b.at - a.at);
+  let ns = D().notifs;
   const unread = ns.filter(n => !n.read).length;
   if (f === 'unread') ns = ns.filter(n => !n.read);
-  const buckets = {};
-  ns.forEach(n => (buckets[dayBucket(n.at)] ||= []).push(n));
   return `<div class="page" style="max-width:820px">
     <div class="ph"><div><h1 class="row" style="gap:10px">Notifications ${unread ? `<span class="badge accent">${unread} unread</span>` : ''}</h1><p>Updates on tasks and projects you follow.</p></div>
       <div class="acts"><div class="seg">${[
@@ -26,7 +22,7 @@ export function pageNotifications() {
       <button class="ibtn" data-a="go" data-r="settings" data-sec="notif-email" data-tip="Notification preferences" aria-label="Notification preferences">${ic('settings-2', 16)}</button></div></div>
     ${
       ns.length
-        ? Object.entries(buckets)
+        ? byDay(ns)
             .map(
               ([b, list]) =>
                 `<div class="day-h">${b}</div><div class="panel" style="overflow:hidden">${list

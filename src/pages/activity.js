@@ -1,5 +1,5 @@
 /* ---------- ACTIVITY ---------- */
-import { dayBucket, esc } from '../core/utils.js';
+import { byDay, esc } from '../core/utils.js';
 import { D, S, canSee, proj } from '../core/store.js';
 import { empty } from '../ui/helpers.js';
 import { actHtml } from '../components/task-list.js';
@@ -19,8 +19,6 @@ export function pageActivity() {
             : true,
     );
   if (who !== 'all') as = as.filter(a => a.by === who);
-  const b = {};
-  as.forEach(a => (b[dayBucket(a.at)] ||= []).push(a));
   return `<div class="page" style="max-width:820px">
     <div class="ph"><div><h1>Activity</h1><p>Everything that's changed across the workspace.</p></div></div>
     <div class="row" style="gap:8px;margin-bottom:6px;flex-wrap:wrap"><div class="seg">${[
@@ -36,7 +34,7 @@ export function pageActivity() {
       .join('')}</select></div>
     ${
       as.length
-        ? Object.entries(b)
+        ? byDay(as)
             .map(([k, list]) => `<div class="day-h">${k}</div><div class="feed lined">${list.map(a => actHtml(a, { proj: true })).join('')}</div>`)
             .join('')
         : empty('activity', 'No activity yet', 'Changes to tasks and projects will appear here.')
