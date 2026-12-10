@@ -4,7 +4,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { GONE, currentAuthSamePassword, requireAuth } from '../auth.js';
 import { parseBody } from '../lib/http.js';
-import { disableTwoFactor, endOtherSessions, issueToken, passwordError, retireEmailChanges } from './auth.js';
+import { confirmIdentity, currentPassword, disableTwoFactor, endOtherSessions, issueToken, retireEmailChanges } from './auth.js';
 import { HOUR, INVITES_PER_HOUR, canSee } from '../sync/rules.js';
 import { isAdminRole } from '../../src/core/access.js';
 import { notify } from '../notify.js';
@@ -113,12 +113,12 @@ export function workspaceRoutes({ limit }) {
   /* The Owner turns off someone else's two-factor (a lost phone). Needs the Owner's password; the
      person is told by email and signed out everywhere. */
   r.post('/members/:id/reset-2fa', requireAuth(), limit('reset-2fa', 10, HOUR, { keyOf: byUser }), async c => {
-    const b = await parseBody(c, z.object({ password: z.string().min(1, 'Enter your password').max(200) }));
+    const b = await parseBody(c, z.object({ password: currentPassword(c, 'Enter your password') }));
     if (b.error) return b.error;
     const { db, repo, config, mailer, engine } = c.var;
     const { member: me } = c.var.auth;
     if (me.role !== 'Owner') return c.json({ error: 'Only the workspace owner can reset someone’s two-factor authentication.' }, 403);
-    const wrong = await passwordError(c, limit, b.data.password);
+    const wrong = await confirmIdentity(c, limit, b.data.password);
     if (wrong) return wrong;
     const m = repo.get('members', c.req.param('id'));
     const target = m && db.get('SELECT id, email, totp_enabled FROM users WHERE id = ?', m.id);

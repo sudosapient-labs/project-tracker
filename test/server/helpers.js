@@ -11,7 +11,8 @@ import { createClerk } from '../../server/lib/clerk.js';
 export function setup(env = {}, deps = {}) {
   const uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-up-'));
   const config = loadConfig({ NODE_ENV: 'test', DISABLE_RATE_LIMIT: 'true', UPLOAD_DIR: uploadDir, APP_URL: 'http://app.test', ...env });
-  const db = openDb(':memory:');
+  // `db`: another app's database, to run two apps on one (with and without Clerk).
+  const db = deps.db || openDb(':memory:');
   const quiet = { info() {}, error() {} };
   // `clerkUser`: stands in for Clerk's user lookup (the only call to Clerk; tokens are checked for real).
   const clerk = deps.clerkUser ? createClerk(config.clerk, { getUser: deps.clerkUser }) : undefined;

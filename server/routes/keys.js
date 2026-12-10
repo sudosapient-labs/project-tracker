@@ -5,7 +5,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { GONE, currentAuthSamePassword, requireAuth } from '../auth.js';
 import { parseBody } from '../lib/http.js';
-import { passwordError } from './auth.js';
+import { confirmIdentity, currentPassword } from './auth.js';
 import { MAX_KEYS, createKey, listKeys, revokeKey } from '../api/keys.js';
 
 const HOUR = 3_600_000;
@@ -25,13 +25,13 @@ export function keyRoutes({ limit }) {
           name: z.string().trim().min(1, 'Name the key, e.g. “Laptop CLI”').max(60, 'Keep the name under 60 characters'),
           scope: z.enum(['read', 'write']),
           expiresInDays: z.union([z.literal(30), z.literal(90), z.literal(365)]).nullable(),
-          password: z.string().min(1, 'Enter your current password').max(200),
+          password: currentPassword(c),
         }),
       );
       if (b.error) return b.error;
       const { db } = c.var;
       const uid = c.var.auth.member.id;
-      const wrong = await passwordError(c, limit, b.data.password);
+      const wrong = await confirmIdentity(c, limit, b.data.password);
       if (wrong) return wrong;
       const { password, ...opts } = b.data;
       // Made in one transaction with a fresh look at the session and password: either may have
