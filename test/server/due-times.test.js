@@ -98,6 +98,35 @@ describe('due times through the API', () => {
   });
 });
 
+describe('a start after the due', () => {
+  it('moves to the due on create and when the due changes, from the API and the sync API alike', async () => {
+    const { t, ada, api } = await workspace();
+    const a = (await api.post('/tasks', { project: 'WEB', title: 'Plan', start: '2026-11-20', due: '2026-11-18' })).body;
+    expect(a).toMatchObject({ start: '2026-11-18', due: '2026-11-18' });
+    expect((await api.patch(`/tasks/${a.key}`, { due: '2026-11-15T09:00:00+05:30' })).body).toMatchObject({
+      start: '2026-11-15T03:30:00.000Z',
+      due: '2026-11-15T03:30:00.000Z',
+    });
+    // A start that's set on its own is kept as sent, as in the app, and so is one before the due.
+    expect((await api.patch(`/tasks/${a.key}`, { start: '2026-11-16' })).body.start).toBe('2026-11-16');
+    expect((await api.patch(`/tasks/${a.key}`, { start: '2026-11-01', due: '2026-11-30' })).body).toMatchObject({ start: '2026-11-01', due: '2026-11-30' });
+
+    await ada.sync([{ c: 'tasks', id: 't1', k: 'put', v: T('t1', { start: '2026-11-20', due: '2026-11-18' }) }]);
+    expect(t.repo.get('tasks', 't1')).toMatchObject({ start: '2026-11-18', due: '2026-11-18' });
+  });
+
+  it('reads an all-day start on the writer’s clock: 00:30 in India is already that day there', async () => {
+    const { t, bob, api } = await workspace();
+    // Due 2026-11-09 19:00 UTC is 00:30 on 10 November in India, so a start on 10 November isn't after it there.
+    const both = { project: 'WEB', title: 'Ship', start: '2026-11-10', due: '2026-11-09T19:00:00.000Z' };
+    expect((await api.post('/tasks', both)).body.start).toBe('2026-11-10');
+    // On UTC it's still 9 November, so the start is after the due and moves.
+    await bob.put('/api/me/state', { prefs: { tz: 'UTC' } });
+    const bobApi = keyClient(t.app, await apiKey(bob));
+    expect((await bobApi.post('/tasks', both)).body).toMatchObject({ start: '2026-11-09T19:00:00.000Z', due: '2026-11-09T19:00:00.000Z' });
+  });
+});
+
 describe('due times in notifications and reminders', () => {
   it('tells the assignee the due on their own clock', async () => {
     const { ada, bob, notifs } = await workspace();

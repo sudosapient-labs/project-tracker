@@ -298,7 +298,7 @@ const fields = {
   priority: PRIORITY,
   assignee: ref.nullable().describe('Member id, email, name or "me"; null to unassign'),
   due: date.nullable(),
-  start: date.nullable(),
+  start: date.nullable().describe(`${WHEN}. A start later than the due moves to the due, when the task is created or its due changes`),
   labels: z.array(z.string().max(40)).max(20),
   estimate: z.string().max(20).nullable(),
   recurrence: z.enum(RECUR).nullable().describe('Daily, Weekly, Every 2 weeks or Monthly; null for none'),
