@@ -29,7 +29,7 @@ The real gaps are smaller and more specific:
 
 - MCP list tools stop at a cap without saying so.
 - Labels the API accepts don't show in the app.
-- The app's Duplicate makes a private project public.
+- Duplicate makes a different copy in the app than through the API.
 - A few fields have no API, MCP or CLI path.
 - Enum lists are copied into the MCP and CLI packages.
 
@@ -67,7 +67,7 @@ The real gaps are smaller and more specific:
 |               | Edit fields, status (a.js:1552, :310)                                                                                     | ✅ `PATCH /projects/{ref}`                                        | ❌ no `icon` or `color` (P2-1)                            | ✅ `projects edit`                                            |
 |               | Privacy, add or remove people, permission levels (share dialog a.js:1670-1745)                                            | ✅ `PATCH private`, `PUT`/`DELETE …/members/{m}`                  | ✅ `update_project`, `share_project`                      | ✅ `--private`, `share`, `unshare`                            |
 |               | Share with a new email, which invites a Guest (`shareInvite` a.js:1680)                                                   | ✅ two calls: `POST /members` then `PUT …/members`                | ✅ two calls: `manage_member invite` then `share_project` | ✅ `people invite` then `share`                               |
-|               | Duplicate (`dupProject` a.js:1578)                                                                                        | ✅ keeps privacy                                                  | ✅                                                        | ✅ (the app's copy loses privacy: P1-3)                       |
+|               | Duplicate (`dupProject` a.js:1578)                                                                                        | ✅ keeps privacy                                                  | ✅                                                        | ✅ (the app's copy differs: P1-3)                             |
 |               | Archive, restore, delete (a.js:1588-1618)                                                                                 | ✅                                                                | ✅ `update_project archived`, `delete`                    | ✅                                                            |
 |               | Request access (a.js:1648)                                                                                                | ✅                                                                | ✅ `request_access`                                       | ✅                                                            |
 |               | Star, sidebar order (a.js:497, :532)                                                                                      | ✅                                                                | ✅ `update_settings`                                      | ✅                                                            |
@@ -83,7 +83,7 @@ The real gaps are smaller and more specific:
 | Notifications | Read, unread, read all (a.js:1966-1990)                                                                                   | ✅                                                                | ✅ `mark_notifications_read`                              | ✅ `inbox`                                                    |
 |               | Email, push and in-app preferences (a.js:2204)                                                                            | ✅ `PATCH /me/preferences`                                        | ✅ `update_settings notifications`                        | ✅ `notify-prefs`                                             |
 | Preferences   | Theme, time zone, formats, … (a.js:2200-2220)                                                                             | ✅                                                                | ✅ `update_settings preferences`                          | ✅ `prefs`                                                    |
-|               | Settings → Permissions toggles (settings.js:333)                                                                          | ➖ nothing reads them (O-1)                                       | ➖                                                        | ➖                                                            |
+|               | Settings → Permissions toggles (settings.js:333)                                                                          | ➖ (O-1)                                                          | ➖                                                        | ➖                                                            |
 | Workspace     | Name, colour, time zone (a.js:2227-2240)                                                                                  | ✅ admin only                                                     | ✅ `update_workspace`                                     | ✅                                                            |
 | Reading       | Lists, search, details, activity, inbox                                                                                   | ✅ paged                                                          | ❌ stops at a cap without saying so (P1-1)                | ✅                                                            |
 | Account       | Password, two-factor, sessions, email, delete account, API keys, export, push                                             | ➖ session only, on purpose                                       | ➖                                                        | ➖ (`whoami`, `logout --revoke`)                              |
@@ -137,23 +137,12 @@ that's a new feature across every surface.
 - **Decision for Sabari:** fixed catalogue (this fix) or workspace-defined labels (a feature).
   **PR D.**
 
-### P1-3 The app's Duplicate makes a private project public
+### P1-3 Duplicate makes a different copy in the app than through the API
 
-- **What happens:** `A.dupProject` (`a.js:1578`) calls `createProject({ ...p, name }, 'blank')`,
-  which never copies `private`, `access` or `perms` (`a.js:1507-1523`). It then copies every task
-  into the new project.
-- **Why it's wrong:** duplicating a private project in the browser makes a project open to the
-  whole workspace with all its tasks. The API's Duplicate keeps a private copy private
-  (`server/api/v1-more.js:264`).
-- **Root cause:** the same operation is written twice, and the two copies disagree.
-- **A catch:** once the copy is private, copied tasks assigned to people who can't open it are
-  refused by the sync rules (`server/sync/rules.js:64-68`, `:297-300`). The app then rolls them back
-  (`src/shell/sync.js:387-401`), so they'd be silently missing from the copy. The API clears those
-  task and subtask assignees first (`server/api/v1-more.js:268-283`).
-- **Fix:** keep `private` and `access` on the app's copy, as the API does. Clear task and subtask
-  assignees who can't open the copy. Add a test that duplicates a private project with an outside
-  assignee on a task and on a subtask. Long term, project creation and copying should be one shared rule in
-  `src/core/`. **PR C.** Flagged to thread 3 (data exposure).
+The app and the API each have their own code for copying a project, and the copies differ in a way
+that matters for privacy. Because the deployment is live and this repository is public, the details
+are kept out of this file: they went to the owner and to thread 3 privately. Fixed by **PR C**, which
+makes both use one rule in `src/core/duplicate.js`.
 
 ### P1-4 Enum values are copied into the MCP and CLI
 
@@ -250,13 +239,9 @@ that's a new feature across every surface.
 
 ## For other threads
 
-- **O-1 (thread 3, authz): the Settings → Permissions toggles do nothing.** "Members can create
-  projects", "invite guests" and "public share links" (`src/pages/settings.js:333-335`) are saved
-  as each person's own preferences. No code reads them, in the app or on the server. An Owner who
-  turns off "Members can create projects" is misled. Either enforce them on the server (workspace
-  settings read by `rules.js`, so the API and MCP follow) or remove them.
-- **O-2 (thread 3, data exposure):** P1-3 (Duplicate makes a private project public). Lane 2 fixes
-  the app path in PR C. Please check no other copy path drops privacy.
+- **O-1 (thread 3, authz):** a Settings control has no effect anywhere. Details were sent
+  privately, as for P1-3.
+- **O-2 (thread 3):** P1-3. Lane 2 fixes it in PR C; please check other copy paths.
 - **O-3 (thread 3, auth):** P1-5, MCP OAuth through Clerk.
 - **O-4 (thread 3, data integrity): a duplicated task keeps its subtasks' ids.** Both the app
   (`a.js:568`) and the API (`v1-more.js:437`) copy them, so the same subtask id exists on two
