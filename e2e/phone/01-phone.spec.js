@@ -629,7 +629,7 @@ test('nothing is wider than a 360px screen, and the drawer header fits', async (
   await page.setViewportSize({ width: 360, height: 740 });
   await signInPhone(page);
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-  const pages = ['home', 'inbox', 'mytasks', 'notifications', 'projects', 'tasks', 'calendar', 'timeline', 'members', 'activity', 'search'];
+  const pages = ['home', 'inbox', 'mytasks', 'projects', 'tasks', 'calendar', 'timeline', 'members', 'activity', 'search'];
   for (const tab of ['overview', 'board', 'list', 'table', 'calendar', 'timeline', 'files', 'activity']) pages.push(`project/${key}/${tab}`);
   for (const sec of ['appearance', 'workspace', 'members', 'profile', 'preferences', 'api', 'sessions', 'account']) pages.push(`settings/${sec}`);
   for (const h of pages) {
@@ -1185,18 +1185,18 @@ test('keyboard hints are left out on a touch screen, and kept on a desktop', asy
   await page.goBack();
   await expect(page.locator('.pal-f')).toHaveCount(0);
   // A tooltip isn't left behind by a tap (the touch screen keeps :hover on the tapped button).
-  const bell = page.locator('.topbar [data-tip="Notifications"]');
+  const bell = page.locator('.topbar [data-tip="Inbox"]');
   await bell.tap();
-  await expect.poll(() => hash(page)).toBe('#notifications');
+  await expect.poll(() => hash(page)).toBe('#inbox');
   expect(await bell.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
 
   const desk = await onDesktop(browser);
   await desk.page.locator('.topsearch').click();
   await expect(desk.page.locator('.pal-f')).toBeVisible();
   await desk.page.keyboard.press('Escape');
-  const deskBell = desk.page.locator('.topbar [data-tip="Notifications"]');
+  const deskBell = desk.page.locator('.topbar [data-tip="Inbox"]');
   await deskBell.hover();
-  await expect.poll(() => deskBell.evaluate(el => getComputedStyle(el, '::after').content)).toBe('"Notifications"');
+  await expect.poll(() => deskBell.evaluate(el => getComputedStyle(el, '::after').content)).toBe('"Inbox"');
   await desk.page.evaluate(k => (location.hash = `project/${k}/board`), key);
   await desk.page.locator('.bcol[data-drop-col="todo"] .addcard').click();
   await expect(desk.page.locator('.composer')).toContainText('Enter to add · Esc to cancel', { useInnerText: true });

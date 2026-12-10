@@ -29,7 +29,8 @@ export function pageInbox() {
       <div style="border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0">
         <div style="padding:18px var(--gutter) 0" class="row"><h1 style="font-size:var(--fs-xl);margin:0;font-weight:600;letter-spacing:-.015em">Inbox</h1><span class="sp"></span>
           <label class="row" style="font-size:12px;color:var(--text-2);gap:6px;cursor:pointer"><input type="checkbox" class="toggle" data-a="toggleUnreadOnly" ${S.ui.inboxUnread ? 'checked' : ''}>Unread</label>
-          <button class="ibtn ibtn-sm" data-a="markAllRead" data-tip="Mark all as read" aria-label="Mark all as read">${ic('check-check', 15)}</button></div>
+          <button class="ibtn ibtn-sm" data-a="markAllRead" data-tip="Mark all as read" aria-label="Mark all as read">${ic('check-check', 15)}</button>
+          <button class="ibtn ibtn-sm" data-a="go" data-r="settings" data-sec="notif-email" data-tip="Notification preferences" aria-label="Notification preferences">${ic('settings-2', 15)}</button></div>
         ${tabs(
           'Inbox',
           cats.map(([k, n]) => ({
@@ -53,7 +54,7 @@ function pushNudge() {
   if (!showPushNudge()) return '';
   return `<div class="alert info" data-push-nudge style="margin:10px var(--gutter) 0;align-items:center">${ic('bell', 15)}<span class="grow">Get notifications on this device, even when Sudo Sapient is closed.</span><button class="btn btn-primary btn-sm" data-a="pushHere" ${pushHere.busy ? 'disabled' : ''}>Turn on</button><button class="ibtn ibtn-xs" data-a="pushNudgeDismiss" aria-label="Dismiss" data-tip="Dismiss">${ic('x', 13)}</button></div>`;
 }
-export function notifText(n) {
+function notifText(n) {
   const t = n.task ? task(n.task) : null;
   const p = n.project ? proj(n.project) : t ? proj(t.project) : null;
   const who = n.by ? `<b style="font-weight:600">${esc(mem(n.by)?.name)}</b>` : '';
@@ -61,7 +62,7 @@ export function notifText(n) {
   if (!n.by && t) return `<b style="font-weight:600">${esc(t.title)}</b> <span class="muted">${esc(n.text)}</span>`;
   return `${who} <span class="muted">${esc(n.text)}</span> ${t ? `<b style="font-weight:500">${esc(t.title)}</b>` : ''}`;
 }
-export function notifIcon(n) {
+function notifIcon(n) {
   if (n.by) return av(n.by, 'md', false);
   const i = n.type === 'update' && n.project ? 'triangle-alert' : 'clock';
   return `<span class="av md" style="--c:${n.project ? 'var(--red)' : 'var(--amber)'}">${ic(i, 13)}</span>`;
