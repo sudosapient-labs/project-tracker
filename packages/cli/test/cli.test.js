@@ -39,6 +39,8 @@ describe('arguments', () => {
   it('prints help, and refuses unknown commands, options and missing pieces with exit code 2', async () => {
     const c = cli();
     expect((await c('--help')).out).toMatch(/^sudo-cli: Sudo Sapient from the terminal/);
+    // Dates are read on the person's clock from the server (clock.js), and the help says so.
+    expect((await c('--help')).out).toMatch(/on your clock: the time zone the workspace has\s+for you/);
     expect((await c()).code).toBe(2);
     expect(await c('frobnicate')).toMatchObject({ code: 2, err: expect.stringContaining('Unknown command “frobnicate”') });
     expect(await c('tasks', '--bogus')).toMatchObject({ code: 2, err: expect.stringContaining("Unknown option '--bogus'") });
