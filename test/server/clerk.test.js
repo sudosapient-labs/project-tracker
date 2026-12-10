@@ -17,7 +17,8 @@ function clerkToken(claims = {}, key = privateKey, cat = SESSION) {
 }
 const CLERK_ENV = {
   CLERK_SECRET_KEY: 'sk_test_local',
-  CLERK_PUBLISHABLE_KEY: 'pk_test_local',
+  // Names its Frontend API, as real keys do: base64 of "<host>$".
+  CLERK_PUBLISHABLE_KEY: 'pk_test_' + Buffer.from('clerk.app.test$').toString('base64'),
   CLERK_JWT_KEY: publicKey.export({ type: 'spki', format: 'pem' }),
   CLERK_WEBHOOK_SIGNING_SECRET: 'whsec_' + Buffer.from('a webhook signing key, 32 bytes!').toString('base64'),
 };
@@ -155,9 +156,47 @@ describe('signing in with Clerk', () => {
     expect((await t.client().post('/api/auth/login', { email: 'ada@example.com', password: PW })).status).toBe(200);
   });
 
+  it('tells the app to use Clerk, with its publishable key, only when Clerk is on', async () => {
+    const on = clerkSetup({});
+    expect((await on.client().get('/api/auth/session')).body.clerk).toEqual({ publishableKey: CLERK_ENV.CLERK_PUBLISHABLE_KEY });
+    const ada = await account(on);
+    expect((await ada.c.get('/api/auth/session')).body.clerk).toEqual({ publishableKey: CLERK_ENV.CLERK_PUBLISHABLE_KEY });
+    const off = setup();
+    expect((await off.client().get('/api/auth/session')).body.clerk).toBeNull();
+  });
+
+  it('lets the page load Clerk only when Clerk is on (CSP)', async () => {
+    const policy = async t =>
+      Object.fromEntries(
+        (await t.client().get('/api/auth/session')).headers
+          .get('content-security-policy')
+          .split(';')
+          .map(d => d.trim().split(/\s+/))
+          .map(([k, ...v]) => [k, v]),
+      );
+    const on = await policy(clerkSetup({}));
+    expect(on['script-src']).toEqual(["'self'", 'https://clerk.app.test', 'https://challenges.cloudflare.com']);
+    expect(on['connect-src']).toContain('https://clerk.app.test');
+    expect(on['img-src']).toContain('https://img.clerk.com');
+    expect(on['frame-src']).toEqual(['https://challenges.cloudflare.com']);
+    expect(on['worker-src']).toEqual(["'self'", 'blob:']);
+    expect(on['frame-ancestors']).toEqual(["'none'"]);
+
+    const off = await policy(setup());
+    expect(off['script-src']).toEqual(["'self'"]);
+    expect(off['connect-src']).not.toContain('https://clerk.app.test');
+    expect(off['img-src']).not.toContain('https://img.clerk.com');
+    expect(off['frame-src']).toBeUndefined();
+    expect(off['worker-src']).toBeUndefined();
+  });
+
   it('won’t start with only one of the two Clerk keys', () => {
     expect(() => loadConfig({ NODE_ENV: 'test', CLERK_SECRET_KEY: 'sk_test_x' })).toThrow(/CLERK_PUBLISHABLE_KEY/);
     expect(() => loadConfig({ NODE_ENV: 'test', CLERK_PUBLISHABLE_KEY: 'pk_test_x' })).toThrow(/CLERK_SECRET_KEY/);
+    // A publishable key that names no Frontend API (it couldn't be put in the CSP either).
+    expect(() => loadConfig({ NODE_ENV: 'test', CLERK_SECRET_KEY: 'sk_test_x', CLERK_PUBLISHABLE_KEY: 'pk_test_local' })).toThrow(/CLERK_PUBLISHABLE_KEY/);
+    const injected = 'pk_test_' + Buffer.from("evil.test; script-src * 'unsafe-inline'$").toString('base64');
+    expect(() => loadConfig({ NODE_ENV: 'test', CLERK_SECRET_KEY: 'sk_test_x', CLERK_PUBLISHABLE_KEY: injected })).toThrow(/CLERK_PUBLISHABLE_KEY/);
     expect(loadConfig({ NODE_ENV: 'test', ...CLERK_ENV, APP_URL: 'https://tracker.example/' }).clerk.authorizedParties).toEqual(['https://tracker.example']);
   });
 });

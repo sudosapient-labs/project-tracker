@@ -4,6 +4,7 @@
    none at all, runs with production behaviour (Secure cookies, setup token, no emailed links in API
    responses), so a mistyped or unusual NODE_ENV fails closed. */
 import fs from 'node:fs';
+import { clerkFrontendApi } from '../src/core/clerk.js';
 
 /* A size setting in MB: a non-negative number (fractions allowed), else `fallback`. */
 const megabytes = (v, fallback) => (v != null && v !== '' && Number(v) >= 0 ? Number(v) : fallback);
@@ -42,7 +43,7 @@ function clerkConfig(env, appUrl) {
   const secretKey = (env.CLERK_SECRET_KEY || '').trim();
   const publishableKey = (env.CLERK_PUBLISHABLE_KEY || '').trim();
   if (!secretKey && !publishableKey) return null;
-  if (!/^sk_(test|live)_\S+$/.test(secretKey) || !/^pk_(test|live)_\S+$/.test(publishableKey))
+  if (!/^sk_(test|live)_\S+$/.test(secretKey) || !clerkFrontendApi(publishableKey))
     throw new Error('Set both CLERK_SECRET_KEY (sk_…) and CLERK_PUBLISHABLE_KEY (pk_…) from the same Clerk application, or neither.');
   const extra = (env.CLERK_AUTHORIZED_PARTIES || '')
     .split(',')
