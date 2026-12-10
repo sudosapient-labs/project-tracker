@@ -73,6 +73,27 @@ jobs:
           name: playwright-traces
           path: test-results/
 
+  # The images Railway builds after a merge, built here first: the app's starts and answers
+  # /api/health; the Slack bot's must load its code from the production-only install.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: docker build -t sudo-sapient:ci .
+      - run: docker build -f packages/slack-bot/Dockerfile -t sudo-tracker:ci .
+      - name: The app image starts and is healthy
+        run: |
+          docker run -d --name app -p 127.0.0.1:8787:8787 -e APP_URL=http://127.0.0.1:8787 sudo-sapient:ci
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8787/api/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs app
+          exit 1
+      - name: The Slack bot image loads its code
+        run: docker run --rm sudo-tracker:ci node -e "await import('./src/app.js'); await import('./src/chat.js')"
+
   # Conventional Commits: the PR title becomes the squash-merge commit, which release-please reads.
   pr-title:
     if: github.event_name == 'pull_request'
@@ -88,7 +109,7 @@ jobs:
   # The one check to require: it passes only when every job above passed (pr-title is skipped on pushes).
   ci-ok:
     if: always()
-    needs: [lint, typecheck, test, build, e2e, pr-title]
+    needs: [lint, typecheck, test, build, e2e, docker, pr-title]
     runs-on: ubuntu-latest
     steps:
       - name: Every job passed or was skipped
