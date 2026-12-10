@@ -35,7 +35,10 @@ function clerkSetup(users, env = {}) {
       emailAddresses: [{ id: 'em_1', emailAddress: u.email, verification: { status: u.verified === false ? 'unverified' : 'verified' } }],
     };
   };
-  return setup({ ...CLERK_ENV, ...env }, { clerkUser: getUser });
+  const t = setup({ ...CLERK_ENV, ...env }, { clerkUser: getUser });
+  // The same workspace without Clerk: with Clerk on, the app's own sign-up is off (410), so accounts
+  // that predate Clerk are made here.
+  return Object.assign(t, { plain: setup({}, { db: t.db }) });
 }
 const exchange = (c, token, extra = {}) => c.post('/api/auth/clerk', { token, ...extra });
 
@@ -43,7 +46,7 @@ describe('signing in with Clerk', () => {
   it('links an existing account by the email Clerk verified, keeping its role and work', async () => {
     const users = { user_ada: { email: 'ADA@example.com', first: 'Ada', last: 'L' } };
     const t = clerkSetup(users);
-    const ada = await account(t);
+    const ada = await account(t.plain);
     const c = t.client();
     const r = await exchange(c, clerkToken());
     expect(r.status).toBe(200);
@@ -58,7 +61,7 @@ describe('signing in with Clerk', () => {
 
   it('refuses an address Clerk hasn’t verified, and opens no session', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com', verified: false } });
-    await account(t);
+    await account(t.plain);
     const c = t.client();
     const r = await exchange(c, clerkToken());
     expect(r).toMatchObject({ status: 403, body: { code: 'unverified' } });
@@ -71,7 +74,7 @@ describe('signing in with Clerk', () => {
       user_sam: { email: 'sam@example.com' },
       user_joe: { email: 'joe@example.com' },
     });
-    const ada = await account(t);
+    const ada = await account(t.plain);
     const stranger = await exchange(t.client(), clerkToken({ sub: 'user_sam' }));
     expect(stranger).toMatchObject({ status: 403, body: { code: 'invite_only' } });
 
@@ -104,7 +107,7 @@ describe('signing in with Clerk', () => {
 
   it('refuses tokens Clerk didn’t sign, JWT-template tokens, other apps’ and expired ones, and sessions not fully signed in', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
-    await account(t);
+    await account(t.plain);
     const now = Math.floor(Date.now() / 1000);
     for (const token of [
       clerkToken({}, other),
@@ -123,11 +126,11 @@ describe('signing in with Clerk', () => {
 
   it('takes an unverified account from whoever signed up with the address before handing it over', async () => {
     const t = clerkSetup({ user_eve: { email: 'eve@example.com', first: 'Eve' } });
-    const ada = await account(t);
+    const ada = await account(t.plain);
     const link = (await ada.c.post('/api/workspace/invite-link')).body;
     const join = String(link.link || link.url || '').split('#join/')[1];
-    // Someone with the join link signs up as eve@ with a password and never proves the address.
-    const squatter = t.client();
+    // Before Clerk, someone with the join link signed up as eve@ with a password and never proved the address.
+    const squatter = t.plain.client();
     const s = await squatter.post('/api/auth/signup', { name: 'Not Eve', email: 'eve@example.com', password: PW, join });
     expect(s.status).toBe(201);
     expect(s.body.user.verified).toBe(false);
@@ -138,13 +141,13 @@ describe('signing in with Clerk', () => {
     expect(r.status).toBe(200);
     expect(r.body.user).toMatchObject({ id: s.body.user.id, verified: true });
     expect((await squatter.get('/api/bootstrap')).status).toBe(401);
-    expect((await t.client().post('/api/auth/login', { email: 'eve@example.com', password: PW })).status).toBe(401);
+    expect((await t.plain.client().post('/api/auth/login', { email: 'eve@example.com', password: PW })).status).toBe(401);
     expect((await eve.get('/api/bootstrap')).status).toBe(200);
   });
 
   it('won’t link an account already linked to another Clerk user', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com' }, user_imp: { email: 'ada@example.com' } });
-    await account(t);
+    await account(t.plain);
     expect((await exchange(t.client(), clerkToken())).status).toBe(200);
     expect(await exchange(t.client(), clerkToken({ sub: 'user_imp' }))).toMatchObject({ status: 409, body: { code: 'clerk_conflict' } });
   });
@@ -157,10 +160,13 @@ describe('signing in with Clerk', () => {
   });
 
   it('tells the app to use Clerk, with its publishable key, only when Clerk is on', async () => {
-    const on = clerkSetup({});
+    const on = clerkSetup({ user_ada: { email: 'ada@example.com' } });
     expect((await on.client().get('/api/auth/session')).body.clerk).toEqual({ publishableKey: CLERK_ENV.CLERK_PUBLISHABLE_KEY });
-    const ada = await account(on);
-    expect((await ada.c.get('/api/auth/session')).body.clerk).toEqual({ publishableKey: CLERK_ENV.CLERK_PUBLISHABLE_KEY });
+    const ada = on.client();
+    await exchange(ada, clerkToken());
+    const signedIn = (await ada.get('/api/auth/session')).body;
+    expect(signedIn.user.email).toBe('ada@example.com');
+    expect(signedIn.clerk).toEqual({ publishableKey: CLERK_ENV.CLERK_PUBLISHABLE_KEY });
     const off = setup();
     expect((await off.client().get('/api/auth/session')).body.clerk).toBeNull();
   });
@@ -217,7 +223,7 @@ function webhook(t, event, { secret = CLERK_ENV.CLERK_WEBHOOK_SIGNING_SECRET, at
 describe('Clerk webhooks', () => {
   it('ending a Clerk session ends the app session opened from it, and only that one', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
-    await account(t);
+    await account(t.plain);
     const a = t.client();
     const b = t.client();
     await exchange(a, clerkToken({ sid: 'sess_a' }));
@@ -234,7 +240,7 @@ describe('Clerk webhooks', () => {
 
   it('a deleted Clerk account is signed out everywhere and loses its API keys', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
-    const ada = await account(t);
+    const ada = await account(t.plain);
     const token = await apiKey(ada.c);
     const c = t.client();
     await exchange(c, clerkToken());
@@ -248,7 +254,7 @@ describe('Clerk webhooks', () => {
 
   it('refuses unsigned, wrongly signed and stale webhooks, which change nothing', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
-    await account(t);
+    await account(t.plain);
     const c = t.client();
     await exchange(c, clerkToken());
     const ev = { type: 'session.ended', data: { id: 'sess_1' } };
@@ -261,5 +267,113 @@ describe('Clerk webhooks', () => {
     });
     expect(unsigned.status).toBe(400);
     expect((await c.get('/api/bootstrap')).status).toBe(200);
+  });
+});
+
+/* Every endpoint of the app's own passwords, two-factor, email and sessions, with a body it accepts. */
+const CREDENTIAL_ENDPOINTS = [
+  ['post', '/api/auth/signup', { name: 'Sam', email: 'sam@example.com', password: PW }],
+  ['post', '/api/auth/login', { email: 'ada@example.com', password: PW }],
+  ['post', '/api/auth/2fa/verify', { code: '123456' }],
+  ['post', '/api/auth/forgot', { email: 'ada@example.com' }],
+  ['post', '/api/auth/reset', { token: 'x', password: PW }],
+  ['post', '/api/auth/verify', { token: 'x' }],
+  ['post', '/api/auth/verify/resend', {}],
+  ['post', '/api/auth/password', { current: PW, password: PW + '!' }],
+  ['post', '/api/auth/email', { email: 'ada.new@example.com', password: PW }],
+  ['post', '/api/auth/email/confirm', { token: 'x' }],
+  ['post', '/api/auth/2fa/setup', { password: PW }],
+  ['post', '/api/auth/2fa/enable', { code: '123456' }],
+  ['post', '/api/auth/2fa/disable', { password: PW }],
+  ['del', '/api/auth/sessions/some-session'],
+  ['post', '/api/auth/sessions/revoke-others', {}],
+];
+const call = (c, [method, url, body]) => (method === 'del' ? c.del(url) : c.post(url, body));
+
+describe('Clerk mode', () => {
+  it('turns the app’s own password, two-factor, email and session endpoints off (410), keeping session and sign-out', async () => {
+    const t = clerkSetup({ user_ada: { email: 'ada@example.com' } });
+    await account(t.plain);
+    const c = t.client();
+    expect((await exchange(c, clerkToken())).status).toBe(200);
+    for (const ep of CREDENTIAL_ENDPOINTS) {
+      expect(await call(c, ep), ep[1]).toMatchObject({ status: 410, body: { code: 'clerk_mode' } });
+      expect(await call(t.client(), ep), ep[1]).toMatchObject({ status: 410, body: { code: 'clerk_mode' } });
+    }
+    expect((await c.get('/api/auth/session')).body.user.email).toBe('ada@example.com');
+    expect((await c.get('/api/auth/sessions')).status).toBe(200);
+    expect((await c.post('/api/auth/logout')).status).toBe(200);
+    expect((await c.get('/api/bootstrap')).status).toBe(401);
+  });
+
+  it('leaves them on without Clerk', async () => {
+    const t = setup();
+    const ada = await account(t);
+    for (const ep of CREDENTIAL_ENDPOINTS) {
+      expect((await call(ada.c, ep)).status, ep[1]).not.toBe(410);
+      expect((await call(t.client(), ep)).status, ep[1]).not.toBe(410);
+    }
+  });
+
+  /* A Clerk-linked Owner (ada) and Member (joe), signed in with Clerk. */
+  async function clerkWorkspace() {
+    const t = clerkSetup({ user_ada: { email: 'ada@example.com', first: 'Ada' }, user_joe: { email: 'joe@example.com' } });
+    const ada = t.client();
+    expect((await exchange(ada, clerkToken())).body.user.role).toBe('Owner');
+    const link = (await ada.post('/api/workspace/invite-link')).body;
+    const join = String(link.link || link.url || '').split('#join/')[1];
+    const joe = t.client();
+    const j = await exchange(joe, clerkToken({ sub: 'user_joe', sid: 'sess_joe' }), { join });
+    expect(j.body.user.role).toBe('Member');
+    return { t, ada, joe, joeId: j.body.user.id };
+  }
+  const fresh = (claims = {}) => ({ 'clerk-token': clerkToken({ fva: [2, -1], ...claims }) });
+  const KEY = { name: 'Laptop', scope: 'read', expiresInDays: null };
+  const reverify = { status: 403, body: { code: 'reverify' } };
+
+  it('makes API keys only with a recent Clerk verification of the same person', async () => {
+    const { ada } = await clerkWorkspace();
+    expect(await ada.post('/api/keys', KEY)).toMatchObject(reverify);
+    // A password is no stand-in.
+    expect(await ada.post('/api/keys', { ...KEY, password: PW })).toMatchObject(reverify);
+    // First factor verified too long ago, never, or the token doesn't say.
+    expect(await ada.post('/api/keys', KEY, fresh({ fva: [11, -1] }))).toMatchObject(reverify);
+    expect(await ada.post('/api/keys', KEY, fresh({ fva: [-1, 0] }))).toMatchObject(reverify);
+    expect(await ada.post('/api/keys', KEY, fresh({ fva: undefined }))).toMatchObject(reverify);
+    // Someone else's fresh Clerk token, or one Clerk didn't sign.
+    expect(await ada.post('/api/keys', KEY, fresh({ sub: 'user_joe', sid: 'sess_joe' }))).toMatchObject(reverify);
+    expect(await ada.post('/api/keys', KEY, { 'clerk-token': clerkToken({ fva: [2, -1] }, other) })).toMatchObject(reverify);
+    expect((await ada.get('/api/keys')).body).toHaveLength(0);
+
+    const ok = await ada.post('/api/keys', KEY, fresh({ fva: [10, 3] }));
+    expect(ok.status).toBe(201);
+    expect(ok.body.token).toMatch(/\S/);
+  });
+
+  it('asks the same of bot keys, the Owner’s two-factor reset and deleting an account', async () => {
+    const { ada, joe, joeId } = await clerkWorkspace();
+    const b = await ada.post('/api/bots', { name: 'Release Bot', role: 'Member', projects: [] });
+    expect(b.status).toBe(201);
+    expect(await ada.post(`/api/bots/${b.body.id}/keys`, KEY)).toMatchObject(reverify);
+    expect((await ada.post(`/api/bots/${b.body.id}/keys`, KEY, fresh())).status).toBe(201);
+
+    expect(await ada.post(`/api/members/${joeId}/reset-2fa`, {})).toMatchObject(reverify);
+    // Past the check: joe has no app two-factor to reset.
+    expect((await ada.post(`/api/members/${joeId}/reset-2fa`, {}, fresh())).status).toBe(400);
+
+    // Ada's fresh token doesn't confirm joe.
+    expect(await joe.post('/api/auth/account/delete', {}, fresh())).toMatchObject(reverify);
+    expect(await joe.post('/api/auth/account/delete', {})).toMatchObject(reverify);
+    expect((await joe.get('/api/bootstrap')).status).toBe(200);
+    expect((await joe.post('/api/auth/account/delete', {}, fresh({ sub: 'user_joe', sid: 'sess_joe' }))).status).toBe(200);
+    expect((await joe.get('/api/bootstrap')).status).toBe(401);
+  });
+
+  it('still takes the password for them without Clerk', async () => {
+    const t = setup();
+    const ada = await account(t);
+    expect(await ada.c.post('/api/keys', KEY)).toMatchObject({ status: 400, body: { field: 'password' } });
+    expect((await ada.c.post('/api/keys', KEY, fresh())).status).toBe(400);
+    expect((await ada.c.post('/api/keys', { ...KEY, password: PW })).status).toBe(201);
   });
 });
