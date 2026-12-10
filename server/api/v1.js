@@ -305,7 +305,11 @@ export function v1Routes({ limit, uploads }) {
      (routes look up to 1000 people in one body) with findMember's lookups; write() drops it. */
   const directory = x => {
     if (x.dir) return x.dir;
-    const all = x.repo.all('members', 'ORDER BY created_at, rowid').map(m => memberFor(m, x.me, x.projects));
+    // memberFor checks each person against the projects it's given. Only a project this person can
+    // see and that lists them can count, so it gets that one (or none), not every project per person.
+    const sharing = new Map();
+    for (const p of x.visible) for (const id of [p.lead, ...(p.members || [])]) if (id && !sharing.has(id)) sharing.set(id, [p]);
+    const all = x.repo.all('members', 'ORDER BY created_at, rowid').map(m => memberFor(m, x.me, sharing.get(m.id) || []));
     const byId = new Map();
     const byEmail = new Map();
     const byName = new Map();
@@ -334,14 +338,23 @@ export function v1Routes({ limit, uploads }) {
     if (first.length > 1) throw new ApiFail(400, `More than one person matches “${ref}”: use their email.`, 'ambiguous', field);
     throw new ApiFail(400, `Nobody in the workspace matches “${ref}”.`, 'invalid_request', field);
   };
-  const counts = x =>
-    new Map(
-      x.db
-        .all(
-          "SELECT project_id id, SUM(json_extract(data, '$.status') = 'done') done, SUM(json_extract(data, '$.status') != 'done') open FROM tasks WHERE COALESCE(json_extract(data, '$.archived'), 0) = 0 GROUP BY project_id",
-        )
-        .map(r => [r.id, r]),
-    );
+  /* Open and done task counts by project id, counted for a project only when its view asks (the
+     projects on a page, not every task in the workspace). */
+  const counts = x => {
+    const seen = new Map();
+    const get = id => {
+      if (!seen.has(id))
+        seen.set(
+          id,
+          x.db.get(
+            "SELECT SUM(json_extract(data, '$.status') = 'done') done, SUM(json_extract(data, '$.status') != 'done') open FROM tasks WHERE project_id = ? AND COALESCE(json_extract(data, '$.archived'), 0) = 0",
+            id,
+          ),
+        );
+      return seen.get(id);
+    };
+    return { get };
+  };
 
   /* Workspace administration (roles, removing people, workspace settings, bots, the invite link)
      is for Owners and Admins: the key's person, with their role as it is now (read on every
@@ -554,9 +567,13 @@ export function v1Routes({ limit, uploads }) {
         // don't sort as text, and where an all-day due falls depends on the reader's time zone.
         const { tz } = clockOf(x);
         const after = q.cursor ? decodeDueCursor(q.cursor, tz) : null;
+        // Only (id, created, due) is read for every match; each distinct due is turned into its
+        // moment once (many tasks share an all-day due, and that needs the zone's offset).
+        const keys = new Map();
+        const keyOf = due => (keys.has(due) ? keys.get(due) : keys.set(due, dueKey(due, tz)).get(due));
         const all = x.db
           .all(`SELECT id, created_at AS at, json_extract(data, '$.due') AS due FROM tasks WHERE ${where.join(' AND ')}`, ...args)
-          .map(r => ({ id: r.id, at: r.at, key: dueKey(r.due, tz) }))
+          .map(r => ({ id: r.id, at: r.at, key: keyOf(r.due) }))
           .sort(byDueOrder);
         const from = after ? all.findIndex(r => byDueOrder(r, after) > 0) : 0;
         const picked = from < 0 ? [] : all.slice(from, from + n + 1);
@@ -708,10 +725,11 @@ export function v1Routes({ limit, uploads }) {
     ok: ok(S.ProjectPage),
     run: (x, { query }) => {
       const n = counts(x);
-      return pageOf(
-        x.visible.filter(p => query.includeArchived === 'true' || !p.archived).map(p => x.V.project(p, n)),
+      const page = pageOf(
+        x.visible.filter(p => query.includeArchived === 'true' || !p.archived),
         query,
       );
+      return { ...page, data: page.data.map(p => x.V.project(p, n)) };
     },
   });
 

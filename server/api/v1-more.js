@@ -19,7 +19,7 @@ import { makeInviteLink, requestAccess, resendInvite } from '../routes/workspace
 import { MAX_BOTS, createBot, getBot, listBots, updateBot } from './bots.js';
 import { revokeKey } from './keys.js';
 import * as S from './schemas.js';
-import { dayOf, fromWallClock, instant } from '../../packages/client/dates.js';
+import { dayOf, fromWallClock, instant, isCanonical } from '../../packages/client/dates.js';
 import { projectKey } from '../../src/core/project-key.js';
 
 export function registerMore(h) {
@@ -1157,14 +1157,23 @@ export function registerMore(h) {
     run: (x, { query: q }) => {
       const pid = q.project ? findProject(x, q.project).id : null;
       const { tz } = clockOf(x);
-      // Days and order on the caller's clock (`date` in each view is that day).
-      const all = x.repo
-        .all('events', 'WHERE project_id IS NULL OR project_id IN (SELECT value FROM json_each(?)) ORDER BY created_at, rowid', visibleIds(x))
-        .filter(e => !pid || e.project === pid)
-        .map(x.V.event)
-        .filter(v => (!q.from || v.date >= q.from) && (!q.to || v.date <= q.to))
-        .sort((a, b) => eventMs(a, tz) - eventMs(b, tz));
-      return pageOf(all, q);
+      // Days and order on the caller's clock (`date` in each view is that day). Each event's moment
+      // is worked out once and the range checked on it (a day on the caller's clock runs from
+      // instant(from) to instant(to, end)); only the page's events are turned into views.
+      const lo = q.from ? instant(q.from, tz) : -Infinity;
+      const hi = q.to ? instant(q.to, tz, true) : Infinity;
+      const all = [];
+      for (const e of pid
+        ? x.repo.all('events', 'WHERE project_id = ? ORDER BY created_at, rowid', pid)
+        : x.repo.all('events', 'WHERE project_id IS NULL OR project_id IN (SELECT value FROM json_each(?)) ORDER BY created_at, rowid', visibleIds(x))) {
+        // One saved before times had zones has only its day and time: those are checked as before.
+        const old = isCanonical(e.when) ? null : x.V.event(e);
+        const ms = old ? eventMs(old, tz) : instant(e.when, tz);
+        if (old ? (!q.from || old.date >= q.from) && (!q.to || old.date <= q.to) : ms >= lo && ms <= hi) all.push({ e, ms });
+      }
+      all.sort((a, b) => a.ms - b.ms);
+      const page = pageOf(all, q);
+      return { ...page, data: page.data.map(r => x.V.event(r.e)) };
     },
   });
   route('post', '/events', {
