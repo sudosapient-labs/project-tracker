@@ -38,7 +38,7 @@ import {
 import { A, EMAIL_RE, confirmDlg } from './actions.js';
 import { disablePushHere, onPushChange, refreshPush } from './push.js';
 import { SIGNED_OUT_SCREENS as AUTH_SCREENS, authScreen, isClerkRoute, isClerkScreen, signedOutScreen } from '../core/clerk.js';
-import { clerkSignOut, onClerkSignIn } from './clerk.js';
+import { clerkSignOut, onClerkReauth, onClerkSignIn } from './clerk.js';
 const changes = n => (n === 1 ? '1 change' : `${n} changes`);
 
 /* ---------- loading the workspace ---------- */
@@ -286,7 +286,11 @@ export async function boot() {
   try {
     let s = await get('/api/auth/session');
     S.ui.clerk = s.clerk || null;
-    if (kind === 'verify' && token) {
+    // With Clerk on, Clerk verifies, resets and changes emails: the app's own links are off (410).
+    if (S.ui.clerk && ['verify', 'reset', 'email'].includes(kind) && token) {
+      clearHash();
+      toast('That link no longer works: sign-in is managed by Clerk now.', { kind: 'info', ms: 7000 });
+    } else if (kind === 'verify' && token) {
       clearHash();
       try {
         s = await post('/api/auth/verify', { token });
@@ -675,6 +679,14 @@ async function sessionEnded() {
 
 onSync({ signedOut: sessionEnded, otherUser, stillMe, resync: reload });
 onClerkSignIn(s => route(s, '', `Signed in as ${s.user.email}`));
+/* Clerk can't confirm it's the person here: sign out of the app and Clerk, to sign in afresh. Edits
+   still waiting are kept and sent once they're back (see sessionEnded). */
+onClerkReauth(async msg => {
+  await post('/api/auth/logout').catch(() => {});
+  await clerkSignOut();
+  if (changeCount()) await keepNow();
+  signedOut(msg, { keepEdits: true });
+});
 onPushChange(render);
 
 /* ---------- onboarding ---------- */

@@ -138,6 +138,45 @@ export async function clerkSignOut() {
   }
 }
 
+/* What used to ask for the current password (API and bot keys, the Owner's two-factor reset,
+   deleting the account) asks the server with a fresh Clerk session token in the `Clerk-Token`
+   header. When Clerk last verified the person too long ago (403 `reverify`), Clerk verifies them
+   again and the request is sent once more. `send(headers)` makes the request; without Clerk it's
+   sent as before, with no header. */
+export async function withClerkToken(send) {
+  if (!S.ui.clerk) return send({});
+  const clerk = await loadClerk();
+  // No Clerk session in this browser (signed in before Clerk was turned on): sign in again with Clerk.
+  if (!clerk.session) return signInAgain();
+  const headers = async () => ({ 'Clerk-Token': await clerk.session.getToken({ skipCache: true }) });
+  try {
+    return await send(await headers());
+  } catch (e) {
+    if (e?.code !== 'reverify') throw e;
+    await reverify(clerk);
+    return send(await headers());
+  }
+}
+const CONFIRM = 'Confirm it’s you to continue.';
+/* Clerk's "confirm it's you" (first factor); where the installed Clerk has none, signing out of Clerk
+   and back in verifies the person afresh. */
+function reverify(clerk) {
+  if (typeof clerk.__internal_openReverification !== 'function') return signInAgain();
+  return new Promise((resolve, reject) =>
+    clerk.__internal_openReverification({
+      level: 'first_factor',
+      afterVerification: () => resolve(undefined),
+      afterVerificationCancelled: () => reject(new Error(CONFIRM)),
+    }),
+  );
+}
+let reauth = async () => {};
+export const onClerkReauth = fn => (reauth = fn);
+async function signInAgain() {
+  await reauth('Sign in again to confirm it’s you, then try that again.');
+  throw new Error(CONFIRM);
+}
+
 /* Settings → Account: Clerk's own account screen (email, password, two-factor, devices). */
 export async function openClerkProfile() {
   const clerk = await loadClerk();

@@ -4,12 +4,12 @@
    ===================================================================== */
 import { $, esc } from '../core/utils.js';
 import { D, S, keysRevokedByPasswordChange } from '../core/store.js';
-import { del, get, post } from '../core/api.js';
+import { api, del, get, post } from '../core/api.js';
 import { toast } from '../ui/toast.js';
 import { render } from '../shell/render.js';
 import { A, EMAIL_RE, busy, confirmDlg } from './actions.js';
 import { signedOut } from './session.js';
-import { openClerkProfile } from './clerk.js';
+import { openClerkProfile, withClerkToken } from './clerk.js';
 
 /* With Clerk on, Clerk's account screen stands in for the password, two-factor, email and sessions
    panels. */
@@ -194,7 +194,8 @@ A.requestEmailChange = async () => {
 };
 A.deleteAccount = async () => {
   const pw = $('#del-pw')?.value || '';
-  if (!pw) {
+  // With Clerk on, Clerk confirms it's them instead (withClerkToken).
+  if (!pw && !S.ui.clerk) {
     S.ui.errors = { delPw: 'Enter your current password' };
     return render();
   }
@@ -206,7 +207,7 @@ A.deleteAccount = async () => {
     icon: 'user-x',
     run: async () => {
       try {
-        await post('/api/auth/account/delete', { password: pw });
+        await withClerkToken(headers => api('POST', '/api/auth/account/delete', S.ui.clerk ? {} : { password: pw }, { headers }));
         signedOut('Your account was deleted.');
       } catch (err) {
         S.ui.errors = { delPw: err.message };

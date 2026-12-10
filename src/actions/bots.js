@@ -3,7 +3,8 @@
    ===================================================================== */
 import { $, esc } from '../core/utils.js';
 import { D, S, me } from '../core/store.js';
-import { del, get, patch, post } from '../core/api.js';
+import { api, del, get, patch, post } from '../core/api.js';
+import { withClerkToken } from './clerk.js';
 import { toast } from '../ui/toast.js';
 import { render } from '../shell/render.js';
 import { A, busy, confirmDlg } from './actions.js';
@@ -106,24 +107,23 @@ A.removeBot = el => {
 A.createBotKey = async el => {
   const id = el.dataset.id;
   const name = $('#bot-key-name').value.trim();
-  const password = $('#bot-key-pw').value;
+  const password = $('#bot-key-pw')?.value || '';
   S.ui.errors = {};
   S.ui.botKeyName = name;
   if (!name) S.ui.errors.botKey = 'Name the key, e.g. “GitHub Actions”';
-  if (!password) S.ui.errors.botKeyPw = 'Enter your current password';
+  if (!password && !S.ui.clerk) S.ui.errors.botKeyPw = 'Enter your current password';
   if (Object.keys(S.ui.errors).length) return render();
   const exp = $('#bot-key-exp').value;
   try {
-    const r = await busy('bot-key-create', () =>
-      post(`/api/bots/${encodeURIComponent(id)}/keys`, { name, password, scope: $('#bot-key-scope').value, expiresInDays: exp ? Number(exp) : null }),
-    );
+    const body = { name, ...(S.ui.clerk ? {} : { password }), scope: $('#bot-key-scope').value, expiresInDays: exp ? Number(exp) : null };
+    const r = await busy('bot-key-create', () => withClerkToken(headers => api('POST', `/api/bots/${encodeURIComponent(id)}/keys`, body, { headers })));
     put(r.bot);
     S.ui.newBotKey = { key: r.key, token: r.token, bot: r.bot.name, botId: id };
     S.ui.botKeyName = '';
     render();
     $('#bot-token')?.select();
   } catch (err) {
-    S.ui.errors[err.field === 'password' ? 'botKeyPw' : 'botKey'] = err.message;
+    S.ui.errors[err.field === 'password' && !S.ui.clerk ? 'botKeyPw' : 'botKey'] = err.message;
     render();
   }
 };

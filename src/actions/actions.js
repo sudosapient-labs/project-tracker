@@ -29,7 +29,8 @@ import { descMark, fileType, fsize, richHtml } from '../ui/helpers.js';
 import { plainDescText, textToHtml } from '../core/rich-text.js';
 import { effectiveDark } from '../core/theme.js';
 import { mutate, toast } from '../ui/toast.js';
-import { post, upload } from '../core/api.js';
+import { api, post, upload } from '../core/api.js';
+import { withClerkToken } from './clerk.js';
 import { autosize, focusKey, fxSet, go, render } from '../shell/render.js';
 import { applyRemote, commit, onSync, restoreSnapshot, retryNow, takeSnapshot } from '../shell/sync.js';
 import { MERGED, mergeField } from '../core/merge.js';
@@ -1876,6 +1877,23 @@ A.reset2fa = el => {
   const m = mem(el.dataset.id);
   S.ui.pop = null;
   if (!m) return;
+  // With Clerk on, Clerk confirms it's the Owner instead of their password (withClerkToken).
+  if (S.ui.clerk)
+    return confirmDlg({
+      title: `Reset two-factor for ${m.name}?`,
+      body: `${esc(m.name)} is signed out everywhere and gets an email.`,
+      ok: 'Reset two-factor',
+      danger: true,
+      icon: 'shield-off',
+      run: async () => {
+        try {
+          await withClerkToken(headers => api('POST', `/api/members/${encodeURIComponent(m.id)}/reset-2fa`, {}, { headers }));
+          toast(`Two-factor turned off for ${m.name}`);
+        } catch (e) {
+          toast(e.message, { kind: 'err' });
+        }
+      },
+    });
   openModal({
     type: 'prompt',
     title: `Reset two-factor for ${m.name}`,

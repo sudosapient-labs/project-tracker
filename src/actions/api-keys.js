@@ -3,7 +3,8 @@
    ===================================================================== */
 import { $ } from '../core/utils.js';
 import { D, S } from '../core/store.js';
-import { del, get, post } from '../core/api.js';
+import { api, del, get } from '../core/api.js';
+import { withClerkToken } from './clerk.js';
 import { toast } from '../ui/toast.js';
 import { render } from '../shell/render.js';
 import { A, busy, confirmDlg } from './actions.js';
@@ -28,22 +29,24 @@ A.go = el => {
 
 A.createApiKey = async () => {
   const name = $('#api-name').value.trim();
-  const password = $('#api-pw').value;
+  const password = $('#api-pw')?.value || '';
   S.ui.errors = {};
   S.ui.apiName = name;
   if (!name) S.ui.errors.apiName = 'Name the key, e.g. “Laptop CLI”';
-  if (!password) S.ui.errors.apiPw = 'Enter your current password';
+  // With Clerk on there's no password: Clerk confirms it's them (withClerkToken).
+  if (!password && !S.ui.clerk) S.ui.errors.apiPw = 'Enter your current password';
   if (Object.keys(S.ui.errors).length) return render();
   const exp = $('#api-exp').value;
   try {
-    const r = await busy('api-create', () => post('/api/keys', { name, password, scope: $('#api-scope').value, expiresInDays: exp ? Number(exp) : null }));
+    const body = { name, ...(S.ui.clerk ? {} : { password }), scope: $('#api-scope').value, expiresInDays: exp ? Number(exp) : null };
+    const r = await busy('api-create', () => withClerkToken(headers => api('POST', '/api/keys', body, { headers })));
     D().apiKeys = [r.key, ...(D().apiKeys || [])];
     S.ui.newApiKey = r;
     S.ui.apiName = '';
     render();
     $('#api-token')?.select();
   } catch (err) {
-    S.ui.errors[err.field === 'password' ? 'apiPw' : 'apiName'] = err.message;
+    S.ui.errors[err.field === 'password' && !S.ui.clerk ? 'apiPw' : 'apiName'] = err.message;
     render();
   }
 };

@@ -18,7 +18,9 @@ const SESSION_TOKEN = 'cl_B7d4PD111AAA';
 const headerOf = (/** @type {string} */ token) => JSON.parse(Buffer.from(token.split('.')[0], 'base64url').toString());
 
 /**
- * @typedef {{ userId: string, sessionId: string }} ClerkSession
+ * `fva`: minutes since the person last verified their first and second factor ([first, second], -1
+ * for never), or null when the token doesn't say.
+ * @typedef {{ userId: string, sessionId: string, fva: [number, number] | null }} ClerkSession
  * @typedef {{ email: string | null, name: string }} ClerkPerson
  * @typedef {{ type: string, data: any }} ClerkEvent
  * @typedef {{ verify(token: string): Promise<ClerkSession>, person(userId: string): Promise<ClerkPerson>, event(request: Request): Promise<ClerkEvent | null> }} Clerk
@@ -48,7 +50,9 @@ export function createClerk(cfg, deps = {}) {
       if (headerOf(token).cat !== SESSION_TOKEN) throw new Error('Not a Clerk session token.');
       if (typeof claims.sub !== 'string' || typeof claims.sid !== 'string' || (sts != null && sts !== 'active'))
         throw new Error('Not a signed-in Clerk session.');
-      return { userId: claims.sub, sessionId: claims.sid };
+      const fva =
+        Array.isArray(claims.fva) && claims.fva.length === 2 && claims.fva.every(Number.isInteger) ? /** @type {[number, number]} */ (claims.fva) : null;
+      return { userId: claims.sub, sessionId: claims.sid, fva };
     },
     /* The person's primary email, only once Clerk has verified it (that's what proves they own an
        invited address), and their name. */

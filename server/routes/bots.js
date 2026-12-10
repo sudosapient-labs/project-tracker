@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { GONE, currentAuthSamePassword, requireAuth } from '../auth.js';
 import { isAdminRole } from '../../src/core/access.js';
 import { parseBody } from '../lib/http.js';
-import { passwordError } from './auth.js';
+import { confirmIdentity, currentPassword } from './auth.js';
 import { MAX_KEYS, createKey, revokeKey } from '../api/keys.js';
 import { BOT_ROLES, MAX_BOTS, createBot, getBot, listBots, updateBot } from '../api/bots.js';
 
@@ -81,14 +81,14 @@ export function botRoutes({ limit }) {
           name: z.string().trim().min(1, 'Name the key, e.g. “GitHub Actions”').max(60, 'Keep the name under 60 characters'),
           scope: z.enum(['read', 'write']),
           expiresInDays: z.union([z.literal(30), z.literal(90), z.literal(365)]).nullable(),
-          password: z.string().min(1, 'Enter your current password').max(200),
+          password: currentPassword(c),
         }),
       );
       if (b.error) return b.error;
       const { db, repo } = c.var;
       const m = bot(c);
       if (!m) return gone(c);
-      const wrong = await passwordError(c, limit, b.data.password);
+      const wrong = await confirmIdentity(c, limit, b.data.password);
       if (wrong) return wrong;
       const { password, ...opts } = b.data;
       // Re-checked in the transaction that makes the key: the admin's session, password and role,
