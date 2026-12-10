@@ -287,6 +287,7 @@ export function removeMemberCascade(ctx, m) {
   // Their deleted comments kept for someone else's Undo go too, so nothing they wrote outlives them there.
   ctx.db.run("DELETE FROM recent_deletes WHERE json_extract(data, '$.by') = ?", m.id);
   ctx.db.run('DELETE FROM users WHERE id = ?', m.id);
+  ctx.db.run('INSERT OR IGNORE INTO retired_members (id, retired_at) VALUES (?, ?)', m.id, ctx.now);
   ctx.db.run('UPDATE auth_tokens SET used_at = ? WHERE (email = ? OR user_id = ?) AND used_at IS NULL', ctx.now, m.email, m.id);
 }
 
@@ -485,6 +486,9 @@ export const RULES = {
     serverOwned: ['email', 'status', 'last', 'kind'],
     create(ctx, m) {
       notGuest(ctx, 'invite people');
+      // Someone who left keeps their id on what they wrote; a newcomer with it would inherit that.
+      if (ctx.db.get('SELECT 1 FROM retired_members WHERE id = ?', m.id))
+        throw new Reject('That id belonged to someone who left. Invite them with a new one.', 409);
       delete m.kind;
       m.email = m.email.trim().toLowerCase();
       if (ctx.db.get("SELECT 1 FROM members WHERE lower(json_extract(data, '$.email')) = ?", m.email))
