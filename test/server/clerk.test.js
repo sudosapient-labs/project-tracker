@@ -70,7 +70,7 @@ describe('signing in with Clerk', () => {
     expect(await exchange(c, clerkToken())).toMatchObject({ status: 401, body: { code: 'two_factor_required' } });
     expect(c.session).toBe('');
     expect((await c.get('/api/bootstrap')).status).toBe(401);
-    expect(await exchange(c, clerkToken(), { code: '000000' })).toMatchObject({ status: 401, body: { code: 'two_factor_required', field: 'code' } });
+    expect(await exchange(c, clerkToken(), { code: 'not-a-code' })).toMatchObject({ status: 401, body: { code: 'two_factor_required', field: 'code' } });
     expect((await c.get('/api/bootstrap')).status).toBe(401);
     // Still not linked: a later sign-in without a code is asked again.
     expect(await exchange(t.client(), clerkToken({ sid: 'sess_2' }))).toMatchObject({ status: 401, body: { code: 'two_factor_required' } });

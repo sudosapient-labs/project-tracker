@@ -52,7 +52,7 @@ without it all fail closed. `pnpm start` and the Docker image set `production`.
 Sign-in is moving to [Clerk](https://clerk.com). With both keys set, `POST /api/auth/clerk` takes a
 Clerk session token and opens the app's own session for the person: the one linked to that Clerk
 user, else the account whose email Clerk has verified (linked then, so existing people keep their
-role and work), else a newcomer under the same invite / join-link / open sign-up rules as sign-up. An account that turned on the app's own two-factor is linked only with one of its codes (a `code` in the request; the app asks for it once, answering `401 two_factor_required` until then).
+role and work), else a newcomer under the same invite / join-link / open sign-up rules as sign-up. An existing account with a verified email that turned on the app's own two-factor is linked (the first time only) with one of its codes (a `code` in the request; the app asks for it once, answering `401 two_factor_required` until then).
 With neither key set, Clerk is off and nothing changes. Setting only one stops the server from
 starting.
 
