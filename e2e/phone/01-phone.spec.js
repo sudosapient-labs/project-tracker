@@ -1167,8 +1167,25 @@ test('keyboard hints are left out on a touch screen, and kept on a desktop', asy
   await page.locator('.addrow[data-a="startComposer"]').first().tap();
   await expect(page.locator('#composer-in')).toHaveAttribute('placeholder', 'Task name');
   await page.goBack();
+  // The palette's key hints (↑↓ navigate, ↵ select, Esc).
+  await page.locator('.topsearch').tap();
+  await expect(page.locator('.pal-f')).toBeHidden();
+  await expect(page.locator('.pal-in > kbd')).toBeHidden();
+  await page.goBack();
+  await expect(page.locator('.pal-f')).toHaveCount(0);
+  // A tooltip isn't left behind by a tap (the touch screen keeps :hover on the tapped button).
+  const bell = page.locator('.topbar [data-tip="Notifications"]');
+  await bell.tap();
+  await expect.poll(() => hash(page)).toBe('#notifications');
+  expect(await bell.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
 
   const desk = await onDesktop(browser);
+  await desk.page.locator('.topsearch').click();
+  await expect(desk.page.locator('.pal-f')).toBeVisible();
+  await desk.page.keyboard.press('Escape');
+  const deskBell = desk.page.locator('.topbar [data-tip="Notifications"]');
+  await deskBell.hover();
+  await expect.poll(() => deskBell.evaluate(el => getComputedStyle(el, '::after').content)).toBe('"Notifications"');
   await desk.page.evaluate(k => (location.hash = `project/${k}/board`), key);
   await desk.page.locator('.bcol[data-drop-col="todo"] .addcard').click();
   await expect(desk.page.locator('.composer')).toContainText('Enter to add · Esc to cancel', { useInnerText: true });
