@@ -13,7 +13,7 @@ import { projectCopy } from '../../src/core/duplicate.js';
 import { newId } from '../lib/crypto.js';
 import { RESTORE_MS } from '../sync/engine.js';
 import { HOUR, INVITES_PER_HOUR, projectFor } from '../sync/rules.js';
-import { DEFAULT_NOTIF_PREFS } from '../notify.js';
+import { DEFAULT_NOTIF_PREFS, NOTIF_VISIBLE } from '../notify.js';
 import { saveState } from '../routes/data.js';
 import { makeInviteLink, requestAccess, resendInvite } from '../routes/workspace.js';
 import { MAX_BOTS, createBot, getBot, listBots, updateBot } from './bots.js';
@@ -1297,8 +1297,8 @@ export function registerMore(h) {
     query: S.NotificationQuery,
     ok: ok(S.NotificationPage),
     run: (x, { query: q }) => {
-      const sql = `SELECT id, data, created_at FROM notifications WHERE user_id = ?${q.unread === 'true' ? " AND COALESCE(json_extract(data, '$.read'), 0) = 0" : ''}`;
-      const { rows, nextCursor } = newest(x, sql, [x.me.id], q);
+      const sql = `SELECT id, data, created_at FROM notifications WHERE user_id = ? AND (${NOTIF_VISIBLE})${q.unread === 'true' ? " AND COALESCE(json_extract(data, '$.read'), 0) = 0" : ''}`;
+      const { rows, nextCursor } = newest(x, sql, [x.me.id, visibleIds(x)], q);
       return { data: rows.map(x.V.notification), nextCursor };
     },
   });
@@ -1310,7 +1310,7 @@ export function registerMore(h) {
     body: S.NotificationUpdate,
     ok: ok(S.Notification),
     run: (x, { params, body }) => {
-      const row = x.db.get('SELECT data FROM notifications WHERE id = ? AND user_id = ?', params.id, x.me.id);
+      const row = x.db.get(`SELECT data FROM notifications WHERE id = ? AND user_id = ? AND (${NOTIF_VISIBLE})`, params.id, x.me.id, visibleIds(x));
       if (!row) throw new ApiFail(404, 'No notification with that id.', 'not_found', 'id');
       const n = JSON.parse(row.data);
       if (!!n.read === body.read) return x.V.notification(n);
@@ -1323,7 +1323,9 @@ export function registerMore(h) {
     summary: 'Mark every notification read',
     ok: ok(S.MarkedRead),
     run: x => {
-      const ids = x.db.all("SELECT id FROM notifications WHERE user_id = ? AND COALESCE(json_extract(data, '$.read'), 0) = 0", x.me.id).map(r => r.id);
+      const ids = x.db
+        .all(`SELECT id FROM notifications WHERE user_id = ? AND (${NOTIF_VISIBLE}) AND COALESCE(json_extract(data, '$.read'), 0) = 0`, x.me.id, visibleIds(x))
+        .map(r => r.id);
       if (ids.length)
         write(
           x,

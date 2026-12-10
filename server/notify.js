@@ -63,6 +63,17 @@ export function notifLine(who, text, t = null, about = !!t) {
   return [who, text].filter(Boolean).join(' ');
 }
 
+/* SQL for the notifications a reader may still see: those about no project, or about one in the JSON
+   array of project ids bound to `?` (the projects they can see now). The project is the
+   notification's own, else its task's. Someone taken off a private project stops seeing what its
+   notifications say. Access requests (`access: true`) stay: the Owner gets those for private
+   projects they can't open. Shared by the app's bootstrap and /api/v1/notifications. */
+export const NOTIF_VISIBLE = `json_extract(notifications.data, '$.access') = 1 OR COALESCE(
+    json_extract(notifications.data, '$.project'),
+    (SELECT project_id FROM tasks WHERE tasks.id = json_extract(notifications.data, '$.task')),
+    ''
+  ) IN (SELECT value FROM json_each(?) UNION ALL SELECT '')`;
+
 /* `reason` picks the preference; `n` is the record the inbox renders ({ type, task, project, text, snippet }).
    Pass the task itself as `task` when it may not be saved yet (e.g. while it's being created).
    Nothing is sent about a project the recipient can't see, except an access request to its lead.
@@ -88,6 +99,7 @@ export function notify(ctx, to, reason, n, task = null) {
     snippet: n.snippet || '',
     at: ctx.now,
     read: false,
+    ...(reason === 'access' ? { access: true } : {}),
   };
   repo.put('notifs', row, to);
   const who = ctx.uid ? repo.get('members', ctx.uid)?.name || 'Someone' : null;
