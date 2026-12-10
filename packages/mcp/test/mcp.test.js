@@ -758,6 +758,29 @@ describe('everything else the app does', () => {
     ]);
   });
 
+  it('projects and teams take the icon, colour and milestones the app offers', async () => {
+    const { t, ada } = await workspace();
+    await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
+    const token = await apiKey(ada);
+    const mcp = await hosted(t, token);
+    const api = keyClient(t.app, token);
+    // 01:30 in Kolkata is the previous day in UTC.
+    const p = await ok(mcp, 'create_project', { name: 'Brand', icon: 'rocket', color: 'rose', milestones: [{ name: 'Launch', date: '2026-12-02 01:30' }] });
+    expect((await api.get(`/projects/${p.key}`)).body).toMatchObject({
+      icon: 'rocket',
+      color: 'rose',
+      milestones: [{ name: 'Launch', date: '2026-12-01T20:00:00.000Z' }],
+    });
+    expect(await ok(mcp, 'update_project', { project: p.key, icon: 'palette', color: 'teal' })).toMatchObject({ icon: 'palette', color: 'teal' });
+    expect((await api.get(`/projects/${p.key}`)).body).toMatchObject({ icon: 'palette', color: 'teal' });
+    expect((await call(mcp, 'create_project', { name: 'X', icon: 'skull' })).text).toMatch(/^invalid_arguments: icon is one of: globe, .*sparkles\.$/);
+
+    const team = await ok(mcp, 'manage_team', { action: 'create', name: 'Design', icon: 'palette', color: 'violet' });
+    expect(team).toMatchObject({ icon: 'palette', color: 'violet' });
+    expect((await api.get('/teams')).body.data.find(x => x.id === team.id)).toMatchObject({ icon: 'palette', color: '#8662C9' });
+    expect(await ok(mcp, 'manage_team', { action: 'update', team: 'Design', color: 'amber' })).toMatchObject({ color: 'amber' });
+  });
+
   it('teams, people, files, events, views, notifications, settings and favourites', async () => {
     const { t, ada, gus } = await workspace();
     const mcp = await hosted(t, await apiKey(ada));
@@ -1231,9 +1254,9 @@ describe('context budget', () => {
     // The whole tools/list result an assistant loads into context, in characters (~4 per token):
     // about 4,100 tokens for a write key's 35 tools (4,400 with the 3 admin tools an Owner's or
     // Admin's key also gets), ~3,900 characters of it the four explicit annotations on each tool. A
-    // read key's 14 tools stay much smaller.
-    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_000);
-    expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(18_500);
+    // read key's 14 tools stay much smaller. Projects' and teams' icon and colour (audit P2-1) added ~600.
+    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_500);
+    expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(19_000);
     expect(JSON.stringify(toolsFor({ scope: 'read' })).length).toBeLessThanOrEqual(5_000);
   });
 
