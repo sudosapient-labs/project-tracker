@@ -2,8 +2,9 @@
    they render; the engine checks each against RULES, writes it, and pushes the resulting records
    to every other connected client that is allowed to see them (Server-Sent Events).
 
-   Operation:  { c: collection, id, k: 'put' | 'patch' | 'del', v: object, base?: object, restore?: true }
+   Operation:  { c: collection, id, k: 'put' | 'patch' | 'del', v: object, base?: object, restore?: true, new?: true }
                `restore`: a put that undoes this person's recent delete of the record (rules.js `restore`).
+               `new`: a put that creates the record; for one that already exists it changes nothing (a resend).
                `base`: for list and map fields in a patch, the values the client edited from (src/core/merge.js);
                for a task's `desc`, the description it was edited from (see descMoved).
    Result:     { ok: true, v: canonical } | { ok: false, error, code?, v: canonical-or-null }
@@ -158,6 +159,9 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
       return null;
     }
     if (k !== 'put' && k !== 'patch') throw new Reject('Unknown operation.', 400);
+    // A create sent again, because the app never heard back the first time, changes nothing: put
+    // over the record as it is now, it would undo whatever others changed since.
+    if (before && k === 'put' && op.new === true && visible(c, before, ctx.me)) return before;
     if (!isObj(op.v)) throw new Reject('Invalid value.', 400);
     // No record may be larger than this once saved, so refuse a bigger value before any rule works on it.
     if (JSON.stringify(op.v).length > MAX_RECORD_BYTES) throw new Reject('This item is too large to save.', 413);

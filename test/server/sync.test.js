@@ -133,6 +133,31 @@ describe('projects and tasks', () => {
   });
 });
 
+describe('a create sent again', () => {
+  it('changes nothing when the record already exists, so it undoes no one else’s edits', async () => {
+    const { owner, bob, ownerId } = await team();
+    await owner.sync([put('projects', project('p1'))]);
+    // The owner's create reaches the server, but the answer is lost; Bob edits meanwhile.
+    const create = [
+      { ...put('tasks', task('t1', 'p1', { labels: ['a'] })), new: true },
+      { ...put('comments', { id: 'c1', task: 't1', by: ownerId, at: 1, text: 'hi', re: {} }), new: true },
+    ];
+    expect((await owner.sync(create)).body.results.map(r => r.ok)).toEqual([true, true]);
+    const b = await bob.sync([{ ...patch('tasks', 't1', { title: 'Renamed', status: 'progress', labels: ['a', 'b'] }), base: { labels: ['a'] } }]);
+    expect(b.body.results[0].ok).toBe(true);
+
+    // The app sends the same batch again: both come back as the server has them, unchanged.
+    const again = await owner.sync(create);
+    expect(again.body.results.map(r => r.ok)).toEqual([true, true]);
+    expect(again.body.results[0].v).toMatchObject({ title: 'Renamed', status: 'progress', labels: ['a', 'b'] });
+    const t1 = (await owner.get('/api/bootstrap')).body.data.tasks.find(t => t.id === 't1');
+    expect(t1).toMatchObject({ title: 'Renamed', status: 'progress', labels: ['a', 'b'] });
+
+    // A put without `new` still replaces the record, as before.
+    expect((await owner.sync([put('tasks', task('t1', 'p1', { title: 'Back' }))])).body.results[0].v.title).toBe('Back');
+  });
+});
+
 describe('people and permissions', () => {
   it('guests cannot create projects or invite people', async () => {
     const { bob } = await team('Guest');
