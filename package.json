@@ -27,9 +27,9 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.5",
+    "@hono/node-server": "^2.1.11",
     "@sudosapient/client": "workspace:*",
-    "hono": "^4.9.0",
+    "hono": "^4.13.24",
     "posthog-js": "^1.457.14",
     "qrcode": "^1.5.4",
     "sanitize-html": "^2.18.1",
@@ -42,7 +42,7 @@
     "@playwright/test": "^1.55.0",
     "@types/node": "^26.6.6",
     "concurrently": "^9.2.0",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "eslint": "^9.39.5",
     "globals": "^15.15.0",
     "lucide": "^0.460.0",
