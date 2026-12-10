@@ -3,7 +3,7 @@ import { esc, plural } from '../core/utils.js';
 import { LOGO, ic } from '../core/icons.js';
 import { S } from '../core/store.js';
 import { effectiveDark } from '../core/theme.js';
-import { TEMPLATES } from '../overlays/modals.js';
+import { TEMPLATES } from '../../packages/client/templates.js';
 import { strengthMeter } from './settings.js';
 
 export function authShell(inner, topRight = '') {

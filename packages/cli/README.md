@@ -71,6 +71,7 @@ sudo-cli subtask add WEB-212 "Write tests" -a grace   # ids come from sudo-cli s
 sudo-cli subtask done WEB-212 <id> · subtask edit (--title, -a, --due, --note) · subtask rm · subtask promote
 sudo-cli comment edit <id> "…" · comment rm <id> · comment undelete <id> · react <id> 👍 · unreact <id> 👍
 sudo-cli projects new "Mobile App" --prefix MOB --private --members grace --perm edit
+sudo-cli projects new "Launch" --template software     # starter tasks; ids in: sudo-cli help projects
 sudo-cli projects edit MOB --status risk --due 2026-12-01 --milestone "Beta=2026-11-20"
 sudo-cli projects edit MOB --slack https://acme.slack.com/archives/C0123ABCD   # --slack none unlinks
 sudo-cli projects share MOB grace@example.com --perm comment · projects unshare MOB grace

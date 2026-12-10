@@ -107,7 +107,7 @@ overdue and next tasks are still the soonest due across all of them.
 | `delete`                  | A task (undo for 10 minutes) or a whole project                                         | destructive, idempotent |
 | `undelete`                | A task or comment, within 10 minutes                                                    | idempotent              |
 | `duplicate`               | A task, a project with its tasks, or a file                                             | not destructive         |
-| `create_project`          | With members and permissions                                                            | not destructive         |
+| `create_project`          | With members and permissions, optionally from a template with its starter tasks         | not destructive         |
 | `update_project`          | Name, status, lead, team, dates, privacy, milestones, Slack channel; `archived`         | destructive, idempotent |
 | `share_project`           | List people with a permission, or take them off                                         | destructive, idempotent |
 | `request_access`          | Ask the lead of a project I can't open                                                  | not destructive         |

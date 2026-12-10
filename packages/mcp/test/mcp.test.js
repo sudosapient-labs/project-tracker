@@ -701,6 +701,20 @@ describe('everything else the app does', () => {
     return r.data;
   };
 
+  it('create_project starts a project from a template with its tasks, and refuses an unknown one', async () => {
+    const { t, ada } = await workspace();
+    const mcp = await hosted(t, await apiKey(ada));
+    expect(TOOLS.create_project.inputSchema.properties.template.enum).toContain('software');
+    const p = await ok(mcp, 'create_project', { name: 'Engine', template: 'software' });
+    const tasks = await ok(mcp, 'list_tasks', { project: p.key });
+    expect(tasks.map(x => x.title).sort()).toEqual(
+      ['Technical spec', 'Set up repo & CI', 'Implement core API', 'Write tests', 'Code review', 'Deploy to staging'].sort(),
+    );
+    const bad = await call(mcp, 'create_project', { name: 'Nope', template: 'kanban' });
+    expect(bad.isError).toBe(true);
+    expect(bad.text).toMatch(/template/);
+  });
+
   it('projects: create, update, share, duplicate, delete; subtasks; comments; delete and undelete', async () => {
     const { t, ada } = await workspace();
     const mcp = await hosted(t, await apiKey(ada));

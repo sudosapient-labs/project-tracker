@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { PCOLORS, PICONS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
 import { PERMS } from '../../src/core/access.js';
 import { FILTER_FIELDS, FILTER_OPS, LABELS, VIEW_TYPES, ids, slackChannelOf } from '../../packages/client/values.js';
+import { TEMPLATES, TEMPLATE_IDS } from '../../packages/client/templates.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { DEFAULT_NOTIF_PREFS } from '../notify.js';
 import { checkWhen } from '../../packages/client/dates.js';
@@ -550,6 +551,11 @@ export const ProjectCreate = z
       .array(z.object({ member: who, permission: z.enum(PERMS).optional() }))
       .max(1000)
       .describe('People to list on it, besides you'),
+    template: z
+      .enum(TEMPLATE_IDS)
+      .describe(
+        `Start it with a template's tasks (and its icon, unless \`icon\` is sent), as the app's New project does: ${TEMPLATES.map(t => `\`${t.id}\` (${t.name}, ${t.tasks.length} tasks)`).join(', ')}`,
+      ),
   })
   .partial()
   .required({ name: true });

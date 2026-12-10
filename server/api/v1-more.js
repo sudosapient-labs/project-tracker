@@ -22,6 +22,7 @@ import { revokeKey } from './keys.js';
 import * as S from './schemas.js';
 import { dayOf, fromWallClock, instant, isCanonical } from '../../packages/client/dates.js';
 import { projectKey } from '../../src/core/project-key.js';
+import { starterTasks, templateIcon } from '../../packages/client/templates.js';
 
 export function registerMore(h) {
   const {
@@ -127,7 +128,8 @@ export function registerMore(h) {
     id: 'createProject',
     tag: 'Projects',
     summary: 'Create a project',
-    description: 'You’re listed on it with Full access; the lead defaults to you.',
+    description:
+      'You’re listed on it with Full access; the lead defaults to you. With `template`, its starter tasks are made with it: the first To Do, high priority and assigned to you, the rest Backlog, five days apart from today.',
     body: S.ProjectCreate,
     ok: ok(S.Project, 201),
     run: (x, { body: b }) => {
@@ -138,7 +140,7 @@ export function registerMore(h) {
         id: newId('p'),
         key: b.key ? b.key.toUpperCase() : makeKey(x, b.name),
         name: b.name,
-        icon: 'folder',
+        icon: templateIcon(b.template),
         color: 'indigo',
         status: 'planning',
         team: '',
@@ -153,8 +155,15 @@ export function registerMore(h) {
         private: !!f.private,
         last: 0,
       };
-      const order = sidebarOrder(x);
-      const [saved] = write(x, [put('projects', p), projectAct(x, p, 'created project'), { c: 'projOrder', k: 'put', v: [p.id, ...order] }]);
+      const ops = [put('projects', p), projectAct(x, p, 'created project')];
+      // The template's starter tasks, in the same write: the project is made with them or not at all.
+      const first = h.newTask(x, { title: '' }).order;
+      for (const [i, s] of starterTasks(b.template, x.me.id, today(x)).entries()) {
+        const t = h.newTask(x, { ...s, project: p.id }, first + i);
+        ops.push(put('tasks', t), actOp(x, t, 'created'));
+      }
+      ops.push({ c: 'projOrder', k: 'put', v: [p.id, ...sidebarOrder(x)] });
+      const [saved] = write(x, ops);
       x.projects.push(saved);
       return x.V.project(saved, counts(x));
     },

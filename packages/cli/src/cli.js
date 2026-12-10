@@ -93,6 +93,7 @@ const OPTIONS = {
   color: { type: 'string' },
   icon: { type: 'string' },
   prefix: { type: 'string' },
+  template: { type: 'string' },
   unread: { type: 'boolean' },
   from: { type: 'string' },
   to: { type: 'string' },

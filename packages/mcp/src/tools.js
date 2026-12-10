@@ -18,6 +18,7 @@
    it, so a model never works out UTC offsets. The rules are @sudosapient/client/dates'. */
 import { compareDue, dayOf, isOverdue, label, modernZone, parseWhen, timeOf, validZone } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
+import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 
 /** @typedef {ReturnType<typeof import('@sudosapient/client').createClient>} Api */
 
@@ -830,6 +831,7 @@ export const TOOLS = {
         private: BOOL,
         members: arr(obj({ who: str(), permission: enm(PERMS) }, ['who'])),
         milestones: arr(obj({ name: str(), date: str(WHEN) }, ['name'])),
+        template: enm(TEMPLATE_IDS, 'Adds that template’s starter tasks (mkt: marketing)'),
       },
       ['name'],
     ),
