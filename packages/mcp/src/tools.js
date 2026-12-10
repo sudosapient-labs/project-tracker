@@ -36,6 +36,12 @@ const PRIORITY = V.ids(V.PRIORITIES);
 const RECUR = [...V.RECUR, 'none'];
 const PSTATUS = V.ids(V.PROJECT_STATUSES);
 const { PERMS, REACTIONS } = V;
+/* The icons and colours the app's project and team forms offer (colours by name). The 16 icon
+   names would cost the tool list ~600 characters three times over, so a wrong one is refused with
+   the list instead (iconArg). */
+const ICON = str('e.g. rocket');
+const COLOR = enm(Object.keys(V.PROJECT_COLORS));
+const MILESTONES = arr(obj({ name: str(), date: str(WHEN) }, ['name']), 'Replaces the list');
 const MAX_UPLOAD = 700 * 1024;
 
 /* Drop null, '', [] and false so results carry only what's set. */
@@ -104,6 +110,8 @@ const dateArgs = async (api, a, keys) => {
   for (const k of keys) if (a[k] !== undefined) out[k] = await dateArg(api, a[k]);
   return out;
 };
+/* Milestones for the API, each date read on the person's clock. */
+const milestoneArgs = (api, list) => Promise.all(list.map(async m => ({ ...m, ...(m.date !== undefined ? { date: await dateArg(api, m.date) } : {}) })));
 const names = async api => new Map((await api.all('/members')).map(m => [m.id, m.name]));
 const projectKeys = async api => new Map((await api.all('/projects', { includeArchived: 'true' })).map(p => [p.id, p.key]));
 /* Task keys for task ids (dependencies and favourites name tasks by id; activity, notifications and
@@ -125,6 +133,10 @@ async function taskKeys(api, ids, max = 10) {
 /* An argument the API can't be asked about, e.g. an action missing what it needs: an isError
    result the model can act on, like the API's own refusals. */
 const bad = message => Object.assign(new Error(message), { status: 400, code: 'invalid_arguments' });
+const iconArg = a => {
+  if (a.icon !== undefined && !V.PROJECT_ICONS.includes(a.icon)) throw bad(`icon is one of: ${V.PROJECT_ICONS.join(', ')}.`);
+  return a;
+};
 const need = (args, ...ks) => {
   const missing = ks.filter(k => args[k] === undefined || args[k] === null || args[k] === '');
   if (missing.length) throw bad(`${args.action ? `${args.action} needs` : 'Needs'} ${missing.join(', ')}.`);
@@ -323,7 +335,16 @@ async function teamId(api, ref) {
   if (!t) throw bad(`No team matches “${ref}”.`);
   return t.id;
 }
-const teamView = (t, who) => compact({ id: t.id, name: t.name, description: t.description, members: t.members.map(id => who.get(id) || id) });
+const colorName = hex => Object.keys(V.PROJECT_COLORS).find(k => V.PROJECT_COLORS[k].toLowerCase() === String(hex).toLowerCase()) || hex;
+const teamView = (t, who) =>
+  compact({
+    id: t.id,
+    name: t.name,
+    description: t.description,
+    icon: t.icon,
+    color: t.color && colorName(t.color),
+    members: t.members.map(id => who.get(id) || id),
+  });
 const bytesOf = ({ text, base64 }) => {
   if (text != null && base64 != null) throw bad('Send text or base64, not both.');
   if (base64 != null) {
@@ -721,6 +742,8 @@ export const TOOLS = {
         name: str(),
         key: str('1–8 letters'),
         description: str(),
+        icon: ICON,
+        color: COLOR,
         status: enm(PSTATUS),
         lead: str(),
         team: str(),
@@ -728,12 +751,15 @@ export const TOOLS = {
         due: str(WHEN),
         private: BOOL,
         members: arr(obj({ who: str(), permission: enm(PERMS) }, ['who'])),
+        milestones: arr(obj({ name: str(), date: str(WHEN) }, ['name'])),
       },
       ['name'],
     ),
-    async run(api, { team, members, ...a }) {
+    async run(api, { team, members, milestones, ...a }) {
+      iconArg(a);
       const p = await api.post('/projects', {
         ...(await dateArgs(api, a, ['start', 'due'])),
+        ...(milestones ? { milestones: await milestoneArgs(api, milestones) } : {}),
         ...(team ? { team: await teamId(api, team) } : {}),
         ...(members ? { members: members.map(m => compact({ member: m.who, permission: m.permission })) } : {}),
       });
@@ -748,23 +774,24 @@ export const TOOLS = {
         project: KEY,
         name: str(),
         description: str(),
+        icon: ICON,
+        color: COLOR,
         status: enm(PSTATUS),
         lead: str('"" for none'),
         team: str('"" for none'),
         start: DATE,
         due: DATE,
         private: BOOL,
-        milestones: arr(obj({ name: str(), date: str(WHEN) }, ['name']), 'Replaces the list'),
+        milestones: MILESTONES,
         archived: BOOL,
       },
       ['project'],
     ),
     async run(api, { project, lead, team, start, due, archived, milestones, ...rest }) {
+      iconArg(rest);
       const body = {
         ...rest,
-        ...(milestones
-          ? { milestones: await Promise.all(milestones.map(async m => ({ ...m, ...(m.date !== undefined ? { date: await dateArg(api, m.date) } : {}) }))) }
-          : {}),
+        ...(milestones ? { milestones: await milestoneArgs(api, milestones) } : {}),
         ...(lead !== undefined ? { lead: clear(lead) } : {}),
         ...(team !== undefined ? { team: team ? await teamId(api, team) : null } : {}),
         ...(start !== undefined ? { start: await dateArg(api, start) } : {}),
@@ -782,7 +809,7 @@ export const TOOLS = {
             p = archived === cur.archived ? cur : await api.post(`/projects/${seg(cur.key)}/${archived ? 'archive' : 'restore'}`);
           },
         });
-      const view = p => compact({ key: p.key, name: p.name, status: p.status, private: p.private, archived: p.archived });
+      const view = p => compact({ key: p.key, name: p.name, icon: p.icon, color: p.color, status: p.status, private: p.private, archived: p.archived });
       const r = await steps(list);
       if (!r.ok) incomplete(r, p ? { project: view(p) } : {});
       return view(p || (await api.get(`/projects/${seg(project)}`)));
@@ -832,10 +859,14 @@ export const TOOLS = {
   manage_team: {
     annotations: writes({ destructive: true, idempotent: false }),
     description: 'Create, change or delete a team; members replaces who is on it.',
-    inputSchema: obj({ action: enm(['create', 'update', 'delete']), team: str('Id or name'), name: str(), description: str(), members: arr(str()) }, [
-      'action',
-    ]),
-    async run(api, { action, team, ...a }) {
+    inputSchema: obj(
+      { action: enm(['create', 'update', 'delete']), team: str('Id or name'), name: str(), description: str(), icon: ICON, color: COLOR, members: arr(str()) },
+      ['action'],
+    ),
+    async run(api, { action, team, color, ...a }) {
+      iconArg(a);
+      // The API keeps a team's colour as hex; the app picks it by name, as projects do.
+      if (color !== undefined) a.color = V.PROJECT_COLORS[color] || color;
       if (action === 'create') {
         need({ action, ...a }, 'name');
         const t = await api.post('/teams', a);
