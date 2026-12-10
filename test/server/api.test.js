@@ -397,6 +397,25 @@ describe('API conventions', () => {
     expect((await api.get('/nope')).body.code).toBe('not_found');
   });
 
+  it('takes only the app’s labels, in any case, and keeps ones saved before', async () => {
+    const { t, ada } = await workspace();
+    const api = await as(t, ada);
+    const made = (await api.post('/tasks', { project: 'WEB', title: 'x', labels: ['Bug', 'QA', 'bug'] })).body;
+    expect(made.labels).toEqual(['bug', 'qa']);
+    const valid = 'Use design, frontend, backend, research, content, bug, qa, growth.';
+    expect((await api.post('/tasks', { project: 'WEB', title: 'y', labels: ['urgent'] })).body).toEqual({
+      error: `labels: urgent isn’t a label. ${valid}`,
+      code: 'invalid_request',
+      field: 'labels',
+    });
+    // A label saved before stays, but a PATCH that sends it back is told which aren't labels.
+    t.db.run(`UPDATE tasks SET data = json_set(data, '$.labels', json('["bug","urgent","p1"]')) WHERE id = ?`, made.id);
+    expect((await api.get(`/tasks/${made.key}`)).body.labels).toEqual(['bug', 'urgent', 'p1']);
+    expect((await api.patch(`/tasks/${made.key}`, { labels: ['bug', 'urgent', 'p1'] })).body.error).toBe(`labels: urgent, p1 aren’t labels. ${valid}`);
+    expect((await api.patch(`/tasks/${made.key}`, { title: 'z' })).body.labels).toEqual(['bug', 'urgent', 'p1']);
+    expect((await api.patch(`/tasks/${made.key}`, { labels: ['Backend'] })).body.labels).toEqual(['backend']);
+  });
+
   it('paginates with cursors and filters', async () => {
     const { t, ada } = await workspace();
     const api = await as(t, ada);

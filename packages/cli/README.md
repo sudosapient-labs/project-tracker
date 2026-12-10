@@ -96,6 +96,8 @@ sudo-cli api GET /tasks -f project=WEB      # any endpoint; -f sends strings, -F
   `-o <path>`, or `-o -` for stdout. An existing file is never overwritten without `--force`.
 - Bot keys are made in Settings → API → Bots only; `bots` can list, change, remove and revoke them.
 - `none` clears a field: `--due none`, `--team none`, `--repeat none`, `--label none`.
+- `--label` takes the app's labels (`design`, `frontend`, `backend`, `research`, `content`, `bug`,
+  `qa`, `growth`, in any case); the API refuses any other and names it.
 
 Due dates: `today`, `tomorrow`, a weekday (`friday`, `fri`; today counts), `next week`, `+3d`, `+2w`, or
 `2026-11-20`, each optionally with a time: `--due "friday 5pm"`, `--due "2026-11-20 17:00"`. Dates and

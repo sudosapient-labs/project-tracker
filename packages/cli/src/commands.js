@@ -12,6 +12,7 @@ import { showDate } from './clock.js';
 export const STATUSES = V.ids(V.STATUSES);
 export const PRIORITIES = V.ids(V.PRIORITIES);
 const PROJECT_STATUSES = V.ids(V.PROJECT_STATUSES);
+const LABELS = V.ids(V.LABELS);
 const { RECUR, ROLES } = V;
 /* `--perm view|comment|edit|full`: short names for the permission levels, lowest first. */
 const PERMS = Object.fromEntries(['view', 'comment', 'edit', 'full'].map((k, i) => [k, V.PERMS[i]]));
@@ -198,7 +199,7 @@ export const NOUNS = {
       edit: {
         usage:
           'tasks edit <KEY> [--title <t>] [-s <status>] [--priority <p>] [-a <who|none>] [--due <date|none>] [--start <date|none>]\n' +
-          '        [--label <a,b> (repeatable; replaces; none clears)] [--repeat <Daily|Weekly|"Every 2 weeks"|Monthly|none>]\n' +
+          `        [--label <a,b> (repeatable; replaces; none clears; ${LABELS.join('|')})] [--repeat <Daily|Weekly|"Every 2 weeks"|Monthly|none>]\n` +
           '        [--estimate <e|none>] [-p <move to project>] [-d <description>] [--depends <KEY,…|none>] [--order <n>]',
         async run(x) {
           const k = x.need(x.args[0], 'Which task? sudo-cli tasks edit WEB-12 --title "…"');

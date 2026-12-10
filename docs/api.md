@@ -179,6 +179,12 @@ list, send it back). The API reads and writes in one request, so unlike the app 
 list it fetched long ago; the app sends what it edited from, and the server merges only its changes
 (see [architecture](architecture.md#how-data-flows)).
 
+`labels` are the app's: `design`, `frontend`, `backend`, `research`, `content`, `bug`, `qa`, `growth`
+(`LABELS` in `packages/client/values.js`). Any case is accepted and stored lower case (`Bug` →
+`bug`); any other value is refused with `400 invalid_request` (`field: "labels"`), naming the ones
+that aren't labels and listing those that are. Labels saved before this rule stay on the task, but
+a `PATCH` that sends them back is refused the same way, so drop them from the list you send.
+
 ## Conventions
 
 - **Errors** are `{ "error": "…", "code": "not_found", "field": "title" }`. Codes: `invalid_request`,
