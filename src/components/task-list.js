@@ -146,11 +146,13 @@ export function actHtml(a, opt = {}) {
   const extra = actExtra(a, fmtDateTime);
   return `<div class="fitem">${av(a.by, 'sm')}<div class="grow"><b>${esc(m?.id === D().me ? 'You' : m?.name || 'Someone')}</b>${botBadge(a.by)}${a.via ? ` <span class="faint">via ${esc(a.via)}</span>` : ''} <span class="muted">${esc(a.verb)}</span> ${obj} ${extra ? `<span class="muted">${esc(extra)}</span>` : ''}${opt.proj && p && t ? ` <span class="faint">in ${esc(p.name)}</span>` : ''}</div><time>${ago(a.at)}</time></div>`;
 }
+/* A compact task row (Home, Favorites, a project's Coming up). Its status icon is its one control:
+   it shows the status and completes or reopens the task. */
 export function miniRow(t, opt = {}) {
   const p = proj(t.project);
-  return `<div class="mini ${t.status === 'done' ? 'done' : ''}${fxc('done', t.id)}${fxc('added', t.id)}" data-a="openTask" data-id="${t.id}" data-ctx="task" role="button" tabindex="0">
-    <input type="checkbox" class="check round" ${t.status === 'done' ? 'checked' : ''} data-a="toggleDone" data-id="${t.id}" aria-label="Complete ${esc(t.title)}">
-    <span data-tip="${ST[t.status].name}">${stIcon(t.status)}</span>
+  const done = t.status === 'done';
+  return `<div class="mini ${done ? 'done' : ''}${fxc('done', t.id)}${fxc('added', t.id)}" data-a="openTask" data-id="${t.id}" data-ctx="task" role="button" tabindex="0">
+    <button type="button" class="ibtn ibtn-xs" data-a="toggleDone" data-id="${t.id}" aria-pressed="${done}" aria-label="${done ? 'Reopen' : 'Complete'} ${esc(t.title)}" data-tip="${ST[t.status].name}">${stIcon(t.status)}</button>
     <span class="tt">${esc(t.title)}</span>
     ${opt.noProj ? '' : `<span class="pj hide-m"><span class="pdot" style="--c:${pColor(p)}"></span><span class="trunc">${esc(p.name)}</span></span>`}
     <span data-tip="${PR[t.priority].name} priority">${prIcon(t.priority)}</span>
