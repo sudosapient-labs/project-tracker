@@ -125,10 +125,10 @@ export function bulkBar(ids) {
   const n = ids.filter(id => S.ui.sel.has(id)).length;
   if (!n) return '';
   return `<div class="bulkbar${S.ui.fx.bulk ? ' enter' : ''}" role="toolbar" aria-label="Bulk actions"><b style="font-weight:600">${n} selected</b><span class="sep"></span>
-    <button class="btn btn-sm" data-a="pop" data-pop="bulk-status">${ic('circle-dot', 14)}Status</button>
-    <button class="btn btn-sm" data-a="pop" data-pop="bulk-assignee">${ic('user', 14)}Assignee</button>
-    <button class="btn btn-sm" data-a="pop" data-pop="bulk-priority">${ic('signal-high', 14)}Priority</button>
-    <button class="btn btn-sm" data-a="bulkDelete">${ic('trash-2', 14)}Delete</button><span class="sep"></span>
+    <button class="btn btn-sm" data-a="pop" data-pop="bulk-status" aria-label="Status">${ic('circle-dot', 14)}<span class="hide-m">Status</span></button>
+    <button class="btn btn-sm" data-a="pop" data-pop="bulk-assignee" aria-label="Assignee">${ic('user', 14)}<span class="hide-m">Assignee</span></button>
+    <button class="btn btn-sm" data-a="pop" data-pop="bulk-priority" aria-label="Priority">${ic('signal-high', 14)}<span class="hide-m">Priority</span></button>
+    <button class="btn btn-sm" data-a="bulkDelete" aria-label="Delete">${ic('trash-2', 14)}<span class="hide-m">Delete</span></button><span class="sep"></span>
     <button class="btn btn-sm" data-a="clearSel" aria-label="Clear selection">${ic('x', 14)}</button></div>`;
 }
 
