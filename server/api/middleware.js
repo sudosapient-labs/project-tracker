@@ -77,7 +77,9 @@ export const bearer =
       if (as.error) return fail(c, 403, as.message, as.error);
       a = { key: a.key, user: as.user, member: as.member, actor: a.member };
     }
-    const r = limit.take(`api:${a.user.id}`, config.apiRateLimit, MIN);
+    // The key's own budget: a bot acting for people spends the bot's, never theirs, so it can't
+    // multiply its limit by naming more people, nor use up their own keys' budget.
+    const r = limit.take(`api:${a.key.user_id}`, config.apiRateLimit, MIN);
     c.header('RateLimit-Limit', String(r.limit));
     c.header('RateLimit-Remaining', String(Math.max(0, r.remaining)));
     c.header('RateLimit-Reset', String(r.reset));

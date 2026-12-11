@@ -3,7 +3,7 @@
    Only an Owner can make such a key, it stops acting for people when that Owner stops being one, and
    it can only name an active person. */
 import { describe, expect, it } from 'vitest';
-import { PW, account, bot, keyClient, setup } from './helpers.js';
+import { PW, account, apiKey, bot, keyClient, setup } from './helpers.js';
 
 const put = (c, v) => ({ c, id: v.id, k: 'put', v });
 const project = (id, key, extra = {}) => ({
@@ -24,8 +24,8 @@ const project = (id, key, extra = {}) => ({
 /* Ada (Owner), Ann (Admin), Bob (Member), Gus (Guest), Vic (Member, Can view on OPS). WEB is open to
    the workspace; SEC is private (Ada and the bot); OPS lists Gus (Can comment) and Vic (Can view).
    The bot, a Member on SEC, has a key made by Ada that acts for people. */
-async function workspace() {
-  const t = setup();
+async function workspace(env) {
+  const t = setup(env);
   const ada = await account(t);
   const join = async (id, name, email, role) => {
     await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
@@ -145,6 +145,19 @@ describe('a bot key acting for a person', () => {
     const b = await w.k.post('/tasks', { project: 'WEB', title: 'Once' }, h('mgus'));
     expect(b.status).toBe(422);
     expect(b.headers.get('idempotent-replayed')).toBeNull();
+  });
+});
+
+describe('the rate limit of a key acting for people', () => {
+  it('is the bot’s, whoever it names, and leaves the people’s own budgets alone', async () => {
+    const w = await workspace({ DISABLE_RATE_LIMIT: 'false', API_RATE_LIMIT: '3' });
+    const statuses = [];
+    for (const who of [w.adaId, w.adaId, 'mbob', 'mgus']) statuses.push((await w.as(who).get('/me')).status);
+    // Three requests a minute for the key, not three per person it names.
+    expect(statuses).toEqual([200, 200, 200, 429]);
+    // Ada's own key still has its whole budget.
+    const own = keyClient(w.t.app, await apiKey(w.ada));
+    for (let i = 0; i < 3; i++) expect((await own.get('/me')).status).toBe(200);
   });
 });
 
