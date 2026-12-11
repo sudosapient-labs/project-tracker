@@ -55,6 +55,9 @@ user, else the account whose email Clerk has verified (linked then, so existing 
 role and work), else a newcomer under the same invite / join-link / open sign-up rules as sign-up. An existing account with a verified email that turned on the app's own two-factor is linked (the first time only) with one of its codes (a `code` in the request; the app asks for it once, answering `401 two_factor_required` until then).
 With neither key set, Clerk is off and nothing changes. Setting only one stops the server from
 starting.
+When the server starts with Clerk on, it signs out every session that wasn't opened through Clerk
+(ones from the app's own password sign-in): with Clerk on nothing else could end them. People sign
+in again through Clerk, which links their account. API keys keep working.
 
 With Clerk on, `GET /api/auth/session` returns `clerk: { publishableKey }` and the app's sign-in and
 sign-up screens are Clerk's (`@clerk/clerk-js`, loaded only then); Settings → Account opens Clerk's

@@ -43,7 +43,8 @@ How Sudo Sapient protects accounts and data. Production behaviour applies whenev
 - With Clerk configured ([configuration](configuration.md#sign-in-with-clerk)), Clerk handles
   passwords, two-factor, email verification and changes, and its sessions; the app's own endpoints for
   them answer `410`. The app opens its own session (the cookie above) only from a Clerk session token
-  it verifies, and ends it when Clerk reports that session ended.
+  it verifies, and ends it when Clerk reports that session ended. Sessions not opened from Clerk (password
+  sign-ins from before Clerk was turned on) are ended when the server starts with Clerk on.
 - Actions that otherwise ask for the current password need a recent Clerk verification instead: a
   Clerk session token (`Clerk-Token` header) for the same person, with a first-factor verification in
   the last 10 minutes. A signed-in browser alone, or someone else's token, gets `403 reverify`.

@@ -86,6 +86,15 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
   else if (db.all('SELECT totp_secret FROM users WHERE totp_secret IS NOT NULL').some(u => isSealed(u.totp_secret)))
     log.error?.('[security] Two-factor secrets are encrypted but SECRET_KEY is not set: authenticator codes will fail until it is restored.');
 
+  // With Clerk on, only sessions opened from a Clerk session stay. One opened with a password before
+  // Clerk was turned on would otherwise last its 30 days with nothing able to end it: revoking
+  // sessions is Clerk's then (410) and Clerk's webhook only knows the sessions it opened. Signed out,
+  // the person signs in through Clerk once, which links their account.
+  if (config.clerk) {
+    const ended = db.run('DELETE FROM sessions WHERE clerk_session_id IS NULL').changes;
+    if (ended) log.info?.(`[clerk] Signed out ${ended} session(s) opened before Clerk sign-in; they sign in again through Clerk.`);
+  }
+
   // Behind a proxy without TRUST_PROXY every request seems to come from the proxy, so all clients
   // share one rate-limit budget. Say so once.
   let proxyWarned = false;
