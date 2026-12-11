@@ -8,6 +8,28 @@ const HOST = 'tracker.sudosapient.dev';
 const KEY = 'phc_ykBw5zrzn6ruuNKhJPkowanqZW6GaFrAsChGfWqSBgTk';
 export const POSTHOG_API = 'https://us.i.posthog.com';
 
+let ph = null;
+let lastPage = '';
+
+/* A page view for each page the app shows. The app routes by the URL's hash, set by pushState, which
+   neither PostHog nor 'hashchange' sees, so the router calls this after each change. */
+export function pageView() {
+  const page = location.hash;
+  if (!ph || page === lastPage) return;
+  lastPage = page;
+  ph.capture('$pageview');
+}
+
+/* An error the app caught and recovered from (a page that failed to draw), which PostHog's own error
+   capture never sees because nothing is left uncaught. */
+export function reportError(e) {
+  try {
+    ph?.captureException(e);
+  } catch {
+    /* Reporting must never break the app. */
+  }
+}
+
 export async function startAnalytics(where = location) {
   if (where.hostname !== HOST) return null;
   try {
@@ -28,8 +50,9 @@ export async function startAnalytics(where = location) {
         return p;
       },
     });
-    // The app routes by hash, which PostHog doesn't count as a page view by itself.
-    addEventListener('hashchange', () => posthog.capture('$pageview'));
+    ph = posthog;
+    lastPage = location.hash;
+    addEventListener('hashchange', pageView);
     return posthog;
   } catch {
     return null;

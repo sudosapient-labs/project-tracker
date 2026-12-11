@@ -17,6 +17,7 @@ import { pageMember, pageMembers, pageTeam, pageTeams } from '../pages/members.j
 import { pageActivity } from '../pages/activity.js';
 import { pageSearch } from '../pages/search.js';
 import { page404, stateFailed } from '../pages/errors.js';
+import { reportError } from '../core/analytics.js';
 import { pageProject } from '../pages/project.js';
 import { pageWsCalendar } from '../views/calendar.js';
 import { pageWsTimeline } from '../views/timeline.js';
@@ -65,6 +66,7 @@ export function renderPage() {
     return (P[r] || page404)();
   } catch (e) {
     console.error(e);
+    reportError(e);
     return stateFailed();
   }
 }

@@ -29,7 +29,7 @@ export const LCOLS = {
   priority: ['Priority', '108px'],
   due: ['Due', '184px'],
   labels: ['Labels', '168px'],
-  project: ['Project', 'minmax(160px,0.5fr)'],
+  project: ['Project', 'minmax(120px,0.5fr)'],
 };
 export function cellStatus(t) {
   return `<button class="pillbtn" data-a="pop" data-pop="status" data-id="${t.id}" aria-label="Status: ${ST[t.status].name}">${stPill(t.status)}</button>`;

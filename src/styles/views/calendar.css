@@ -68,6 +68,11 @@
   right: 5px;
   opacity: 0;
 }
+.cday[data-a],
+.wcol-b[data-a] {
+  /* A click on a day's empty space adds a task due that day, like its + button. */
+  cursor: pointer;
+}
 .cday:hover .add {
   opacity: 1;
 }
