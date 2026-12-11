@@ -82,6 +82,8 @@ export function botRoutes({ limit }) {
           scope: z.enum(['read', 'write']),
           expiresInDays: z.union([z.literal(30), z.literal(90), z.literal(365)]).nullable(),
           password: currentPassword(c),
+          // Lets the key act for people (keys.js actingFor): Owners only.
+          actsForPeople: z.boolean().default(false),
         }),
       );
       if (b.error) return b.error;
@@ -97,12 +99,14 @@ export function botRoutes({ limit }) {
         const a = currentAuthSamePassword(db, c.var.auth);
         if (!a) return GONE;
         if (!isAdminRole(a.member)) return 'forbidden';
+        if (opts.actsForPeople && a.member.role !== 'Owner') return 'owners';
         if (!bot(c)) return 'gone';
         if (db.get('SELECT COUNT(*) n FROM api_keys WHERE user_id = ?', m.id).n >= MAX_KEYS) return 'full';
         return createKey(db, m.id, { ...opts, createdBy: a.member.id });
       });
       if (out === GONE) return c.json(GONE, 401);
       if (out === 'forbidden') return c.json({ error: 'Only owners and admins can manage bots.', code: 'forbidden' }, 403);
+      if (out === 'owners') return c.json({ error: 'Only Owners can make a key that acts for people.', code: 'forbidden', field: 'actsForPeople' }, 403);
       if (out === 'gone') return gone(c);
       if (out === 'full') return c.json({ error: `A bot can have up to ${MAX_KEYS} keys. Revoke one it no longer uses first.` }, 400);
       return c.json({ ...out, bot: getBot(db, repo, m.id) }, 201);

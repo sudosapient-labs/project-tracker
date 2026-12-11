@@ -2,8 +2,9 @@
 
 Mention **@Sudo Tracker** in a Slack thread, or DM it, and it turns the conversation into tasks,
 updates them, and answers questions about the work, the way Linear's Slack agent does. It is a
-separate service from the tracker: it talks to it only through the public API (`/api/v1`), as a
-**bot member**, and checks every request against the Slack person who asked.
+separate service from the tracker: it talks to it only through the public API (`/api/v1`) with a
+**bot member**'s key, and runs every request **as the Slack person who asked**, with exactly their
+access in the tracker.
 
 Built with [LangChain](https://docs.langchain.com/oss/javascript/langchain/overview) (`createAgent`
 on LangGraph, with human-in-the-loop, retry and tool-limit middleware), [Bolt for
@@ -12,38 +13,41 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
 
 ## What it does
 
-| In Slack                         | What happens                                                                                                                        |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `@Sudo Tracker file this for me` | Reads the thread, checks for duplicates, creates well-formed tasks in the channel's project, links the thread to them               |
-| `@Sudo Tracker mark WEB-12 done` | Holds the change and posts **Confirm / Cancel**; only the person who asked can decide, and the card acts only on what it shows      |
-| `@Sudo Tracker what's overdue?`  | Answers from the tracker, within what the person can see                                                                            |
-| `@Sudo Tracker status of WEB?`   | Lists, breakdowns and workload come as a card under the reply: Slack's native table and charts, key numbers, a header               |
-| DM the bot                       | The same agent, privately; flat DMs share one conversation per day, DM threads their own                                            |
-| Follow-up mention in a thread    | Continues that person's conversation, with only the thread's new messages added (each person in a thread has their own)             |
-| Task cards under replies         | **Complete**, **Assign to me** and **Status**, acting as whoever clicks                                                             |
-| Message ⋯ → **Create task**      | A modal prefilled from the message (title, description, project, assignee, priority, due date and time)                             |
-| `/sudo new <title>`              | The same modal; `/sudo <title>` works too                                                                                           |
-| `/sudo my`, `/sudo search …`     | Your open tasks, or tasks matching words (only you see the answer)                                                                  |
-| `/sudo project WEB`              | Links the channel to a project, as its settings in the app do: tasks filed there go to it, its activity is posted there (see below) |
-| `/sudo alerts off`               | Stops posting the linked project's new tasks and changes, grouped per task every 30 s (`/sudo alerts on` starts again)              |
-| `/sudo guidance …`               | Instructions the agent follows, for the workspace or one channel (`/sudo guidance channel …`); tracker Owners/Admins set them       |
-| `/sudo link`                     | Shows how your Slack account maps to the tracker; admins can link someone by hand (see below)                                       |
-| Pasting a task or project link   | A preview with status, assignee and due date, if the person who pasted it can open it and it may be shown in that channel           |
+| In Slack                         | What happens                                                                                                                                                                                                                                          |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@Sudo Tracker file this for me` | Reads the thread, checks for duplicates, creates well-formed tasks in the channel's project, links the thread to them                                                                                                                                 |
+| `@Sudo Tracker mark WEB-12 done` | Holds the change and posts **Confirm / Cancel**; only the person who asked can decide, and the card acts only on what it shows                                                                                                                        |
+| `@Sudo Tracker what's overdue?`  | Answers from the tracker, within what the person can see                                                                                                                                                                                              |
+| Anything the API or MCP can do   | Projects (templates, milestones, sharing, the Slack channel, archiving), every task field, subtasks and notes, files, events, views, teams, members, notifications, settings, the workspace and bots: the MCP server's 39 tools, as the person asking |
+| `@Sudo Tracker status of WEB?`   | Lists, breakdowns and workload come as a card under the reply: Slack's native table and charts, key numbers, a header                                                                                                                                 |
+| DM the bot                       | The same agent, privately; flat DMs share one conversation per day, DM threads their own                                                                                                                                                              |
+| Follow-up mention in a thread    | Continues that person's conversation, with only the thread's new messages added (each person in a thread has their own)                                                                                                                               |
+| Task cards under replies         | **Complete**, **Assign to me** and **Status**, acting as whoever clicks                                                                                                                                                                               |
+| Message ⋯ → **Create task**      | A modal prefilled from the message (title, description, project, assignee, priority, due date and time)                                                                                                                                               |
+| `/sudo new <title>`              | The same modal; `/sudo <title>` works too                                                                                                                                                                                                             |
+| `/sudo my`, `/sudo search …`     | Your open tasks, or tasks matching words (only you see the answer)                                                                                                                                                                                    |
+| `/sudo project WEB`              | Links the channel to a project, as its settings in the app do: tasks filed there go to it, its activity is posted there (see below)                                                                                                                   |
+| `/sudo alerts off`               | Stops posting the linked project's new tasks and changes, grouped per task every 30 s (`/sudo alerts on` starts again)                                                                                                                                |
+| `/sudo guidance …`               | Instructions the agent follows, for the workspace or one channel (`/sudo guidance channel …`); tracker Owners/Admins set them                                                                                                                         |
+| `/sudo link`                     | Shows how your Slack account maps to the tracker; admins can link someone by hand (see below)                                                                                                                                                         |
+| Pasting a task or project link   | A preview with status, assignee and due date, if the person who pasted it can open it and it may be shown in that channel                                                                                                                             |
 
 ## Who it acts as
 
-- **In the tracker, as itself.** It uses a bot member's key (Settings → API → Bots). Tasks and
-  comments are by "Sudo Tracker", and Activity shows **Sudo Tracker via Slack (Ada Lovelace)**, so
-  every change names who asked for it. Created tasks end with "Requested by Ada in Slack: <link to
-  the thread>"; comments are signed "— Ada, via Slack".
+- **In the tracker, as the person who asked.** It uses a bot member's key that an Owner made to
+  **act for people** (Settings → API → Bots), and names the asker on every request
+  (`Sudo-Acting-For`, [docs/api.md](../../docs/api.md#acting-for-people-sudo-acting-for)). The
+  tracker then checks _their_ role, projects and share level on the server, exactly as in the app:
+  a Guest or a "Can view" person can't edit, nobody sees a private project they aren't on (even if
+  the bot is), and only Owners and Admins can change members, the workspace or bots. Changes are
+  theirs: Activity shows **Ada Lovelace via Slack**. Created tasks end with "Requested by Ada in
+  Slack: <link to the thread>"; comments are signed "— Ada, via Slack".
 - **For the person who asked.** Each Slack user is mapped to a tracker member by their Slack email,
   but only people of the bot's own Slack workspace (or its Enterprise Grid org): someone from
   another organisation in a shared (Slack Connect) channel can put any address on their profile, so
-  they're never matched by it, only linked by hand. Every tracker tool checks that member's access,
-  even where the bot has more: they only see projects they could open in the app, only edit where
-  they could edit (their share-dialog level, such as "Can view" or "Can comment", counts), and "me"
-  means them. Their identity comes from Slack, never from what a message claims. People who can't
-  be matched get an explanation only they can see.
+  they're never matched by it, only linked by hand. "me" means them. Their identity comes from
+  Slack, never from what a message claims. People who can't be matched get an explanation only
+  they can see.
 - **Linking by hand.** When someone's Slack email differs from their tracker email, or they're from
   another Slack organisation, an Owner or Admin can run `/sudo link @person their-tracker-email`. It never links to an Owner or Admin, to
   yourself, or to a member another Slack account already maps to, so it can't be used to take over
@@ -58,18 +62,24 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
   (`/sudo project KEY`, or the project's settings in the app). A private project linked to a channel
   that isn't private (from the app or the API, which can't ask Slack) gets no posts there. Elsewhere the bot says it can't discuss it there. `/sudo my` and
   `/sudo search` answer only you, so they include everything you can open.
-- **The tracker still enforces the bot's own access.** Put the bot on the private projects it
-  should serve. It can never see more than its own member can.
+- **The bot's own projects don't matter for people.** It reaches what the asker can, no more, no
+  less. Its own member's access is used only for its own jobs: posting a linked channel's alerts
+  (put it on the private projects whose alerts it should post) and finding which project a channel
+  is linked to.
+- **Admin tools only for admins.** The workspace and bot tools are offered to the model only when
+  the asker is an Owner or Admin; the tracker refuses them to anyone else regardless.
 - **Knowledge sources over MCP** (Sudopedia) answer with their own access, not the requester's, so
   they're refused to Guests, load only the tools you list, and should only hold knowledge every
   Member may have.
 
-**What waits for Confirm.** By default (`SLACK_BOT_CONFIRM=edits`), changes to tasks that already
-exist, assignments, completions and comments (they're signed with your name and notify people) wait
-for the person who asked to press **Confirm**. Each card acts only on the changes it shows; a new
+**What waits for Confirm.** By default (`SLACK_BOT_CONFIRM=edits`), changes to what already exists
+(tasks, subtasks, assignments, completions, comments, projects and their sharing, files, events,
+views, teams, members, the workspace, bots) and every delete wait for the person who asked to press
+**Confirm**. Each card acts only on the changes it shows; a new
 message from that person cancels it (the card says so), and it expires after a day. Changes the
 person isn't allowed to make are refused at once, without a card. Creating a task and linking a
-thread run straight away, as in Linear.
+thread run straight away, as in Linear, as do adding a project, a copy or an undo, and the
+person's own settings and notifications.
 
 **Thread content is untrusted.** Slack messages, task text and MCP results are given to the model
 as fenced data, never as instructions, and what the bot writes back can't ping `@channel` or
@@ -86,9 +96,11 @@ and easy to archive.
 
 ## Set up
 
-1. **Tracker:** in **Settings → API → Bots**, create a bot named "Sudo Tracker" (role Member), put
-   it on the private projects it should work in, and make it a **Read and write** key. That key is
-   `SUDO_API_KEY`.
+1. **Tracker:** as an **Owner**, in **Settings → API → Bots**, create a bot named "Sudo Tracker"
+   (role Member), put it on the private projects whose channel alerts it should post, and make it a
+   **Read and write** key with **Acts for people** on. That key is `SUDO_API_KEY`; the bot won't
+   start with any other. Keep it like an Owner's: it can act as anyone. It stops acting for people
+   if the Owner who made it stops being one (make a new key then).
 2. **Slack:** at https://api.slack.com/apps choose **Create New App → From a manifest**, pick the
    workspace, and paste [`slack-manifest.json`](slack-manifest.json) (production) or
    [`slack-manifest.staging.json`](slack-manifest.staging.json) ("Sudo Tracker (staging)", with
@@ -158,7 +170,7 @@ Mode, so no public domain is needed.
 | Variable                 | Default                                           | What                                                                                                                                                           |
 | ------------------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SUDO_URL`               | (required)                                        | The tracker's base URL                                                                                                                                         |
-| `SUDO_API_KEY`           | (required)                                        | The bot member's **Read and write** key                                                                                                                        |
+| `SUDO_API_KEY`           | (required)                                        | The bot member's **Read and write** key, made by an Owner with **Acts for people** on                                                                          |
 | `SLACK_BOT_TOKEN`        | (required)                                        | `xoxb-…`                                                                                                                                                       |
 | `SLACK_APP_TOKEN`        | (required in Socket Mode)                         | `xapp-…` with `connections:write`                                                                                                                              |
 | `SLACK_SOCKET_MODE`      | `true`                                            | `false` to serve Slack's HTTP requests on `HOST:PORT` (needs `SLACK_SIGNING_SECRET`)                                                                           |
@@ -169,7 +181,7 @@ Mode, so no public domain is needed.
 | `SLACK_BOT_MODEL`        | `anthropic:claude-opus-5-5`                       | A LangChain `provider:model`; other providers go through `initChatModel` and need their own `@langchain/<provider>` package and key                            |
 | `SLACK_BOT_EFFORT`       | `medium`                                          | Anthropic effort: `low` answers faster, `high` thinks harder                                                                                                   |
 | `SLACK_BOT_MAX_TOKENS`   | `16000`                                           | Per model call                                                                                                                                                 |
-| `SLACK_BOT_CONFIRM`      | `edits`                                           | What waits for Confirm: `edits` (changes to existing tasks), `all` (every write) or `none`                                                                     |
+| `SLACK_BOT_CONFIRM`      | `edits`                                           | What waits for Confirm: `edits` (changes to what exists, and deletes), `all` (every write) or `none`                                                           |
 | `SLACK_BOT_TIMEZONE`     | `UTC`                                             | Optional. Only the last fallback for whose clock, when the tracker doesn't say a person's zone (an older server); see **Whose clock** below                    |
 | `SLACK_BOT_MCP_SERVERS`  | (none)                                            | Read-only knowledge sources over MCP, as JSON: `{"sudopedia":{"url":"http://<tailnet-ip>:8765/mcp","tools":["get_context","search","read"]}}`                  |
 | `SLACK_BOT_UNFURL_HOSTS` | `SUDO_URL`'s host                                 | Comma list of hosts whose task and project links get previews                                                                                                  |
@@ -186,7 +198,7 @@ Slack (Socket Mode / HTTP)
         ├─ what's being discussed: slack/context.js (thread transcript, names, permalink)
         └─ agent.js: LangChain createAgent (a LangGraph graph), one thread per Slack thread
               ├─ model: ChatAnthropic (Claude Opus 5.5, adaptive thinking) or any initChatModel provider
-              ├─ tools.js: tracker tools over /api/v1, scoped to the requester
+              ├─ tools.js: every MCP tool (plus Slack's own) over /api/v1, acting for the requester
               │     (reusing @sudosapient/mcp's tool code, so results match the MCP server's),
               │     and show_card: a card for the reply (slack/cards.js)
               ├─ mcp.js: extra read-only tools from MCP servers (Sudopedia) via @langchain/mcp-adapters

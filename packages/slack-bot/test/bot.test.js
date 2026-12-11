@@ -22,7 +22,7 @@ const convo = (h, channel, threadTs, user) => h.store.conversation(`${channel}:$
 const allText = blocks => JSON.stringify(blocks || []);
 
 describe('mentions', () => {
-  it('files a task from a thread, as the bot, for the person who asked, and replies with a card', async () => {
+  it('files a task from a thread as the person who asked (the bot acting for them), and replies with a card', async () => {
     const w = await tracker();
     const slack = fakeSlack({
       threads: {
@@ -53,7 +53,7 @@ describe('mentions', () => {
     expect(task).toMatchObject({ title: 'Fix login loop on Safari', assignee: w.adaId, priority: 'high' });
     expect(task.description).toContain('Requested by Ada Owner in Slack: https://slack.test/archives/C1/p100000001');
     const activity = (await w.api.get(`/tasks/${task.key}/activity`)).data;
-    expect(activity[0]).toMatchObject({ by: w.botId, via: 'Slack (Ada Owner)' });
+    expect(activity[0]).toMatchObject({ by: w.adaId, via: 'Slack' });
 
     // The placeholder in the thread becomes the reply, with the task's card and buttons.
     const posted = slack.of('chat.postMessage')[0];

@@ -693,7 +693,7 @@ export const NOUNS = {
             if (!r.data.length) x.print(x.dim('No bots.'));
             for (const b of r.data) {
               x.print(`${x.bold(x.pad(b.name, 22))} ${x.pad(b.role, 7)} ${x.dim(`${b.projects.length} projects · ${b.keys.length} keys · ${b.id}`)}`);
-              for (const k of b.keys) x.print(x.dim(`    key ${k.name} ${k.prefix}… ${k.scope} (${k.id})`));
+              for (const k of b.keys) x.print(x.dim(`    key ${k.name} ${k.prefix}… ${k.scope}${k.actsForPeople ? ' acts-for-people' : ''} (${k.id})`));
             }
           });
         },

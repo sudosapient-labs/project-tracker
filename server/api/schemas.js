@@ -120,9 +120,11 @@ export const Me = named(
       name: z.string(),
       scope: z.enum(['read', 'write']).describe('write: everything the person’s role allows; read: only reading'),
       expiresAt: ms.nullable(),
+      actsForPeople: z.boolean().describe('A bot key that may act for people (Sudo-Acting-For)'),
     }),
+    actingFor: z.boolean().optional().describe('True when a bot key is acting for this person (Sudo-Acting-For)'),
   }),
-  'The person or bot the API key belongs to.',
+  'The person or bot the API key belongs to, or the person a bot key is acting for.',
 );
 
 export const Revoked = named(
@@ -501,6 +503,7 @@ export const Bot = named(
         lastUsedAt: ms.nullable(),
         expiresAt: ms.nullable(),
         createdBy: z.string().nullable(),
+        actsForPeople: z.boolean().describe('Whether the key may act for people with the Sudo-Acting-For header'),
       }),
     ),
   }),

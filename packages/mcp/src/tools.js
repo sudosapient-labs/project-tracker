@@ -16,7 +16,7 @@
    Starts, dues and times are on the person's clock (their time zone setting) both ways: results
    say '2026-11-20' or '2026-11-20 17:00', and dates sent in that form (or 'fri 5pm') are read on
    it, so a model never works out UTC offsets. The rules are @sudosapient/client/dates'. */
-import { compareDue, dayOf, isOverdue, label, modernZone, parseWhen, timeOf, validZone } from '@sudosapient/client/dates';
+import { compareDue, dayOf, isOverdue, label, modernZone, parseZoned, timeOf, validZone } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
 import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 
@@ -87,10 +87,11 @@ export function useTimeZone(api, tz, { zoneNames = false } = {}) {
 /* A moment (Unix ms) or a start/due on the person's clock: '2026-11-20 17:00', '2026-11-20'. */
 const when = (ms, tz) => (ms ? label(new Date(ms).toISOString(), tz) : null);
 const day = (v, tz, api) => (v ? label(v, tz, { zone: named.has(api) }) : v);
-/* A start or due argument for the API: "" clears; anything else is read on the person's clock. */
+/* A start or due argument for the API: "" clears; anything else is read on the person's clock, or
+   on the clock it names when it's one this tool wrote ('2026-11-20 17:00 GMT+4', see useTimeZone). */
 async function dateArg(api, v) {
   if (v === '' || v === null) return null;
-  const out = parseWhen(v, await tzOf(api));
+  const out = parseZoned(v, await tzOf(api));
   if (!out) throw bad(`Can’t read the date “${v}”. Use YYYY-MM-DD, or YYYY-MM-DD HH:MM for a time.`);
   return out;
 }
@@ -99,7 +100,7 @@ async function dateArg(api, v) {
 async function eventArgs(api, a) {
   if (!a.date) return a;
   const tz = await tzOf(api);
-  const v = parseWhen(a.date, tz);
+  const v = parseZoned(a.date, tz);
   if (!v) throw bad(`Can’t read the date “${a.date}”. Use YYYY-MM-DD, or YYYY-MM-DD HH:MM for a time.`);
   return { ...a, date: dayOf(v, tz), ...(a.time === undefined && timeOf(v, tz) ? { time: timeOf(v, tz) } : {}) };
 }
@@ -107,7 +108,7 @@ async function eventArgs(api, a) {
 async function dayArg(api, v) {
   if (!v) return v;
   const tz = await tzOf(api);
-  const out = parseWhen(v, tz);
+  const out = parseZoned(v, tz);
   if (!out) throw bad(`Can’t read the date “${v}”. Use YYYY-MM-DD.`);
   return dayOf(out, tz);
 }
@@ -608,7 +609,7 @@ export const TOOLS = {
           name: b.name,
           role: b.role,
           projects: b.projects.map(id => keys.get(id) || id),
-          keys: b.keys.map(k => compact({ id: k.id, name: k.name, scope: k.scope, lastUsed: when(k.lastUsedAt, tz) })),
+          keys: b.keys.map(k => compact({ id: k.id, name: k.name, scope: k.scope, actsForPeople: k.actsForPeople, lastUsed: when(k.lastUsedAt, tz) })),
         }),
       );
     },

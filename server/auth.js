@@ -4,6 +4,7 @@
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import { newId, sha256, token } from './lib/crypto.js';
 import { clockOf } from './lib/clock.js';
+import { actingFor } from './api/keys.js';
 
 export const COOKIE = 'ss_sid';
 export const DEVICE_COOKIE = 'ss_dev';
@@ -118,6 +119,12 @@ export function currentAuth(db, auth, now = Date.now()) {
   const user = db.get('SELECT * FROM users WHERE id = ?', id);
   const mrow = db.get('SELECT data FROM members WHERE id = ?', id);
   if (!mrow || (auth.user && !user) || (auth.session && user.kind === 'bot')) return null;
+  // A bot key acting for a person: still allowed to, as things are now (api/keys.js actingFor).
+  if (auth.actor) {
+    const as = actingFor(db, cred.key, id);
+    if (as.error) return null;
+    return { ...cred, user: as.user, member: as.member, actor: auth.actor };
+  }
   return { ...cred, ...(user ? { user } : {}), member: JSON.parse(mrow.data) };
 }
 /* currentAuth, also requiring the password to be the one checked earlier in the request (for
