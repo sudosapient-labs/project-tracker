@@ -10,6 +10,8 @@ export const POSTHOG_API = 'https://us.i.posthog.com';
 
 let ph = null;
 let lastPage = '';
+// Errors already reported, so a page that fails on every redraw is one report, not one per redraw.
+const reported = new Set();
 
 /* A page view for each page the app shows. The app routes by the URL's hash, set by pushState, which
    neither PostHog nor 'hashchange' sees, so the router calls this after each change. */
@@ -23,8 +25,11 @@ export function pageView() {
 /* An error the app caught and recovered from (a page that failed to draw), which PostHog's own error
    capture never sees because nothing is left uncaught. */
 export function reportError(e) {
+  const key = String(e?.stack || e);
+  if (!ph || reported.has(key)) return;
+  reported.add(key);
   try {
-    ph?.captureException(e);
+    ph.captureException(e);
   } catch {
     /* Reporting must never break the app. */
   }
