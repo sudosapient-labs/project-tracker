@@ -6,7 +6,7 @@ import { Hono } from 'hono';
 import { createClient } from '../../packages/client/index.js';
 import { createHttpHandler } from '../../packages/mcp/src/http.js';
 import { fail } from '../api/middleware.js';
-import { readKey } from '../api/keys.js';
+import { ACTING_FOR_HEADER, readKey } from '../api/keys.js';
 import { isAdminRole } from '../../src/core/access.js';
 
 const MIN = 60_000;
@@ -27,6 +27,9 @@ export function mcpRoutes({ request, limit }) {
         a.error === 'missing' ? 'unauthenticated' : a.error,
       );
     }
+    // Tools here call /api/v1 with the key alone, so they'd run as the bot, not the person named:
+    // acting for someone is /api/v1's only (middleware.js bearer).
+    if (c.req.header(ACTING_FOR_HEADER) != null) return fail(c, 400, `${ACTING_FOR_HEADER} works on /api/v1 only.`, 'invalid_request');
     // Protocol messages (initialize, tools/list, …) have their own per-person budget; the /api/v1
     // calls tools make count against the API's, so a tool call isn't counted twice in one bucket.
     // Each request costs one up front; a batch pays for the rest of its messages once parsed.

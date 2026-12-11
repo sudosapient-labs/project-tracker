@@ -24,6 +24,12 @@ export async function startApp(config, { log = console } = {}) {
   const me = await api.get('/me');
   if (me.kind !== 'bot') log.warn(`SUDO_API_KEY belongs to ${me.name}, a person. Use a bot member's key (Settings → API → Bots) so the bot acts as itself.`);
   if (me.key?.scope !== 'write') log.warn('SUDO_API_KEY is read-only: the bot can answer questions but not change anything.');
+  // Every request runs as the person asking (Sudo-Acting-For), which only a key an Owner made to act
+  // for people can do; any other key would have every request refused.
+  if (!me.key?.actsForPeople)
+    throw new Error(
+      'SUDO_API_KEY can’t act for people. An Owner makes one in Settings → API → Bots → (the bot) → Create key, with “Acts for people” on (see packages/slack-bot/README.md).',
+    );
 
   const app = new App({
     token: config.slack.botToken,

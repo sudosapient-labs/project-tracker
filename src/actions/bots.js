@@ -115,7 +115,13 @@ A.createBotKey = async el => {
   if (Object.keys(S.ui.errors).length) return renderErrors();
   const exp = $('#bot-key-exp').value;
   try {
-    const body = { name, ...(S.ui.clerk ? {} : { password }), scope: $('#bot-key-scope').value, expiresInDays: exp ? Number(exp) : null };
+    const body = {
+      name,
+      ...(S.ui.clerk ? {} : { password }),
+      scope: $('#bot-key-scope').value,
+      expiresInDays: exp ? Number(exp) : null,
+      ...($('#bot-key-people')?.checked ? { actsForPeople: true } : {}),
+    };
     const r = await busy('bot-key-create', () => withClerkToken(headers => api('POST', `/api/bots/${encodeURIComponent(id)}/keys`, body, { headers })));
     put(r.bot);
     S.ui.newBotKey = { key: r.key, token: r.token, bot: r.bot.name, botId: id };

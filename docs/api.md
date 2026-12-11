@@ -53,7 +53,8 @@ demoted loses those powers on all their keys at once. A bot's keys act as the bo
 Member or a Guest, never an admin.
 
 Integrations work the same way. A Slack bot, for example, should link each Slack user to their
-account and act as them, so each gets exactly their own privileges.
+account and act as them, so each gets exactly their own privileges: see
+[Acting for people](#acting-for-people-sudo-acting-for).
 
 Optionally send `X-Sudo-Client: <name>` to label your changes in Activity ("via <name>"); otherwise
 they're labelled with the key's name.
@@ -80,6 +81,28 @@ projects and Can view / Can comment apply to it exactly as to a person.
   `/api/v1/bots` (create, rename, role, projects, remove, revoke a key). A bot's keys are only ever
   made in Settings (`/api/bots/{id}/keys`, with a session and the admin's password): no API key can
   make another key. The session route `/api/bots` still refuses any bearer key.
+
+### Acting for people: `Sudo-Acting-For`
+
+A bot shared by a team (the Slack bot) needs each person's access, not its own. An **Owner** can make
+a bot key with **Acts for people** on (Settings → API → Bots → the bot → Create key;
+`"actsForPeople": true` on `POST /api/bots/{id}/keys`). A request with that key that sends
+`Sudo-Acting-For: <member id>` then runs **as that person**: every route checks their role, the
+projects they're on and their share level (Can view, Can comment, …), private projects included,
+exactly as their own key would. So a Guest can't edit, someone not on a private project can't see
+it (even if the bot is on it), and only Owners and Admins can use the 🔑 routes. `GET /me` answers
+with the person and `actingFor: true`; their changes show in Activity as theirs, "via" the client.
+
+- The person must be an active person (not a bot, not still invited) and, where the workspace
+  requires it, have verified their email; otherwise `403 cannot_act_for`.
+- The key acts for people only while the Owner who made it is still an active Owner (re-checked on
+  every request and inside every write). Other keys, including every key made before, refuse the
+  header with `403 cannot_act_for`; without the header, the key acts as its bot.
+- The key's own limits still apply: a read-only key stays read-only, the rate limit is the bot's,
+  and an `Idempotency-Key` reply is only ever replayed for the same person. A key acting for someone
+  can't revoke itself (`DELETE /me/key`), and `/api/mcp` refuses the header.
+- Treat such a key like an Owner's: whoever holds it can act as anyone in the workspace. Keep it in
+  one service that decides who's asking (the Slack bot maps verified Slack accounts to members).
 
 ## Endpoints
 

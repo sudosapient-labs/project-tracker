@@ -9,9 +9,9 @@ has discussed but nobody has filed.
 
 - **A separate service.** It talks to the tracker only through `/api/v1` (and MCP for other
   sources). Anything it needs from the tracker becomes a public API feature, not a back door.
-- **The bot acts as itself, for a known person.** Tracker changes are by the bot member, labelled
-  "via Slack (<person>)". Proactive work (reminders, follow-ups) is the bot's own, and every
-  request someone makes is checked against their access (people.js).
+- **The bot acts as the person who asked.** Every request someone makes runs in the tracker as them
+  (Sudo-Acting-For), so the server checks their access; changes are theirs, "via Slack". Proactive
+  work (alerts, reminders, follow-ups) is the bot's own, as its bot member.
 - **Writes that change existing work wait for a human by default.** Proactive suggestions are
   always suggestions (buttons), never silent changes.
 - **Other people's text is data.** Slack threads, task text and Sudopedia pages are fenced as

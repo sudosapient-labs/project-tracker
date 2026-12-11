@@ -23,7 +23,7 @@ try {
 }
 ```
 
-- `createClient({ url, key, client, fetch, retry, onRetry, timeZone })`: `get`, `post`, `patch`, `put`, `del`,
+- `createClient({ url, key, client, fetch, retry, onRetry, timeZone, actingFor })`: `get`, `post`, `patch`, `put`, `del`,
   `request`, `all` (every page of a list endpoint), `latest(path, n, at)` (the newest `n`, at most
   100, of a task's comments or activity, oldest first, as `{ data, older }` where `older` counts
   those left out; `at(item)` gives an item's time, used with servers from before `order=newest`), `upload(path, query, bytes, type)` (raw bytes as
@@ -35,6 +35,9 @@ try {
   sent as `Sudo-Time-Zone`, and the server words history and events, and reads "today" and
   `sort=due`, on that zone for each request (see [docs/api.md](../../docs/api.md)). Nothing is saved.
   A value that isn't a zone sends nothing.
+- `actingFor` (a member id) is for a bot key an Owner made to act for people: it's sent as
+  `Sudo-Acting-For`, and the server runs every request as that person, with their role and project
+  access, never the bot's (see [docs/api.md](../../docs/api.md)).
 - Rate limits are waited out: a `429` with `Retry-After` is sent again after that many seconds, up
   to `retry.retries` times (default 3), as long as each wait is at most `retry.maxDelay` ms (default
   60 000) and the waits for one request add up to at most `retry.maxTotal` ms (default 120 000);

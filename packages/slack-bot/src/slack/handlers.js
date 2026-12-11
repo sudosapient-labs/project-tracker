@@ -20,7 +20,7 @@
    drive them with a fake client. app.js wires them to Bolt and acks. */
 import { compareDue, dayOf, fromWallClock, validZone } from '@sudosapient/client/dates';
 import { trackerClient } from '../tracker.js';
-import { EDIT, VIEW, isAdmin, level, shownHere, unmatchedText } from '../people.js';
+import { EDIT, VIEW, directory, isAdmin, level, shownHere, unmatchedText } from '../people.js';
 import { requestMessage } from '../prompt.js';
 import { channelProject, linkChannel } from '../links.js';
 import { renderCard } from './cards.js';
@@ -36,12 +36,21 @@ const TRACKER_TIMEOUT = 20_000;
 const MY_CAP = 200;
 
 export function createHandlers({ config, store, agent, dir, people, slack, reader, fetch }) {
-  /* A tracker client with the bot's key, labelled for Activity: "Sudo Tracker via Slack (Ada)", on
-     `tz`, the clock of the person it acts for. Every call gives up after TRACKER_TIMEOUT, so a hung
-     tracker can't hold a conversation. A new one per request: its clock is that request's only. */
+  /* A tracker client acting for `member` (the bot's key, sending Sudo-Acting-For): the tracker runs
+     every request as them, with their role and project access, never the bot's, and Activity shows
+     "Ada via Slack". On `tz`, the clock of the person it acts for. Every call gives up after
+     TRACKER_TIMEOUT, so a hung tracker can't hold a conversation. A new one per request: its clock
+     and its person are that request's only. */
   const base = fetch || globalThis.fetch;
   const timed = (url, init = {}) => base(url, { ...init, signal: init.signal || AbortSignal.timeout(TRACKER_TIMEOUT) });
-  const trackerAs = (member, tz) => trackerClient(config, { client: `Slack (${member.name})`, fetch: timed, tz });
+  const trackerAs = (member, tz) => trackerClient(config, { fetch: timed, tz, actingFor: member.id });
+  /* The person's tracker client and their directory: the members and projects they can see, as the
+     tracker shows them to them (people.js directory). `dir` above is the bot's own, for matching
+     people and channel links. */
+  const as = (member, tz) => {
+    const api = trackerAs(member, tz);
+    return { api, dir: directory(api) };
+  };
   /* The time zone `member` (Slack user `user`) reads and writes on. */
   const tzOf = async (user, member) => (await people.clock(user, member)).tz;
 
@@ -82,13 +91,13 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   }
 
   /* Cards for the tasks a run created or changed; `tz` for their fallback text. */
-  async function cards(api, keys, where, tz) {
+  async function cards({ api, dir: theirs }, keys, where, tz) {
     const out = [];
-    const who = new Map((await dir.members()).map(m => [m.id, m.name]));
+    const who = new Map((await theirs.members()).map(m => [m.id, m.name]));
     for (const key of keys.slice(0, MAX_CARDS)) {
       try {
         const t = await api.get(`/tasks/${seg(key)}`);
-        const p = await dir.projectById(t.project);
+        const p = await theirs.projectById(t.project);
         if (p && !shownHere(p, where)) continue;
         out.push(...taskCard(t, { assignee: who.get(t.assignee), project: p?.name, tz }));
       } catch {
@@ -135,7 +144,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     const card = out.card ? cardBlocks(out.card) : null;
     const text = mrkdwn(out.text, { hosts: linkHosts() }) || (card ? '' : out.touched.length ? 'Done.' : 'I don’t have anything to add.');
     const head = [...prefix, ...(text ? [{ type: 'section', text: { type: 'mrkdwn', text: text.slice(0, 2900) } }] : [])];
-    const tasks = await cards(ctx.api, out.touched, ctx.slack, ctx.tz);
+    const tasks = await cards(ctx, out.touched, ctx.slack, ctx.tz);
     const notify = (text || card.text).slice(0, 3000);
     if (card)
       try {
@@ -213,9 +222,8 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
           text: await reader.plain(text),
         });
         const ctx = {
-          api: trackerAs(member, tz),
+          ...as(member, tz),
           tz,
-          dir,
           store,
           requester: member,
           slack: { ...where, threadTs: replyThread || null, permalink },
@@ -278,7 +286,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       throw e;
     }
     return serial(taken.thread_id.replace(/#\d+$/, ''), async () => {
-      const ctx = { api: trackerAs(who.member, tz), tz, dir, store, requester: who.member, slack: where, touched: [], card: taken.data.card || null };
+      const ctx = { ...as(who.member, tz), tz, store, requester: who.member, slack: where, touched: [], card: taken.data.card || null };
       try {
         // From here the change may be made. A restart after this can't tell whether it was, so
         // recover() says so rather than making it again (only create_task has an idempotency key).
@@ -346,14 +354,14 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     if (!who.member) return say(unmatchedText(who, config.name));
     const [key, status] = name === 'task_status' ? String(value).split('|') : [value];
     const tz = await tzOf(user, who.member);
-    const api = trackerAs(who.member, tz);
+    const { api, dir: theirs } = as(who.member, tz);
     let t;
     try {
       t = await api.get(`/tasks/${seg(key)}`);
     } catch {
       return say(`I can’t find ${esc(key)} any more.`);
     }
-    const p = await dir.projectById(t.project);
+    const p = await theirs.projectById(t.project);
     if (level(p, who.member) < EDIT) return say(`You can’t change tasks in ${esc(p?.key || 'that project')}.`);
     try {
       if (name === 'task_complete') t = await api.post(`/tasks/${seg(key)}/complete`);
@@ -363,7 +371,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       return say(`Couldn’t update ${esc(key)}: ${esc(e.message)}`);
     }
     if (!message) return;
-    const assignee = (await dir.member(t.assignee))?.name;
+    const assignee = (await theirs.member(t.assignee))?.name;
     const card = taskCard(t, { assignee, project: p?.name, tz });
     const blocks = [...(message.blocks || [])];
     const at = blocks.findIndex(b => b.block_id === `task:${key}`);
@@ -395,7 +403,9 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     const show = view => slack.views.update({ view_id: opened.view?.id, view });
     const who = await people.resolve(user);
     if (!who.member) return show(messageModal('Create task', unmatchedText(who, config.name)));
-    const [visible, members, tz] = await Promise.all([dir.visible(who.member), dir.members(), tzOf(user, who.member)]);
+    const tz = await tzOf(user, who.member);
+    const theirs = as(who.member, tz).dir;
+    const [visible, members] = await Promise.all([theirs.visible(who.member), theirs.members()]);
     const projects = visible.filter(p => !p.archived && level(p, who.member) >= EDIT);
     if (!projects.length) return show(messageModal('Create task', 'There’s no project you can add tasks to.'));
     return show(
@@ -438,12 +448,12 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     if (!who.member) return say(unmatchedText(who, config.name));
     const me = who.member;
     const tz = await tzOf(command.user_id, me);
-    const api = trackerAs(me, tz);
-    const names = new Map((await dir.members()).map(m => [m.id, m.name]));
+    const { api, dir: theirs } = as(me, tz);
+    const names = new Map((await theirs.members()).map(m => [m.id, m.name]));
     const line = t =>
       `• <${t.url}|${esc(t.key)}> ${esc(t.title)}  ·  ${statusName(t.status)}${t.due ? `  ·  📅 ${when(t.due, tz)}` : ''}${t.assignee && t.assignee !== me.id ? `  ·  ${esc(names.get(t.assignee) || '')}` : ''}`;
     // Only the person sees these answers, so everything they can open is included.
-    const visibleIds = async () => new Set((await dir.visible(me)).map(p => p.id));
+    const visibleIds = async () => new Set((await theirs.visible(me)).map(p => p.id));
 
     if (op === 'my') {
       const ids = await visibleIds();
@@ -470,7 +480,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     }
     if (op === 'project') {
       const key = await linkOf(command.channel_id);
-      const current = key && (await dir.project(key));
+      const current = key && (await theirs.project(key));
       const canOpen = current && level(current, me) >= VIEW;
       if (!arg)
         return say(
@@ -484,7 +494,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       if (me.role === 'Guest') return say('Guests can’t change which project a channel is linked to.');
       if (current && level(current, me) < EDIT) return say('Only people who can edit the linked project can change or remove its link.');
       const unlink = /^(none|off|clear)$/i.test(arg);
-      const p = unlink ? null : await dir.project(arg);
+      const p = unlink ? null : await theirs.project(arg);
       if (!unlink) {
         if (!p || level(p, me) < VIEW) return say(`There’s no project “${esc(arg)}” you can open.`);
         if (level(p, me) < EDIT) return say(`You need to be able to edit ${esc(p.key)} to link a channel to it.`);
@@ -494,9 +504,11 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       }
       let moved;
       try {
-        moved = await linkChannel({ api, dir, store }, command.channel_id, p);
+        moved = await linkChannel({ api, dir: theirs, store }, command.channel_id, p);
       } catch (e) {
         return say(`I couldn’t change the link: ${esc(String(e?.message || e).slice(0, 200))}`);
+      } finally {
+        dir.refresh();
       }
       // A new link's alerts start now (alerts.js).
       store.setAlerts(command.channel_id, p?.key || null, me.id);
@@ -603,13 +615,13 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     const meta = JSON.parse(view.private_metadata || '{}');
     const who = await people.resolve(user);
     if (!who.member) return errors({ title: unmatchedText(who, config.name).slice(0, 150) });
-    const p = await dir.project(v.project);
-    if (!p || level(p, who.member) < EDIT) return errors({ project: 'You can’t add tasks to that project.' });
-    if (!String(v.title || '').trim()) return errors({ title: 'Give the task a title.' });
     // The clock the time was picked on: the zone Slack says the picker showed, else the one the form
     // was opened with, else the person's now.
     const tz = validZone(v.dueTimeZone) || validZone(meta.tz) || (await tzOf(user, who.member));
-    const api = trackerAs(who.member, tz);
+    const { api, dir: theirs } = as(who.member, tz);
+    const p = await theirs.project(v.project);
+    if (!p || level(p, who.member) < EDIT) return errors({ project: 'You can’t add tasks to that project.' });
+    if (!String(v.title || '').trim()) return errors({ title: 'Give the task a title.' });
     const description = [v.description, meta.permalink ? `From Slack: ${meta.permalink}` : '', `— created by ${who.member.name} in Slack`]
       .filter(Boolean)
       .join('\n\n');
@@ -635,7 +647,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       task: t,
       after: async () => {
         if (meta.threadTs) store.linkThread({ task: t.key, channel: meta.channel, threadTs: meta.threadTs, permalink: meta.permalink });
-        const assignee = (await dir.member(t.assignee))?.name;
+        const assignee = (await theirs.member(t.assignee))?.name;
         const payload = {
           text: `<@${user}> created ${t.key}`,
           blocks: [{ type: 'context', elements: [{ type: 'mrkdwn', text: `<@${user}> created a task` }] }, ...taskCard(t, { assignee, project: p.name, tz })],
@@ -671,19 +683,19 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     const where = event.channel ? await whereIs(event.channel) : { dm: false };
     // The preview is everyone's: dues in it show each viewer's clock, the poster's in the fallback.
     const tz = await tzOf(event.user, who.member);
-    const api = trackerAs(who.member, tz);
+    const { api, dir: theirs } = as(who.member, tz);
     const unfurls = {};
     for (const l of links.slice(0, 5)) {
       try {
         if (l.kind === 'task') {
           const t = await api.get(`/tasks/${seg(l.ref)}`);
-          const p = await dir.projectById(t.project);
+          const p = await theirs.projectById(t.project);
           if (level(p, who.member) < VIEW || !shownHere(p, where)) continue;
-          unfurls[l.url] = { blocks: taskCard(t, { assignee: (await dir.member(t.assignee))?.name, project: p.name, actions: false, tz }) };
+          unfurls[l.url] = { blocks: taskCard(t, { assignee: (await theirs.member(t.assignee))?.name, project: p.name, actions: false, tz }) };
         } else {
-          const p = await dir.project(l.ref);
+          const p = await theirs.project(l.ref);
           if (!p || level(p, who.member) < VIEW || !shownHere(p, where)) continue;
-          const lead = (await dir.member(p.lead))?.name;
+          const lead = (await theirs.member(p.lead))?.name;
           const facts = [
             p.status,
             lead ? `Lead: ${esc(lead)}` : null,

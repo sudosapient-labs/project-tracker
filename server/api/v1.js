@@ -491,7 +491,8 @@ export function v1Routes({ limit, uploads }) {
       ...x.V.member(x.me),
       email: user.kind === 'bot' ? '' : user.email,
       workspace: x.repo.workspace()?.name || '',
-      key: { id: key.id, name: key.name, scope: key.scope, expiresAt: key.expires_at },
+      key: { id: key.id, name: key.name, scope: key.scope, expiresAt: key.expires_at, actsForPeople: !!key.acts_for_people },
+      ...(x.c.var.auth.actor ? { actingFor: true } : {}),
     };
   };
 

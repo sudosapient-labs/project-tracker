@@ -134,8 +134,20 @@ export function describeAction({ name, args }, titles = {}, tz) {
       return `Comment on ${k}: “${esc(short(args.text, 400))}”`;
     case 'link_thread':
       return `Link this thread to ${k}`;
-    default:
-      return `${name} ${esc(JSON.stringify(args))}`;
+    default: {
+      // Any other tracker tool (the MCP ones): its name in words, then what it's given.
+      const value = (f, v) =>
+        v === '' || v === null
+          ? 'none'
+          : (f === 'due' || f === 'start' || f === 'date') && typeof v === 'string'
+            ? givenWhen(v, tz)
+            : esc(short(typeof v === 'string' ? v : JSON.stringify(v), 200));
+      const what = Object.entries(args || {})
+        .filter(([f]) => f !== 'key')
+        .map(([f, v]) => `${f} ${value(f, v)}`);
+      const verb = name.replace(/_/g, ' ');
+      return `${verb.charAt(0).toUpperCase()}${verb.slice(1)}${k ? ` ${k}` : ''}${what.length ? `: ${what.join(', ')}` : ''}`;
+    }
   }
 }
 
