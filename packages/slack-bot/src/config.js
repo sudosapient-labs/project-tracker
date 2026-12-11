@@ -10,14 +10,34 @@ const list = v =>
     .map(s => s.trim())
     .filter(Boolean);
 
-/* Which tracker writes wait for a Confirm button. `edits` (default): changes to tasks that already
-   exist (status, fields, assignee, completion) and comments (signed with the person's name, and
-   they notify people); creating tasks and linking a thread run straight away. `all`: every write.
+/* Which tracker writes wait for a Confirm button. `edits` (default): changes to what already exists
+   (tasks, subtasks, comments, projects and their sharing, files, events, views, teams, members, the
+   workspace, bots), deleting anything, and comments (signed with the person's name, and they notify
+   people); adding something new (a task, a project, a copy, an undo), the person's own settings and
+   notifications, asking for access and linking a thread run straight away. `all`: every write.
    `none`: nothing waits. */
+const EDITS = [
+  'update_task',
+  'complete_task',
+  'assign',
+  'comment',
+  'edit_subtasks',
+  'manage_comment',
+  'delete',
+  'update_project',
+  'share_project',
+  'manage_team',
+  'manage_member',
+  'manage_file',
+  'manage_event',
+  'manage_view',
+  'update_workspace',
+  'manage_bot',
+];
 export const CONFIRM_POLICIES = {
   none: [],
-  edits: ['update_task', 'complete_task', 'assign', 'comment'],
-  all: ['create_task', 'update_task', 'complete_task', 'assign', 'comment', 'link_thread'],
+  edits: EDITS,
+  all: [...EDITS, 'create_task', 'create_project', 'duplicate', 'undelete', 'request_access', 'update_settings', 'mark_notifications_read', 'link_thread'],
 };
 
 export function loadConfig(env = process.env) {

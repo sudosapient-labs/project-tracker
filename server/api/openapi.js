@@ -26,6 +26,16 @@ const TIME_ZONE_PARAM = {
   schema: { type: 'string', maxLength: 64, examples: ['Asia/Dubai'] },
 };
 
+/* Sudo-Acting-For (middleware.js bearer, keys.js actingFor): a bot key acting for a person. */
+const ACTING_FOR_PARAM = {
+  name: 'Sudo-Acting-For',
+  in: 'header',
+  required: false,
+  description:
+    'A member id. Only with a bot key an Owner made to act for people: the request runs as that person, with their role, projects and share levels, never the bot’s. Any other key is refused (403 cannot_act_for), as is a person who isn’t active.',
+  schema: { type: 'string', maxLength: 64 },
+};
+
 let cached;
 export function openapi(routes, { appUrl }) {
   if (cached?.appUrl === appUrl) return cached.doc;
@@ -41,7 +51,7 @@ export function openapi(routes, { appUrl }) {
       for (const [name, { description, ...schema }] of Object.entries(js.properties))
         parameters.push({ name, in: 'query', required: (js.required || []).includes(name), ...(description ? { description } : {}), schema });
     }
-    parameters.push(TIME_ZONE_PARAM);
+    parameters.push(TIME_ZONE_PARAM, ACTING_FOR_PARAM);
     if (rt.method !== 'get')
       parameters.push({
         name: 'Idempotency-Key',

@@ -75,7 +75,7 @@ describe('due times in the Slack bot', () => {
     expect(by('summarise_project')).toContain('"due":"2026-11-30 18:00 GMT+5:30"');
     const [first, second] = results.filter(r => r.startsWith('update_task'));
     expect(first).toContain('"due":"2026-11-10 03:00 GMT+5:30"');
-    expect(second).toContain('Not allowed: "2026-11-10 03:00 GMT+4" isn\'t a date');
+    expect(second).toContain('Can’t read the date “2026-11-10 03:00 GMT+4”');
     expect((await w.api.get(`/tasks/${timed.key}`)).due).toBe('2026-11-09T21:30:00.000Z');
   });
 
@@ -117,7 +117,7 @@ describe('due times in the Slack bot', () => {
     const results = toolResults(h);
     await mention(h);
     await h.handlers.idle();
-    expect(results.join('\n')).toContain('update_task: Not allowed: "someday soon" isn\'t a date.');
+    expect(results.join('\n')).toContain('update_task: The tracker refused this (400 invalid_arguments): Can’t read the date “someday soon”');
     expect(JSON.stringify(h.slack.of('chat.update'))).not.toContain('"block_id":"pending"');
     expect((await w.api.get(`/tasks/${t.key}`)).due).toBe(null);
   });

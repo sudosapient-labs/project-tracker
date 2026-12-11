@@ -607,7 +607,7 @@ function botsSection() {
       ? b.keys
           .map(k =>
             srow(
-              `<span class="row" style="gap:8px">${ic('key-round', 14)}${esc(k.name)}<span class="badge">${k.scope === 'write' ? 'Read and write' : 'Read only'}</span></span>`,
+              `<span class="row" style="gap:8px">${ic('key-round', 14)}${esc(k.name)}<span class="badge">${k.scope === 'write' ? 'Read and write' : 'Read only'}</span>${k.actsForPeople ? '<span class="badge accent">Acts for people</span>' : ''}</span>`,
               `<span class="mono">${esc(k.prefix)}…</span> · Created by ${who(k.createdBy)} ${when(k.createdAt)} · ${k.lastUsedAt ? `Last used ${ago(k.lastUsedAt)}` : 'Never used'}${k.expiresAt ? ` · Expires ${when(k.expiresAt)}` : ''}`,
               `<button class="btn btn-danger-ghost btn-sm" data-a="revokeBotKey" data-id="${esc(b.id)}" data-key="${esc(k.id)}">Revoke</button>`,
             ),
@@ -625,6 +625,11 @@ function botsSection() {
       <form data-submit="createBotKey" data-id="${esc(b.id)}" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
         <div class="field" style="flex:1;min-width:180px"><label class="label" for="bot-key-name">Key name</label><input class="input ${e.botKey ? 'is-error' : ''}" id="bot-key-name" ${errAttrs('bot-key-name', e.botKey)} data-in="botKeyName" data-hold placeholder="e.g. GitHub Actions" maxlength="60" value="${esc(S.ui.botKeyName || '')}">${fieldErr('bot-key-name', e.botKey)}</div>
         <div class="field"><span class="label">Access</span><span class="row" style="gap:8px">${keyOpts}</span></div>
+        ${
+          me()?.role === 'Owner'
+            ? `<div class="field" style="min-width:200px"><span class="label">For people</span><label class="row" style="gap:6px;font-size:13px"><input type="checkbox" class="check" id="bot-key-people">Acts for people</label><span class="hint">For a bot shared by a team, like the Slack bot: each request can name a person, and runs with their access instead of the bot’s.</span></div>`
+            : ''
+        }
         ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="bot-key-pw">Your password</label><input type="password" class="input ${e.botKeyPw ? 'is-error' : ''}" id="bot-key-pw" ${errAttrs('bot-key-pw', e.botKeyPw)} autocomplete="current-password">${fieldErr('bot-key-pw', e.botKeyPw)}</div>`}
         <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createBotKey" data-id="${esc(b.id)}" id="bot-key-create">${ic('plus', 14)}Create key</button></div>
       </form></div>`;

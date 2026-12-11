@@ -104,10 +104,10 @@ export async function apiKey(c, { name = 'Test key', scope = 'write', expiresInD
 }
 
 /* A bot member (Settings → API → Bots) made by a signed-in Owner/Admin, and a key for it. */
-export async function bot(c, { name = 'Release Bot', role = 'Member', projects = [], key = 'GitHub Actions', scope = 'write' } = {}) {
+export async function bot(c, { name = 'Release Bot', role = 'Member', projects = [], key = 'GitHub Actions', scope = 'write', actsForPeople = false } = {}) {
   const r = await c.post('/api/bots', { name, role, projects });
   if (r.status !== 201) throw new Error(`bot failed: ${r.status} ${JSON.stringify(r.body)}`);
-  const k = await c.post(`/api/bots/${r.body.id}/keys`, { name: key, scope, expiresInDays: null, password: PW });
+  const k = await c.post(`/api/bots/${r.body.id}/keys`, { name: key, scope, expiresInDays: null, password: PW, ...(actsForPeople ? { actsForPeople } : {}) });
   if (k.status !== 201) throw new Error(`bot key failed: ${k.status} ${JSON.stringify(k.body)}`);
   return { id: r.body.id, token: k.body.token, keyId: k.body.key.id };
 }

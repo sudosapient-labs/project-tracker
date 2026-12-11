@@ -47,7 +47,7 @@ export async function tracker() {
     put('projects', project('psec', 'SEC', { private: true })),
     put('projects', project('pops', 'OPS', { members: ['mgus'], perms: { mgus: 'Can comment' } })),
   ]);
-  const b = await bot(ada.c, { name: 'Sudo Tracker', projects: ['psec'], key: 'Slack' });
+  const b = await bot(ada.c, { name: 'Sudo Tracker', projects: ['psec'], key: 'Slack', actsForPeople: true });
   const fetch = (url, init) => t.app.request(String(url), init);
   const api = createClient({ url: 'http://app.test', key: b.token, client: 'Slack', fetch });
   return { t, ada: ada.c, bea: bea.c, gus: gus.c, adaId: ada.user.id, botId: b.id, token: b.token, fetch, api };

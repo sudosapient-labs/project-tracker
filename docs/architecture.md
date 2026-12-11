@@ -193,6 +193,11 @@ What is stored is the value; words are made when someone reads it, on their cloc
   `engine.apply` in atomic mode: one transaction, all or nothing. So validation, permissions,
   notifications, emails and live updates to open apps are exactly the app's. The server stamps
   activity with `via` (the client's `X-Sudo-Client` label or the key's name).
+- **Acting for people.** A bot key an Owner made with `actsForPeople` may send `Sudo-Acting-For:
+<member id>`: the `bearer` middleware (`server/api/middleware.js`, with `actingFor` in
+  `server/api/keys.js`) swaps `c.var.auth` to that person (keeping the bot as `auth.actor`), so every
+  route and sync rule after it checks them, and `currentAuth` re-checks the grant inside each write.
+  The Slack bot sends it for every request, so it runs with the asker's access, never its own.
 - **MCP** (`packages/mcp`, whose only dependency is `packages/client`) is a small JSON-RPC server over stdio (`sudo-mcp`) and
   Streamable HTTP. The app hosts it at `/api/mcp`, where each tool calls `/api/v1` in-process with the
   caller's key. **The CLI** (`packages/cli`, `sudo-cli`) and the MCP server share
@@ -313,7 +318,8 @@ permissions, lead, archiving and deleting). Only a comment's author can edit it,
 everyone adds and removes only their own reactions. One helper, `packages/client/access.js` (re-exported
 by `src/core/access.js`), decides a person's level for the server (sync rules, uploads, file
 downloads, notifications, digests, bootstrap, live updates), the client (which hides what the server
-would refuse) and the Slack bot (which checks the person asking, from `/api/v1`'s `permissions`):
+would refuse) and the Slack bot (which acts for the person asking, so the server checks them, and
+reads their level from `/api/v1`'s `permissions` for its own messages):
 
 1. The project's **lead** has Full access.
 2. People **listed** on the project get the permission set for them in the share dialog. Without one,

@@ -11,12 +11,21 @@
    per-call resolves each on its own.) A change is held with its dates pinned to the moments they
    stand for when it's asked (tools.js pinDates), and Confirm runs it with those (an "edit" decision
    when they differ from what the model wrote), so "tomorrow" means the day it was asked. */
-import { createAgent, dynamicSystemPromptMiddleware, humanInTheLoopMiddleware, initChatModel, modelRetryMiddleware, toolCallLimitMiddleware } from 'langchain';
+import {
+  createAgent,
+  createMiddleware,
+  dynamicSystemPromptMiddleware,
+  humanInTheLoopMiddleware,
+  initChatModel,
+  modelRetryMiddleware,
+  toolCallLimitMiddleware,
+} from 'langchain';
 import { Command } from '@langchain/langgraph';
 import { SqliteSaver } from '@langchain/langgraph-checkpoint-sqlite';
 import { ChatAnthropic } from '@langchain/anthropic';
 import { CONFIRM_POLICIES } from './config.js';
-import { TRACKER_TOOLS, pinDates, wouldBeAllowed } from './tools.js';
+import { ADMIN_TOOLS, TRACKER_TOOLS, pinDates, wouldBeAllowed } from './tools.js';
+import { isAdmin } from './people.js';
 import { basePrompt, loadSkills, systemPrompt } from './prompt.js';
 
 /* The chat model from a "provider:model" id, through the LLM proxy when one is configured.
@@ -87,6 +96,13 @@ export async function createSudoAgent({ config, store, model, tools = [], checkp
         ),
         // An edit only pins dates (see above): the result reads as the change the person confirmed.
         editNotice: '',
+      }),
+      // Admin tools (the workspace, bots) are offered only to Owners and Admins, as MCP does; the
+      // tracker refuses them to anyone else in any case.
+      createMiddleware({
+        name: 'ToolsForRole',
+        wrapModelCall: (request, handler) =>
+          isAdmin(request.runtime?.context?.requester) ? handler(request) : handler({ ...request, tools: request.tools.filter(t => !ADMIN_TOOLS.has(t.name)) }),
       }),
       toolCallLimitMiddleware({ runLimit: 25 }),
       modelRetryMiddleware({ maxRetries: 2 }),

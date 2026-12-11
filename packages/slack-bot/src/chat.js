@@ -33,11 +33,13 @@ export async function chatSession(config, { as, project = null, decide, log = co
   const agent = await createSudoAgent({ config, store, tools: mcp.tools, checkpointer: new MemorySaver() });
   const threadId = `terminal:${Date.now()}`;
   const { tz } = clockOf(requester, { fallback: config.timezone });
-  const labelled = trackerClient(config, { client: `Slack (${requester.name})`, fetch, tz });
+  // Acting for the person at the terminal: the tracker gives them their own access, as in Slack.
+  const theirs = trackerClient(config, { fetch, tz, actingFor: requester.id });
+  const theirDir = directory(theirs);
   const ctx = () => ({
-    api: labelled,
+    api: theirs,
     tz,
-    dir,
+    dir: theirDir,
     store,
     requester,
     // Only the person at the terminal sees the answers, like a DM.

@@ -51,7 +51,7 @@ export function calendarHtml(ts, opt = {}) {
           const ds = iso(d);
           const items = itemsOn(ds);
           const isToday = diffD(d, today()) === 0;
-          return `<div class="cday ${d.getMonth() !== cur.getMonth() ? 'out' : ''} ${isToday ? 'today' : ''}" data-drop-day="${ds}">
+          return `<div class="cday ${d.getMonth() !== cur.getMonth() ? 'out' : ''} ${isToday ? 'today' : ''}" data-drop-day="${ds}" data-a="newTask" data-due="${ds}" ${opt.project ? `data-project="${opt.project}"` : ''}>
           <span class="dn" ${isToday ? 'aria-current="date"' : ''}>${d.getDate()}</span>
           <button class="ibtn ibtn-xs add" data-a="newTask" data-due="${ds}" ${opt.project ? `data-project="${opt.project}"` : ''} aria-label="Add task on ${fmtDate(ds)}">${ic('plus', 13)}</button>
           ${items.slice(0, 3).map(chip).join('')}
@@ -69,7 +69,7 @@ export function calendarHtml(ts, opt = {}) {
         const items = itemsOn(ds).sort((a, b) => (a.ev ? 0 : 1) - (b.ev ? 0 : 1));
         const isToday = diffD(d, today()) === 0;
         return `<div class="wcol"><div class="wcol-h ${isToday ? 'today' : ''}"><span class="n">${d.getDate()}</span><span class="muted" style="font-size:12px">${WD[d.getDay()]}</span><span class="sp"></span><button class="ibtn ibtn-xs" data-a="newTask" data-due="${ds}" ${opt.project ? `data-project="${opt.project}"` : ''} aria-label="Add task">${ic('plus', 13)}</button></div>
-        <div class="wcol-b" data-drop-day="${ds}">${
+        <div class="wcol-b" data-drop-day="${ds}" data-a="newTask" data-due="${ds}" ${opt.project ? `data-project="${opt.project}"` : ''}>${
           items
             .map(it => {
               if (it.ev) {

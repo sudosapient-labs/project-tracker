@@ -59,6 +59,32 @@ describe('signing in with Clerk', () => {
     expect(again.body.user.id).toBe(ada.user.id);
   });
 
+  it('signs out sessions opened with a password once Clerk is turned on, and keeps API keys working', async () => {
+    // A workspace from before Clerk: a password session and an API key.
+    const before = setup();
+    const ada = await account(before);
+    const key = await apiKey(ada.c);
+    expect((await ada.c.get('/api/bootstrap')).status).toBe(200);
+
+    // The server restarts with Clerk on.
+    const t = setup(CLERK_ENV, {
+      db: before.db,
+      clerkUser: async () => ({
+        primaryEmailAddressId: 'em_1',
+        emailAddresses: [{ id: 'em_1', emailAddress: 'ada@example.com', verification: { status: 'verified' } }],
+      }),
+    });
+    expect((await ada.c.get('/api/bootstrap')).status).toBe(401);
+    // API keys (CLI, MCP, Slack bot) don't depend on how their person signs in.
+    expect((await keyClient(t.app, key).get('/me')).status).toBe(200);
+
+    // Signing in through Clerk links the account and gives a session that a later restart keeps.
+    const c = t.client();
+    expect((await exchange(c, clerkToken())).body.user.id).toBe(ada.user.id);
+    setup(CLERK_ENV, { db: before.db });
+    expect((await c.get('/api/bootstrap')).status).toBe(200);
+  });
+
   it('links an account with the app’s own two-factor on only with one of its codes', async () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com', first: 'Ada' } });
     const ada = await account(t.plain);

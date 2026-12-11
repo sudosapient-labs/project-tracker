@@ -14,6 +14,7 @@ import { renderLayer } from '../overlays/drawer.js';
 import { placePop } from '../overlays/popovers.js';
 import { renderAuth } from '../pages/auth.js';
 import { placeClerk } from '../actions/clerk.js';
+import { pageView } from '../core/analytics.js';
 
 export const ROUTE_NAMES = {
   home: 'Home',
@@ -112,6 +113,7 @@ function writeHash(route, params, replace) {
     history.pushState(pageEntry(), '', url);
     layers.added();
   }
+  pageView();
 }
 /* After each render the URL names the open task, on the entry shown, adding no history entry. On a
    touch screen that is usually the open layer's entry (layers.sync has just added it in a tap), so

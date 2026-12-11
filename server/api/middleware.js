@@ -2,7 +2,7 @@
    rate limits and idempotent retries. These endpoints never read the session cookie, which is why
    they don't need the CSRF header: a cross-site page can't make a browser attach a bearer key. */
 import { sha256 } from '../lib/crypto.js';
-import { readKey } from './keys.js';
+import { ACTING_FOR_HEADER, actingFor, readKey } from './keys.js';
 
 const MIN = 60_000;
 const CODES = {
@@ -68,7 +68,18 @@ export const bearer =
     // A bot has no email to verify (see bots.js); its keys were made by a signed-in admin.
     if (config.requireVerification && a.user.kind !== 'bot' && !a.user.email_verified_at)
       return fail(c, 403, 'Verify your email to use the API.', 'unverified');
-    const r = limit.take(`api:${a.user.id}`, config.apiRateLimit, MIN);
+    // A bot key acting for a person (keys.js actingFor): from here on the request is that person's,
+    // so every route and rule checks their role and project access, never the bot's. `actor` keeps
+    // the bot, and the key stays the bot's (its scope, its rate limit, its idempotent replies).
+    const asked = c.req.header(ACTING_FOR_HEADER);
+    if (asked != null) {
+      const as = actingFor(db, a.key, asked.trim(), { requireVerification: config.requireVerification });
+      if (as.error) return fail(c, 403, as.message, as.error);
+      a = { key: a.key, user: as.user, member: as.member, actor: a.member };
+    }
+    // The key's own budget: a bot acting for people spends the bot's, never theirs, so it can't
+    // multiply its limit by naming more people, nor use up their own keys' budget.
+    const r = limit.take(`api:${a.key.user_id}`, config.apiRateLimit, MIN);
     c.header('RateLimit-Limit', String(r.limit));
     c.header('RateLimit-Remaining', String(Math.max(0, r.remaining)));
     c.header('RateLimit-Reset', String(r.reset));
@@ -88,6 +99,8 @@ const revokingItself = c => c.req.method === 'DELETE' && c.req.path.replace(/\/+
 
 /* Read keys may only read (or revoke themselves). What a write key may do is its person's role. */
 export const scoped = async (c, next) => {
+  // Acting for someone never touches the bot's own key: revoking it is the bot's admins' call.
+  if (c.var.auth.actor && revokingItself(c)) return fail(c, 403, 'A key acting for someone can’t revoke itself.', 'forbidden');
   if (c.req.method !== 'GET' && c.req.method !== 'HEAD' && c.var.auth.key.scope !== 'write' && !revokingItself(c))
     return fail(c, 403, 'This API key is read-only. Create a key with write access to make changes.', 'insufficient_scope');
   return next();
@@ -105,7 +118,9 @@ export const idempotent = async (c, next) => {
   if (!/^[\x21-\x7e]{1,255}$/.test(idem)) return fail(c, 400, 'Idempotency-Key must be 1–255 printable characters.', 'invalid_request', 'Idempotency-Key');
   const { db } = c.var;
   const keyId = c.var.auth.key.id;
-  const fingerprint = sha256(`${c.req.method} ${c.req.path}\n${await c.req.text()}`);
+  // Who the request is for is part of it: one person's reply is never replayed to another.
+  const forWhom = c.var.auth.actor ? ` as ${c.var.auth.member.id}` : '';
+  const fingerprint = sha256(`${c.req.method} ${c.req.path}${forWhom}\n${await c.req.text()}`);
   const seen = db.get('SELECT * FROM api_idempotency WHERE key_id = ? AND idem_key = ?', keyId, idem);
   if (seen) {
     if (seen.fingerprint !== fingerprint) return fail(c, 422, 'This Idempotency-Key was already used for a different request.', 'idempotency_mismatch');
