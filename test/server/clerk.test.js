@@ -256,6 +256,20 @@ describe('signing in with Clerk', () => {
     expect(() => loadConfig({ NODE_ENV: 'test', CLERK_SECRET_KEY: 'sk_test_x', CLERK_PUBLISHABLE_KEY: injected })).toThrow(/CLERK_PUBLISHABLE_KEY/);
     expect(loadConfig({ NODE_ENV: 'test', ...CLERK_ENV, APP_URL: 'https://tracker.example/' }).clerk.authorizedParties).toEqual(['https://tracker.example']);
   });
+
+  it('won’t start Clerk in production or staging without the webhook signing secret', () => {
+    const { CLERK_WEBHOOK_SIGNING_SECRET: secret, ...noWebhook } = CLERK_ENV;
+    for (const NODE_ENV of ['production', 'staging']) {
+      expect(() => loadConfig({ NODE_ENV, ...noWebhook }), NODE_ENV).toThrow(/CLERK_WEBHOOK_SIGNING_SECRET/);
+      expect(() => loadConfig({ NODE_ENV, ...noWebhook, CLERK_WEBHOOK_SIGNING_SECRET: '  ' }), NODE_ENV).toThrow(/CLERK_WEBHOOK_SIGNING_SECRET/);
+      expect(() => loadConfig({ NODE_ENV, ...noWebhook, CLERK_WEBHOOK_SIGNING_SECRET: 'not-a-secret' }), NODE_ENV).toThrow(/CLERK_WEBHOOK_SIGNING_SECRET/);
+      expect(loadConfig({ NODE_ENV, ...CLERK_ENV }).clerk.webhookSecret).toBe(secret);
+      // Without Clerk nothing changes.
+      expect(loadConfig({ NODE_ENV }).clerk).toBeNull();
+    }
+    // Local development and tests may run Clerk without a webhook.
+    for (const NODE_ENV of ['development', 'test']) expect(loadConfig({ NODE_ENV, ...noWebhook }).clerk.webhookSecret).toBe('');
+  });
 });
 
 /* A webhook as Clerk sends it (Svix / Standard Webhooks signature over id, timestamp and body). */

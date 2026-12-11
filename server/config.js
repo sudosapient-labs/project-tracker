@@ -38,13 +38,21 @@ function androidApp(env) {
 
 /* Sign-in through Clerk (server/lib/clerk.js): on with both keys, off with neither; one without the
    other stops the server from starting rather than leaving sign-in half set up. The app's own origin
-   is always an authorized party (a token minted for another site isn't accepted here). */
-function clerkConfig(env, appUrl) {
+   is always an authorized party (a token minted for another site isn't accepted here).
+   Outside development and tests, Clerk also needs its webhook's signing secret: with Clerk on, the
+   app's own session revoking answers 410, so the webhook is the only thing that ends an app session
+   when its Clerk session ends. Without it a copied session cookie outlives a Clerk sign-out. */
+function clerkConfig(env, appUrl, prod) {
   const secretKey = (env.CLERK_SECRET_KEY || '').trim();
   const publishableKey = (env.CLERK_PUBLISHABLE_KEY || '').trim();
   if (!secretKey && !publishableKey) return null;
   if (!/^sk_(test|live)_\S+$/.test(secretKey) || !clerkFrontendApi(publishableKey))
     throw new Error('Set both CLERK_SECRET_KEY (sk_…) and CLERK_PUBLISHABLE_KEY (pk_…) from the same Clerk application, or neither.');
+  const webhookSecret = (env.CLERK_WEBHOOK_SIGNING_SECRET || '').trim();
+  if (prod && !/^whsec_\S+$/.test(webhookSecret))
+    throw new Error(
+      'With Clerk on, set CLERK_WEBHOOK_SIGNING_SECRET (whsec_…) from a Clerk webhook endpoint at APP_URL/api/auth/clerk/webhook (see docs/configuration.md).',
+    );
   const extra = (env.CLERK_AUTHORIZED_PARTIES || '')
     .split(',')
     .map(s => s.trim().replace(/\/$/, ''))
@@ -56,7 +64,7 @@ function clerkConfig(env, appUrl) {
     jwtKey: (env.CLERK_JWT_KEY || '').replace(/\\n/g, '\n').trim(),
     authorizedParties: [...new Set([new URL(appUrl).origin, ...extra])],
     // Clerk → Webhooks → the endpoint's signing secret (whsec_…), for /api/auth/clerk/webhook.
-    webhookSecret: (env.CLERK_WEBHOOK_SIGNING_SECRET || '').trim(),
+    webhookSecret,
   };
 }
 
@@ -114,7 +122,7 @@ export function loadConfig(env = process.env) {
     // Requests per minute for each person's API keys together (/api/v1 and /api/mcp), counted in this process.
     apiRateLimit: Math.max(1, Math.floor(Number(env.API_RATE_LIMIT) || 120)),
     // CLERK_SECRET_KEY, CLERK_PUBLISHABLE_KEY, CLERK_JWT_KEY, CLERK_AUTHORIZED_PARTIES; null when Clerk is off.
-    clerk: clerkConfig(env, env.APP_URL || 'http://localhost:5173'),
+    clerk: clerkConfig(env, env.APP_URL || 'http://localhost:5173', prod),
     // ANDROID_PACKAGE_NAME and ANDROID_CERT_FINGERPRINTS: served as /.well-known/assetlinks.json
     // when both are set.
     android: androidApp(env),
