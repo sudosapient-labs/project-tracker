@@ -240,7 +240,8 @@ export function render() {
   // typed in it stays through a render, unless what it shows changed meanwhile (it was saved, or
   // changed elsewhere).
   const held = $$('[data-hold]').map(el => [el.id, /** @type {HTMLInputElement} */ (el).value, /** @type {HTMLInputElement} */ (el).defaultValue]);
-  $('#app').innerHTML = S.ui.auth ? renderAuth() : renderShell();
+  // The boot screen's loader is already on the page (index.html): redrawing it would restart it.
+  if (!(S.ui.auth === 'boot' && $('#app > .boot'))) $('#app').innerHTML = S.ui.auth ? renderAuth() : renderShell();
   $('#layer').innerHTML = renderLayer();
   makeFocusable();
   held.forEach(([id, v, was]) => {

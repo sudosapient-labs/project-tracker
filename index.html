@@ -23,7 +23,12 @@
     />
   </head>
   <body>
-    <div id="app" aria-live="off"></div>
+    <!-- Shown until the app renders its first screen: the same markup as bootSplash() in
+         src/pages/auth.js, which keeps this element rather than redrawing it. The build puts the
+         brand loader (src/brand/loader.svg) in place of the comment. -->
+    <div id="app" aria-live="off">
+      <div class="boot" role="status" aria-label="Loading"><!-- boot-loader --></div>
+    </div>
     <div id="layer"></div>
     <div id="toasts" aria-live="polite"></div>
     <script type="module" src="/src/main.js"></script>
