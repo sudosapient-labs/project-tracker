@@ -53,6 +53,47 @@ describe('changes a person may not make are refused before Confirm', () => {
   });
 });
 
+describe('changes a person may make still get their card', () => {
+  it('a Member who leads a project (full access, not an admin) gets the delete card', async () => {
+    const w = await tracker();
+    const bea = (await w.api.get('/members', { limit: 100 })).data.find(m => m.email === 'bea@example.com');
+    const r = await w.ada.sync([
+      {
+        c: 'projects',
+        id: 'pbea',
+        k: 'put',
+        v: {
+          id: 'pbea',
+          key: 'BEA',
+          name: 'Bea’s project',
+          icon: 'globe',
+          color: 'indigo',
+          status: 'active',
+          team: '',
+          lead: bea.id,
+          members: [],
+          desc: '',
+          milestones: [],
+        },
+      },
+    ]);
+    expect(r.status).toBe(200);
+    const h = await harness(w, { turns: [[call('delete', { kind: 'project', ref: 'BEA' })], []] });
+    await mention(h, { user: 'UBEA', ts: '209.1' });
+    expect(JSON.stringify(h.slack.of('chat.update').find(u => cardId(u.blocks))?.blocks)).toContain('Delete project BEA');
+  });
+
+  it('a Guest who can only comment duplicating a task: refused, no card, no copy', async () => {
+    const w = await tracker();
+    const t = await w.api.post('/tasks', { project: 'OPS', title: 'Rotate the on-call pager' });
+    const h = await harness(w, { confirm: 'all', turns: [[call('duplicate', { kind: 'task', ref: t.key })], []] });
+    await mention(h, { user: 'UGUS', ts: '210.1' });
+    expect(h.slack.of('chat.update').some(u => cardId(u.blocks))).toBe(false);
+    expect(await toolResults(h, 'C1', '210.1', 'UGUS', 'duplicate')).toEqual([expect.stringMatching(/^Not allowed: Gus Guest can't change/)]);
+    expect((await w.api.get('/tasks', { project: 'OPS' })).data).toHaveLength(1);
+  });
+});
+
 describe('delete cards', () => {
   it('an admin deleting a project gets a card that says its tasks go too, for good', async () => {
     const w = await tracker();
