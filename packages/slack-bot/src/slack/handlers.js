@@ -24,7 +24,20 @@ import { EDIT, VIEW, directory, isAdmin, level, shownHere, unmatchedText } from 
 import { requestMessage } from '../prompt.js';
 import { channelProject, linkChannel } from '../links.js';
 import { renderCard } from './cards.js';
-import { confirmBlocks, createTaskModal, esc, loadingModal, messageModal, modalValues, mrkdwn, resolvedBlocks, statusName, taskCard, when } from './format.js';
+import {
+  confirmBlocks,
+  createTaskModal,
+  esc,
+  loadingModal,
+  messageModal,
+  modalValues,
+  mrkdwn,
+  resolvedBlocks,
+  statusName,
+  taskCard,
+  taskKeyOf,
+  when,
+} from './format.js';
 
 const seg = ref => encodeURIComponent(String(ref).trim());
 const WORKING = '_Working on it…_';
@@ -109,12 +122,14 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
 
   async function titlesFor(api, pending) {
     const titles = {};
-    for (const p of pending)
-      if (p.args?.key && !titles[p.args.key])
-        titles[p.args.key] = await api
-          .get(`/tasks/${seg(p.args.key)}`)
+    for (const p of pending) {
+      const key = taskKeyOf(p);
+      if (key && !titles[key])
+        titles[key] = await api
+          .get(`/tasks/${seg(key)}`)
           .then(t => t.title)
           .catch(() => '');
+    }
     return titles;
   }
 
