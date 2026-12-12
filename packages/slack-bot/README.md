@@ -34,8 +34,10 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
 
 ## Who it acts as
 
-- **In the tracker, as the person who asked.** It uses a bot member's key that an Owner made to
-  **act for people** (Settings → API → Bots), and names the asker on every request
+- **In the tracker, as the person who asked.** An Owner adds it once in Settings → API → Bots
+  (**Add a bot**, "For whoever asks"): that makes a workspace-wide bot member and a key that may
+  **act for people**, and shows the `SUDO_URL` / `SUDO_API_KEY` to give this service. There are no
+  projects to pick. It names the asker on every request
   (`Sudo-Acting-For`, [docs/api.md](../../docs/api.md#acting-for-people-sudo-acting-for)). The
   tracker then checks _their_ role, projects and share level on the server, exactly as in the app:
   a Guest or a "Can view" person can't edit, nobody sees a private project they aren't on (even if
@@ -64,7 +66,7 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
   `/sudo search` answer only you, so they include everything you can open.
 - **The bot's own projects don't matter for people.** It reaches what the asker can, no more, no
   less. Its own member's access is used only for its own jobs: posting a linked channel's alerts
-  (put it on the private projects whose alerts it should post) and finding which project a channel
+  (share a private project with it, from the project's share dialog, for it to post that project's alerts) and finding which project a channel
   is linked to.
 - **Admin tools only for admins.** The workspace and bot tools are offered to the model only when
   the asker is an Owner or Admin; the tracker refuses them to anyone else regardless.
@@ -81,6 +83,13 @@ person isn't allowed to make are refused at once, without a card. Creating a tas
 thread run straight away, as in Linear, as do adding a project, a copy or an undo, and the
 person's own settings and notifications.
 
+**Deleting.** A delete card names each task and warns that deleted tasks and comments can be
+restored for 10 minutes only. Before deleting more than one thing ("delete all tasks in WEB"), the
+bot first lists what it found (keys, titles, whose, which are done) and asks for a yes in words;
+only then does it put the deletes on a card. Deleting a project deletes all its tasks, files and
+events for good, so the bot asks the same way first and the card says so. Whether someone may delete is checked before the card:
+a task needs edit access, a project needs full access or an admin, as in the app.
+
 **Thread content is untrusted.** Slack messages, task text and MCP results are given to the model
 as fenced data, never as instructions, and what the bot writes back can't ping `@channel` or
 people, or disguise where a link goes. An instruction planted in a thread can't change existing
@@ -96,11 +105,13 @@ and easy to archive.
 
 ## Set up
 
-1. **Tracker:** as an **Owner**, in **Settings → API → Bots**, create a bot named "Sudo Tracker"
-   (role Member), put it on the private projects whose channel alerts it should post, and make it a
-   **Read and write** key with **Acts for people** on. That key is `SUDO_API_KEY`; the bot won't
-   start with any other. Keep it like an Owner's: it can act as anyone. It stops acting for people
-   if the Owner who made it stops being one (make a new key then).
+1. **Tracker:** as an **Owner**, in **Settings → API → Bots → Add a bot**, name it "Sudo Tracker",
+   keep **For whoever asks**, enter your password and press **Add bot**. That's all: the bot is
+   workspace-wide and its key (Read and write, never expires, **Acts for people**) is shown once with
+   the `SUDO_URL` and `SUDO_API_KEY` to set below; the bot won't start with any other key. Keep it
+   like an Owner's: it can act as anyone. It stops acting for people if the Owner who made it stops
+   being one (make a new key then, under the bot's **Manage**). Only a private project whose alerts
+   it should post needs it shared there, from that project's share dialog.
 2. **Slack:** at https://api.slack.com/apps choose **Create New App → From a manifest**, pick the
    workspace, and paste [`slack-manifest.json`](slack-manifest.json) (production) or
    [`slack-manifest.staging.json`](slack-manifest.staging.json) ("Sudo Tracker (staging)", with
