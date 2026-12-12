@@ -1,0 +1,3 @@
+# New runs write timestamped files here; the committed runs are renamed (run1-…, probes-…).
+results-*.json
+table-*.md
