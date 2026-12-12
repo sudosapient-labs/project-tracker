@@ -5,6 +5,83 @@ All notable changes to this project are documented here. From 0.2.0 on this file
 when the release PR is merged (see [CI and releases](docs/ci-and-releases.md)), so don't edit those
 entries by hand. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0](https://github.com/sudosapient-labs/project-tracker/compare/v0.4.1...v0.5.0) (2026-12-12)
+
+
+### Features
+
+* **auth:** end app sessions when Clerk ends them ([#96](https://github.com/sudosapient-labs/project-tracker/issues/96)) ([84589e6](https://github.com/sudosapient-labs/project-tracker/commit/84589e653ae516c3c9fad505f50d08b49893ecb3))
+* **auth:** let Clerk own credentials when it's configured ([#126](https://github.com/sudosapient-labs/project-tracker/issues/126)) ([cc7e562](https://github.com/sudosapient-labs/project-tracker/commit/cc7e5623daf9b11f7332307028ac4ff280c5bd45))
+* **auth:** open an app session from a Clerk session token ([#89](https://github.com/sudosapient-labs/project-tracker/issues/89)) ([5e781f4](https://github.com/sudosapient-labs/project-tracker/commit/5e781f4e58d875cfacc57d2b4dc4892634808c95))
+* **auth:** sign in and up with Clerk in the app when the server has it on ([#125](https://github.com/sudosapient-labs/project-tracker/issues/125)) ([49016f0](https://github.com/sudosapient-labs/project-tracker/commit/49016f0d6e5590b46583da10e1daacc2ff388970))
+* **bots:** add a workspace bot in one step, no project checklist ([ae026b8](https://github.com/sudosapient-labs/project-tracker/commit/ae026b88f77272db98f713ff1dc9ba54da2b363e))
+* **bots:** add a workspace bot in one step, no project checklist ([a048c43](https://github.com/sudosapient-labs/project-tracker/commit/a048c43fcf2932de00bebe1cd9e313fcfba6016e))
+* bring PostHog analytics from dev to prod ([f393696](https://github.com/sudosapient-labs/project-tracker/commit/f39369623e5443af1919a6a234ed0817ebd08afb))
+* link a project to a Slack channel from the app, API, MCP and CLI ([#140](https://github.com/sudosapient-labs/project-tracker/issues/140)) ([9156fab](https://github.com/sudosapient-labs/project-tracker/commit/9156fabd2c9bf3e2267dc38743f63ac739d6645a))
+* **mcp:** icon, colour and milestones for projects and teams ([#116](https://github.com/sudosapient-labs/project-tracker/issues/116)) ([b3bb946](https://github.com/sudosapient-labs/project-tracker/commit/b3bb946ec68a55d185a1fd5e9d726e09b53c2690))
+* PostHog analytics on the live site ([#74](https://github.com/sudosapient-labs/project-tracker/issues/74)) ([a2992d9](https://github.com/sudosapient-labs/project-tracker/commit/a2992d992bbf00fc728bad84c877869249b0bb6c))
+* project templates in the API, MCP and CLI ([#119](https://github.com/sudosapient-labs/project-tracker/issues/119)) ([860334e](https://github.com/sudosapient-labs/project-tracker/commit/860334e163d0b4824b28092facf5440ec76c8de9))
+* **slack-bot:** full API/MCP parity, run as the person asking ([#160](https://github.com/sudosapient-labs/project-tracker/issues/160)) ([b0c2187](https://github.com/sudosapient-labs/project-tracker/commit/b0c2187135f57c9d265d0d03ab5561b2d1bee09c))
+* subtask notes through the API, MCP and CLI ([#110](https://github.com/sudosapient-labs/project-tracker/issues/110)) ([f18414e](https://github.com/sudosapient-labs/project-tracker/commit/f18414eaab450223c7d341b65e7147af84954283))
+* **web:** Sudo Tracker in the Sudo Sapient brand (restyle, rename, Clerk sign-in) ([#163](https://github.com/sudosapient-labs/project-tracker/issues/163)) ([b693c23](https://github.com/sudosapient-labs/project-tracker/commit/b693c232fae86e31ca44655d8040ccae444a8322))
+
+
+### Bug Fixes
+
+* a new project's key is made one way, the app's, in the app and the API ([#131](https://github.com/sudosapient-labs/project-tracker/issues/131)) ([eda43dd](https://github.com/sudosapient-labs/project-tracker/commit/eda43ddc3e99166a1e2d7102004e95e3580a7333))
+* a start after the due moves to the due from every writer, not only the app ([#109](https://github.com/sudosapient-labs/project-tracker/issues/109)) ([29ec21b](https://github.com/sudosapient-labs/project-tracker/commit/29ec21bdd1edb0d0db3da2abdb80b9a977992bda))
+* **api:** look up members once per request ([#92](https://github.com/sudosapient-labs/project-tracker/issues/92)) ([6187621](https://github.com/sudosapient-labs/project-tracker/commit/61876210b972a7bb00eaa4db43af0c8a5382cb3e))
+* **auth:** ask for the app's two-factor code when an account first moves to Clerk ([#152](https://github.com/sudosapient-labs/project-tracker/issues/152)) ([88e0dce](https://github.com/sudosapient-labs/project-tracker/commit/88e0dce24a959c8bd0bb8754bc07266684a4e865))
+* **auth:** let Clerk sign-ups through the CSP and keep join links across Google sign-in ([#150](https://github.com/sudosapient-labs/project-tracker/issues/150)) ([96ae11b](https://github.com/sudosapient-labs/project-tracker/commit/96ae11b8bc0f78bb20d7340a596cf17145c7b939))
+* **auth:** require the Clerk webhook signing secret with Clerk on in production ([#157](https://github.com/sudosapient-labs/project-tracker/issues/157)) ([861577d](https://github.com/sudosapient-labs/project-tracker/commit/861577da760232237204277fc92ebdedcda00831))
+* **auth:** sign out password sessions when the server starts with Clerk on ([#159](https://github.com/sudosapient-labs/project-tracker/issues/159)) ([ff84bfd](https://github.com/sudosapient-labs/project-tracker/commit/ff84bfd878f81ab6104aee6afb7a457ff44ef104))
+* **bots:** keep Acts for people as chosen; only installs spend the key budget ([f318aa3](https://github.com/sudosapient-labs/project-tracker/commit/f318aa3f387c74799368193e175b1a495ab4708a))
+* **dates:** spell each time zone one way ([#90](https://github.com/sudosapient-labs/project-tracker/issues/90)) ([86a40a0](https://github.com/sudosapient-labs/project-tracker/commit/86a40a051478125f456d543de1ebea87603bb87a))
+* **deps:** update hono, @hono/node-server, dompurify, cross-spawn and ws ([#85](https://github.com/sudosapient-labs/project-tracker/issues/85)) ([5c458ab](https://github.com/sudosapient-labs/project-tracker/commit/5c458ab3506d211902e867e3a93d5e64ae5c18d8))
+* **keys:** a bot's key stops working when its admin leaves or is demoted ([#117](https://github.com/sudosapient-labs/project-tracker/issues/117)) ([ca657b7](https://github.com/sudosapient-labs/project-tracker/commit/ca657b7590ea347fc92ee373ee90bce44e0f467f))
+* labels from the catalogue only (API, MCP, CLI) ([#118](https://github.com/sudosapient-labs/project-tracker/issues/118)) ([32f7578](https://github.com/sudosapient-labs/project-tracker/commit/32f7578792d4d77c094176fe057583e2a0515359))
+* **notifications:** hide notifications about projects the reader can no longer see ([#123](https://github.com/sudosapient-labs/project-tracker/issues/123)) ([92ddab0](https://github.com/sudosapient-labs/project-tracker/commit/92ddab0308f6dd897e801e9c190ebf72bd9115ec))
+* one rule for Duplicate project in the app and the API ([#88](https://github.com/sudosapient-labs/project-tracker/issues/88)) ([61db3bc](https://github.com/sudosapient-labs/project-tracker/commit/61db3bc639b604e4a288c005898884baca733738))
+* **slack-bot:** honour share-dialog levels for the person asking ([#93](https://github.com/sudosapient-labs/project-tracker/issues/93)) ([0761b0a](https://github.com/sudosapient-labs/project-tracker/commit/0761b0a2e3f5be3dc1c4cc17c92e5fde32ea3f16))
+* **sync:** a create sent again after a lost answer no longer undoes others' edits ([#155](https://github.com/sudosapient-labs/project-tracker/issues/155)) ([a87ad16](https://github.com/sudosapient-labs/project-tracker/commit/a87ad164a409df6985470ef08a148a52e5f2070f))
+* **sync:** a refused project delete leaves the project's tasks and files in place ([#154](https://github.com/sudosapient-labs/project-tracker/issues/154)) ([23fb700](https://github.com/sudosapient-labs/project-tracker/commit/23fb7008aa8fb8a5c24a97e4bf3ed606ceb02b38))
+* **sync:** count each person's reaction once per emoji ([#129](https://github.com/sudosapient-labs/project-tracker/issues/129)) ([dcedc4d](https://github.com/sudosapient-labs/project-tracker/commit/dcedc4d925bf71829dd70aabc96a4aec55c2ba6c))
+* **sync:** never give a departed member's id to a newcomer ([#81](https://github.com/sudosapient-labs/project-tracker/issues/81)) ([e76dd2b](https://github.com/sudosapient-labs/project-tracker/commit/e76dd2bc2659e9ad1563d9ef37c2ff4d2c2f519b))
+* **sync:** refuse inherited names like toString as unknown collections ([#127](https://github.com/sudosapient-labs/project-tracker/issues/127)) ([1d3e61b](https://github.com/sudosapient-labs/project-tracker/commit/1d3e61b3ae233238b46f901517dc87b131df2d69))
+* **sync:** say why a description was refused even when checking it stalled ([#82](https://github.com/sudosapient-labs/project-tracker/issues/82)) ([9159269](https://github.com/sudosapient-labs/project-tracker/commit/9159269808ebdd664acc98d5ab4c80a356f6554d))
+* **web:** a project's timeline says it groups by Status when it does ([#128](https://github.com/sudosapient-labs/project-tracker/issues/128)) ([f4facbb](https://github.com/sudosapient-labs/project-tracker/commit/f4facbb9a999edda498733182a95a96f38533845))
+* **web:** drop the inert calendar Sort button and give toolbar selects one class ([#130](https://github.com/sudosapient-labs/project-tracker/issues/130)) ([acb1840](https://github.com/sudosapient-labs/project-tracker/commit/acb184082045ec089a2ada407edc38d0e90afd3f))
+* **web:** empty lists say so one way ([#141](https://github.com/sudosapient-labs/project-tracker/issues/141)) ([d9a0292](https://github.com/sudosapient-labs/project-tracker/commit/d9a02923e70f6541b82774d7c2a296ab69e50d2d))
+* **web:** escape server error messages on sign-in and in Settings ([#103](https://github.com/sudosapient-labs/project-tracker/issues/103)) ([e9343d9](https://github.com/sudosapient-labs/project-tracker/commit/e9343d900ba31da5897468d0786c34983784136f))
+* **web:** field errors are announced, linked to their field and focused ([#136](https://github.com/sudosapient-labs/project-tracker/issues/136)) ([fc686c3](https://github.com/sudosapient-labs/project-tracker/commit/fc686c392236f72666ceb2f75fb282a76f784f30))
+* **web:** fixes from PostHog replays and a live walk-through ([b93620c](https://github.com/sudosapient-labs/project-tracker/commit/b93620c43fd4d6913be8ce5e742e79c6e16908a3))
+* **web:** give compact task rows one status control ([#100](https://github.com/sudosapient-labs/project-tracker/issues/100)) ([1334e22](https://github.com/sudosapient-labs/project-tracker/commit/1334e22ce1b499dafd2dda3c917b9fd2dc20247a))
+* **web:** give data tables their own class and let them scroll on phones ([#139](https://github.com/sudosapient-labs/project-tracker/issues/139)) ([14b20bb](https://github.com/sudosapient-labs/project-tracker/commit/14b20bb13a5c972efa5d89a23a6b27bc9f86436e))
+* **web:** give the reading pages one column width ([#105](https://github.com/sudosapient-labs/project-tracker/issues/105)) ([8102b1f](https://github.com/sudosapient-labs/project-tracker/commit/8102b1f2b9f9f223109ac6a0f23b889c2f5b5d71))
+* **web:** Inbox no longer breaks on a notification with no project; report caught errors and every page view to PostHog; click a calendar day to add a task; Tasks rows fit 1280px ([267a88f](https://github.com/sudosapient-labs/project-tracker/commit/267a88f534482441dabd15752c8e6fdd819f9ced))
+* **web:** Inbox preview without a project for an open task; report each caught error once ([c59b0b1](https://github.com/sudosapient-labs/project-tracker/commit/c59b0b19fecbe40b53e4f406b0bab2c916452678))
+* **web:** keep the bar for selected tasks usable on a phone ([#104](https://github.com/sudosapient-labs/project-tracker/issues/104)) ([ca47ee9](https://github.com/sudosapient-labs/project-tracker/commit/ca47ee96096d443a2613ff732aa1ae4d016be399))
+* **web:** larger tap areas for small controls on touch screens, fitted to each place ([#149](https://github.com/sudosapient-labs/project-tracker/issues/149)) ([79894f1](https://github.com/sudosapient-labs/project-tracker/commit/79894f1d6a1f29060053b4c1a1ed674fd44f0a1a))
+* **web:** leave hover-only hints off touch screens ([#106](https://github.com/sudosapient-labs/project-tracker/issues/106)) ([d19c020](https://github.com/sudosapient-labs/project-tracker/commit/d19c02038daac66681b1505180b1cdd899e1691c))
+* **web:** let project tabs use the full width ([#99](https://github.com/sudosapient-labs/project-tracker/issues/99)) ([36cc393](https://github.com/sudosapient-labs/project-tracker/commit/36cc393874c44ebc306be730ad4df348e19c22b6))
+* **web:** list the workspace activity feed newest first ([#98](https://github.com/sudosapient-labs/project-tracker/issues/98)) ([ab01c81](https://github.com/sudosapient-labs/project-tracker/commit/ab01c810eda6c955103459274116adbe2dbdc055))
+* **web:** make danger buttons readable in dark mode ([#102](https://github.com/sudosapient-labs/project-tracker/issues/102)) ([3bd4028](https://github.com/sudosapient-labs/project-tracker/commit/3bd40281b53247186efe37fde405264261dcde80))
+* **web:** one Inbox instead of Inbox and Notifications ([#151](https://github.com/sudosapient-labs/project-tracker/issues/151)) ([b2173ad](https://github.com/sudosapient-labs/project-tracker/commit/b2173adce43ebb83175dc13e8f2265e3b6968d77))
+* **web:** reach file uploads with the keyboard ([#120](https://github.com/sudosapient-labs/project-tracker/issues/120)) ([c77ab19](https://github.com/sudosapient-labs/project-tracker/commit/c77ab199ebc5287c845fd830d99a4789f09052c4))
+* **web:** say 1 member, not 1 members ([#112](https://github.com/sudosapient-labs/project-tracker/issues/112)) ([1c3a420](https://github.com/sudosapient-labs/project-tracker/commit/1c3a4204d83c212823bb6747a69ed2c526b22a06))
+* **web:** segments and tabs announce which option is chosen ([#122](https://github.com/sudosapient-labs/project-tracker/issues/122)) ([223e448](https://github.com/sudosapient-labs/project-tracker/commit/223e44854749fad036a081b7cd3b4ed29624199f))
+* **web:** show a due the same way in the List and the Table ([#124](https://github.com/sudosapient-labs/project-tracker/issues/124)) ([57612da](https://github.com/sudosapient-labs/project-tracker/commit/57612da1bb42c02f37bd332993c77dce296b5274))
+* **web:** show a focus ring on the menu item with keyboard focus ([#101](https://github.com/sudosapient-labs/project-tracker/issues/101)) ([37594d7](https://github.com/sudosapient-labs/project-tracker/commit/37594d75799d12c80ec2af031892ea5145d72009))
+* **web:** show a task's due date in phone lists ([#144](https://github.com/sudosapient-labs/project-tracker/issues/144)) ([007785c](https://github.com/sudosapient-labs/project-tracker/commit/007785c4f8bab191263a205c592cf1e3de2ff0a2))
+* **web:** show Page not found for links to no page ([#97](https://github.com/sudosapient-labs/project-tracker/issues/97)) ([d5d1d26](https://github.com/sudosapient-labs/project-tracker/commit/d5d1d268e308a5f819224f4fce291fc0de2624a2))
+* **web:** show which side of a phone tab strip has more to scroll to ([#145](https://github.com/sudosapient-labs/project-tracker/issues/145)) ([b4cf7f1](https://github.com/sudosapient-labs/project-tracker/commit/b4cf7f1be48a2bd7a3574756cd7b8f7b1017689b))
+
+
+### Performance Improvements
+
+* **api:** list endpoints work per page, not per table ([#121](https://github.com/sudosapient-labs/project-tracker/issues/121)) ([a265af5](https://github.com/sudosapient-labs/project-tracker/commit/a265af56caf8020728ffb1c9fbfa4da06a185be7))
+* **sync:** index hot lookups and delete a project's tasks in one pass ([#83](https://github.com/sudosapient-labs/project-tracker/issues/83)) ([416a259](https://github.com/sudosapient-labs/project-tracker/commit/416a259ad008d474348488f246534e5009eb8626))
+
 ## [0.4.1](https://github.com/sudosapient-labs/project-tracker/compare/v0.4.0...v0.4.1) (2026-12-06)
 
 
