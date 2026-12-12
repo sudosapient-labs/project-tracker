@@ -18,10 +18,19 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  font-size: var(--fs-md);
-  letter-spacing: -0.01em;
+  gap: 10px;
+  color: var(--text);
+}
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: var(--font-stone);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
 .auth-c {
   flex: 1;

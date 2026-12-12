@@ -1,6 +1,6 @@
 /* ---------------- AUTH ---------------- */
 import { esc, plural } from '../core/utils.js';
-import { LOGO, ic, lockup } from '../core/icons.js';
+import { ic, lockup, productLogo } from '../core/icons.js';
 import { S } from '../core/store.js';
 import { APP_NAME } from '../core/constants.js';
 import { effectiveDark } from '../core/theme.js';
@@ -10,7 +10,7 @@ import { strengthMeter } from './settings.js';
 import { seg } from '../ui/helpers.js';
 
 export function authShell(inner, topRight = '') {
-  return `<div class="auth"><div class="auth-top"><span class="brand">${LOGO(22)}</span><div class="row">${topRight}<button class="ibtn" data-a="toggleDark" data-tip="Toggle theme" aria-label="Toggle theme">${ic(effectiveDark() ? 'sun' : 'moon', 16)}</button></div></div>
+  return `<div class="auth"><div class="auth-top"><span class="brand">${productLogo(APP_NAME)}</span><div class="row">${topRight}<button class="ibtn" data-a="toggleDark" data-tip="Toggle theme" aria-label="Toggle theme">${ic(effectiveDark() ? 'sun' : 'moon', 16)}</button></div></div>
     <div class="auth-c">${inner}</div>
     <div class="auth-foot" style="padding:18px;font-size:12px" ><span class="faint">© 2026 Sudo Sapient</span></div></div>`;
 }

@@ -23,6 +23,9 @@ export const LOGO = (h = 22) =>
 /* The product's endorsed lockup: S mark, the product name (set in Sapient Stone, approved for it),
    "by" and the Sudo Sapient wordmark at about 45% of the name's cap height. The marks are the
    company's; only the name is the product's. */
+/* The product's logo for a top bar: the S mark and the product name in Sapient Stone. */
+export const productLogo = name =>
+  `<svg class="brand-mark" width="18" height="22" viewBox="0 0 289 353" aria-hidden="true"><path d="${MARK_D}" fill="currentColor"/></svg><span class="brand-name">${name}</span>`;
 export const lockup = name =>
   `<div class="lockup"><svg class="lockup-mark" width="29" height="36" viewBox="0 0 289 353" aria-hidden="true"><path d="${MARK_D}" fill="currentColor"/></svg><div class="lockup-name">${name}</div><div class="lockup-by"><span>by</span>${LOGO(9)}</div></div>`;
 export const MARK = (px = 22) =>

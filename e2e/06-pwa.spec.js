@@ -19,8 +19,10 @@ test('installable: manifest, icons, named Sudo Tracker under the Sudo Sapient br
 
   await page.goto('/');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
-  // The company's wordmark up top; the product's name on the sign-in screen and in the title.
-  await expect(page.locator('.auth-top svg.logo')).toHaveAttribute('aria-label', 'Sudo Sapient');
+  // The product's name up top, on the sign-in screen and in the title; the company in the
+  // endorsement ("by" + wordmark) and the footer.
+  await expect(page.locator('.auth-top .brand')).toHaveText('Sudo Tracker');
+  await expect(page.locator('.auth-c .lockup-by svg.logo')).toHaveAttribute('aria-label', 'Sudo Sapient');
   await expect(page.locator('.auth-c .lockup-name')).toHaveText('Sudo Tracker');
   // The product name is set in Sapient Stone (self-hosted), and the font loads.
   await expect(page.locator('.auth-c .lockup-name')).toHaveCSS('font-family', /Sapient Stone/);
