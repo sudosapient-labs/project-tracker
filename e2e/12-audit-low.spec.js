@@ -124,7 +124,7 @@ test('opening another file of the app in a tab leaves the offline shell alone', 
   expect(await page.evaluate(async () => (await caches.match('/'))?.headers.get('content-type'))).toContain('text/html');
   await context.setOffline(true);
   await page.goto('/').catch(() => {});
-  await expect(page.getByRole('heading', { name: "Can't reach Sudo Sapient" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Can't reach Sudo Tracker" })).toBeVisible();
   await context.setOffline(false);
 });
 

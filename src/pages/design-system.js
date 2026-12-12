@@ -1,7 +1,7 @@
 /* ---------------- DESIGN SYSTEM ---------------- */
 import { dOff } from '../core/utils.js';
 import { ic } from '../core/icons.js';
-import { LABELS, PRIOS, STATUSES } from '../core/constants.js';
+import { APP_NAME, LABELS, PRIOS, STATUSES } from '../core/constants.js';
 import { S, allTasks, task } from '../core/store.js';
 import { av, avStack, empty, lbl, pStatus, prPill, progBar, seg, stPill } from '../ui/helpers.js';
 import { sItem } from '../shell/layout.js';
@@ -15,7 +15,7 @@ export function pageSystem() {
   const states = ['', 'state-hover', 'state-active', 'state-focus', 'dis', 'is-loading'];
   const stN = ['Default', 'Hover', 'Active', 'Focus', 'Disabled', 'Loading'];
   return `<div class="page">
-    <div class="ph"><div><h1>Design system</h1><p>Tokens and components that make up Sudo Sapient. Switch themes to see both palettes.</p></div><div class="acts">${seg(
+    <div class="ph"><div><h1>Design system</h1><p>Tokens and components that make up ${APP_NAME}. Switch themes to see both palettes.</p></div><div class="acts">${seg(
       'Theme',
       [
         ['light', 'sun'],
@@ -143,7 +143,7 @@ export function pageSystem() {
 export function pageStates() {
   const card = (cap, icon, inner) => `<div class="panel"><div class="cap">${ic(icon, 13)}${cap}</div>${inner}</div>`;
   return `<div class="page wide" style="max-width:1240px">
-    <div class="ph"><div><h1>System states</h1><p>Empty, loading, error, and confirmation states used throughout Sudo Sapient.</p></div><div class="acts"><button class="btn btn-secondary" data-a="toggleOffline">${ic(S.ui.offline ? 'wifi' : 'wifi-off', 14)}${S.ui.offline ? 'Go back online' : 'Simulate offline'}</button></div></div>
+    <div class="ph"><div><h1>System states</h1><p>Empty, loading, error, and confirmation states used throughout ${APP_NAME}.</p></div><div class="acts"><button class="btn btn-secondary" data-a="toggleOffline">${ic(S.ui.offline ? 'wifi' : 'wifi-off', 14)}${S.ui.offline ? 'Go back online' : 'Simulate offline'}</button></div></div>
     <h2 class="sec" style="margin:8px 0 10px">Empty states</h2>
     <div class="states-grid">
       ${card('No projects', 'folder-kanban', empty('folder-kanban', 'No projects yet', 'Create your first project to start organizing your work.', `<button class="btn btn-primary btn-sm" data-a="newProject">${ic('plus', 14)}Create project</button>`))}

@@ -20,6 +20,11 @@ export const LOGO_D =
 const MARK_D = 'M70,0 289,0 289,62 161,58 140,88 141,91 154,95 289,132 222,353 0,353 10,246 141,259 144,182 26,132 23,128 14,84Z';
 export const LOGO = (h = 22) =>
   `<svg class="logo" height="${h}" width="${Math.round((h * 3136.14) / 353)}" viewBox="0 0 3136.14 353" role="img" aria-label="Sudo Sapient"><path fill-rule="evenodd" d="${LOGO_D}" fill="currentColor"/></svg>`;
+/* The product's endorsed lockup: S mark, the product name (set in Sapient Stone, approved for it),
+   "by" and the Sudo Sapient wordmark at about 45% of the name's cap height. The marks are the
+   company's; only the name is the product's. */
+export const lockup = name =>
+  `<div class="lockup"><svg class="lockup-mark" width="29" height="36" viewBox="0 0 289 353" aria-hidden="true"><path d="${MARK_D}" fill="currentColor"/></svg><div class="lockup-name">${name}</div><div class="lockup-by"><span>by</span>${LOGO(9)}</div></div>`;
 export const MARK = (px = 22) =>
   `<svg width="${px}" height="${px}" viewBox="-140.5 -108.5 570 570" aria-hidden="true"><rect x="-140.5" y="-108.5" width="570" height="570" fill="#000"/><path d="${MARK_D}" fill="#fff"/></svg>`;
 export function wsLogo(w, px = 22) {

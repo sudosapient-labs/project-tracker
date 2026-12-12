@@ -1,7 +1,8 @@
 /* ---------------- AUTH ---------------- */
 import { esc, plural } from '../core/utils.js';
-import { LOGO, ic } from '../core/icons.js';
+import { LOGO, ic, lockup } from '../core/icons.js';
 import { S } from '../core/store.js';
+import { APP_NAME } from '../core/constants.js';
 import { effectiveDark } from '../core/theme.js';
 import { TEMPLATES } from '../../packages/client/templates.js';
 import { errAttrs, fieldErr } from '../ui/helpers.js';
@@ -29,16 +30,16 @@ export function renderAuth() {
   if (s === 'onboarding') return renderOnboarding();
   if (s === 'boot')
     return authShell(
-      `<div class="auth-card" aria-busy="true" aria-label="Loading"><div style="display:flex;justify-content:center">${LOGO(30)}</div><div class="col" style="gap:10px;align-items:center;padding:8px 0"><span class="sk" style="width:180px;height:14px"></span><span class="sk" style="width:240px;height:10px"></span></div></div>`,
+      `<div class="auth-card" aria-busy="true" aria-label="Loading">${lockup(APP_NAME)}<div class="col" style="gap:10px;align-items:center;padding:8px 0"><span class="sk" style="width:180px;height:14px"></span><span class="sk" style="width:240px;height:10px"></span></div></div>`,
     );
   if (s === 'boot-error')
     return authShell(
-      `<div class="auth-card"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--red);width:44px;height:44px;border-radius:0">${ic('wifi-off', 20)}</span></div><h1>Can't reach Sudo Sapient</h1><p class="sub">${esc(S.ui.bootError || 'Check your connection and try again.')}</p><button class="btn btn-primary btn-lg btn-block" data-a="retryBoot">Try again</button></div>`,
+      `<div class="auth-card"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--red);width:44px;height:44px;border-radius:0">${ic('wifi-off', 20)}</span></div><h1>Can't reach ${APP_NAME}</h1><p class="sub">${esc(S.ui.bootError || 'Check your connection and try again.')}</p><button class="btn btn-primary btn-lg btn-block" data-a="retryBoot">Try again</button></div>`,
     );
   // Clerk's sign-in or sign-up (actions/clerk.js moves it into the slot after each render).
   if (s === 'clerk-signin' || s === 'clerk-signup')
     return authShell(
-      `<div class="auth-clerk col" style="gap:14px;align-items:center">${e.clerk ? `<div class="alert danger" role="alert" style="max-width:400px">${ic('circle-alert', 15)}<span>${esc(e.clerk)}</span></div>` : ''}<div id="clerk-slot"></div></div>`,
+      `<div class="auth-clerk col" style="gap:14px;align-items:center">${lockup(APP_NAME)}${e.clerk ? `<div class="alert danger" role="alert" style="max-width:400px">${ic('circle-alert', 15)}<span>${esc(e.clerk)}</span></div>` : ''}<div id="clerk-slot"></div></div>`,
     );
   if (s === 'tfa')
     return authShell(
@@ -51,7 +52,7 @@ export function renderAuth() {
   if (s === 'login')
     return authShell(
       `<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doLogin" novalidate>
-    <div style="display:flex;justify-content:center">${LOGO(30)}</div><h1>Welcome back</h1><p class="sub">${S.ui.wsName ? `Sign in to ${esc(S.ui.wsName)}` : 'Sign in to your workspace'}</p>
+    ${lockup(APP_NAME)}<h1>Welcome back</h1><p class="sub">${S.ui.wsName ? `Sign in to ${esc(S.ui.wsName)}` : 'Sign in to your workspace'}</p>
     ${e.login ? `<div class="alert danger" role="alert">${ic('circle-alert', 15)}<span>${esc(e.login)}</span></div>` : ''}
     <div class="field"><label class="label" for="l-email">Email</label><input class="input input-lg ${icls('email')}" id="l-email" ${errAttrs('l-email', S.ui.errors.email)} type="email" data-in="af" data-f="email" value="${esc(f.email)}" autocomplete="email">${fieldErr('l-email', S.ui.errors.email)}</div>
     <div class="field"><div class="row"><label class="label" for="l-pw">Password</label><span class="sp"></span><button type="button" class="link" style="font-size:12.5px" data-a="auth" data-v="forgot">Forgot password?</button></div>
@@ -65,7 +66,7 @@ export function renderAuth() {
   if (s === 'signup')
     return authShell(
       `<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doSignup" novalidate>
-    <div style="display:flex;justify-content:center">${LOGO(30)}</div><h1>${S.ui.invite ? `Join ${esc(S.ui.invite.workspace || 'your team')}` : 'Create your account'}</h1><p class="sub">${S.ui.invite?.email ? `You were invited as ${esc(S.ui.invite.email)}.` : S.ui.invite ? 'Create your account to join.' : 'Set up your account to get started.'}</p>
+    ${lockup(APP_NAME)}<h1>${S.ui.invite ? `Join ${esc(S.ui.invite.workspace || 'your team')}` : 'Create your account'}</h1><p class="sub">${S.ui.invite?.email ? `You were invited as ${esc(S.ui.invite.email)}.` : S.ui.invite ? 'Create your account to join.' : 'Set up your account to get started.'}</p>
     ${socialBtns()}<div class="or">or sign up with email</div>
     <div class="field"><label class="label" for="s-name">Full name</label><input class="input input-lg ${icls('name')}" id="s-name" ${errAttrs('s-name', S.ui.errors.name)} data-in="af" data-f="name" value="${esc(f.name)}" autocomplete="name" placeholder="Your name">${fieldErr('s-name', S.ui.errors.name)}</div>
     <div class="field"><label class="label" for="s-email">Work email</label><input class="input input-lg ${icls('email')}" id="s-email" ${errAttrs('s-email', S.ui.errors.email)} type="email" data-in="af" data-f="email" value="${esc(f.email)}" autocomplete="email" placeholder="you@company.com">${fieldErr('s-email', S.ui.errors.email)}</div>
@@ -84,7 +85,7 @@ export function renderAuth() {
     return authShell(`<div class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--green);width:44px;height:44px;border-radius:0">${ic('mail-check', 20)}</span></div><h1>Check your email</h1><p class="sub">If an account exists for <b style="color:var(--text)">${esc(f.email)}</b>, we sent it a reset link. It expires in 30 minutes.</p>${devLink}
     <p class="auth-foot">Didn't get it? <button class="link" data-a="resend" data-v="reset">Resend email</button></p><p class="auth-foot"><button class="link row" style="display:inline-flex;gap:6px" data-a="auth" data-v="login">${ic('arrow-left', 14)}Back to sign in</button></p></div>`);
   if (s === 'reset')
-    return authShell(`<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doReset" novalidate><div style="display:flex;justify-content:center">${LOGO(30)}</div><h1>Choose a new password</h1><p class="sub">for ${esc(f.email)}</p>
+    return authShell(`<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doReset" novalidate>${lockup(APP_NAME)}<h1>Choose a new password</h1><p class="sub">for ${esc(f.email)}</p>
     <div class="field"><label class="label" for="r-pw">New password</label><input class="input input-lg ${icls('pw')}" id="r-pw" ${errAttrs('r-pw', S.ui.errors.pw)} type="password" data-in="pwStrength" value="${esc(S.ui.pwNew || '')}" autocomplete="new-password">${strengthMeter(S.ui.pwNew || '')}${fieldErr('r-pw', S.ui.errors.pw)}</div>
     <div class="field"><label class="label" for="r-pw2">Confirm password</label><input class="input input-lg ${icls('pw2')}" id="r-pw2" ${errAttrs('r-pw2', S.ui.errors.pw2)} type="password" data-hold autocomplete="new-password">${fieldErr('r-pw2', S.ui.errors.pw2)}</div>
     <button class="btn btn-primary btn-lg btn-block" data-a="doReset" id="reset-btn">Reset password</button></form>`);
@@ -148,7 +149,7 @@ export function renderOnboarding() {
       .map(t => opt('tmpl', t.id, t.icon, t.name, t.tasks.length + ' starter tasks'))
       .join('')}</div>${nav()}`;
   if (st === 4)
-    body = `<h1>Invite your team</h1><p class="sub">Sudo Sapient works best with your teammates. They'll get an email invite.</p><div class="col" style="gap:8px">${[0, 1, 2].map(i => `<input class="input input-lg" id="o-inv-${i}" placeholder="teammate@company.com" type="email" value="${esc((o.invites || '').split(',')[i] || '')}" data-in="onbInv" data-i="${i}" aria-label="Teammate email ${i + 1}">`).join('')}</div><button class="btn btn-ghost btn-sm" style="align-self:flex-start" data-a="copyInviteLink">${ic('link', 13)}Copy invite link instead</button>${nav('Send invites', true)}`;
+    body = `<h1>Invite your team</h1><p class="sub">${APP_NAME} works best with your teammates. They'll get an email invite.</p><div class="col" style="gap:8px">${[0, 1, 2].map(i => `<input class="input input-lg" id="o-inv-${i}" placeholder="teammate@company.com" type="email" value="${esc((o.invites || '').split(',')[i] || '')}" data-in="onbInv" data-i="${i}" aria-label="Teammate email ${i + 1}">`).join('')}</div><button class="btn btn-ghost btn-sm" style="align-self:flex-start" data-a="copyInviteLink">${ic('link', 13)}Copy invite link instead</button>${nav('Send invites', true)}`;
   if (st === 5) {
     const n = (o.invites || '').split(',').filter(x => x.includes('@')).length;
     body = `<div style="display:flex;justify-content:center"><span class="ftype ready-badge" style="--c:var(--green);width:48px;height:48px;border-radius:0">${ic('circle-check', 22)}</span></div><h1>Your workspace is ready</h1><p class="sub">Here's what we set up for you.</p>

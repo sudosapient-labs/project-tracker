@@ -419,6 +419,14 @@ are the brand kit's vectors: use them as they are, in white or black, never reco
   and drawn as one of eight brand tones by `tone()` in `src/core/tone.js`.
 - **Type.** Geist for reading (400, 500 for headings), IBM Plex Mono for labels: tabs, tags,
   breadcrumbs, table headers, eyebrows and IDs, uppercase by CSS only. Product text is 14px or more.
+- **The product name.** The app is Sudo Tracker (`APP_NAME` in `src/core/constants.js`); the
+  company is Sudo Sapient, whose wordmark and S mark stay as the logo. The sign-in screens show the
+  endorsed lockup (`lockup()` in `src/core/icons.js`): the S mark, "Sudo Tracker" in Sapient Stone
+  (the company's restricted display face, self-hosted in `public/fonts/`, approved for the product
+  name only), and "by" with the wordmark.
+- **Clerk.** Clerk's sign-in and account screens take the brand through `clerkAppearance` in
+  `src/core/clerk.js`: every colour, font and size is a token from `tokens.css`, so they follow
+  Paper and Void with the theme toggle.
 - **Shape and motion.** Corners are square (2px at most on tiny marks); avatars and status dots are
   squares. On Void a raised layer is one gray step lighter and has no shadow. Motion uses Carbon's
   productive curves, with no bounce, overshoot or tilt.

@@ -24,8 +24,8 @@ def twaManifest = [
     applicationId: 'dev.sudosapient.app',
     hostName: 'sudo-tracker-production.up.railway.app', // The domain being opened in the TWA.
     launchUrl: '/', // The start path for the TWA. Must be relative to the domain.
-    name: 'Sudo Sapient', // The application name.
-    launcherName: 'Sudo Sapient', // The name shown on the Android Launcher.
+    name: 'Sudo Tracker', // The application name.
+    launcherName: 'Sudo Tracker', // The name shown on the Android Launcher.
     themeColor: '#FFFFFF', // The color used for the status bar.
     themeColorDark: '#000000', // The color used for the dark status bar.
     navigationColor: '#FFFFFF', // The color used for the navigation bar.

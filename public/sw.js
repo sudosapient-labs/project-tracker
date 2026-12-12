@@ -1,4 +1,4 @@
-/* Service worker: makes Sudo Sapient installable and able to open without a connection (the app
+/* Service worker: makes Sudo Tracker installable and able to open without a connection (the app
    shell is cached; data always comes from /api, which is never cached), and shows Web Push
    notifications. Registered as /sw.js?dev during development, where it leaves requests alone so
    Vite's hot reload keeps working. */
@@ -68,10 +68,10 @@ self.addEventListener('push', e => {
   try {
     m = e.data.json();
   } catch {
-    m = { title: 'Sudo Sapient', body: e.data ? e.data.text() : '' };
+    m = { title: 'Sudo Tracker', body: e.data ? e.data.text() : '' };
   }
   e.waitUntil(
-    self.registration.showNotification(m.title || 'Sudo Sapient', {
+    self.registration.showNotification(m.title || 'Sudo Tracker', {
       body: m.body || '',
       tag: m.tag,
       icon: '/icons/icon-192.png',

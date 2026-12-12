@@ -1,3 +1,12 @@
+/* Sapient Stone, self-hosted (public/fonts). Only the product name uses it (--font-stone). */
+@font-face {
+  font-family: 'Sapient Stone';
+  src: url('/fonts/SapientStone-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ============================================================
    DESIGN TOKENS: the Sudo Sapient brand system v1.0
    (https://brand-identity.sudosapient.dev/, tokens/tokens.css)
@@ -130,6 +139,9 @@
   /* type: Geist reads, IBM Plex Mono labels. Product body never below 14px. */
   --font: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Sapient Stone: the company's restricted display face (capitals only, in the style of the logo).
+     Approved for the product name "Sudo Tracker" and nothing else. */
+  --font-stone: 'Sapient Stone', var(--font);
   --fs-2xs: 11px; /* label-01: mono labels, eyebrows */
   --fs-xs: 12px;
   --fs-sm: 13px; /* label-02 */

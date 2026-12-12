@@ -1,8 +1,8 @@
 {
   "packageId": "dev.sudosapient.app",
   "host": "sudo-tracker-production.up.railway.app",
-  "name": "Sudo Sapient",
-  "launcherName": "Sudo Sapient",
+  "name": "Sudo Tracker",
+  "launcherName": "Sudo Tracker",
   "display": "standalone",
   "orientation": "default",
   "themeColor": "#FFFFFF",

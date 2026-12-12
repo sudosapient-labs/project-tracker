@@ -3,7 +3,7 @@
    ===================================================================== */
 import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
-import { timeZones, tzCity } from '../core/constants.js';
+import { APP_NAME, timeZones, tzCity } from '../core/constants.js';
 import { tone } from '../core/tone.js';
 import { isAdminRole } from '../core/access.js';
 import { D, S, canManage, keysRevokedByPasswordChange, me } from '../core/store.js';
@@ -83,21 +83,21 @@ function pushDevice(np) {
       'info',
       'info',
       'Push isn’t available on this connection.',
-      'Browsers only allow push over HTTPS. Open Sudo Sapient at its https:// address to turn it on.',
+      `Browsers only allow push over HTTPS. Open ${APP_NAME} at its https:// address to turn it on.`,
     );
   if (support === 'ios')
     return box(
       'info',
       'info',
-      'Add Sudo Sapient to your Home Screen first.',
+      `Add ${APP_NAME} to your Home Screen first.`,
       'On iPhone and iPad, push works only in the installed app: tap Share, then Add to Home Screen, and open it from there.',
     );
   if (support === 'noworker')
     return box(
       'info',
       'info',
-      'This browser isn’t letting Sudo Sapient run in the background.',
-      'Push needs that, and this browser blocks it here (private windows and some privacy settings do). Open Sudo Sapient in a normal window, or allow this site to store data, then reload.',
+      `This browser isn’t letting ${APP_NAME} run in the background.`,
+      `Push needs that, and this browser blocks it here (private windows and some privacy settings do). Open ${APP_NAME} in a normal window, or allow this site to store data, then reload.`,
     );
   if (support !== 'ok')
     return box('info', 'info', 'This browser doesn’t support push notifications.', 'Try a current version of Chrome, Edge, Firefox or Safari.');
@@ -203,7 +203,7 @@ export function settingsBody(sec, title) {
       );
     case 'appearance':
       return (
-        H('Customize how Sudo Sapient looks on this device.') +
+        H(`Customize how ${APP_NAME} looks on this device.`) +
         `
       <div class="sblock" style="margin-top:0"><h2>Theme</h2><div class="themecards" style="margin-top:12px" role="radiogroup" aria-label="Theme">${[
         ['light', 'Light'],
@@ -381,7 +381,7 @@ export function settingsBody(sec, title) {
       );
     case 'notif-push':
       return (
-        H('Choose what’s pushed to your devices, even when Sudo Sapient is closed.') +
+        H(`Choose what’s pushed to your devices, even when ${APP_NAME} is closed.`) +
         pushDevice(np) +
         srow('Mentions', '', tog('push_mention', np.push_mention, 'np')) +
         srow('Assignments', '', tog('push_assign', np.push_assign, 'np')) +
@@ -419,7 +419,7 @@ export function settingsBody(sec, title) {
         H('Personal defaults for how you work.') +
         srow(
           'Open on launch',
-          'The page you see when Sudo Sapient opens.',
+          `The page you see when ${APP_NAME} opens.`,
           sel(
             'home',
             [

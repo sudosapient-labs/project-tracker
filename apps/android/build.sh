@@ -2,8 +2,8 @@
 # Builds a signed release APK of the Android app:
 #
 #   apps/android/build.sh                   production (the committed project, as it is)
-#   apps/android/build.sh --staging         staging: dev.sudosapient.app.staging, "Sudo Sapient (staging)"
-#   apps/android/build.sh --host <host>     another HTTPS host: dev.sudosapient.app.test, "Sudo Sapient (test)"
+#   apps/android/build.sh --staging         staging: dev.sudosapient.app.staging, "Sudo Tracker (staging)"
+#   apps/android/build.sh --host <host>     another HTTPS host: dev.sudosapient.app.test, "Sudo Tracker (test)"
 #                                           (--package-id and --name override those two)
 #
 # Signing, from the environment (or the matching --flags):
@@ -59,9 +59,9 @@ if [ -z "$host" ] || [ "$host" = "$production_host" ]; then
   [ -z "$package_id$name" ] || die "--package-id and --name are for test builds; production uses twa-manifest.json"
   target=production host=$production_host
 elif [ "$host" = "$staging_host" ]; then
-  target=staging package_id=${package_id:-dev.sudosapient.app.staging} name=${name:-Sudo Sapient (staging)}
+  target=staging package_id=${package_id:-dev.sudosapient.app.staging} name=${name:-Sudo Tracker (staging)}
 else
-  target=test package_id=${package_id:-dev.sudosapient.app.test} name=${name:-Sudo Sapient (test)}
+  target=test package_id=${package_id:-dev.sudosapient.app.test} name=${name:-Sudo Tracker (test)}
 fi
 printf '%s' "$host" | grep -Eq '^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$' ||
   die "--host takes a host name such as example.com, without https://, a port or a path"

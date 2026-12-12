@@ -3,7 +3,12 @@
    Seeds a throwaway demo workspace, serves the built app on 127.0.0.1 and photographs each screen on
    a desktop and a phone, in the light and dark themes.
 
-   pnpm build && node scripts/capture-mocks.js <out-dir>                                  */
+   With MOCKS_CLERK_PUBLISHABLE_KEY (a Clerk instance's pk_test_… / pk_live_…, the one production
+   serves in GET /api/auth/session will do), the sign-in screen is Clerk's real sign-in, as people
+   see it with Clerk on: a second server is started with Clerk on for it (its secret key is a
+   placeholder, since nothing is verified until someone signs in). Without it, the app's own form.
+
+   pnpm build && MOCKS_CLERK_PUBLISHABLE_KEY=pk_test_… node scripts/capture-mocks.js <out-dir>   */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,40 +16,53 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 
 const out = path.resolve(process.argv[2] || 'docs/redesign-mocks/after');
-const port = process.env.MOCKS_PORT || '8796';
-const base = `http://127.0.0.1:${port}`;
-const data = fs.mkdtempSync(path.join(os.tmpdir(), 'mocks-'));
-const env = {
-  ...process.env,
-  NODE_ENV: 'development',
-  SERVE_STATIC: 'true',
-  HOST: '127.0.0.1',
-  PORT: port,
-  APP_URL: base,
-  DATABASE_PATH: path.join(data, 'db.sqlite'),
-  UPLOAD_DIR: path.join(data, 'uploads'),
-  DISABLE_RATE_LIMIT: 'true',
-  CLERK_SECRET_KEY: '',
-  CLERK_PUBLISHABLE_KEY: '',
-};
+const port = Number(process.env.MOCKS_PORT || '8796');
+const clerkKey = (process.env.MOCKS_CLERK_PUBLISHABLE_KEY || '').trim();
 
-const run = (args, opts = {}) =>
-  new Promise((resolve, reject) => {
-    const p = spawn(process.execPath, args, { env, stdio: 'inherit', ...opts });
-    p.on('exit', code => (code ? reject(new Error(`${args.join(' ')} exited ${code}`)) : resolve()));
+/* A seeded demo workspace served on its own port, with Clerk on or off. */
+async function serve(port, clerk) {
+  const base = `http://127.0.0.1:${port}`;
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'mocks-'));
+  const env = {
+    ...process.env,
+    NODE_ENV: 'development',
+    SERVE_STATIC: 'true',
+    HOST: '127.0.0.1',
+    PORT: String(port),
+    APP_URL: base,
+    DATABASE_PATH: path.join(data, 'db.sqlite'),
+    UPLOAD_DIR: path.join(data, 'uploads'),
+    DISABLE_RATE_LIMIT: 'true',
+    CLERK_SECRET_KEY: clerk ? 'sk_test_mocks-placeholder' : '',
+    CLERK_PUBLISHABLE_KEY: clerk || '',
+  };
+  await new Promise((resolve, reject) => {
+    const p = spawn(process.execPath, ['server/scripts/seed-demo.js'], { env, stdio: 'inherit' });
+    p.on('exit', code => (code ? reject(new Error(`seed-demo exited ${code}`)) : resolve(undefined)));
   });
-
-await run(['server/scripts/seed-demo.js']);
-const server = spawn(process.execPath, ['server/index.js'], { env, stdio: ['ignore', 'ignore', 'inherit'] });
-for (let i = 0; ; i++) {
-  try {
-    if ((await fetch(`${base}/api/health`)).ok) break;
-  } catch {
-    /* not up yet */
+  const proc = spawn(process.execPath, ['server/index.js'], { env, stdio: ['ignore', 'ignore', 'inherit'] });
+  for (let i = 0; ; i++) {
+    try {
+      if ((await fetch(`${base}/api/health`)).ok) break;
+    } catch {
+      /* not up yet */
+    }
+    if (i > 100) throw new Error('server did not start');
+    await new Promise(r => setTimeout(r, 200));
   }
-  if (i > 100) throw new Error('server did not start');
-  await new Promise(r => setTimeout(r, 200));
+  return {
+    base,
+    stop() {
+      proc.kill();
+      fs.rmSync(data, { recursive: true, force: true });
+    },
+  };
 }
+
+const app = await serve(port, '');
+const withClerk = clerkKey ? await serve(port + 1, clerkKey) : null;
+const base = app.base;
+if (!withClerk) console.warn('MOCKS_CLERK_PUBLISHABLE_KEY isn’t set: the sign-in shots show the app’s own form, not Clerk’s.');
 
 const SCREENS = [
   { name: 'home', hash: 'home' },
@@ -76,10 +94,19 @@ try {
         await page.evaluate(() => document.querySelectorAll('#toasts > *').forEach(t => t.remove()));
         await page.screenshot({ path: path.join(out, `${name}-${dev}-${scheme}.png`) });
       };
+      if (withClerk) {
+        // Clerk's sign-in, mounted from its Frontend API, in the brand's appearance.
+        await page.goto(withClerk.base + '/');
+        await page.waitForSelector('#clerk-host .cl-cardBox input[name="identifier"]', { timeout: 30000 });
+        // Clerk keeps talking to its Frontend API, so the network never goes quiet: wait for fonts and images.
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(2500);
+        await shot('signin');
+      }
       await page.goto(base + '/');
       await page.waitForSelector('#l-email');
       await settle(page);
-      await shot('signin');
+      await shot(withClerk ? 'signin-noclerk' : 'signin');
       await page.fill('#l-email', 'hello@sudosapient.dev');
       await page.fill('#l-pw', process.env.DEMO_PASSWORD || 'sapient-demo-123');
       await page.click('#login-btn');
@@ -102,7 +129,7 @@ try {
     }
 } finally {
   await browser.close();
-  server.kill();
-  fs.rmSync(data, { recursive: true, force: true });
+  app.stop();
+  withClerk?.stop();
 }
 console.info(`Saved screenshots to ${out}`);

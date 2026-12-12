@@ -285,3 +285,41 @@
   gap: 6px;
   background: var(--sunken);
 }
+
+/* The product lockup on the sign-in screens: S mark, product name, "by" + the company wordmark
+   (the wordmark's cap height is about 45% of the name's). */
+.lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+.lockup-mark {
+  display: block;
+  margin-bottom: 4px;
+}
+.lockup-name {
+  font-family: var(--font-stone);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.lockup-by {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lockup-by .logo {
+  display: block;
+}
+.auth-card .lockup {
+  margin-bottom: 8px;
+}
