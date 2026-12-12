@@ -63,8 +63,9 @@ const hiddenHere = async (ctx, ids) => {
   return ids.some(id => hidden.has(id));
 };
 
-/* `need`: VIEW, COMMENT or EDIT, or MANAGE for a project's settings and deleting it (Owners and
-   Admins, or full access: the tracker's canManageProject). */
+/* `need`: VIEW, COMMENT or EDIT, or MANAGE to delete a project (Owners and Admins, or full access:
+   the tracker's canManageProject). Project settings (update_project, share_project) are left to the
+   tracker, which decides per field. */
 const MANAGE = 'manage';
 
 async function projectFor(ctx, ref, need = VIEW) {
