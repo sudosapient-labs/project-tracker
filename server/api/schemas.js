@@ -481,8 +481,8 @@ export const Preferences = named(
 );
 export const Favorites = named(
   'Favorites',
-  z.object({ projects: z.array(z.string()), tasks: z.array(z.string()), projectOrder: z.array(z.string()).describe('Sidebar order of project ids') }),
-  'What the key’s person starred, and their sidebar order.',
+  z.object({ projects: z.array(z.string()), tasks: z.array(z.string()), projectOrder: z.array(z.string()).describe('Project order: project ids, top first') }),
+  'What the key’s person starred, and their project order.',
 );
 
 export const Bot = named(

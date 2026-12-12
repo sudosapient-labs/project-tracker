@@ -60,7 +60,8 @@ async function signInPhone(page) {
   await signIn(page, OWNER);
   await expect(page.locator('.bottomnav')).toBeVisible();
   if (key) return;
-  await page.locator('.side .sitem', { hasText: NAME }).evaluate(el => el.click());
+  await page.evaluate(() => (location.hash = 'projects'));
+  await page.locator('.pcard .popen', { hasText: NAME }).first().tap();
   await expect.poll(() => hash(page)).toMatch(/^#project\//);
   key = (await hash(page)).split('/')[1];
 }
@@ -206,17 +207,16 @@ test('closing with X leaves nothing behind for Back: it goes straight to the pag
   expect(await errors()).toEqual([]);
 });
 
-test('a page opened from the sidebar’s project menu: Back returns to the page before, Forward comes back to it', async ({ page }) => {
+test('a page opened from the sidebar’s More menu: Back returns to the page before, Forward comes back to it', async ({ page }) => {
   const errors = watchErrors(page);
   await watchHistory(page);
   await signInPhone(page);
   await visit(page, 'mytasks');
   await page.locator('.bottomnav [data-a="openMnav"]').tap();
   await expect(page.locator('.shell.mnav')).toBeVisible();
-  await page.locator('.side .sitem', { hasText: NAME }).locator('.hov [data-a="ctxBtn"]').tap();
-  await popup(page).locator('[data-a="openProject"]').tap();
-  const opened = new RegExp(`^#project/${key}/`);
-  await expect.poll(() => hash(page)).toMatch(opened);
+  await page.locator('.side [data-pop="more"]').tap();
+  await popup(page).locator('[data-r="calendar"]').tap();
+  await expect.poll(() => hash(page)).toBe('#calendar');
   await expect(page.locator('.shell.mnav')).toHaveCount(0);
   const there = await hash(page);
   await page.goBack();
@@ -582,13 +582,12 @@ test('controls that showed only on hover can be seen and tapped', async ({ page 
   await page.goBack();
   await expect(page.locator('.modal')).toHaveCount(0);
 
-  // The sidebar's section and project buttons.
+  // The sidebar's More menu.
   await page.locator('.bottomnav [data-a="openMnav"]').tap();
-  expect(await shown(page.locator('.sgroup-h [data-a="newProject"]'))).toBe(true);
-  const item = page.locator('.side .sitem', { hasText: NAME });
-  expect(await shown(item.locator('.hov [data-a="ctxBtn"]'))).toBe(true);
-  await item.locator('.hov [data-a="ctxBtn"]').tap();
-  await expect(popup(page).locator('[data-a="share"]')).toBeVisible();
+  const moreNav = page.locator('.side [data-pop="more"]');
+  expect(await shown(moreNav)).toBe(true);
+  await moreNav.tap();
+  await expect(popup(page).locator('[data-r="members"]')).toBeVisible();
   await page.goBack();
   await expect(popup(page)).toHaveCount(0);
   await expect(page.locator('.shell.mnav')).toBeVisible();
@@ -951,24 +950,16 @@ test('no edge of the closed sidebar shows down the side of the screen', async ({
   expect(await errors()).toEqual([]);
 });
 
-test('the closed sidebar is out of reach by Tab and screen readers, and its project buttons say which project', async ({ page }) => {
+test('the closed sidebar is out of reach by Tab and screen readers, and shows its labels when open', async ({ page }) => {
   const errors = watchErrors(page);
   await signInPhone(page);
   const side = page.locator('.side');
   await expect(side).toHaveCSS('visibility', 'hidden');
   await page.locator('.bottomnav [data-a="openMnav"]').tap();
   await expect(side).toHaveCSS('visibility', 'visible');
-  const item = side.locator('.sitem', { hasText: NAME }).first();
-  await expect(item.getByRole('button', { name: `Options for ${NAME}`, exact: true })).toBeAttached();
-  const expand = item.getByRole('button', { name: `${NAME} pages`, exact: true });
-  const was = await expand.getAttribute('aria-expanded');
-  await expand.tap();
-  await expect(expand).toHaveAttribute('aria-expanded', was === 'true' ? 'false' : 'true');
-  await expand.tap();
-  await expect(expand).toHaveAttribute('aria-expanded', String(was));
-  // The 22px button is drawn the same size, but takes taps 6px around it.
-  const tap = await expand.evaluate(el => getComputedStyle(el, '::after').inset);
-  expect(tap).toBe('-6px');
+  // The drawer always has its labels, even with the rail collapsed on a desktop.
+  await expect(side.getByRole('button', { name: 'More', exact: true })).toBeVisible();
+  await expect(side.locator('.sitem[data-r="inbox"]')).toContainText('Inbox');
   await page.goBack();
   await expect(side).toHaveCSS('visibility', 'hidden');
   expect(await errors()).toEqual([]);

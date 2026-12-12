@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET as OWNER, openProject, signIn, synced, toastWith, watchErrors } from './helpers.js';
+import { OWNER_AFTER_RESET as OWNER, openProject, signIn, synced, toastWith, watchErrors, openMore, createMenu, expectProjectListed } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -14,7 +14,7 @@ const clickAway = page =>
 test('create a project and tasks, and everything survives a reload', async ({ page }) => {
   const errors = watchErrors(page);
   await signIn(page, OWNER);
-  await page.locator('.side [data-a="newProject"]').click();
+  await createMenu(page, 'newProject');
   await page.fill('#p-name', 'Analytical Engine');
   await page.fill('#p-desc', 'Mill, store and punched cards.');
   await page.locator('[data-a="submitProject"]').click();
@@ -45,7 +45,7 @@ test('create a project and tasks, and everything survives a reload', async ({ pa
   await page.reload();
   await expect(row(page, 'Design the mill')).toBeVisible();
   await expect(row(page, 'Punch the cards')).toBeVisible();
-  await expect(page.locator('.side')).toContainText('Analytical Engine');
+  await expectProjectListed(page, 'Analytical Engine');
   expect(await errors()).toEqual([]);
 });
 
@@ -240,7 +240,8 @@ test('a field picked as a dialog opens keeps the focus, so typing goes where it 
   await expect(page.locator('.side')).toBeVisible();
   // Pick the description in the same moment the dialog opens, before its first field takes focus.
   await page.evaluate(() => {
-    document.querySelector('.side [data-a="newProject"]').click();
+    document.querySelector('.topbar [data-pop="create"]').click();
+    document.querySelector('.pop [data-a="newProject"]').click();
     document.getElementById('p-desc').focus();
   });
   await page.keyboard.type('Typed straight away', { delay: 15 });
@@ -281,7 +282,7 @@ test('clicking outside a window leaves it open with what was typed; X still disc
   await expect(page.locator('#f-sub')).toHaveValue('');
   await page.keyboard.press('Escape');
 
-  await page.locator('.side [data-a="newProject"]').click();
+  await createMenu(page, 'newProject');
   await page.fill('#p-name', 'Clicked away engine');
   await page.fill('#p-desc', 'Keep this mill');
   await page.fill('#p-due', '2026-12-15');
@@ -293,11 +294,11 @@ test('clicking outside a window leaves it open with what was typed; X still disc
   await expect(page.locator('#p-desc')).toHaveValue('Keep this mill');
   await expect(page.locator('#p-due')).toHaveValue('2026-12-15');
   await page.keyboard.press('Escape');
-  await page.locator('.side [data-a="newProject"]').click();
+  await createMenu(page, 'newProject');
   await expect(page.locator('#p-name')).toHaveValue('');
   await page.keyboard.press('Escape');
 
-  await page.locator('.side [data-a="newTeam"]').click();
+  await createMenu(page, 'newTeam');
   await page.fill('#tm-name', 'Clicked away millwrights');
   await page.fill('#tm-desc', 'The engine shop');
   await clickAway(page);
@@ -305,11 +306,11 @@ test('clicking outside a window leaves it open with what was typed; X still disc
   await expect(page.locator('#tm-name')).toHaveValue('Clicked away millwrights');
   await expect(page.locator('#tm-desc')).toHaveValue('The engine shop');
   await page.keyboard.press('Escape');
-  await page.locator('.side [data-a="newTeam"]').click();
+  await createMenu(page, 'newTeam');
   await expect(page.locator('#tm-name')).toHaveValue('');
   await page.keyboard.press('Escape');
 
-  await page.locator('.side [data-a="go"][data-r="members"]').click();
+  await openMore(page, 'members');
   await page.locator('[data-a="invite"]').first().click();
   await page.fill('#inv-emails', 'kit@example.com');
   await page.locator('.modal [data-for="inv-role"]').click();

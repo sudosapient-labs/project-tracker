@@ -243,10 +243,6 @@ A.closeMnav = () => {
   S.ui.mnav = false;
   render();
 };
-A.toggleExpand = el => {
-  S.ui.expanded[el.dataset.id] = !S.ui.expanded[el.dataset.id];
-  render();
-};
 A.goTasks = el => {
   const f = el.dataset.f;
   const v = viewOf('tasks');

@@ -50,8 +50,8 @@ export function ctxMenu(p) {
       I('copyLink', 'link', 'Copy link') +
       (see && me()?.role !== 'Guest' ? I('dupProject', 'copy', 'Duplicate') : '') +
       sep +
-      (visibleProjects().indexOf(pr) > 0 ? I('projUp', 'arrow-up', 'Move up in sidebar') : '') +
-      (visibleProjects().indexOf(pr) < visibleProjects().length - 1 ? I('projDown', 'arrow-down', 'Move down in sidebar') : '') +
+      (visibleProjects().indexOf(pr) > 0 ? I('projUp', 'arrow-up', 'Move up') : '') +
+      (visibleProjects().indexOf(pr) < visibleProjects().length - 1 ? I('projDown', 'arrow-down', 'Move down') : '') +
       sep +
       (canManage(pr)
         ? I('archiveProject', 'archive', pr.status === 'complete' ? 'Archive' : 'Archive project') + I('delProject', 'trash-2', 'Delete project', 'danger')

@@ -1,5 +1,5 @@
 /* ---------------- POPOVERS ---------------- */
-import { $, MOD, MONL, WD, addD, dOff, dayKey, diffD, esc, fmtDate, fmtHM, fmtTime, hasTime, instant, iso, parse, timeOf, today } from '../core/utils.js';
+import { $, MONL, WD, addD, dOff, dayKey, diffD, esc, fmtDate, fmtHM, fmtTime, hasTime, instant, iso, parse, timeOf, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { LABELS, PRIOS, PSTAT, REACTIONS, RECUR, STATUSES } from '../core/constants.js';
 import { D, S, allTasks, canEdit, me, mem, pColor, people, proj, task, visibleProjects } from '../core/store.js';
@@ -9,6 +9,7 @@ import { FIELDS, viewOf } from '../shell/view-engine.js';
 import { TCOLS } from '../views/table.js';
 import { startOfWeek } from '../views/calendar.js';
 import { ctxMenu } from './context-menu.js';
+import { morePop } from '../shell/sidebar.js';
 
 export function openPop(el, extra = {}) {
   const r = el.getBoundingClientRect();
@@ -259,10 +260,9 @@ export function popHtml(p) {
       <div class="msep"></div><button class="mi" data-a="shortcuts">${ic('keyboard', 15)}Keyboard shortcuts<span class="r"><kbd>?</kbd></span></button><button class="mi" data-a="signOut">${ic('log-out', 15)}Sign out</button>`;
       style = 'width:260px';
       break;
-    case 'help':
-      inner = `<div class="mh">Help & resources</div><button class="mi" data-a="shortcuts">${ic('keyboard', 15)}Keyboard shortcuts<span class="r"><kbd>?</kbd></span></button><button class="mi" data-a="openPalette">${ic('command', 15)}Command menu<span class="r"><kbd>${MOD}K</kbd></span></button><button class="mi" data-a="go" data-r="system">${ic('component', 15)}Design system</button><button class="mi" data-a="go" data-r="states">${ic('layers', 15)}System states</button>
-`;
-      style = 'width:260px';
+    case 'more':
+      inner = morePop();
+      style = 'width:240px';
       break;
     case 'sort': {
       const v = viewOf(p.key);

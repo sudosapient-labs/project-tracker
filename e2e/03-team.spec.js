@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { MATE, OWNER_AFTER_RESET as OWNER, emailLink, openProject, signIn, synced, toastWith, watchErrors } from './helpers.js';
+import { MATE, OWNER_AFTER_RESET as OWNER, emailLink, openProject, signIn, synced, toastWith, watchErrors, openMore, expectProjectListed } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -19,7 +19,7 @@ const row = (page, title) => page.locator('[data-task-row]', { hasText: title })
 
 test('an admin invites a teammate, who joins through the emailed link', async () => {
   await signIn(ada, OWNER);
-  await ada.locator('.side [data-r="members"]').click();
+  await openMore(ada, 'members');
   await ada.locator('[data-a="invite"]').first().click();
   await ada.fill('#inv-emails', MATE.email);
   await ada.click('#inv-submit');
@@ -37,7 +37,7 @@ test('an admin invites a teammate, who joins through the emailed link', async ()
   await grace.click('#signup-btn');
   // The invite proves the email address, so there's no verification step.
   await toastWith(grace, 'Welcome, Grace');
-  await expect(grace.locator('.side')).toContainText('Analytical Engine');
+  await expectProjectListed(grace, 'Analytical Engine');
 
   // Ada's member list updates live as Grace joins.
   await expect(invited).toContainText('Active');
@@ -91,7 +91,7 @@ test('roles and removal: an admin changes a role and removes a member, who is si
   // The task left open above is in the URL, so the reload below would open it again over the list.
   await ada.locator('.drawer-h [data-a="closeDrawer"]').click();
   await expect(ada.locator('.drawer')).toHaveCount(0);
-  await ada.locator('.side [data-r="members"]').click();
+  await openMore(ada, 'members');
   const gRow = ada.locator('tr', { hasText: MATE.email });
   await gRow.locator('[data-pop="role"]').click();
   await ada.locator('.pop [data-a="popPick"]', { hasText: 'Admin' }).click();
@@ -126,6 +126,6 @@ test('a copied invite link lets someone join as a member after verifying their e
   await expect(grace.getByRole('heading', { name: 'Verify your email' })).toBeVisible();
   await grace.goto(emailLink('charles@example.com'));
   await toastWith(grace, 'Email verified');
-  await expect(grace.locator('.side')).toContainText('Analytical Engine');
+  await expectProjectListed(grace, 'Analytical Engine');
   expect(await graceErrors()).toEqual([]);
 });

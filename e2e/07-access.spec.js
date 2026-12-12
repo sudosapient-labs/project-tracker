@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, openProject, signIn, synced, toastWith, watchErrors } from './helpers.js';
+import { OWNER_AFTER_RESET, openProject, signIn, synced, toastWith, watchErrors, openMore, createMenu } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -41,7 +41,7 @@ test('the share dialog makes a project private, and people outside it get the lo
 
   await signIn(charles, CHARLES);
   // Only Owners and Admins can make (and so rotate) the workspace invite link (L4).
-  await charles.locator('.side [data-r="members"]').click();
+  await openMore(charles, 'members');
   await charles.locator('[data-a="invite"]').first().click();
   await expect(charles.locator('.modal [data-a="submitInvite"]')).toBeVisible();
   await expect(charles.locator('.modal [data-a="copyInviteLink"]')).toHaveCount(0);
@@ -110,7 +110,7 @@ test('someone who can only view gets the project without editing controls', asyn
 });
 
 test('an owner can recover access to a private project they are not in', async () => {
-  await charles.locator('.side [data-a="newProject"]').click();
+  await createMenu(charles, 'newProject');
   await charles.fill('#p-name', 'Babbage Notes');
   await charles.locator('[data-a="submitProject"]').click();
   await toastWith(charles, 'Created Babbage Notes');

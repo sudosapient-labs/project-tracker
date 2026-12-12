@@ -4,7 +4,7 @@ import { ic } from '../core/icons.js';
 import { APP_NAME, LABELS, PRIOS, STATUSES } from '../core/constants.js';
 import { S, allTasks, task } from '../core/store.js';
 import { av, avStack, empty, lbl, pStatus, prPill, progBar, seg, stPill } from '../ui/helpers.js';
-import { sItem } from '../shell/layout.js';
+import { sItem } from '../shell/sidebar.js';
 import { sk, skRows } from '../shell/skeletons.js';
 import { miniRow } from '../components/task-list.js';
 import { kcard } from '../views/board.js';
@@ -119,7 +119,7 @@ export function pageSystem() {
         .map(([n, h]) => `<div class="field" style="padding:14px"><span class="label">${n}</span>${h}</div>`)
         .join('')}</div></div>
     <div class="ds-sec"><h2>Navigation</h2><div class="grid2" style="grid-template-columns:260px 1fr">
-      <div class="side" style="border:1px solid var(--border);border-radius:var(--r-lg);padding:8px;height:auto">${sItem('home', 'Home', 'house')}<button class="sitem on">${ic('inbox', 16)}<span>Inbox (active)</span><span class="ct dotc">3</span></button><button class="sitem state-hover">${ic('circle-check', 16)}<span>My Tasks (hover)</span></button><div class="sitem"><span class="pico" style="--c:var(--tone-1)">${ic('globe', 12)}</span><span>Website Redesign</span><span class="sdot" style="background:var(--blue)"></span></div></div>
+      <div class="side" style="border:1px solid var(--border);border-radius:var(--r-lg);padding:8px;height:auto">${sItem('home', 'Home', 'house')}<button class="sitem on">${ic('inbox', 16)}<span>Inbox (active)</span><span class="ct dotc">3</span></button><button class="sitem state-hover">${ic('circle-check', 16)}<span>My Tasks (hover)</span></button></div>
       <div class="col" style="gap:14px"><nav class="crumbs" style="border:1px solid var(--border);border-radius:var(--r);padding:6px"><button>Sudo Sapient</button><span class="sep">/</span><button>Projects</button><span class="sep">/</span><button class="cur">Website Redesign</button></nav>
       <div class="tabs">${['Overview', 'Board', 'List', 'Table'].map((t, i) => `<button class="tab ${i === 1 ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div class="row"><div class="seg"><button class="on">${ic('layout-grid', 13)}Grid</button><button>${ic('list', 13)}List</button><button>${ic('table-2', 13)}Table</button></div><span class="chip">${ic('circle-dot', 12)}<b>Status</b> is <span>In Progress</span><span class="ibtn">${ic('x', 12)}</span></span></div></div></div></div>

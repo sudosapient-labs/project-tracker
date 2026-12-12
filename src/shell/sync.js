@@ -144,7 +144,7 @@ function replay(data, op, saved = false) {
     Object.assign(arr[i], clone(op.v));
     shadow[op.c].set(op.id, fields(arr[i]));
   }
-  // A project that came or went keeps the sidebar order in step, as adopt does.
+  // A project that came or went keeps the project order in step, as adopt does.
   if (saved && op.c === 'projects' && Array.isArray(data.projOrder)) {
     const has = data.projOrder.includes(op.id);
     if (op.k === 'del' && has) data.projOrder = data.projOrder.filter(x => x !== op.id);

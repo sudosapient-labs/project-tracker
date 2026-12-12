@@ -35,6 +35,7 @@ test('an empty list in Settings and in the task drawer is the same one line', as
   await row.locator('[data-a="openTask"]').first().click();
   const none = page.locator('.drawer .empty-line', { hasText: 'No comments yet.' });
   await expect(none).toBeVisible();
-  expect(await look(none)).toEqual(settingsLook);
+  // Polled: the drawer can re-render (a save coming back) between finding the line and measuring it.
+  await expect.poll(() => look(none)).toEqual(settingsLook);
   expect(await errors()).toEqual([]);
 });

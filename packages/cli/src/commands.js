@@ -516,11 +516,11 @@ export const NOUNS = {
           ),
       },
       order: {
-        usage: 'projects order <KEY>...              your sidebar order, top first',
+        usage: 'projects order <KEY>...              your project order, top first',
         async run(x) {
           x.need(x.args.length, 'sudo-cli projects order WEB OPS SEC');
           const r = await x.api().put('/me/project-order', { projects: x.args });
-          x.emit(r, () => x.print('Sidebar order saved'));
+          x.emit(r, () => x.print('Project order saved'));
         },
       },
     },

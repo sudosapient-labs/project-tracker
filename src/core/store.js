@@ -77,7 +77,6 @@ export const S = {
     history: [],
     collapsed: false,
     mnav: false,
-    expanded: { p1: true },
     drawer: null,
     drawerFull: false,
     drawerTab: 'comments',
