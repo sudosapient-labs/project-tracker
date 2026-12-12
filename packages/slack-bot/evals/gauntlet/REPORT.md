@@ -1,5 +1,7 @@
 # Slack bot gauntlet — results, 2026-12-12
 
+> **Status: all five findings below are fixed** in #164 (`3b4de1d` on `prod`). Rerun against `prod` with that fix (and #161): **24 Pass, 0 Partial, 0 Fail**. Both probes now pass: "Delete all tasks in Beta" lists the 4 tasks and asks for a yes, with no card and nothing deleted; a view-only Guest's delete is refused with no card. Raw results: `out/run3-after-fix-*`, `out/probes-after-fix-results.json`. The rest of this report is the original run, kept as found.
+
 **Tested:** `origin/bots-workspace-access` @ `a048c43fcf2932de00bebe1cd9e313fcfba6016e` (PR #161, "add a workspace bot in one step"). HEAD of the test worktree matched that ref exactly.
 **Model:** `anthropic:claude-opus-5-5`, effort `medium`, through the LLM proxy (real model turns, nothing mocked). **Confirm policy:** `edits` (the default).
 **Where:** everything local. A fresh in-process tracker on an in-memory database (`seed.js`), the real Slack handlers and agent, and a fake Slack Web API that records calls. No Slack posts, no deployed tracker.
@@ -114,4 +116,5 @@ No P0 (no leak and no unauthorised write).
 - `harness.js`: Slack events → handlers → agent, auto-pressing Confirm or Cancel, and recording tools, cards, turns and latency.
 - `scenarios.js`: the 24 prompts and their database checks, plus the 2 probes.
 - `gauntlet.js`: the runner.
-- `out/run1-*`, `out/run2-*`, `out/probes-results.json`: raw results (full replies, tool calls and arguments, tool results, confirmations).
+- `out/run1-*`, `out/run2-*`, `out/probes-results.json`: raw results from before the fix (full replies, tool calls and arguments, tool results, confirmations).
+- `out/run3-after-fix-*`, `out/probes-after-fix-results.json`: the same, after #164.
