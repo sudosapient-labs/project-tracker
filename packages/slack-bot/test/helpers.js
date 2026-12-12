@@ -141,14 +141,15 @@ export async function harness(
   const model = real || new FakeToolCallingModel({ toolCalls: turns });
   const agent = await createSudoAgent({ config, store, model, checkpointer });
   const dir = directory(w.api, { ttl: 0 });
+  const who = people({ slack, store, dir, home, fallbackTz: config.timezone });
   const handlers = createHandlers({
     config,
     store,
     agent,
     dir,
-    people: people({ slack, store, dir, home, fallbackTz: config.timezone }),
+    people: who,
     slack,
-    reader: slackContext(slack, { botUserId: 'UBOT', botName: config.name }),
+    reader: slackContext(slack, { botUserId: 'UBOT', botName: config.name, memberOf: async u => (await who.resolve(u)).member || null }),
     fetch: w.fetch,
   });
   return { config, store, checkpointer, agent, handlers, slack, model };

@@ -50,6 +50,10 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
   they're never matched by it, only linked by hand. "me" means them. Their identity comes from
   Slack, never from what a message claims. People who can't be matched get an explanation only
   they can see.
+- **People you mention are matched the same way.** "@Sudo Tracker create a task for @anson" reaches
+  the agent as Anson's tracker member, matched by his Slack account (his Slack email, or a link
+  an admin made), not by guessing from his Slack display name, so it assigns the right person.
+  Someone mentioned who has no tracker account is said to have none.
 - **Linking by hand.** When someone's Slack email differs from their tracker email, or they're from
   another Slack organisation, an Owner or Admin can run `/sudo link @person their-tracker-email`. It never links to an Owner or Admin, to
   yourself, or to a member another Slack account already maps to, so it can't be used to take over

@@ -5,7 +5,10 @@
 const MAX_MESSAGES = 60;
 const MAX_CHARS = 2000;
 
-export function slackContext(slack, { botUserId, botName }) {
+/* `memberOf(slackUser)`: the tracker member a Slack account is (people.js resolve: their verified
+   Slack email, or a link an admin made), or null. With it, a mention reads as that member, so
+   "assign this to @anson" names exactly who, without guessing from a display name. */
+export function slackContext(slack, { botUserId, botName, memberOf = null }) {
   const names = new Map();
   const channels = new Map();
 
@@ -23,11 +26,20 @@ export function slackContext(slack, { botUserId, botName }) {
     return names.get(user);
   }
 
-  /* <@U123> → @Ada, <https://x|text> → text (https://x), and the bot's own mention dropped. */
+  /* A mention as the agent reads it: `@Ada Lovelace (member m123)` for someone matched to a tracker
+     member, `@Ada (no tracker account)` for someone who isn't, plain `@Ada` without `memberOf`. */
+  async function mentionOf(user) {
+    if (!memberOf) return `@${await nameOf(user)}`;
+    const m = await Promise.resolve(memberOf(user)).catch(() => null);
+    return m ? `@${m.name} (member ${m.id})` : `@${await nameOf(user)} (no tracker account)`;
+  }
+
+  /* <@U123> → @Ada (mentionOf), <https://x|text> → text (https://x), and the bot's own mention
+     dropped. */
   async function plain(text) {
     let out = String(text || '');
     const ids = [...new Set([...out.matchAll(/<@([A-Z0-9]+)(?:\|[^>]*)?>/g)].map(m => m[1]))];
-    for (const id of ids) out = out.replaceAll(new RegExp(`<@${id}(?:\\|[^>]*)?>`, 'g'), id === botUserId ? '' : `@${await nameOf(id)}`);
+    for (const id of ids) out = out.replaceAll(new RegExp(`<@${id}(?:\\|[^>]*)?>`, 'g'), id === botUserId ? '' : await mentionOf(id));
     return out
       .replace(/<(https?:\/\/[^|>]+)\|([^>]+)>/g, '$2 ($1)')
       .replace(/<(https?:\/\/[^>]+)>/g, '$1')
