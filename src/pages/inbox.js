@@ -72,7 +72,7 @@ export function inboxItem(n, on) {
   const p = n.project ? proj(n.project) : t ? proj(t.project) : null;
   const typeIc = { mention: 'at-sign', assign: 'user-plus', comment: 'message-square', update: 'refresh-cw' }[n.type];
   return `<div class="row" style="align-items:flex-start;gap:10px;padding:12px var(--gutter);border-bottom:1px solid var(--divider);cursor:pointer;position:relative;${on ? 'background:var(--surface-2);' : ''}" data-a="selNotif" data-id="${n.id}" role="button" tabindex="0">
-    ${!n.read ? '<span style="position:absolute;left:6px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)" aria-label="Unread"></span>' : ''}
+    ${!n.read ? '<span style="position:absolute;left:6px;top:22px;width:6px;height:6px;border-radius:0;background:var(--accent)" aria-label="Unread"></span>' : ''}
     ${notifIcon(n)}
     <div class="grow" style="font-size:13px;line-height:1.45">
       <div>${notifText(n)}</div>

@@ -9,12 +9,12 @@
 .pcard {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   cursor: pointer;
-  background: var(--surface);
+  background: var(--card);
   transition:
     border-color var(--dur),
     box-shadow var(--dur);
@@ -23,14 +23,14 @@
 }
 .pcard:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.1);
 }
 .pcard .popen {
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 500;
+  font-size: var(--fs-md);
+  letter-spacing: -0.01em;
   line-height: inherit;
   text-align: left;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
 }
 .pcard .desc {
   font-size: var(--fs-sm);
@@ -55,7 +55,7 @@
   --sz: 28px;
   width: var(--sz);
   height: var(--sz);
-  border-radius: 7px;
+  border-radius: var(--r-sm);
   display: grid;
   place-items: center;
   background: color-mix(in srgb, var(--c) 14%, transparent);
@@ -64,7 +64,7 @@
 }
 .picon.lg {
   --sz: 36px;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
 }
 .pcard .more {
   position: absolute;
@@ -79,19 +79,22 @@
 .pstatus {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: var(--fs-xs);
-  font-weight: 500;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   height: 20px;
-  padding: 0 7px;
-  border-radius: 5px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
   border: 1px solid var(--border);
   white-space: nowrap;
 }
 .pstatus i {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--c);
 }
 .proj-h {
@@ -225,7 +228,7 @@
 .fprev .art {
   position: absolute;
   inset: 14px 18px;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
   background: var(--surface);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   padding: 10px;
@@ -236,7 +239,7 @@
 .fprev .art i {
   display: block;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
   background: var(--surface-3);
 }
 .fprev .art i.h {
@@ -252,7 +255,7 @@
   font-size: 11px;
   font-weight: 500;
   padding: 2px 5px;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
   background: var(--c);
   color: #fff;
   text-transform: uppercase;
@@ -285,7 +288,7 @@
 .ftype {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   display: grid;
   place-items: center;
   background: color-mix(in srgb, var(--c) 13%, transparent);
@@ -346,6 +349,18 @@
 .portfolio td:nth-child(2) .trunc {
   max-width: 56px;
 }
+/* Seven columns in half a 1280px page: 12px cells (the brand's product table size) and mono labels
+   set tighter, so every column still fits. */
+.portfolio {
+  font-size: var(--fs-xs);
+}
+.portfolio th,
+.portfolio .pstatus {
+  letter-spacing: 0;
+}
+.portfolio .pstatus {
+  padding: 0 4px;
+}
 .portfolio .pname {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -361,5 +376,5 @@
 }
 .portfolio .prog {
   flex: none;
-  width: 40px;
+  width: 32px;
 }

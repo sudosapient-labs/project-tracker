@@ -4,6 +4,7 @@ import { diffD, dueSoon, esc, hasTime, initials, isPast, parse, relDate, today }
 import { ic } from '../core/icons.js';
 import { LB, PR, PSTAT, ST } from '../core/constants.js';
 import { D, isBot, mem, pColor } from '../core/store.js';
+import { tone } from '../core/tone.js';
 import { RICH_ATTRS, RICH_SCHEMES, RICH_TAGS } from '../core/rich-text.js';
 
 /* A task description (or pasted HTML) cut down to what the editor produces (core/rich-text.js). */
@@ -30,7 +31,7 @@ export function av(id, cls = '', tip = true) {
   // An id that's no longer in the workspace belonged to someone who left.
   if (!m) return `<span class="av empty ${cls}" ${tip ? `data-tip="${id ? 'Former member' : 'Unassigned'}"` : ''}>${ic('user', 11)}</span>`;
   const ini = initials(m.name);
-  return `<span class="av ${cls}" style="--c:${esc(m.c)}" ${tip ? `data-tip="${esc(m.name)}"` : ''} aria-label="${esc(m.name)}">${esc(ini)}</span>`;
+  return `<span class="av ${cls}" style="--c:${tone(m.c)}" ${tip ? `data-tip="${esc(m.name)}"` : ''} aria-label="${esc(m.name)}">${esc(ini)}</span>`;
 }
 /* The badge after a bot's name, wherever it appears (Activity, comments, members). */
 export const botBadge = id => (isBot(mem(id)) ? ' <span class="badge accent bot-badge" data-tip="Bot: acts through API keys">Bot</span>' : '');
@@ -108,14 +109,14 @@ export function fmtComment(txt) {
   return h;
 }
 export const FT = {
-  fig: { c: '#8662C9', i: 'pen-tool', n: 'Figma' },
-  pdf: { c: '#C4473A', i: 'file-text', n: 'PDF' },
-  zip: { c: '#6B7280', i: 'folder-archive', n: 'Archive' },
-  img: { c: '#23918A', i: 'image', n: 'Image' },
-  sheet: { c: '#3D8E5F', i: 'file-spreadsheet', n: 'Spreadsheet' },
-  doc: { c: '#3B82C4', i: 'file-text', n: 'Document' },
-  code: { c: '#C48A1E', i: 'file-code', n: 'Code' },
-  other: { c: '#6B7280', i: 'file', n: 'File' },
+  fig: { c: tone('#8662C9'), i: 'pen-tool', n: 'Figma' },
+  pdf: { c: tone('#C4473A'), i: 'file-text', n: 'PDF' },
+  zip: { c: tone('#6B7280'), i: 'folder-archive', n: 'Archive' },
+  img: { c: tone('#23918A'), i: 'image', n: 'Image' },
+  sheet: { c: tone('#3D8E5F'), i: 'file-spreadsheet', n: 'Spreadsheet' },
+  doc: { c: tone('#3B82C4'), i: 'file-text', n: 'Document' },
+  code: { c: tone('#C48A1E'), i: 'file-code', n: 'Code' },
+  other: { c: tone('#6B7280'), i: 'file', n: 'File' },
 };
 /* A file type's look, falling back to a plain file for anything unknown. */
 export const ftOf = type => (Object.hasOwn(FT, type) ? FT[type] : FT.other);

@@ -1,4 +1,4 @@
-/* Writes the monochrome app icons from the "s" monogram in public/favicon.svg: white on
+/* Writes the monochrome app icons from the S mark in public/favicon.svg: white on
    transparent, for Android's status bar and notifications (the manifest's `monochrome` icon, which
    the Android app's notification icon is made from, and the Web Push `badge` in public/sw.js).
    Rendered with Playwright's Chromium, so it needs no other dependency:

@@ -102,7 +102,7 @@
 .strength i {
   flex: 1;
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
   background: var(--surface-3);
 }
 .strength i.on {
@@ -120,7 +120,7 @@
 .steps i {
   width: 28px;
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
   background: var(--border-strong);
   transition: background 0.2s;
 }

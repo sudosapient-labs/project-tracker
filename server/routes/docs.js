@@ -47,20 +47,20 @@ export function renderDocs(spec, { rateLimit }) {
     .join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sudo Sapient API</title><meta name="color-scheme" content="light dark"><style>
-:root{--bg:#FBFAF8;--fg:#1D1C1A;--mut:#6B6860;--bd:#E3E1DC;--acc:#4B5BD6;--sunk:#F2F1EE}
-@media (prefers-color-scheme:dark){:root{--bg:#1D1D1C;--fg:#ECEAE5;--mut:#A29F97;--bd:#333230;--acc:#8E9AF3;--sunk:#151514}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,sans-serif}
+:root{--bg:#FFFFFF;--fg:#1B1B1B;--mut:#636363;--bd:#E3E3E3;--acc:#0072DD;--sunk:#F3F3F3}
+@media (prefers-color-scheme:dark){:root{--bg:#000000;--fg:#F3F3F3;--mut:#B4B4B4;--bd:#303030;--acc:#7FB7FF;--sunk:#1B1B1B}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 'Helvetica Neue',Arial,sans-serif}
 main{max-width:920px;margin:0 auto;padding:32px 16px 80px}h1{margin:0 0 4px}h2{margin:36px 0 8px;border-bottom:1px solid var(--bd);padding-bottom:6px}
-h3{margin:0;font-size:15px}code,pre,textarea,input{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}a{color:var(--acc)}
-.op{border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin:12px 0}.op p{margin:6px 0;color:var(--mut)}
-.m{display:inline-block;min-width:54px;text-align:center;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700;color:#fff;background:#3D8E5F}
-.m.post{background:var(--acc)}.m.patch,.m.put{background:#C48A1E}.m.delete{background:#C54B78}
+h3{margin:0;font-size:15px}code,pre,textarea,input{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:12.5px}a{color:var(--acc)}
+.op{border:1px solid var(--bd);padding:14px 16px;margin:12px 0}.op p{margin:6px 0;color:var(--mut)}
+.m{display:inline-block;min-width:54px;text-align:center;padding:1px 6px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.05em;color:#fff;background:#0072DD}
+.m.post{background:#00468C}.m.patch,.m.put{background:#484848}.m.delete{background:var(--fg);color:var(--bg)}
 table{border-collapse:collapse;width:100%;margin:8px 0;display:block;overflow-x:auto}td,th{text-align:left;padding:4px 8px;border-top:1px solid var(--bd);vertical-align:top}th{font-weight:600;color:var(--mut)}
-b{font-size:11px;color:#C54B78}.ret{font-size:13px}button,.btn{font:inherit;border:1px solid var(--bd);background:var(--sunk);color:var(--fg);border-radius:6px;padding:4px 10px;cursor:pointer}
-#console{position:sticky;top:0;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px;margin:16px 0;z-index:1}
-#console .row{display:flex;gap:8px;flex-wrap:wrap}#console input,#console textarea{background:var(--sunk);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px}
+b{font-size:11px;font-weight:500;color:var(--fg)}.ret{font-size:13px}button,.btn{font:inherit;border:1px solid var(--bd);background:var(--sunk);color:var(--fg);padding:4px 10px;cursor:pointer}
+#console{position:sticky;top:0;background:var(--bg);border:1px solid var(--bd);padding:12px;margin:16px 0;z-index:1}
+#console .row{display:flex;gap:8px;flex-wrap:wrap}#console input,#console textarea{background:var(--sunk);color:var(--fg);border:0;border-bottom:1px solid var(--mut);padding:6px 8px}
 #key{flex:1;min-width:200px}#path{flex:2;min-width:200px}#body{width:100%;min-height:70px;margin-top:8px}
-#out{white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;background:var(--sunk);border-radius:6px;padding:8px;margin:8px 0 0}#out:empty{display:none}
+#out{white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;background:var(--sunk);padding:8px;margin:8px 0 0}#out:empty{display:none}
 </style></head><body><main>
 <h1>Sudo Sapient API</h1><p>${esc(spec.info.description)}</p>
 <p>Base URL <code>${esc(spec.servers[0].url)}</code> · Send <code>Authorization: Bearer ssk_…</code> · Errors are <code>{ error, code, field? }</code> · Lists return <code>{ data, nextCursor }</code> · Mutating requests accept <code>Idempotency-Key</code> · <code>Sudo-Time-Zone: Asia/Dubai</code> words and reads dates on that clock for one request (a client acting for someone else) · Your keys together may make ${rateLimit} requests a minute (<code>RateLimit-*</code> headers, 429 with <code>Retry-After</code>). <a href="/api/v1/openapi.json">openapi.json</a></p>

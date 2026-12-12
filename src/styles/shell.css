@@ -40,22 +40,23 @@
 .ws:hover {
   background: var(--surface-3);
 }
+/* The product lockup in the side nav: the S mark and the product name in Geist 500. */
 .ws-logo {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   display: grid;
   place-items: center;
   font-size: 11px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--c, #3a3934);
+  font-weight: 500;
+  color: var(--text-inv);
+  background: var(--c, var(--text));
   flex-shrink: 0;
 }
 .ws-logo.brand {
   background: #000;
   overflow: hidden;
-  border-radius: 28%;
+  border-radius: 0;
 }
 .ws-logo.brand svg {
   display: block;
@@ -71,8 +72,9 @@ svg.logo {
   flex-shrink: 0;
 }
 .ws-name {
-  font-weight: 600;
-  font-size: var(--fs);
+  font-weight: 500;
+  font-size: var(--fs-md);
+  letter-spacing: -0.02em;
 }
 /* Scrolls without a visible bar: a scrollbar would eat width and push the nav off the logo's centre line when collapsed. */
 .side-scroll {
@@ -91,13 +93,14 @@ svg.logo {
 .sgroup-h {
   display: flex;
   align-items: center;
-  height: 24px;
-  padding: 0 8px;
+  height: 28px;
+  padding: 0 12px;
+  font-family: var(--mono);
   font-size: var(--fs-2xs);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: var(--text-4);
 }
 .sgroup-h .ibtn {
   opacity: 0;
@@ -107,17 +110,19 @@ svg.logo {
 .sgroup-h .ibtn:focus-visible {
   opacity: 1;
 }
+/* A nav row: a 2px rule on the left marks the page you're on, in Sudo Blue. */
 .sitem {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   width: 100%;
   height: var(--side-row);
-  padding: 0 8px;
-  border-radius: var(--r-sm);
+  padding: 0 10px;
+  border-radius: 0;
+  border-left: 2px solid transparent;
   color: var(--text-2);
   font-size: var(--fs);
-  font-weight: 450;
+  font-weight: 400;
   text-align: left;
   transition:
     background var(--dur),
@@ -130,21 +135,19 @@ svg.logo {
   color: var(--text);
 }
 .sitem.on {
-  background: var(--surface);
+  background: var(--sitem-on, var(--surface-2));
+  border-left-color: var(--accent);
   color: var(--text);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 0 0 1px var(--border);
-  font-weight: 500;
 }
-:root[data-theme='dark'] .sitem.on {
-  background: var(--surface-3);
-  box-shadow: none;
+.side {
+  --sitem-on: var(--surface);
+}
+:root[data-theme='dark'] .side {
+  --sitem-on: var(--surface-3);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .sitem.on {
-    background: var(--surface-3);
-    box-shadow: none;
+  :root:not([data-theme='light']) .side {
+    --sitem-on: var(--surface-3);
   }
 }
 .sitem .i {
@@ -156,28 +159,28 @@ svg.logo {
 }
 .sitem .ct {
   margin-left: auto;
-  font-size: var(--fs-2xs);
+  font-size: var(--fs-xs);
   color: var(--text-3);
   font-variant-numeric: tabular-nums;
 }
 .sitem .ct.dotc {
-  min-width: 16px;
-  height: 16px;
-  border-radius: 8px;
-  background: var(--accent);
+  min-width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: var(--accent-fill);
   color: var(--on-accent);
   display: grid;
   place-items: center;
-  padding: 0 4px;
-  font-weight: 600;
+  padding: 0 5px;
+  font-weight: 500;
 }
 .sitem .pico {
   width: 18px;
   height: 18px;
-  border-radius: 5px;
+  border-radius: 0;
   display: grid;
   place-items: center;
-  background: color-mix(in srgb, var(--c) 16%, transparent);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
   color: var(--pc, var(--c));
   flex-shrink: 0;
 }
@@ -191,12 +194,12 @@ svg.logo {
 .sitem .sdot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   margin-left: auto;
   flex-shrink: 0;
 }
 .sitem .fav {
-  color: var(--amber);
+  color: var(--text-3);
   margin-left: 4px;
 }
 .sitem .hov {
@@ -216,15 +219,15 @@ svg.logo {
   right: 6px;
   top: -1px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
   background: var(--accent);
 }
 .sitem.dragging {
   opacity: 0.4;
 }
 .sub {
-  padding-left: 14px;
-  margin-left: 8px;
+  padding-left: 12px;
+  margin-left: 14px;
   border-left: 1px solid var(--border);
   display: none;
 }
@@ -280,20 +283,24 @@ svg.logo {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 0 12px 0 var(--gutter);
   border-bottom: 1px solid var(--border);
   background: var(--surface);
   position: relative;
   z-index: 5;
 }
+/* Breadcrumbs are a mono spec label, like a file path: Projects / Website redesign. */
 .crumbs {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font-size: var(--fs-sm);
-  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 /* No padding or hover fill: the first crumb starts exactly on the content gutter; hover is shown with colour only. */
 .crumbs button {
@@ -309,7 +316,6 @@ svg.logo {
 }
 .crumbs .cur {
   color: var(--text);
-  font-weight: 500;
 }
 .crumbs .sep {
   color: var(--text-4);
@@ -319,18 +325,19 @@ svg.logo {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: var(--h-sm);
-  padding: 0 6px 0 9px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--border);
+  height: var(--h-md);
+  padding: 0 6px 0 10px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
   color: var(--text-3);
   font-size: var(--fs-sm);
-  width: 220px;
-  background: var(--sunken);
+  width: 240px;
+  background: var(--field);
   transition: border-color var(--dur);
 }
 .topsearch:hover {
-  border-color: var(--border-strong);
+  border-bottom-color: var(--text-2);
   color: var(--text-2);
 }
 .topsearch .kbd {
@@ -399,8 +406,8 @@ svg.logo {
 }
 .ph h1 {
   font-size: var(--fs-2xl);
-  font-weight: 600;
-  letter-spacing: -0.022em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   margin: 0;
   line-height: 1.2;
   text-wrap: balance;
@@ -418,21 +425,22 @@ svg.logo {
   flex-wrap: wrap;
 }
 h2.sec {
-  font-size: var(--fs-md);
-  font-weight: 600;
+  font-size: var(--fs-lg);
+  font-weight: 500;
   margin: 0;
   letter-spacing: -0.01em;
 }
 h3.sub {
   font-size: var(--fs);
-  font-weight: 600;
+  font-weight: 500;
   margin: 0;
 }
 .eyebrow {
+  font-family: var(--mono);
   font-size: var(--fs-2xs);
-  font-weight: 600;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   color: var(--text-3);
 }
 .bottomnav {
@@ -443,7 +451,8 @@ h3.sub {
   align-items: center;
   gap: 8px;
   padding: 7px 14px;
-  background: var(--amber-soft);
+  background: var(--surface-2);
+  border-left: 3px dashed var(--amber);
   color: var(--text);
   font-size: var(--fs-sm);
   border-bottom: 1px solid var(--border);

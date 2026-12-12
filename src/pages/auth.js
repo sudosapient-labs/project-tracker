@@ -33,7 +33,7 @@ export function renderAuth() {
     );
   if (s === 'boot-error')
     return authShell(
-      `<div class="auth-card"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--red);width:44px;height:44px;border-radius:11px">${ic('wifi-off', 20)}</span></div><h1>Can't reach Sudo Sapient</h1><p class="sub">${esc(S.ui.bootError || 'Check your connection and try again.')}</p><button class="btn btn-primary btn-lg btn-block" data-a="retryBoot">Try again</button></div>`,
+      `<div class="auth-card"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--red);width:44px;height:44px;border-radius:0">${ic('wifi-off', 20)}</span></div><h1>Can't reach Sudo Sapient</h1><p class="sub">${esc(S.ui.bootError || 'Check your connection and try again.')}</p><button class="btn btn-primary btn-lg btn-block" data-a="retryBoot">Try again</button></div>`,
     );
   // Clerk's sign-in or sign-up (actions/clerk.js moves it into the slot after each render).
   if (s === 'clerk-signin' || s === 'clerk-signup')
@@ -43,7 +43,7 @@ export function renderAuth() {
   if (s === 'tfa')
     return authShell(
       `<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doTfa" novalidate>
-    <div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--accent);width:44px;height:44px;border-radius:11px">${ic('shield-check', 20)}</span></div><h1>Two-factor authentication</h1><p class="sub">Enter the 6-digit code from your authenticator app, or one of your recovery codes.</p>
+    <div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--accent);width:44px;height:44px;border-radius:0">${ic('shield-check', 20)}</span></div><h1>Two-factor authentication</h1><p class="sub">Enter the 6-digit code from your authenticator app, or one of your recovery codes.</p>
     <div class="field"><label class="label" for="t-code">Authentication code</label><input class="input input-lg mono ${icls('code')}" id="t-code" ${errAttrs('t-code', S.ui.errors.code)} inputmode="numeric" data-hold autocomplete="one-time-code" maxlength="12" style="letter-spacing:.15em">${fieldErr('t-code', S.ui.errors.code)}</div>
     <button class="btn btn-primary btn-lg btn-block" data-a="doTfa" id="tfa-btn">Verify</button>
     <p class="auth-foot"><button type="button" class="link" data-a="signOut">Sign in with a different account</button></p></form>`,
@@ -76,12 +76,12 @@ export function renderAuth() {
     );
   if (s === 'forgot')
     return authShell(`<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doForgot" novalidate>
-    <div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--accent);width:44px;height:44px;border-radius:11px">${ic('key-round', 20)}</span></div><h1>Reset your password</h1><p class="sub">Enter your account email and we'll send you a reset link.</p>
+    <div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--accent);width:44px;height:44px;border-radius:0">${ic('key-round', 20)}</span></div><h1>Reset your password</h1><p class="sub">Enter your account email and we'll send you a reset link.</p>
     <div class="field"><label class="label" for="f-email">Email</label><input class="input input-lg ${icls('email')}" id="f-email" ${errAttrs('f-email', S.ui.errors.email)} type="email" data-in="af" data-f="email" value="${esc(f.email)}" autocomplete="email">${fieldErr('f-email', S.ui.errors.email)}</div>
     <button class="btn btn-primary btn-lg btn-block" data-a="doForgot" id="forgot-btn">Send reset link</button>
     <p class="auth-foot"><button type="button" class="link row" style="display:inline-flex;gap:6px" data-a="auth" data-v="login">${ic('arrow-left', 14)}Back to sign in</button></p></form>`);
   if (s === 'forgot-sent')
-    return authShell(`<div class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--green);width:44px;height:44px;border-radius:11px">${ic('mail-check', 20)}</span></div><h1>Check your email</h1><p class="sub">If an account exists for <b style="color:var(--text)">${esc(f.email)}</b>, we sent it a reset link. It expires in 30 minutes.</p>${devLink}
+    return authShell(`<div class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--green);width:44px;height:44px;border-radius:0">${ic('mail-check', 20)}</span></div><h1>Check your email</h1><p class="sub">If an account exists for <b style="color:var(--text)">${esc(f.email)}</b>, we sent it a reset link. It expires in 30 minutes.</p>${devLink}
     <p class="auth-foot">Didn't get it? <button class="link" data-a="resend" data-v="reset">Resend email</button></p><p class="auth-foot"><button class="link row" style="display:inline-flex;gap:6px" data-a="auth" data-v="login">${ic('arrow-left', 14)}Back to sign in</button></p></div>`);
   if (s === 'reset')
     return authShell(`<form class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}" data-submit="doReset" novalidate><div style="display:flex;justify-content:center">${LOGO(30)}</div><h1>Choose a new password</h1><p class="sub">for ${esc(f.email)}</p>
@@ -90,11 +90,11 @@ export function renderAuth() {
     <button class="btn btn-primary btn-lg btn-block" data-a="doReset" id="reset-btn">Reset password</button></form>`);
   if (s === 'reset-done')
     return authShell(
-      `<div class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--green);width:44px;height:44px;border-radius:11px">${ic('circle-check', 20)}</span></div><h1>Password updated</h1><p class="sub">You can now sign in with your new password.</p><button class="btn btn-primary btn-lg btn-block" data-a="auth" data-v="login">Sign in</button></div>`,
+      `<div class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--green);width:44px;height:44px;border-radius:0">${ic('circle-check', 20)}</span></div><h1>Password updated</h1><p class="sub">You can now sign in with your new password.</p><button class="btn btn-primary btn-lg btn-block" data-a="auth" data-v="login">Sign in</button></div>`,
     );
   if (s === 'verify')
-    return authShell(`<div class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--accent);width:44px;height:44px;border-radius:11px">${ic('mail', 20)}</span></div><h1>Verify your email</h1><p class="sub">We sent a verification link to <b style="color:var(--text)">${esc(f.email)}</b>. Click it to activate your account.</p>
-    <div class="panel" style="padding:12px 14px;display:flex;gap:10px;align-items:center"><span class="sk" style="width:8px;height:8px;border-radius:50%;animation-duration:1.1s"></span><span class="muted" style="font-size:13px">Waiting for verification…</span></div>${devLink}
+    return authShell(`<div class="auth-card${S.ui.fx.auth ? ' fx-auth' : ''}"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--accent);width:44px;height:44px;border-radius:0">${ic('mail', 20)}</span></div><h1>Verify your email</h1><p class="sub">We sent a verification link to <b style="color:var(--text)">${esc(f.email)}</b>. Click it to activate your account.</p>
+    <div class="panel" style="padding:12px 14px;display:flex;gap:10px;align-items:center"><span class="sk" style="width:8px;height:8px;border-radius:0;animation-duration:1.1s"></span><span class="muted" style="font-size:13px">Waiting for verification…</span></div>${devLink}
     <button class="btn btn-primary btn-lg btn-block" data-a="verified" id="verified-btn">I've verified my email</button>
     <button class="btn btn-secondary btn-lg btn-block" data-a="resend" data-v="verify" id="resend-btn" ${S.ui.resendT > 0 ? 'disabled' : ''}>${S.ui.resendT > 0 ? `Resend email in <span class="num" id="resend-t">${S.ui.resendT}</span>s` : 'Resend email'}</button>
     <p class="auth-foot">Wrong email? <button class="link" data-a="changeEmail">Change it</button></p></div>`);
@@ -151,7 +151,7 @@ export function renderOnboarding() {
     body = `<h1>Invite your team</h1><p class="sub">Sudo Sapient works best with your teammates. They'll get an email invite.</p><div class="col" style="gap:8px">${[0, 1, 2].map(i => `<input class="input input-lg" id="o-inv-${i}" placeholder="teammate@company.com" type="email" value="${esc((o.invites || '').split(',')[i] || '')}" data-in="onbInv" data-i="${i}" aria-label="Teammate email ${i + 1}">`).join('')}</div><button class="btn btn-ghost btn-sm" style="align-self:flex-start" data-a="copyInviteLink">${ic('link', 13)}Copy invite link instead</button>${nav('Send invites', true)}`;
   if (st === 5) {
     const n = (o.invites || '').split(',').filter(x => x.includes('@')).length;
-    body = `<div style="display:flex;justify-content:center"><span class="ftype ready-badge" style="--c:var(--green);width:48px;height:48px;border-radius:12px">${ic('circle-check', 22)}</span></div><h1>Your workspace is ready</h1><p class="sub">Here's what we set up for you.</p>
+    body = `<div style="display:flex;justify-content:center"><span class="ftype ready-badge" style="--c:var(--green);width:48px;height:48px;border-radius:0">${ic('circle-check', 22)}</span></div><h1>Your workspace is ready</h1><p class="sub">Here's what we set up for you.</p>
     <div class="panel">${[
       ['building-2', `Workspace “${esc(o.ws || 'My Workspace')}”`, 'Your projects, tasks, and files live here'],
       [

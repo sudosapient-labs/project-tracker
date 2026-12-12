@@ -103,7 +103,7 @@ export function miniCal(p, val) {
         const ds = iso(d);
         const on = ds === dayKey(val);
         const isToday = diffD(d, today()) === 0;
-        return `<button data-a="popPick" data-v="${ds}" style="height:30px;border-radius:6px;font-size:12px;${on ? 'background:var(--accent);color:var(--on-accent);font-weight:600' : isToday ? 'color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--accent-line)' : d.getMonth() !== m.getMonth() ? 'color:var(--text-3)' : ''}" aria-label="${fmtDate(ds, true)}" class="num dp-day">${d.getDate()}</button>`;
+        return `<button data-a="popPick" data-v="${ds}" style="height:30px;border-radius:0;font-size:12px;${on ? 'background:var(--accent-fill);color:var(--on-accent);font-weight:500' : isToday ? 'color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--accent-line)' : d.getMonth() !== m.getMonth() ? 'color:var(--text-3)' : ''}" aria-label="${fmtDate(ds, true)}" class="num dp-day">${d.getDate()}</button>`;
       })
       .join('')}</div></div>`;
 }
@@ -221,7 +221,7 @@ export function popHtml(p) {
         Object.entries(PSTAT).map(([k, v]) => ({
           id: k,
           name: v.name,
-          html: `<span class="pdot" style="--c:${v.c};border-radius:50%"></span>`,
+          html: `<span class="pdot" style="--c:${v.c};border-radius:0"></span>`,
           on: pr.status === k,
         })),
       );
@@ -381,7 +381,7 @@ export function popHtml(p) {
       if (!e) break;
       // Workspace-wide events have no project.
       const pr = e.project ? proj(e.project) : null;
-      inner = `<div style="padding:10px 10px 6px"><div class="row" style="gap:8px;margin-bottom:6px"><span class="pdot" style="--c:${pColor(pr)};border-radius:50%"></span><b style="font-size:14px;font-weight:600">${esc(e.title)}</b></div><div class="muted" style="font-size:12.5px;display:flex;flex-direction:column;gap:4px"><span class="row" style="gap:6px">${ic('calendar', 13)}${fmtDate(e.when, true)}${hasTime(e.when) ? ` · ${esc(fmtTime(e.when))}` : ''}</span><span class="row" style="gap:6px">${ic('folder', 13)}${esc(pr ? pr.name : 'Whole workspace')}</span>${pr ? `<span class="row" style="gap:6px">${ic('users', 13)}${avStack(pr.members || [], 5)}</span>` : ''}</div></div>${pr ? `<div class="msep"></div><button class="mi" data-a="go" data-r="project" data-id="${pr.id}" data-tab="overview">${ic('arrow-up-right', 14)}Open project</button>` : ''}`;
+      inner = `<div style="padding:10px 10px 6px"><div class="row" style="gap:8px;margin-bottom:6px"><span class="pdot" style="--c:${pColor(pr)};border-radius:0"></span><b style="font-size:14px;font-weight:600">${esc(e.title)}</b></div><div class="muted" style="font-size:12.5px;display:flex;flex-direction:column;gap:4px"><span class="row" style="gap:6px">${ic('calendar', 13)}${fmtDate(e.when, true)}${hasTime(e.when) ? ` · ${esc(fmtTime(e.when))}` : ''}</span><span class="row" style="gap:6px">${ic('folder', 13)}${esc(pr ? pr.name : 'Whole workspace')}</span>${pr ? `<span class="row" style="gap:6px">${ic('users', 13)}${avStack(pr.members || [], 5)}</span>` : ''}</div></div>${pr ? `<div class="msep"></div><button class="mi" data-a="go" data-r="project" data-id="${pr.id}" data-tab="overview">${ic('arrow-up-right', 14)}Open project</button>` : ''}`;
       style = 'width:270px';
       break;
     }

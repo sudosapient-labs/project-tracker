@@ -74,7 +74,7 @@ export function calendarHtml(ts, opt = {}) {
             .map(it => {
               if (it.ev) {
                 const p = proj(it.ev.project);
-                return `<button class="wcard event" style="--c:${pColor(p)}" data-a="pop" data-pop="event" data-id="${it.ev.id}"><span class="t"><span class="pdot" style="--c:${pColor(p)};border-radius:50%"></span>${esc(it.ev.title)}</span><span class="m">${ic('clock', 11)}${[fmtTime(it.ev.when), p ? p.name : 'Whole workspace'].filter(Boolean).map(esc).join(' · ')}</span></button>`;
+                return `<button class="wcard event" style="--c:${pColor(p)}" data-a="pop" data-pop="event" data-id="${it.ev.id}"><span class="t"><span class="pdot" style="--c:${pColor(p)};border-radius:0"></span>${esc(it.ev.title)}</span><span class="m">${ic('clock', 11)}${[fmtTime(it.ev.when), p ? p.name : 'Whole workspace'].filter(Boolean).map(esc).join(' · ')}</span></button>`;
               }
               const t = it.t;
               const p = proj(t.project);

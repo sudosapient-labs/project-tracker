@@ -402,6 +402,25 @@ endpoints, `sync/` the bootstrap and sync engine, and `lib/` the pieces with no 
 
 ## Brand assets
 
-The wordmark (`public/logo.svg`, `LOGO` in `src/core/icons.js`), the stacked app icon
-(`public/icon.svg`, `public/icons/*.png`) and the "s" monogram (favicon, small marks) are outlines of
-Archivo Black (SIL Open Font License) with the square accent from the original mark.
+The look follows the Sudo Sapient brand guidelines v1.0 (https://brand-identity.sudosapient.dev/,
+and its `brand.md` for tools). The cut-paper wordmark (`public/logo.svg`, `LOGO` in
+`src/core/icons.js`) and its S mark (`public/favicon.svg`, `public/icon.svg`, `MARK`, the PNGs in
+`public/icons/`, rendered from those SVGs; `scripts/monochrome-icon.js` writes the monochrome ones)
+are the brand kit's vectors: use them as they are, in white or black, never recoloured.
+
+- **Tokens.** `src/styles/tokens.css` holds every colour, type size, radius, shadow and curve; the
+  component styles only read token names. Light is the brand's Paper theme, dark is Void.
+- **Three colours.** Black, white and Sudo Blue, with grays mixed from black and white. There are no
+  red, green or yellow status colours: status is told by an icon's shape, a word, a dashed or heavier
+  rule. `--red`, `--green` and the like keep their names but hold brand values (error is the
+  strongest ink, success is blue, warning gray). Use `--accent` for lines, marks and text and
+  `--accent-fill` under white text (white on Blue 50 fails contrast).
+- **Colours people pick** (projects, teams, avatars, the workspace) are stored as they always were
+  and drawn as one of eight brand tones by `tone()` in `src/core/tone.js`.
+- **Type.** Geist for reading (400, 500 for headings), IBM Plex Mono for labels: tabs, tags,
+  breadcrumbs, table headers, eyebrows and IDs, uppercase by CSS only. Product text is 14px or more.
+- **Shape and motion.** Corners are square (2px at most on tiny marks); avatars and status dots are
+  squares. On Void a raised layer is one gray step lighter and has no shadow. Motion uses Carbon's
+  productive curves, with no bounce, overshoot or tilt.
+- **Mocks.** `node scripts/capture-mocks.js <dir>` (after `pnpm build`) seeds a demo workspace and
+  photographs the key screens on a desktop and a phone in both themes.

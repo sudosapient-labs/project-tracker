@@ -46,6 +46,7 @@ test('Projects, Files and Activity toolbar selects share one style', async ({ pa
   expect(activity.inline).toBe('');
   expect(files).toEqual(projects);
   expect(activity).toEqual(projects);
-  expect(projects.height).toBe('26px');
+  // --h-sm in styles/tokens.css.
+  expect(projects.height).toBe('28px');
   expect(await errors()).toEqual([]);
 });

@@ -245,7 +245,7 @@
 .pdot {
   width: 8px;
   height: 8px;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--c);
   flex-shrink: 0;
 }
@@ -258,8 +258,12 @@
   gap: 4px;
   font-variant-numeric: tabular-nums;
 }
+/* Overdue had red; the brand has none, so it is the strongest ink, Medium, with a dashed rule. */
 .due.over {
   color: var(--red);
+  font-weight: 500;
+  text-decoration: underline dashed 1px;
+  text-underline-offset: 3px;
 }
 .due.soon {
   color: var(--amber);

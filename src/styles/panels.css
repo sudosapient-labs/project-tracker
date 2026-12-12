@@ -47,17 +47,21 @@
 .stat:hover {
   background: var(--surface-2);
 }
+/* A KPI tile: mono label, a large Geist number (numbers are never set in mono). */
 .stat .k {
-  font-size: var(--fs-sm);
-  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 .stat .v {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
@@ -70,6 +74,7 @@
 }
 .stat .d.bad {
   color: var(--red);
+  font-weight: 500;
 }
 .grid2 {
   display: grid;
@@ -127,9 +132,12 @@
   white-space: nowrap;
 }
 .dtable th {
-  font-weight: 500;
-  color: var(--text-2);
-  font-size: var(--fs-xs);
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-size: var(--fs-2xs);
 }
 .dtable th:first-child,
 .dtable td:first-child {
