@@ -188,6 +188,8 @@ prints it too (the `SHA256:` line).
 
 ## Install
 
+Coming from 0.1.0-beta? Uninstall it first: 0.2.0 is signed with a new key (see [Ship an update](#ship-an-update)).
+
 - **With a cable**: turn on USB debugging (Settings → About phone → tap "Build number" seven times,
   then Settings → System → Developer options → USB debugging), connect, and run
   `adb install -r apps/android/out/sudo-sapient-0.2.0-2.apk`.
@@ -226,6 +228,12 @@ Only when the shell changes (see the top of this page). Updates to the site need
 2. `node apps/android/generate.js`, then commit `twa-manifest.json` and the regenerated project.
 3. `apps/android/build.sh` with **the same key**, and install the new APK over the old one
    (`adb install -r`, or open it on the phone). Data and sign-in are kept.
+
+**0.2.0 changed the key.** The key that signed 0.1.0-beta was lost, so 0.2.0 is signed with a new one
+(SHA-256 `17:60:C1:93:…:7D:34:89`; production lists both fingerprints). An app signed with the old
+key can't be updated to it: uninstall it first (`adb uninstall dev.sudosapient.app`, or long-press
+the icon → Uninstall), then install 0.2.0 and sign in again. Every version after 0.2.0 updates in
+place with the new key.
 
 ## Regenerate the project
 

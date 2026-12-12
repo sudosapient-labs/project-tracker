@@ -148,9 +148,10 @@ const ACT_ICONS = [
   [/^archived/, 'archive'],
   [/file/, 'paperclip'],
   [/priority/, 'flag'],
-  [/date|repeat/, 'calendar'],
-  [/labels/, 'tag'],
-  [/dependencies/, 'link'],
+  [/\blabels\b/, 'tag'],
+  [/\bdependencies\b/, 'link'],
+  // Whole words: "updated labels on" has "date" inside it.
+  [/\bdate\b|\brepeat\b/, 'calendar'],
   [/^estimated/, 'timer'],
   [/^changed status/, 'circle-dot'],
   [/^exported/, 'download'],

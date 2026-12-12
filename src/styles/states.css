@@ -206,3 +206,10 @@
     opacity: 1;
   }
 }
+/* Before the script can pause it, the loader would move: with reduced motion it stays hidden until
+   holdBootLoader() (pages/auth.js) has held it still. */
+@media (prefers-reduced-motion: reduce) {
+  .boot-logo:not(.ready) {
+    visibility: hidden;
+  }
+}
