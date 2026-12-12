@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.3.0](https://github.com/sudosapient-labs/project-tracker/compare/mcp-v0.2.1...mcp-v0.3.0) (2026-12-12)
+
+
+### Features
+
+* **bots:** add a workspace bot in one step, no project checklist ([ae026b8](https://github.com/sudosapient-labs/project-tracker/commit/ae026b88f77272db98f713ff1dc9ba54da2b363e))
+* **bots:** add a workspace bot in one step, no project checklist ([a048c43](https://github.com/sudosapient-labs/project-tracker/commit/a048c43fcf2932de00bebe1cd9e313fcfba6016e))
+* link a project to a Slack channel from the app, API, MCP and CLI ([#140](https://github.com/sudosapient-labs/project-tracker/issues/140)) ([9156fab](https://github.com/sudosapient-labs/project-tracker/commit/9156fabd2c9bf3e2267dc38743f63ac739d6645a))
+* **mcp:** icon, colour and milestones for projects and teams ([#116](https://github.com/sudosapient-labs/project-tracker/issues/116)) ([b3bb946](https://github.com/sudosapient-labs/project-tracker/commit/b3bb946ec68a55d185a1fd5e9d726e09b53c2690))
+* project templates in the API, MCP and CLI ([#119](https://github.com/sudosapient-labs/project-tracker/issues/119)) ([860334e](https://github.com/sudosapient-labs/project-tracker/commit/860334e163d0b4824b28092facf5440ec76c8de9))
+* **slack-bot:** full API/MCP parity, run as the person asking ([#160](https://github.com/sudosapient-labs/project-tracker/issues/160)) ([b0c2187](https://github.com/sudosapient-labs/project-tracker/commit/b0c2187135f57c9d265d0d03ab5561b2d1bee09c))
+* subtask notes through the API, MCP and CLI ([#110](https://github.com/sudosapient-labs/project-tracker/issues/110)) ([f18414e](https://github.com/sudosapient-labs/project-tracker/commit/f18414eaab450223c7d341b65e7147af84954283))
+* **web:** Sudo Tracker in the Sudo Sapient brand (restyle, rename, Clerk sign-in) ([#163](https://github.com/sudosapient-labs/project-tracker/issues/163)) ([b693c23](https://github.com/sudosapient-labs/project-tracker/commit/b693c232fae86e31ca44655d8040ccae444a8322))
+
+
+### Bug Fixes
+
+* labels from the catalogue only (API, MCP, CLI) ([#118](https://github.com/sudosapient-labs/project-tracker/issues/118)) ([32f7578](https://github.com/sudosapient-labs/project-tracker/commit/32f7578792d4d77c094176fe057583e2a0515359))
+* **mcp:** list tools page through results instead of stopping short ([#107](https://github.com/sudosapient-labs/project-tracker/issues/107)) ([f246ee6](https://github.com/sudosapient-labs/project-tracker/commit/f246ee6cb4f3f4e353d8ec6ea640773634c5eeac))
+
 ## [0.2.1](https://github.com/sudosapient-labs/project-tracker/compare/mcp-v0.2.0...mcp-v0.2.1) (2026-11-10)
 
 

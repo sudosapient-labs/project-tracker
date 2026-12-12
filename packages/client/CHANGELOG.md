@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/sudosapient-labs/project-tracker/compare/client-v0.2.1...client-v0.3.0) (2026-12-12)
+
+
+### Features
+
+* link a project to a Slack channel from the app, API, MCP and CLI ([#140](https://github.com/sudosapient-labs/project-tracker/issues/140)) ([9156fab](https://github.com/sudosapient-labs/project-tracker/commit/9156fabd2c9bf3e2267dc38743f63ac739d6645a))
+* project templates in the API, MCP and CLI ([#119](https://github.com/sudosapient-labs/project-tracker/issues/119)) ([860334e](https://github.com/sudosapient-labs/project-tracker/commit/860334e163d0b4824b28092facf5440ec76c8de9))
+* **slack-bot:** full API/MCP parity, run as the person asking ([#160](https://github.com/sudosapient-labs/project-tracker/issues/160)) ([b0c2187](https://github.com/sudosapient-labs/project-tracker/commit/b0c2187135f57c9d265d0d03ab5561b2d1bee09c))
+* **web:** Sudo Tracker in the Sudo Sapient brand (restyle, rename, Clerk sign-in) ([#163](https://github.com/sudosapient-labs/project-tracker/issues/163)) ([b693c23](https://github.com/sudosapient-labs/project-tracker/commit/b693c232fae86e31ca44655d8040ccae444a8322))
+
+
+### Bug Fixes
+
+* **dates:** spell each time zone one way ([#90](https://github.com/sudosapient-labs/project-tracker/issues/90)) ([86a40a0](https://github.com/sudosapient-labs/project-tracker/commit/86a40a051478125f456d543de1ebea87603bb87a))
+* **slack-bot:** honour share-dialog levels for the person asking ([#93](https://github.com/sudosapient-labs/project-tracker/issues/93)) ([0761b0a](https://github.com/sudosapient-labs/project-tracker/commit/0761b0a2e3f5be3dc1c4cc17c92e5fde32ea3f16))
+
 ## [0.2.1](https://github.com/sudosapient-labs/project-tracker/compare/client-v0.2.0...client-v0.2.1) (2026-11-10)
 
 
