@@ -277,6 +277,19 @@ describe('MCP over Streamable HTTP (/api/mcp)', () => {
     expect((await call(mcp, 'list_members')).data.find(m => m.name === 'Release Bot')).toEqual({ name: 'Release Bot', role: 'Guest', bot: true });
   });
 
+  it('a workspace bot’s key (the default, on no project list) works across projects and creates them', async () => {
+    const { t, ada } = await workspace();
+    const b = await bot(ada);
+    const mcp = await hosted(t, b.token);
+    // Every write tool but the admin ones, as for any Member.
+    expect((await mcp.listTools()).tools.map(x => x.name).sort()).toEqual(WRITES);
+    expect((await call(mcp, 'list_projects')).data.map(p => p.key).sort()).toEqual(['OPS', 'WEB']);
+    const made = await call(mcp, 'create_project', { name: 'Launch', key: 'LAU' });
+    expect(made.data).toMatchObject({ key: 'LAU' });
+    expect((await call(mcp, 'create_task', { project: 'LAU', title: 'Plan it' })).isError).toBeFalsy();
+    expect((await call(mcp, 'create_task', { project: 'WEB', title: 'Ship it' })).isError).toBeFalsy();
+  });
+
   it('get_task shows the newest comments and activity in time order, and says how many older ones it left out', async () => {
     const { t, ada, adaId } = await workspace();
     const token = await apiKey(ada);

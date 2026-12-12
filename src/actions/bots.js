@@ -3,14 +3,13 @@
    ===================================================================== */
 import { $, esc } from '../core/utils.js';
 import { D, S, me } from '../core/store.js';
-import { api, del, get, patch, post } from '../core/api.js';
+import { api, del, get, patch } from '../core/api.js';
 import { withClerkToken } from './clerk.js';
 import { toast } from '../ui/toast.js';
 import { render, renderErrors } from '../shell/render.js';
 import { A, busy, confirmDlg } from './actions.js';
 
 const admin = () => ['Owner', 'Admin'].includes(me()?.role);
-const checked = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x => x.value);
 const put = b => {
   D().bots = (D().bots || []).map(x => (x.id === b.id ? b : x));
 };
@@ -30,25 +29,63 @@ A.go = el => {
       .catch(() => {});
 };
 
+/* "How it acts" on Add a bot: for whoever asks (the Slack bot) or as itself. Kept without a render so
+   the password and key options typed so far stay. */
+A.botUse = el => {
+  S.ui.botUse = el.value;
+  const name = $('#bot-name');
+  if (name) name.placeholder = el.value === 'people' ? 'e.g. Slack bot' : 'e.g. Release Bot';
+  const key = $('#bot-add-key');
+  if (key) key.placeholder = el.value === 'people' ? 'Slack' : 'Automation';
+};
+
+/* Add a bot in one step: the bot, workspace-wide, and its first key, shown once. */
 A.createBot = async () => {
   const name = $('#bot-name').value.trim();
+  const password = $('#bot-add-pw')?.value || '';
   S.ui.errors = {};
   S.ui.botName = name;
-  if (!name) {
-    S.ui.errors.botName = 'Name the bot, e.g. “Release Bot”';
-    return renderErrors();
-  }
+  // Key options stay open across the re-render that shows an error.
+  S.ui.botAddOpts = !!(/** @type {HTMLDetailsElement | null} */ ($('#bot-add-opts'))?.open);
+  if (!name) S.ui.errors.botName = 'Name the bot, e.g. “Slack bot”';
+  if (!password && !S.ui.clerk) S.ui.errors.botAddPw = 'Enter your current password';
+  if (Object.keys(S.ui.errors).length) return renderErrors();
+  const people = me()?.role === 'Owner' && (S.ui.botUse ?? 'people') === 'people';
+  const exp = $('#bot-add-exp').value;
+  const body = {
+    name,
+    ...(S.ui.clerk ? {} : { password }),
+    key: {
+      name: $('#bot-add-key')?.value.trim() || (people ? 'Slack' : 'Automation'),
+      scope: $('#bot-add-scope').value,
+      expiresInDays: exp ? Number(exp) : null,
+      ...(people ? { actsForPeople: true } : {}),
+    },
+  };
   try {
-    const b = await busy('bot-create', () => post('/api/bots', { name, role: $('#bot-role').value, projects: checked('bot-proj') }));
-    D().bots = [...(D().bots || []), b];
+    const r = await busy('bot-create', () => withClerkToken(headers => api('POST', '/api/bots', body, { headers })));
+    D().bots = [...(D().bots || []).filter(x => x.id !== r.bot.id), r.bot];
+    S.ui.newBotKey = { key: r.key, token: r.token, bot: r.bot.name, botId: r.bot.id };
     S.ui.botName = '';
-    S.ui.botOpen = b.id;
+    S.ui.botAddOpts = false;
+    S.ui.botOpen = null;
+    for (const f of ['#bot-add-pw', '#bot-add-key']) if ($(f)) $(f).value = '';
     render();
-    toast(`${b.name} created. Give it a key to use it.`);
-    $('#bot-key-name')?.focus();
+    $('#bot-token')?.select();
   } catch (err) {
-    S.ui.errors.botName = err.message;
+    S.ui.errors[err.field === 'password' && !S.ui.clerk ? 'botAddPw' : 'botName'] = err.message;
     renderErrors();
+  }
+};
+
+/* A bot restricted through the API (a Guest) made workspace-wide: one change of role. */
+A.botWorkspace = async el => {
+  try {
+    put(await busy('bot-workspace', () => patch(`/api/bots/${encodeURIComponent(el.dataset.id)}`, { role: 'Member' })));
+    render();
+    toast('It now works across the workspace');
+  } catch (err) {
+    toast(err.message, { kind: 'err' });
   }
 };
 
@@ -65,16 +102,14 @@ A.saveBot = async el => {
   const name = $('#bot-edit-name').value.trim();
   S.ui.errors = {};
   if (!name) {
-    S.ui.errors.botEdit = 'Name the bot, e.g. “Release Bot”';
+    S.ui.errors.botEdit = 'Name the bot, e.g. “Slack bot”';
     return renderErrors();
   }
   try {
-    put(
-      await busy('bot-save', () => patch(`/api/bots/${encodeURIComponent(id)}`, { name, role: $('#bot-edit-role').value, projects: checked('bot-edit-proj') })),
-    );
+    put(await busy('bot-save', () => patch(`/api/bots/${encodeURIComponent(id)}`, { name })));
     S.ui.botEditName = undefined;
     render();
-    toast('Bot saved');
+    toast('Bot renamed');
   } catch (err) {
     S.ui.errors.botEdit = err.message;
     renderErrors();

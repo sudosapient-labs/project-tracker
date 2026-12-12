@@ -578,28 +578,47 @@ function apiSection() {
   }</div>
   <div class="sblock"><h2>Docs</h2><p class="muted" style="font-size:13px">REST reference and a console to try requests: <a class="link" href="/api/docs" target="_blank" rel="noopener">API docs</a> (<a class="link" href="/api/v1/openapi.json" target="_blank" rel="noopener">OpenAPI</a>). MCP endpoint: <span class="mono" style="user-select:all">${esc(origin)}/api/mcp</span>. Changes made with a key show in Activity as “via” the app that made them.</p></div>`;
 }
-/* Settings → API → Bots (Owners and Admins): members for automation, with their own role, projects
-   and keys, so a release script doesn't borrow a person's key. A new key is shown once. */
-const keyOpts = `<select class="select" id="bot-key-scope" style="width:auto;min-width:150px" aria-label="Access"><option value="write">Read and write</option><option value="read">Read only</option></select>
-  <select class="select" id="bot-key-exp" style="width:auto;min-width:120px" aria-label="Expires"><option value="90">In 90 days</option><option value="30">In 30 days</option><option value="365">In a year</option><option value="">Never</option></select>`;
+/* Settings → API → Bots (Owners and Admins). Adding a bot is one step, the way Linear's Slack app is
+   installed once and then used by everyone for everything: name it, say whether it acts for the
+   people who ask (the Slack bot) or as itself (CI, scripts), and copy its key. Every bot made here
+   is workspace-wide: a Member, so it reaches every project open to the workspace and can create
+   projects, with no list of projects to keep. A private project is shared with it like with anyone,
+   from that project's share dialog. A bot restricted through the API (a Guest) is marked as such and
+   can be given workspace access in one click. A new key is shown once. */
+const keyOpts = (pre, exp = '90') =>
+  `<div class="field"><label class="label" for="${pre}-scope">Access</label><select class="select" id="${pre}-scope" data-hold style="width:auto;min-width:150px"><option value="write">Read and write</option><option value="read">Read only</option></select></div>
+  <div class="field"><label class="label" for="${pre}-exp">Expires</label><select class="select" id="${pre}-exp" data-hold style="width:auto;min-width:120px">${[
+    ['', 'Never'],
+    ['30', 'In 30 days'],
+    ['90', 'In 90 days'],
+    ['365', 'In a year'],
+  ]
+    .map(([v, t]) => `<option value="${v}" ${v === exp ? 'selected' : ''}>${t}</option>`)
+    .join('')}</select></div>`;
+const pwField = (id, err) =>
+  S.ui.clerk
+    ? ''
+    : `<div class="field" style="min-width:170px"><label class="label" for="${id}">Your password</label><input type="password" class="input ${err ? 'is-error' : ''}" id="${id}" ${errAttrs(id, err)} data-hold autocomplete="current-password">${fieldErr(id, err)}</div>`;
+/* Where the key goes, once it's copied: the Slack bot's settings for a key that acts for people. */
+function keySetup(fresh) {
+  if (!fresh.key.actsForPeople) return '';
+  const env = `SUDO_URL=${location.origin}\nSUDO_API_KEY=${fresh.token}`;
+  return `<p class="muted" style="font-size:12.5px;margin:12px 0 4px">Give it to the Slack bot (its environment), then mention @${esc(fresh.bot)} in Slack. Everyone in your Slack workspace can use it, each with their own access here.</p><pre class="mono" style="margin:0;padding:10px;background:var(--sunken);border-radius:var(--r);font-size:12px;white-space:pre-wrap;user-select:all">${esc(env)}</pre>`;
+}
 function botsSection() {
   const bots = D().bots || [];
   const e = S.ui.errors;
   const fresh = S.ui.newBotKey;
   const open = S.ui.botOpen;
-  const projects = D().projects.filter(p => !p.archived);
-  const projPick = (name, on = []) =>
-    projects.length
-      ? `<div class="row" style="gap:6px 14px;flex-wrap:wrap">${projects.map(p => `<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" class="check" name="${name}" value="${esc(p.id)}" ${on.includes(p.id) ? 'checked' : ''}>${esc(p.name)}</label>`).join('')}</div>`
-      : emptyLine('No projects yet.');
-  const roleSel = (id, v = 'Member') =>
-    `<select class="select" id="${id}" style="width:auto;min-width:120px" aria-label="Role">${['Member', 'Guest'].map(r => `<option ${r === v ? 'selected' : ''}>${r}</option>`).join('')}</select>`;
+  const owner = me()?.role === 'Owner';
+  const forPeople = owner && (S.ui.botUse ?? 'people') === 'people';
   const who = id => (id ? esc(D().members.find(m => m.id === id)?.name || 'Former member') : 'Former member');
+  const restricted = b => b.role === 'Guest';
   const row = b => {
     const m = b.id === open;
     const head = srow(
-      `<span class="row" style="gap:8px">${av(b.id, 'sm', false)}${esc(b.name)}<span class="badge accent bot-badge">Bot</span><span class="badge">${esc(b.role)}</span></span>`,
-      `${plural(b.projects.length, 'project')} · ${plural(b.keys.length, 'key')} · Created ${when(b.createdAt)}`,
+      `<span class="row" style="gap:8px">${av(b.id, 'sm', false)}${esc(b.name)}<span class="badge accent bot-badge">Bot</span>${restricted(b) ? '<span class="badge" data-tip="A Guest: only the projects it’s on">Restricted</span>' : ''}${b.keys.some(k => k.actsForPeople) ? '<span class="badge">Acts for people</span>' : ''}</span>`,
+      `${restricted(b) ? `Guest on ${plural(b.projects.length, 'project')}` : 'All workspace projects'} · ${plural(b.keys.length, 'key')} · Created ${when(b.createdAt)}`,
       `<button class="btn btn-secondary btn-sm" data-a="openBot" data-id="${esc(b.id)}" aria-expanded="${m}">${m ? 'Close' : 'Manage'}</button>`,
     );
     if (!m) return head;
@@ -615,38 +634,44 @@ function botsSection() {
           .join('')
       : emptyLine('No keys yet.');
     return `${head}<div class="panel" style="padding:14px;margin:4px 0 12px" id="bot-panel">
-      <form data-submit="saveBot" data-id="${esc(b.id)}" class="col" style="gap:12px">
-        <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-edit-name">Name</label><input class="input ${e.botEdit ? 'is-error' : ''}" id="bot-edit-name" ${errAttrs('bot-edit-name', e.botEdit)} data-in="botEditName" data-hold maxlength="80" value="${esc(S.ui.botEditName ?? b.name)}">${fieldErr('bot-edit-name', e.botEdit)}</div>
-        <div class="field"><label class="label" for="bot-edit-role">Role</label>${roleSel('bot-edit-role', b.role)}</div></div>
-        <div class="field"><span class="label">Projects</span>${projPick('bot-edit-proj', b.projects)}<span class="hint">Set Can view or Can comment for it in each project’s share dialog, as for a person.</span></div>
-        <div class="row"><button class="btn btn-primary btn-sm" data-a="saveBot" data-id="${esc(b.id)}" id="bot-save">Save</button><span class="sp"></span><button type="button" class="btn btn-danger-ghost btn-sm" data-a="removeBot" data-id="${esc(b.id)}">Remove bot</button></div>
+      <form data-submit="saveBot" data-id="${esc(b.id)}" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start">
+        <div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-edit-name">Name</label><input class="input ${e.botEdit ? 'is-error' : ''}" id="bot-edit-name" ${errAttrs('bot-edit-name', e.botEdit)} data-in="botEditName" data-hold maxlength="80" value="${esc(S.ui.botEditName ?? b.name)}">${fieldErr('bot-edit-name', e.botEdit)}</div>
+        <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-secondary" data-a="saveBot" data-id="${esc(b.id)}" id="bot-save">Rename</button></div>
       </form>
+      ${
+        restricted(b)
+          ? `<div class="alert" style="margin-top:12px" id="bot-restricted">${ic('lock', 15)}<span>Restricted: a Guest that only reaches the ${plural(b.projects.length, 'project')} it was put on through the API, and can’t create projects. <button class="link" data-a="botWorkspace" data-id="${esc(b.id)}" id="bot-workspace">Give it workspace access</button></span></div>`
+          : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">Works in every project open to the workspace and can create projects. For a private project, share it with ${esc(b.name)} from that project’s share dialog.</p>`
+      }
       <h3 style="font-size:13px;margin:16px 0 4px">Keys</h3>${keys}
       <form data-submit="createBotKey" data-id="${esc(b.id)}" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
-        <div class="field" style="flex:1;min-width:180px"><label class="label" for="bot-key-name">Key name</label><input class="input ${e.botKey ? 'is-error' : ''}" id="bot-key-name" ${errAttrs('bot-key-name', e.botKey)} data-in="botKeyName" data-hold placeholder="e.g. GitHub Actions" maxlength="60" value="${esc(S.ui.botKeyName || '')}">${fieldErr('bot-key-name', e.botKey)}</div>
-        <div class="field"><span class="label">Access</span><span class="row" style="gap:8px">${keyOpts}</span></div>
-        ${
-          me()?.role === 'Owner'
-            ? `<div class="field" style="min-width:200px"><span class="label">For people</span><label class="row" style="gap:6px;font-size:13px"><input type="checkbox" class="check" id="bot-key-people">Acts for people</label><span class="hint">For a bot shared by a team, like the Slack bot: each request can name a person, and runs with their access instead of the bot’s.</span></div>`
-            : ''
-        }
-        ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="bot-key-pw">Your password</label><input type="password" class="input ${e.botKeyPw ? 'is-error' : ''}" id="bot-key-pw" ${errAttrs('bot-key-pw', e.botKeyPw)} autocomplete="current-password">${fieldErr('bot-key-pw', e.botKeyPw)}</div>`}
+        <div class="field" style="flex:1;min-width:180px"><label class="label" for="bot-key-name">New key</label><input class="input ${e.botKey ? 'is-error' : ''}" id="bot-key-name" ${errAttrs('bot-key-name', e.botKey)} data-in="botKeyName" data-hold placeholder="e.g. GitHub Actions" maxlength="60" value="${esc(S.ui.botKeyName || '')}">${fieldErr('bot-key-name', e.botKey)}</div>
+        ${keyOpts('bot-key')}
+        ${owner ? `<div class="field"><span class="label" aria-hidden="true">&nbsp;</span><label class="row" style="gap:6px;font-size:13px;min-height:32px"><input type="checkbox" class="check" id="bot-key-people" ${b.keys.some(k => k.actsForPeople) ? 'checked' : ''}>Acts for people</label></div>` : ''}
+        ${pwField('bot-key-pw', e.botKeyPw)}
         <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createBotKey" data-id="${esc(b.id)}" id="bot-key-create">${ic('plus', 14)}Create key</button></div>
-      </form></div>`;
+      </form>
+      <div class="row" style="margin-top:14px"><span class="sp"></span><button type="button" class="btn btn-danger-ghost btn-sm" data-a="removeBot" data-id="${esc(b.id)}">Remove bot</button></div></div>`;
   };
-  return `<div class="sblock" id="bots"><h2>Bots</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">For release scripts, CI and internal tools. A bot is a member with its own role and projects that acts only through its keys: it can’t sign in, gets no notifications, and its changes show as the bot in Activity. A key stops working when the admin who made it is removed or is no longer an Owner or Admin.</p>
+  const use = (v, title, hint) =>
+    `<label class="panel row" style="gap:10px;padding:10px 12px;align-items:flex-start;flex:1;min-width:230px;cursor:pointer"><input type="radio" class="radio" name="bot-use" value="${v}" data-a="botUse" ${forPeople === (v === 'people') ? 'checked' : ''} style="margin-top:2px"><span class="col" style="gap:2px"><b style="font-weight:500;font-size:13px">${title}</b><span class="muted" style="font-size:12.5px">${hint}</span></span></label>`;
+  return `<div class="sblock" id="bots"><h2>Bots</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">Add a bot once and it works across the whole workspace: every project open to it, and new projects it creates. Bots act only through their keys, can’t sign in and get no notifications. A key stops working when the admin who made it is removed or is no longer an Owner or Admin.</p>
   ${
     fresh
-      ? `<div class="alert ok" style="margin-bottom:14px;display:block" id="bot-new-key"><div class="row" style="gap:8px;margin-bottom:6px">${ic('circle-check', 15)}<b>Copy “${esc(fresh.key.name)}” for ${esc(fresh.bot)} now. You won’t see it again.</b></div>
-      <div class="row" style="gap:8px"><input class="input mono" id="bot-token" readonly value="${esc(fresh.token)}" style="flex:1" aria-label="New bot key"><button class="btn btn-primary btn-sm" data-a="copyText" data-text="${esc(fresh.token)}">${ic('copy', 13)}Copy</button><button class="btn btn-ghost btn-sm" data-a="dismissBotKey">Done</button></div></div>`
+      ? `<div class="alert ok" style="margin-bottom:14px;display:block" id="bot-new-key"><div class="row" style="gap:8px;margin-bottom:6px">${ic('circle-check', 15)}<b>Copy the key for ${esc(fresh.bot)} now. You won’t see it again.</b></div>
+      <div class="row" style="gap:8px"><input class="input mono" id="bot-token" readonly value="${esc(fresh.token)}" style="flex:1" aria-label="New bot key"><button class="btn btn-primary btn-sm" data-a="copyText" data-text="${esc(fresh.token)}">${ic('copy', 13)}Copy</button><button class="btn btn-ghost btn-sm" data-a="dismissBotKey">Done</button></div>${keySetup(fresh)}</div>`
       : ''
   }
   ${bots.map(row).join('') || emptyLine('No bots yet.')}
-  <form data-submit="createBot" class="col" style="gap:12px;margin-top:14px"><h3 style="font-size:13px;margin:0">New bot</h3>
-    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-name">Name</label><input class="input ${e.botName ? 'is-error' : ''}" id="bot-name" ${errAttrs('bot-name', e.botName)} data-in="botName" placeholder="e.g. Release Bot" maxlength="80" value="${esc(S.ui.botName || '')}">${fieldErr('bot-name', e.botName)}</div>
-    <div class="field"><label class="label" for="bot-role">Role</label>${roleSel('bot-role')}</div></div>
-    <div class="field"><span class="label">Projects</span>${projPick('bot-proj')}<span class="hint">As a Member it also sees every project open to the workspace; as a Guest only these.</span></div>
-    <div><button class="btn btn-primary" data-a="createBot" id="bot-create">${ic('bot', 14)}Create bot</button></div>
+  <form data-submit="createBot" class="col" style="gap:12px;margin-top:14px" id="bot-add"><h3 style="font-size:13px;margin:0">Add a bot</h3>
+    <div class="field" style="max-width:420px"><label class="label" for="bot-name">Name</label><input class="input ${e.botName ? 'is-error' : ''}" id="bot-name" ${errAttrs('bot-name', e.botName)} data-in="botName" placeholder="${forPeople ? 'e.g. Slack bot' : 'e.g. Release Bot'}" maxlength="80" value="${esc(S.ui.botName || '')}">${fieldErr('bot-name', e.botName)}</div>
+    ${
+      owner
+        ? `<div class="field"><span class="label">How it acts</span><div class="row" style="gap:10px;flex-wrap:wrap">${use('people', 'For whoever asks', 'A bot your team shares, like the Slack bot. Each request runs as the person asking, with exactly their access.')}${use('self', 'As itself', 'Automation such as CI or a release script. Its changes show as the bot.')}</div></div>`
+        : '<p class="muted" style="font-size:12.5px;margin:0">It acts as itself, for automation such as CI. Only an Owner can add a bot that acts for the people who ask, like the Slack bot.</p>'
+    }
+    <details id="bot-add-opts" ${S.ui.botAddOpts ? 'open' : ''}><summary class="muted" style="font-size:12.5px;cursor:pointer">Key options</summary><div class="row" style="gap:10px;flex-wrap:wrap;margin-top:8px"><div class="field" style="min-width:180px"><label class="label" for="bot-add-key">Key name</label><input class="input" id="bot-add-key" data-hold maxlength="60" placeholder="${forPeople ? 'Slack' : 'Automation'}"><span class="hint">Activity shows its changes “via” this.</span></div>${keyOpts('bot-add', '')}</div></details>
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start">${pwField('bot-add-pw', e.botAddPw)}<div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createBot" id="bot-create">${ic('bot', 14)}Add bot</button></div></div>
   </form></div>`;
 }
 export function strengthMeter(pw) {
