@@ -164,8 +164,14 @@
     width: 100%;
   }
   /* list & table become stacked cards */
+  /* Lists run edge to edge on a phone: the row lines reach both sides of the screen, and the
+     rows' own padding keeps their content on the gutter. */
   .list-wrap {
-    padding-left: var(--gutter);
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .list-wrap .mt-clear {
+    margin: 12px var(--gutter);
   }
   .tlist .thead {
     display: none;
@@ -181,7 +187,7 @@
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    padding: 0 4px 0 34px;
+    padding: 0 calc(var(--gutter) - 12px) 0 calc(var(--gutter) + 34px);
     border-bottom: 1px solid var(--divider);
   }
   .tlist .trow > div {
@@ -205,7 +211,7 @@
   }
   .tlist .trow .c-check {
     position: absolute;
-    left: 10px;
+    left: calc(var(--gutter) + 10px);
     top: 50%;
     transform: translateY(-50%);
   }
@@ -247,14 +253,14 @@
   .tlist .grp {
     height: 32px;
     margin-top: 6px;
-    padding-left: 8px;
+    padding-left: calc(var(--gutter) + 8px);
   }
   .tlist .addrow {
     height: 32px;
-    padding-left: 12px;
+    padding-left: calc(var(--gutter) + 12px);
   }
   .tlist .subrow {
-    padding-left: 34px;
+    padding-left: calc(var(--gutter) + 34px);
   }
   .drawer,
   .drawer.full {
