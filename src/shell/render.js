@@ -12,7 +12,7 @@ import { PTABS } from '../pages/project.js';
 import { tlAfter } from '../views/timeline.js';
 import { renderLayer } from '../overlays/drawer.js';
 import { placePop } from '../overlays/popovers.js';
-import { renderAuth } from '../pages/auth.js';
+import { holdBootLoader, renderAuth } from '../pages/auth.js';
 import { placeClerk } from '../actions/clerk.js';
 import { pageView } from '../core/analytics.js';
 import { APP_NAME } from '../core/constants.js';
@@ -241,7 +241,10 @@ export function render() {
   // changed elsewhere).
   const held = $$('[data-hold]').map(el => [el.id, /** @type {HTMLInputElement} */ (el).value, /** @type {HTMLInputElement} */ (el).defaultValue]);
   // The boot screen's loader is already on the page (index.html): redrawing it would restart it.
-  if (!(S.ui.auth === 'boot' && $('#app > .boot'))) $('#app').innerHTML = S.ui.auth ? renderAuth() : renderShell();
+  if (!(S.ui.auth === 'boot' && $('#app > .boot'))) {
+    $('#app').innerHTML = S.ui.auth ? renderAuth() : renderShell();
+    if (S.ui.auth === 'boot') holdBootLoader();
+  }
   $('#layer').innerHTML = renderLayer();
   makeFocusable();
   held.forEach(([id, v, was]) => {

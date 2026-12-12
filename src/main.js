@@ -60,6 +60,7 @@ import './actions/session.js';
 import { S, D } from './core/store.js';
 import { A } from './actions/actions.js';
 import { boot } from './actions/session.js';
+import { holdBootLoader } from './pages/auth.js';
 import { registerServiceWorker } from './actions/push.js';
 import { startAnalytics } from './core/analytics.js';
 import { go, render } from './shell/render.js';
@@ -73,12 +74,7 @@ import { go, render } from './shell/render.js';
     l.setAttribute('aria-live', 'polite');
     document.body.appendChild(l);
   }
-  // The brand loader is SVG animation, which CSS can't stop: with reduced motion it rests on the logo.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const svg = /** @type {SVGSVGElement | null} */ (document.querySelector('.boot-logo'));
-    svg?.pauseAnimations();
-    svg?.setCurrentTime(0);
-  }
+  holdBootLoader();
   boot();
   registerServiceWorker();
   startAnalytics();
