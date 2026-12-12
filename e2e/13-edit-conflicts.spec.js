@@ -304,7 +304,7 @@ test('Undo is not offered for what can’t be restored, and the dialogs say so',
 
   // A project.
   await visit(ada, '#projects');
-  await ada.locator('.side [data-ctx="project"]', { hasText: 'Edits EDT' }).first().click({ button: 'right' });
+  await ada.locator('.pcard', { hasText: 'Edits EDT' }).first().click({ button: 'right' });
   await ada.locator('[data-a="delProject"]').click();
   await expect(ada.locator('.modal')).toContainText("can't be undone");
   await ada.locator('#confirm-in').fill('Edits EDT');

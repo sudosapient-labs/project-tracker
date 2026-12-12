@@ -52,6 +52,7 @@
   border-top: 1px solid var(--divider);
 }
 .picon {
+  --pc: color-mix(in srgb, var(--c) var(--pc-mix, 100%), var(--text));
   --sz: 28px;
   width: var(--sz);
   height: var(--sz);

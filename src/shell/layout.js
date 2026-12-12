@@ -1,8 +1,8 @@
 /* ---------- shell ---------- */
-import { MOD, diffD, esc, parse, today } from '../core/utils.js';
-import { ic, wsLogo } from '../core/icons.js';
-import { PSTAT } from '../core/constants.js';
-import { D, S, allTasks, mem, pColor, proj, team, teamsList, visibleProjects } from '../core/store.js';
+import { MOD, esc } from '../core/utils.js';
+import { ic } from '../core/icons.js';
+import { D, S, mem, pColor, proj, team } from '../core/store.js';
+import { renderSidebar } from './sidebar.js';
 import { av } from '../ui/helpers.js';
 import { ROUTE_NAMES } from './render.js';
 import { skeleton } from './skeletons.js';
@@ -69,91 +69,6 @@ export function renderPage() {
     reportError(e);
     return stateFailed();
   }
-}
-
-export function sItem(route, label, icon, opt = {}) {
-  const on = S.ui.route === route && (!opt.id || S.ui.params.id === opt.id);
-  return `<button class="sitem ${on ? 'on' : ''}" data-a="${opt.act || 'go'}" data-r="${route}" ${opt.id ? `data-id="${opt.id}"` : ''} ${S.ui.collapsed ? `data-tip="${esc(label)}" data-tip-pos="right"` : ''} ${on ? 'aria-current="page"' : ''}>${ic(icon, 16)}<span class="trunc">${esc(label)}</span>${opt.ct ? `<span class="ct ${opt.dot ? 'dotc' : ''}">${opt.ct}</span>` : ''}${opt.kbd ? `<span class="ct hide-m"><kbd>${opt.kbd}</kbd></span>` : ''}</button>`;
-}
-export function renderSidebar() {
-  const u = S.ui,
-    d = D();
-  const unreadInbox = d.notifs.filter(n => !n.read).length;
-  const myOpen = allTasks().filter(t => t.assignee === d.me && t.status !== 'done' && t.due && diffD(parse(t.due), today()) <= 0).length;
-  const projs = visibleProjects().filter(p => p.status !== 'complete');
-  const inProj = u.route === 'project' ? u.params.id : null;
-  return `<nav class="side" aria-label="Main">
-    <div class="side-top">
-      <div class="row" style="gap:2px">
-        <button class="ws grow" data-a="go" data-r="settings" data-sec="workspace" aria-label="Workspace settings">
-          ${wsLogo(d.ws, 22)}
-          <span class="ws-name trunc">${esc(d.ws.name)}</span>
-        </button>
-        ${u.collapsed ? '' : `<button class="ibtn ibtn-sm hide-m" data-a="toggleSide" data-tip="Collapse sidebar  [" aria-label="Collapse sidebar">${ic('panel-left', 15)}</button>`}
-      </div>
-    </div>
-    <div class="side-scroll" data-keep="side">
-      ${u.collapsed ? `<button class="sitem" data-a="toggleSide" data-tip="Expand sidebar" data-tip-pos="right" aria-label="Expand sidebar">${ic('panel-left', 16)}</button>` : ''}
-      ${sItem('home', 'Home', 'house')}
-      ${sItem('inbox', 'Inbox', 'inbox', { ct: unreadInbox || '', dot: true })}
-      ${sItem('mytasks', 'My Tasks', 'circle-check', { ct: myOpen || '' })}
-      ${sItem('favorites', 'Favorites', 'star')}
-      <div class="sgroup">
-        <div class="sgroup-h">Workspace</div>
-        ${sItem('overview', 'Overview', 'layout-dashboard')}
-        ${sItem('projects', 'Projects', 'folder-kanban')}
-        ${sItem('tasks', 'Tasks', 'list-checks')}
-        ${sItem('calendar', 'Calendar', 'calendar')}
-        ${sItem('timeline', 'Timeline', 'chart-gantt')}
-        ${sItem('members', 'Members', 'users')}
-        ${sItem('activity', 'Activity', 'activity')}
-      </div>
-      <div class="sgroup" id="side-projects">
-        <div class="sgroup-h"><span>Projects</span><span class="sp"></span><button class="ibtn ibtn-xs" data-a="newProject" data-tip="New project  P" aria-label="New project">${ic('plus', 14)}</button></div>
-        ${projs
-          .map(p => {
-            const open = !!u.expanded[p.id];
-            const on = inProj === p.id;
-            return `<div class="sproj" data-proj-drop="${p.id}">
-            <div class="sitem ${on ? 'on' : ''}" draggable="true" data-drag-proj="${p.id}" data-a="go" data-r="project" data-id="${p.id}" data-ctx="project" role="link" tabindex="0" ${u.collapsed ? `data-tip="${esc(p.name)}" data-tip-pos="right"` : ''}>
-              <span class="pico" style="--c:${pColor(p)}" data-a="toggleExpand" data-id="${p.id}" aria-label="Show or hide ${esc(p.name)} pages">${ic(p.icon, 12)}</span>
-              <span class="trunc">${esc(p.name)}</span>
-              ${p.fav ? `<span class="fav">${ic('star', 11)}</span>` : ''}
-              ${p.private ? `<span class="faint" style="margin-left:4px">${ic('lock', 11)}</span>` : ''}
-              ${PSTAT[p.status] ? `<span class="sdot" style="background:${PSTAT[p.status].c}" title="${PSTAT[p.status].name}"></span>` : ''}
-              <span class="hov"><span class="ibtn ibtn-xs" data-a="ctxBtn" data-ctx="project" data-id="${p.id}" aria-label="Options for ${esc(p.name)}">${ic('ellipsis', 14)}</span><span class="ibtn ibtn-xs" data-a="toggleExpand" data-id="${p.id}" aria-label="${esc(p.name)} pages" aria-expanded="${open}">${ic('chevron-right', 13, 'chev ' + (open ? 'open' : ''))}</span></span>
-            </div>
-            <div class="sub ${open && !u.collapsed ? 'open' : ''}">
-              ${[
-                ['board', 'Board', 'square-kanban'],
-                ['list', 'List', 'list'],
-                ['timeline', 'Timeline', 'chart-gantt'],
-                ['files', 'Files', 'paperclip'],
-              ]
-                .map(
-                  ([tab, n, i]) =>
-                    `<button class="sitem ${on && u.params.tab === tab ? 'on' : ''}" data-a="go" data-r="project" data-id="${p.id}" data-tab="${tab}">${ic(i, 14)}<span>${n}</span></button>`,
-                )
-                .join('')}
-            </div>
-          </div>`;
-          })
-          .join('')}
-        ${sItem('archive', 'Archive', 'archive', { ct: D().tasks.filter(t => t.archived).length + D().projects.filter(p => p.archived).length || '' })}
-      </div>
-      <div class="sgroup">
-        <div class="sgroup-h"><span>Teams</span><span class="sp"></span><button class="ibtn ibtn-xs" data-a="newTeam" data-tip="New team" aria-label="New team">${ic('plus', 14)}</button></div>
-        ${teamsList()
-          .map(t => sItem('team', t.name, t.icon, { id: t.id }))
-          .join('')}
-      </div>
-    </div>
-    <div class="side-bot">
-      <button class="sitem" data-a="pop" data-pop="help" ${u.collapsed ? 'data-tip="Help" data-tip-pos="right"' : ''}>${ic('circle-help', 16)}<span>Help & resources</span></button>
-      ${sItem('settings', 'Settings', 'settings')}
-      <button class="sitem" data-a="pop" data-pop="user" style="height:36px" ${u.collapsed ? 'data-tip="Profile" data-tip-pos="right"' : ''}>${av(d.me, 'presence', false)}<span class="trunc" style="color:var(--text);font-weight:500">${esc(S.prefs.name)}</span><span class="ct">${ic('chevrons-up-down', 13)}</span></button>
-    </div>
-  </nav>`;
 }
 
 export function crumbs() {

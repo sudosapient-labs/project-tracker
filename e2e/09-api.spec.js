@@ -97,11 +97,11 @@ test('the Owner’s key from Settings → API runs projects, subtasks, files, re
     return r.json();
   };
 
-  // A project made through the API shows in the sidebar straight away. (Leave Settings first: the
-  // app doesn't re-render under someone typing, and the new key's box has the focus.)
-  await page.goto('/#home');
+  // A project made through the API shows on the Projects page straight away. (Leave Settings first:
+  // the app doesn't re-render under someone typing, and the new key's box has the focus.)
+  await page.goto('/#projects');
   const p = await api('POST', '/projects', { name: 'Parity journey', key: 'PAR', status: 'active' });
-  await expect(page.locator('.side [data-drag-proj]', { hasText: 'Parity journey' })).toBeVisible();
+  await expect(page.locator('.pcard', { hasText: 'Parity journey' })).toBeVisible();
 
   const t = await api('POST', '/tasks', { project: 'PAR', title: 'Check every endpoint', assignee: 'me' });
   // Opened from the list once it has arrived live (a link to it before then finds nothing yet).
@@ -136,10 +136,11 @@ test('the Owner’s key from Settings → API runs projects, subtasks, files, re
   await api('PATCH', '/workspace', { name: ws.name });
   await expect(page.locator('.ws-name')).toHaveText(ws.name);
 
-  // Archiving takes it out of the sidebar; deleting removes it for good.
+  // Archiving takes it off the Projects page; deleting removes it for good.
   await page.keyboard.press('Escape');
+  await page.goto('/#projects');
   await api('POST', `/projects/${p.key}/archive`);
-  await expect(page.locator('.side [data-drag-proj]', { hasText: 'Parity journey' })).toHaveCount(0);
+  await expect(page.locator('.pcard', { hasText: 'Parity journey' })).toHaveCount(0);
   expect((await api('DELETE', `/projects/${p.key}`)).deleted).toBe(true);
 
   await page.goto('/#settings/api');

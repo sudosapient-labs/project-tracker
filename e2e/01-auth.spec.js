@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER, OWNER_AFTER_RESET, signIn, signOut, toastWith, watchErrors } from './helpers.js';
+import { OWNER, OWNER_AFTER_RESET, signIn, signOut, toastWith, watchErrors, expectProjectListed } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -46,15 +46,15 @@ test('the first person signs up, verifies their email and sets up the workspace'
   // Starter tasks from the template were saved on the server.
   await expect(page.locator('[data-drag-card], [data-task-row]').first()).toBeVisible();
   await page.reload();
-  await expect(page.locator('.side')).toContainText('Difference Engine');
   await expect(page.locator('.side')).toContainText('Analytical Engines');
+  await expectProjectListed(page, 'Difference Engine');
   expect(await errors()).toEqual([]);
 });
 
 test('signing out ends the session; wrong passwords are refused; signing in restores the workspace', async ({ page }) => {
   const errors = watchErrors(page);
   await signIn(page, OWNER);
-  await expect(page.locator('.side')).toContainText('Difference Engine');
+  await expectProjectListed(page, 'Difference Engine');
   await signOut(page);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
@@ -68,7 +68,7 @@ test('signing out ends the session; wrong passwords are refused; signing in rest
   await page.fill('#l-pw', OWNER.password);
   await page.click('#login-btn');
   await toastWith(page, `Signed in as ${OWNER.email}`);
-  await expect(page.locator('.side')).toContainText('Difference Engine');
+  await expectProjectListed(page, 'Difference Engine');
   expect(await errors()).toEqual([]);
 });
 
@@ -92,6 +92,6 @@ test('a forgotten password is reset through the emailed link', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'Password updated' })).toBeVisible();
 
   await signIn(page, OWNER_AFTER_RESET);
-  await expect(page.locator('.side')).toContainText('Difference Engine');
+  await expectProjectListed(page, 'Difference Engine');
   expect(await errors()).toEqual([]);
 });

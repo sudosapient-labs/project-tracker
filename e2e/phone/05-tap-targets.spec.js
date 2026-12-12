@@ -57,10 +57,9 @@ async function signInPhone(page, request) {
   await signIn(page, await ownerNow(request));
   await expect(page.locator('.bottomnav')).toBeVisible();
   if (key) return;
-  await page
-    .locator('.side [data-drag-proj]')
-    .first()
-    .evaluate(el => /** @type {HTMLElement} */ (el).click());
+  await page.evaluate(() => (location.hash = 'projects'));
+  // The first project the owner can open (a restricted one has no tabs).
+  await page.locator('.pcard', { hasNotText: 'Restricted' }).locator('.popen').first().tap();
   await expect.poll(() => hash(page)).toMatch(/^#project\//);
   key = (await hash(page)).split('/')[1];
 }

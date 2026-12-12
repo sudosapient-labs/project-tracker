@@ -57,7 +57,7 @@ proxies `/api` to the API on :8787.
   merged in, filtered to what each person can see. A tab's own changes aren't echoed back to it
   (`x-client-id`). When the stream drops, the client reconnects and bootstraps again; a
   bootstrap that fails is retried with backoff (the tab shows offline meanwhile).
-- **Per-person data** (preferences, view settings, favourites, sidebar order, notification
+- **Per-person data** (preferences, view settings, favourites, project order, notification
   preferences) is stored per account (`PUT /api/me/state`), not in the browser. Preferences are
   merged key by key, and the app sends only the ones changed in that tab, so a tab left open never
   puts back one changed elsewhere (a time zone set with the CLI).
@@ -245,7 +245,7 @@ used by touch and closed with the system Back button. "Touch screen" means `(hov
   and the state of the entry it lands on says how many layers stay open. Closing a layer another
   way (X, Cancel, Escape, a pick) steps back over its entry, so Back never seems to do nothing; going to
   a page from an open layer replaces its entry; Forward onto an entry whose layer was closed steps
-  back over it, or on to the page gone to from it (the sidebar's project menu → Open). A layer opened with no tap gets no entry of its own: a link that stays on the page
+  back over it, or on to the page gone to from it (the sidebar's More menu → a page). A layer opened with no tap gets no entry of its own: a link that stays on the page
   makes its own entry that layer (`layers.linkEntry`), a reload keeps the entry it had (stepping
   back to the page's when only the URL's task opens again), and otherwise the next tap adds it.
   Until then Back closes it with the layer under it; in a tab opened on a `#task/KEY` link, Back
@@ -375,6 +375,9 @@ endpoints, `sync/` the bootstrap and sync engine, and `lib/` the pieces with no 
   inside it (a board card opens from anywhere, and its title is the button; a project card, and its
   name is the link). A button's contents are
   read as one name, so a card that was a button hid its other buttons from screen readers.
+- **Sidebar:** `shell/sidebar.js`. The rail holds a "Jump to…" row (⌘K), Home, Inbox, My Tasks
+  and Projects, with Settings and the profile at the bottom; the other workspace pages are under its
+  More menu. It never lists projects: the Projects page lists them all and ⌘K opens any of them.
 - **Settings rows:** `srow(title, description, control)`. A `tog` or `sel` in the row is named by
   the row's title, not by its setting key.
 - **Layout:** every page edge uses `var(--gutter)`, so the breadcrumb, page header, toolbar, list,

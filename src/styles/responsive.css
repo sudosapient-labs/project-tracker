@@ -41,10 +41,6 @@
     visibility: visible;
     transition-delay: 0s;
   }
-  .shell.collapsed .side .sitem {
-    justify-content: flex-start;
-    padding: 0 8px;
-  }
   .side-scrim {
     display: block;
     position: fixed;
@@ -453,15 +449,11 @@
   .cday .add,
   .pcard .more,
   .fcard .more,
-  .sgroup-h .ibtn,
   .subt .x,
   .attc .x,
   .bcol-h .acts,
   .grp .ibtn {
     opacity: 1;
-  }
-  .sitem .hov {
-    display: flex;
   }
   /* A project card's menu button is always shown here, so the title row keeps clear of it. */
   .pcard > .row:first-child {
@@ -517,7 +509,6 @@
   }
   .prog > i,
   .toggle::after,
-  .sitem .chev,
   .skip {
     transition: none;
   }

@@ -1000,14 +1000,14 @@ export const TOOLS = {
   },
   update_settings: {
     annotations: writes({ destructive: true, idempotent: true }),
-    description: 'Change my profile, preferences, notification settings, favourites or sidebar order.',
+    description: 'Change my profile, preferences, notification settings, favourites or project order.',
     inputSchema: obj({
       profile: obj({ name: str(), title: str(), team: str(), color: str('#RRGGBB') }),
       preferences: { type: 'object', description: 'e.g. theme, tz, dateFmt, weekStart' },
       notifications: { type: 'object', description: 'e.g. email_comment: true' },
       star: arr(KEY, 'Task or project keys to favourite'),
       unstar: arr(KEY),
-      projectOrder: arr(KEY, 'Sidebar order'),
+      projectOrder: arr(KEY, 'Project order'),
     }),
     async run(api, { profile, preferences, notifications, star = [], unstar = [], projectOrder }) {
       // WEB-12 is a task and WEB a project; an id could be either, so it's tried as a project, then as a task.

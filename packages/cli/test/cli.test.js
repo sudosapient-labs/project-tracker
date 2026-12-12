@@ -719,7 +719,7 @@ describe('every noun', () => {
     expect((await bob('projects', '--archived')).out).toContain('· archived');
     expect((await bob('projects', 'restore', 'MOB')).code).toBe(0);
     expect((await bob('projects', 'dup', 'MOB')).out).toMatch(/^Created MAC/);
-    expect((await bob('projects', 'order', 'WEB', 'MOB')).out).toBe('Sidebar order saved\n');
+    expect((await bob('projects', 'order', 'WEB', 'MOB')).out).toBe('Project order saved\n');
     expect((await bob('projects', 'fav', 'WEB')).code).toBe(0);
     expect((await ada('projects', 'request-access', 'MOB')).out).toContain('Asked for access');
 

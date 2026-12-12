@@ -26,8 +26,7 @@ test('back and forward move between pages; the drawer and Escape leave history a
   const start = await page.evaluate(() => history.length);
   await page.locator('.side [data-a="go"][data-r="mytasks"]').click();
   await expect.poll(() => hash(page)).toBe('#mytasks');
-  await page.locator('.side [data-drag-proj]').filter({ hasText: 'Difference Engine' }).click();
-  await page.locator('.tab[data-tab="list"]').click();
+  await openProject(page, 'Difference Engine');
   const list = await hash(page);
   expect(list).toMatch(/^#project\/[a-z0-9]+\/list$/);
 
@@ -68,8 +67,7 @@ test('a link opened in the open app opens its task where you are; the URL, a rel
   const owner = await ownerNow(request);
   await signIn(page, owner);
   await expect(page.locator('.side')).toBeVisible();
-  await page.locator('.side [data-drag-proj]').filter({ hasText: 'Difference Engine' }).click();
-  await page.locator('.tab[data-tab="list"]').click();
+  await openProject(page, 'Difference Engine');
   const list = await hash(page);
   await page.locator('[data-task-row] .ttl').first().click();
   const key = (await page.locator('.drawer-h .mono').textContent()).trim();

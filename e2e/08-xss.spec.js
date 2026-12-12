@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, synced, watchErrors } from './helpers.js';
+import { OWNER_AFTER_RESET, signIn, synced, watchErrors, createMenu } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -261,7 +261,7 @@ test('hostile values in every user-controlled field render as text', async () =>
   await drawer.locator('[data-a="closeDrawer"]').dispatchEvent('click');
 
   // Modals that list teams.
-  await page.locator('.side [data-a="newProject"]').click();
+  await createMenu(page, 'newProject');
   await expect(page.locator('#p-team option', { hasText: '<img src=x' })).toHaveCount(1);
   await inert('new project modal');
   await page.locator('.modal [data-a="closeModal"]').last().click();
