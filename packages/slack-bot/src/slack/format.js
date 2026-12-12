@@ -182,11 +182,14 @@ function changeList(pending, titles, tz) {
    these changes. `tz`: the asker's clock, which the changes' dates are on. */
 export function confirmBlocks(id, pending, requesterSlack, titles, tz) {
   // Deleting is the one change that can't be taken back after a while: say so, and how many.
-  // (undelete: tasks and comments, for 10 minutes.)
+  // (undelete: tasks and comments, for 10 minutes. A project takes its tasks, files, events and
+  // views with it, for good: server/sync/rules.js projects.remove.)
   const deletes = pending.filter(p => p.name === 'delete');
-  const undo = deletes.some(p => p.args?.kind === 'task' || p.args?.kind === 'comment')
-    ? ' Deleted tasks and comments can be restored for 10 minutes, then they’re gone.'
-    : '';
+  const undo =
+    (deletes.some(p => p.args?.kind === 'project') ? ' Deleting a project also deletes all its tasks, files and events, and can’t be undone.' : '') +
+    (deletes.some(p => p.args?.kind === 'task' || p.args?.kind === 'comment')
+      ? ' Deleted tasks and comments can be restored for 10 minutes, then they’re gone.'
+      : '');
   const warning = deletes.length
     ? [
         {

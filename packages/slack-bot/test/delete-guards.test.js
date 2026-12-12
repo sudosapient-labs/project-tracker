@@ -54,6 +54,19 @@ describe('changes a person may not make are refused before Confirm', () => {
 });
 
 describe('delete cards', () => {
+  it('an admin deleting a project gets a card that says its tasks go too, for good', async () => {
+    const w = await tracker();
+    await w.api.post('/tasks', { project: 'WEB', title: 'Old landing page' });
+    const h = await harness(w, { turns: [[call('delete', { kind: 'project', ref: 'WEB' })], []] });
+    await mention(h, { user: 'UADA', ts: '208.1' });
+
+    const card = h.slack.of('chat.update').find(u => cardId(u.blocks));
+    const text = JSON.stringify(card.blocks);
+    expect(text).toContain('Delete project WEB');
+    expect(text).toContain('Deleting a project also deletes all its tasks, files and events, and can’t be undone.');
+    expect(text).not.toContain('restored for 10 minutes');
+  });
+
   it('name each task, warn about the 10-minute undo, and delete on Confirm', async () => {
     const w = await tracker();
     const a = await w.api.post('/tasks', { project: 'WEB', title: 'Old landing page' });
