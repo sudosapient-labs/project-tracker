@@ -647,7 +647,7 @@ function botsSection() {
       <form data-submit="createBotKey" data-id="${esc(b.id)}" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
         <div class="field" style="flex:1;min-width:180px"><label class="label" for="bot-key-name">New key</label><input class="input ${e.botKey ? 'is-error' : ''}" id="bot-key-name" ${errAttrs('bot-key-name', e.botKey)} data-in="botKeyName" data-hold placeholder="e.g. GitHub Actions" maxlength="60" value="${esc(S.ui.botKeyName || '')}">${fieldErr('bot-key-name', e.botKey)}</div>
         ${keyOpts('bot-key')}
-        ${owner ? `<div class="field"><span class="label" aria-hidden="true">&nbsp;</span><label class="row" style="gap:6px;font-size:13px;min-height:32px"><input type="checkbox" class="check" id="bot-key-people" ${b.keys.some(k => k.actsForPeople) ? 'checked' : ''}>Acts for people</label></div>` : ''}
+        ${owner ? `<div class="field"><span class="label" aria-hidden="true">&nbsp;</span><label class="row" style="gap:6px;font-size:13px;min-height:32px"><input type="checkbox" class="check" id="bot-key-people" data-in="botKeyPeople" data-id="${esc(b.id)}" ${S.ui.botKeyPeople === b.id ? 'checked' : ''}>Acts for people</label></div>` : ''}
         ${pwField('bot-key-pw', e.botKeyPw)}
         <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createBotKey" data-id="${esc(b.id)}" id="bot-key-create">${ic('plus', 14)}Create key</button></div>
       </form>

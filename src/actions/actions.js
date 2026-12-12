@@ -2242,6 +2242,11 @@ IN.botKeyName = el => {
     render();
   }
 };
+/* Off unless ticked for this bot, and kept through the re-render that shows an error, so a key
+   meant to act as the bot alone never becomes one that acts for people. */
+IN.botKeyPeople = el => {
+  S.ui.botKeyPeople = el.checked ? el.dataset.id : null;
+};
 IN.emailDraft = el => {
   S.ui.emailDraft = el.value;
 };

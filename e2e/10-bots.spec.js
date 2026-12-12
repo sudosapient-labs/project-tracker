@@ -52,6 +52,16 @@ test('a bot made in Settings → API → Bots works through its own key and show
   await expect(page.locator('#bot-new-key')).not.toContainText('SUDO_API_KEY');
   await expect(bots.locator('.srow', { hasText: 'Release Bot' }).first()).toContainText('All workspace projects · 1 key');
   await bots.locator('[data-a="openBot"]').click();
+  // Acts for people is off for a new key, and stays as chosen through an error.
+  const people = page.locator('#bot-key-people');
+  await expect(people).not.toBeChecked();
+  await people.check();
+  await page.click('#bot-key-create');
+  await expect(bots.locator('#bot-key-name.is-error')).toBeVisible();
+  await expect(page.locator('#bot-key-people')).toBeChecked();
+  await page.locator('#bot-key-people').uncheck();
+  await page.click('#bot-key-create');
+  await expect(page.locator('#bot-key-people')).not.toBeChecked();
   // Records the admin who made it (renamed to hostile markup by the XSS journey, shown as text).
   const keyRow = bots.locator('#bot-panel .srow', { hasText: 'GitHub Actions' });
   await expect(keyRow).toContainText('Created by <img src=x');
@@ -81,7 +91,7 @@ test('a bot made in Settings → API → Bots works through its own key and show
   // Bots aren't offered as assignees.
   await page.locator('.trow', { hasText: 'Publish 1.4.0' }).locator('[data-pop="assignee"]').first().click();
   await expect(page.locator('.pop')).toContainText('Unassigned');
-  await expect(page.locator('.pop')).not.toContainText('GitHub Actions');
+  await expect(page.locator('.pop')).not.toContainText('Release Bot');
   await page.keyboard.press('Escape');
 
   await row.click();

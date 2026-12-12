@@ -92,6 +92,7 @@ A.botWorkspace = async el => {
 A.openBot = el => {
   const id = el.dataset.id;
   if (S.ui.botOpen && S.ui.botOpen !== id) S.ui.botEditName = undefined;
+  S.ui.botKeyPeople = null;
   S.ui.botOpen = S.ui.botOpen === id ? null : id;
   S.ui.errors = {};
   render();
@@ -161,6 +162,7 @@ A.createBotKey = async el => {
     put(r.bot);
     S.ui.newBotKey = { key: r.key, token: r.token, bot: r.bot.name, botId: id };
     S.ui.botKeyName = '';
+    S.ui.botKeyPeople = null;
     render();
     $('#bot-token')?.select();
   } catch (err) {

@@ -217,6 +217,17 @@ describe('installing a workspace bot', () => {
     expect((await install(bob, { key: { name: 'CI', scope: 'read', expiresInDays: 90 } })).status).toBe(201);
   });
 
+  it('only an install spends the key-making budget; adding a bot without a key doesn’t', async () => {
+    const { ada } = await workspace({ DISABLE_RATE_LIMIT: 'false' });
+    for (let i = 0; i < 25; i++) expect((await ada.post('/api/bots', { name: `Plain ${i}` })).status).toBe(201);
+    for (let i = 0; i < 20; i++)
+      expect((await install(ada, { name: `Installed ${i}`, key: { name: 'k', scope: 'read', expiresInDays: null } })).status).toBe(201);
+    const over = await install(ada, { name: 'One too many', key: { name: 'k', scope: 'read', expiresInDays: null } });
+    expect(over.status).toBe(429);
+    expect(over.body.error).toMatch(/a lot of keys/);
+    expect((await ada.get('/api/bots')).body.some(b => b.name === 'One too many')).toBe(false);
+  });
+
   it('only Owners and Admins with a session install one', async () => {
     const { t, ada, bob, gus } = await workspace();
     for (const c of [bob, gus]) expect((await install(c)).status).toBe(403);

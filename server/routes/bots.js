@@ -17,6 +17,7 @@ import { MAX_KEYS, createKey, revokeKey } from '../api/keys.js';
 import { BOT_ROLES, MAX_BOTS, createBot, getBot, listBots, updateBot } from '../api/bots.js';
 
 const HOUR = 3_600_000;
+const KEYS_MESSAGE = 'You’ve created a lot of keys. Try again in an hour.';
 const id = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
 const name = z.string().trim().min(1, 'Name the bot, e.g. “Slack bot”').max(80, 'Keep the name under 80 characters');
 const role = z.enum(BOT_ROLES, { error: 'A bot can be a Member or a Guest.' });
@@ -67,7 +68,16 @@ export function botRoutes({ limit }) {
 
   r.get('/', c => c.json(listBots(c.var.db, c.var.repo)));
 
-  const keyLimit = limit('api-key', 20, HOUR, { keyOf: c => c.var.auth.member.id, message: 'You’ve created a lot of keys. Try again in an hour.' });
+  const KEYS_PER_HOUR = 20;
+  const keyLimit = limit('api-key', KEYS_PER_HOUR, HOUR, { keyOf: c => c.var.auth.member.id, message: KEYS_MESSAGE });
+  /* The same budget as keyLimit, spent only when a request makes a key: adding a bot without one
+     (the API's shape) doesn't use it. Null when there's budget left, else the 429. */
+  const keyBudget = c => {
+    const key = `api-key:${c.var.auth.member.id}`;
+    if (limit.hit(key, KEYS_PER_HOUR, HOUR)) return null;
+    c.header('Retry-After', String(limit.blocked(key, KEYS_PER_HOUR)));
+    return c.json({ error: KEYS_MESSAGE }, 429);
+  };
   /* Make a key for bot `botId`, inside a transaction: the admin's session, password and role, and
      the bot, re-checked as they are now (see routes/keys.js). Throws Refused when it can't. */
   const mintKey = (c, botId, opts) => {
@@ -96,7 +106,7 @@ export function botRoutes({ limit }) {
   /* Create a bot. With `key` it's the one-step install Settings uses: a workspace-wide bot and its
      first key together, which needs the admin's password (or Clerk's re-verification) as any key
      does, and answers like POST /:id/keys. Without `key`, just the bot. */
-  r.post('/', keyLimit, async c => {
+  r.post('/', async c => {
     const b = await parseBody(
       c,
       z.object({
@@ -117,6 +127,8 @@ export function botRoutes({ limit }) {
       engine.publish(changes);
       return c.json(getBot(db, repo, member.id), 201);
     }
+    const spent = keyBudget(c);
+    if (spent) return spent;
     if (!c.var.clerk && !password) return c.json({ error: 'Enter your current password', field: 'password' }, 400);
     const wrong = await confirmIdentity(c, limit, password);
     if (wrong) return wrong;
