@@ -117,10 +117,8 @@ and easy to archive.
    being one (make a new key then, under the bot's **Manage**). Only a private project whose alerts
    it should post needs it shared there, from that project's share dialog.
 2. **Slack:** at https://api.slack.com/apps choose **Create New App → From a manifest**, pick the
-   workspace, and paste [`slack-manifest.json`](slack-manifest.json) (production) or
-   [`slack-manifest.staging.json`](slack-manifest.staging.json) ("Sudo Tracker (staging)", with
-   `/sudo-staging`, so the two can live in one workspace). Each lists its tracker's domain for
-   link previews. Then:
+   workspace, and paste [`slack-manifest.json`](slack-manifest.json). It lists the tracker's domain
+   for link previews. Then:
    - **Basic Information → App-Level Tokens:** create one with `connections:write`. That's
      `SLACK_APP_TOKEN` (`xapp-…`).
    - **Install App:** install it to the workspace. The **Bot User OAuth Token** is
@@ -151,7 +149,7 @@ Slack is only the surface. The same agent, tools, access checks and confirmation
 terminal against any tracker, which is how the bot is tried before Slack is connected:
 
 ```bash
-SUDO_URL=https://sudo-tracker-staging.up.railway.app SUDO_API_KEY=ssk_… LLM_PROXY_BASE_URL=… LLM_PROXY_API_KEY=… \
+SUDO_URL=http://localhost:8787 SUDO_API_KEY=ssk_… LLM_PROXY_BASE_URL=… LLM_PROXY_API_KEY=… \
   pnpm --filter @sudosapient/slack-bot chat --as bea@example.com --project WEB
 > file a bug for me: the signup page is blank on Safari 17
 ```
@@ -175,10 +173,9 @@ Railway it's a second service from this repo, with these settings on the service
 - **one replica**: conversations and pending confirmations live in its SQLite files, and two
   processes on one Slack app token would split Slack's events between them.
 
-It follows the branches like the tracker does: `dev` → the `staging` environment, `prod` →
-`production` (see [CI and releases](../../docs/ci-and-releases.md)). Each environment needs its own
-Slack app (e.g. "Sudo Tracker (staging)"), since one app's events go to only one connection. Socket
-Mode, so no public domain is needed.
+It deploys from `prod`, like the tracker (see [CI and releases](../../docs/ci-and-releases.md)).
+Another deployment of the bot needs its own Slack app, since one app's events go to only one
+connection. Socket Mode, so no public domain is needed.
 
 ## Configuration
 
@@ -317,18 +314,6 @@ tracker. The cases cover:
 
 They spend tokens (about a dollar a run), so run them before merging changes to prompts, skills or
 tools, not on every commit.
-
-With `SUDO_STAGING_URL` and `SUDO_STAGING_KEY` (the staging bot member's key) set, the same command
-also runs [`test/live/staging.live.js`](test/live/staging.live.js) against the **deployed** staging
-tracker, without Slack. It runs as the people `scripts/seed-staging.js` makes, covering:
-
-- filing with priority and a due date, and the "via Slack (Bea Member)" label;
-- a reschedule after confirmation;
-- "my plate";
-- no leaks from a private project;
-- a Guest refused without a confirmation.
-
-It archives what it created.
 
 ## Channel links
 

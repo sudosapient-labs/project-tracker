@@ -1,6 +1,6 @@
 /* The agent without Slack: `sudo-tracker chat --as <email>` in a terminal. Slack is only a surface;
    this one runs the same agent, tools, requester checks and confirmations, so the bot can be tried
-   against any tracker (staging, production) before Slack is connected, and scripted in checks.
+   against any tracker (a local one, production) before Slack is connected, and scripted in checks.
 
    The requester is named by email (they must be an active tracker member). Whoever runs this holds
    the bot's key, so they can already act as the bot; `--as` only narrows what it does to what that
