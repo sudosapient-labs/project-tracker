@@ -56,6 +56,12 @@ const PRIVATE_HERE =
 
 /* Projects the requester can open and that may be shown here. */
 const openHere = async ctx => (await ctx.dir.visible(ctx.requester)).filter(p => shownHere(p, ctx.slack));
+/* Whether any of these project ids is one the requester can open but this channel may not show
+   (only those: a project the directory doesn't know yet isn't counted as private). */
+const hiddenHere = async (ctx, ids) => {
+  const hidden = new Set((await ctx.dir.visible(ctx.requester)).filter(p => !shownHere(p, ctx.slack)).map(p => p.id));
+  return ids.some(id => hidden.has(id));
+};
 
 /* `need`: VIEW, COMMENT or EDIT, or MANAGE for a project's settings and deleting it (Owners and
    Admins, or full access: the tracker's canManageProject). */
@@ -242,7 +248,7 @@ export const TRACKER_TOOLS = [
   make('search', 'Search tasks, projects and people by words or a task key.' + UNTRUSTED, z.object({ q: z.string().min(1) }), async (ctx, { q }) => {
     const [r, who, visible, tz] = await Promise.all([ctx.api.get('/search', { q, limit: 20 }), names(ctx), openHere(ctx), tzIn(ctx)]);
     const keyOf = new Map(visible.map(p => [p.id, p.key]));
-    const hidden = r.tasks.some(t => !keyOf.has(t.project)) || r.projects.some(p => !keyOf.has(p.id));
+    const hidden = await hiddenHere(ctx, [...r.tasks.map(t => t.project), ...r.projects.map(p => p.id)]);
     return compact({
       tasks: r.tasks.filter(t => keyOf.has(t.project)).map(t => brief(t, who, keyOf, tz)),
       projects: r.projects.filter(p => keyOf.has(p.id)).map(p => compact({ key: p.key, name: p.name })),
@@ -289,7 +295,12 @@ export const TRACKER_TOOLS = [
         .sort((a, b) => compareDue(a.due, b.due, tz))
         .slice(0, limit)
         .map(t => brief(t, who, keyOf, tz));
-      return tasks.some(t => !keyOf.has(t.project)) ? { tasks: list, note: HIDDEN_HERE } : list;
+      return (await hiddenHere(
+        ctx,
+        tasks.map(t => t.project),
+      ))
+        ? { tasks: list, note: HIDDEN_HERE }
+        : list;
     },
   ),
 
