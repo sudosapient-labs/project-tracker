@@ -1,7 +1,7 @@
 # Working on Sudo Sapient
 
 How the code fits together is in [docs/architecture.md](docs/architecture.md); branches, CI and
-releases in [docs/ci-and-releases.md](docs/ci-and-releases.md). Work branches come from `dev`.
+releases in [docs/ci-and-releases.md](docs/ci-and-releases.md). Work branches come from `prod`.
 
 ## One feature, every surface
 

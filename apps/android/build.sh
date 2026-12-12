@@ -2,7 +2,6 @@
 # Builds a signed release APK of the Android app:
 #
 #   apps/android/build.sh                   production (the committed project, as it is)
-#   apps/android/build.sh --staging         staging: dev.sudosapient.app.staging, "Sudo Tracker (staging)"
 #   apps/android/build.sh --host <host>     another HTTPS host: dev.sudosapient.app.test, "Sudo Tracker (test)"
 #                                           (--package-id and --name override those two)
 #
@@ -16,7 +15,7 @@
 set -euo pipefail
 
 usage() {
-  sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 die() {
@@ -31,14 +30,12 @@ manifest_field() { sed -n "s/^  \"$1\": \"\([^\"]*\)\".*/\1/p" "$here/twa-manife
 gradle_field() { sed -n "s/^    $1: '\([^']*\)'.*/\1/p" "$here/app/build.gradle"; }
 production_host=$(manifest_field host)
 production_package_id=$(manifest_field packageId)
-staging_host=sudo-tracker-staging.up.railway.app
 
 keystore=${ANDROID_KEYSTORE-} alias=${ANDROID_KEY_ALIAS:-sudo-sapient}
 store_pass_file=${ANDROID_KEYSTORE_PASS_FILE-} key_pass_file=${ANDROID_KEY_PASS_FILE-}
 host= package_id= name= out="$here/out"
 while [ $# -gt 0 ]; do
   case "$1" in
-    --staging) host=$staging_host && shift ;;
     --host) host=${2-} && shift 2 ;;
     --package-id) package_id=${2-} && shift 2 ;;
     --name) name=${2-} && shift 2 ;;
@@ -58,8 +55,6 @@ done
 if [ -z "$host" ] || [ "$host" = "$production_host" ]; then
   [ -z "$package_id$name" ] || die "--package-id and --name are for test builds; production uses twa-manifest.json"
   target=production host=$production_host
-elif [ "$host" = "$staging_host" ]; then
-  target=staging package_id=${package_id:-dev.sudosapient.app.staging} name=${name:-Sudo Tracker (staging)}
 else
   target=test package_id=${package_id:-dev.sudosapient.app.test} name=${name:-Sudo Tracker (test)}
 fi
