@@ -50,7 +50,7 @@ other people's names and titles, removing people, workspace settings, bots, the 
 deleting other people's comments, workspace-wide events, managing projects they aren't on), and
 anyone else's key is refused (`403 forbidden`), as they would be in the app. Someone who is
 demoted loses those powers on all their keys at once. A bot's keys act as the bot, which is a
-Member or a Guest, never an admin.
+Member (workspace-wide) or a Guest (restricted), never an admin.
 
 Integrations work the same way. A Slack bot, for example, should link each Slack user to their
 account and act as them, so each gets exactly their own privileges: see
@@ -61,10 +61,23 @@ they're labelled with the key's name.
 
 ## Bots
 
-For automation (a release script, CI, an internal tool), an Owner or Admin creates a **bot** in
-**Settings → API → Bots** instead of borrowing someone's key. A bot is a member with a name, a role
-(**Member** or **Guest**, never Owner or Admin) and the projects it's on, so Guest limits, private
-projects and Can view / Can comment apply to it exactly as to a person.
+For a shared assistant (the Slack bot) or automation (a release script, CI, an internal tool), an
+Owner or Admin adds a **bot** in **Settings → API → Bots** instead of borrowing someone's key. Adding
+one is a single step: name it, choose whether it acts **for whoever asks** (an Owner only; see
+[Acting for people](#acting-for-people-sudo-acting-for)) or **as itself**, enter your password, and
+copy its key. There's no role or list of projects to fill in.
+
+A bot is a member, so the same rules apply to it as to a person. One added in Settings is
+**workspace-wide**: a Member, so it works in every project open to the workspace (including ones made
+later) and can create projects. A private project is shared with it like with anyone, from the
+project's share dialog. Through the API (`POST /bots` with `role: "Guest"` and `projects`) a bot can
+instead be made **restricted**: a Guest on chosen projects only, never creating projects, with Can
+view / Can comment as set for it. Settings marks such a bot **Restricted** and can give it workspace
+access in one click (`PATCH /bots/{id}` with `role: "Member"`). Bots are never Owners or Admins.
+
+The session route `POST /api/bots` takes `key` (`name`, `scope`, `expiresInDays`, `actsForPeople`)
+and `password` to add the bot and its first key in one transaction (nothing is kept if the key can't
+be made), answering like `POST /api/bots/{id}/keys`.
 
 - Its keys are made by an Owner or Admin (same `ssk_` format, scopes and expiry, and the admin's
   current password) and are listed under the bot, not with the admin's own keys. Each records which

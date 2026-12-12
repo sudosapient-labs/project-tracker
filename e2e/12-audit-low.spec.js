@@ -135,7 +135,10 @@ test('a bot’s name is shown as text in the revoke-key confirmation', async ({ 
   await page.goto('/#settings/api');
   const bots = page.locator('#bots');
   await page.fill('#bot-name', '<img src=x onerror="window.__botXss=1">Bot');
+  await page.fill('#bot-add-pw', OWNER.password);
   await page.click('#bot-create');
+  await expect(page.locator('#bot-token')).toHaveValue(/^ssk_/);
+  await bots.locator('[data-a="openBot"]').last().click();
   await page.fill('#bot-key-name', 'Deploys');
   await page.fill('#bot-key-pw', OWNER.password);
   await page.click('#bot-key-create');

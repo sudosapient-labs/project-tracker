@@ -31,26 +31,39 @@ test('a bot made in Settings → API → Bots works through its own key and show
   ];
   expect((await page.request.post('/api/sync', { headers: { 'x-requested-with': 'sudo-sapient' }, data: { ops } })).ok()).toBe(true);
 
-  // Create the bot, on the private Releases project only.
+  // Add the bot in one step: no role, no list of projects. As itself (automation); the key needs the
+  // admin's password and is shown once.
   await page.goto('/#settings/api');
   const bots = page.locator('#bots');
   await expect(bots).toContainText('No bots yet.');
+  await expect(bots.locator('input[type="checkbox"][name^="bot-"]')).toHaveCount(0);
+  await expect(page.locator('#bot-role')).toHaveCount(0);
   await page.fill('#bot-name', 'Release Bot');
-  await page.selectOption('#bot-role', 'Member');
-  await bots.locator('input[name="bot-proj"][value="prel"]').check();
+  await bots.getByText('As itself', { exact: true }).click();
+  await page.locator('#bot-add-opts summary').click();
+  await page.fill('#bot-add-key', 'GitHub Actions');
   await page.click('#bot-create');
-  await expect(bots.locator('.srow', { hasText: 'Release Bot' })).toContainText('1 project · 0 keys');
-
-  // Its key needs the admin's password, and is shown once.
-  await page.fill('#bot-key-name', 'GitHub Actions');
-  await page.click('#bot-key-create');
   await expect(bots.locator('.err')).toContainText('Enter your current password');
-  await page.fill('#bot-key-pw', OWNER.password);
-  await page.click('#bot-key-create');
+  await page.fill('#bot-add-pw', OWNER.password);
+  await page.click('#bot-create');
   const token = await page.inputValue('#bot-token');
   expect(token).toMatch(/^ssk_/);
+  // Not acting for people, so no Slack setup to show.
+  await expect(page.locator('#bot-new-key')).not.toContainText('SUDO_API_KEY');
+  await expect(bots.locator('.srow', { hasText: 'Release Bot' }).first()).toContainText('All workspace projects · 1 key');
+  await bots.locator('[data-a="openBot"]').click();
+  // Acts for people is off for a new key, and stays as chosen through an error.
+  const people = page.locator('#bot-key-people');
+  await expect(people).not.toBeChecked();
+  await people.check();
+  await page.click('#bot-key-create');
+  await expect(bots.locator('#bot-key-name.is-error')).toBeVisible();
+  await expect(page.locator('#bot-key-people')).toBeChecked();
+  await page.locator('#bot-key-people').uncheck();
+  await page.click('#bot-key-create');
+  await expect(page.locator('#bot-key-people')).not.toBeChecked();
   // Records the admin who made it (renamed to hostile markup by the XSS journey, shown as text).
-  const keyRow = bots.locator('.srow', { hasText: 'GitHub Actions' });
+  const keyRow = bots.locator('#bot-panel .srow', { hasText: 'GitHub Actions' });
   await expect(keyRow).toContainText('Created by <img src=x');
   await expect(keyRow).not.toContainText('Former member');
   // It isn't one of the admin's personal keys.
@@ -58,6 +71,15 @@ test('a bot made in Settings → API → Bots works through its own key and show
 
   const api = (method, url, data) => request.fetch(`/api/v1${url}`, { method, headers: { authorization: `Bearer ${token}` }, data });
   expect(await (await api('GET', '/me')).json()).toMatchObject({ name: 'Release Bot', kind: 'bot', role: 'Member' });
+  // Releases is private: like a person, the bot reaches it once it's shared with it.
+  expect((await api('GET', '/projects/REL')).status()).toBe(404);
+  const botId = (await (await api('GET', '/me')).json()).id;
+  const boot = await (await page.request.get('/api/bootstrap')).json();
+  const rel = (boot.data || boot).projects.find(p => p.id === 'prel');
+  const share = [{ c: 'projects', id: 'prel', k: 'patch', v: { members: [...rel.members, botId] } }];
+  expect((await page.request.post('/api/sync', { headers: { 'x-requested-with': 'sudo-sapient' }, data: { ops: share } })).ok()).toBe(true);
+  // And it creates projects of its own.
+  expect((await api('POST', '/projects', { name: 'Bot launch', key: 'BOTL' })).status()).toBe(201);
 
   // The bot works in the open app's project, live.
   await page.goto('/#project/rel/list');
@@ -111,7 +133,13 @@ test('a bot made in Settings → API → Bots works through its own key and show
   expect(nb).toMatchObject({ name: 'Docs Bot', role: 'Guest', projects: ['prel'] });
   // Settings loads bots when it opens, so reload it.
   await page.reload();
-  await expect(bots.locator('.srow', { hasText: 'Docs Bot' })).toContainText('1 project · 0 keys');
+  // Restricted through the API: marked so, and given workspace access in one click.
+  await expect(bots.locator('.srow', { hasText: 'Docs Bot' })).toContainText('Guest on 1 project · 0 keys');
+  await bots.locator('.srow', { hasText: 'Docs Bot' }).locator('[data-a="openBot"]').click();
+  await expect(page.locator('#bot-restricted')).toBeVisible();
+  await page.click('#bot-workspace');
+  await expect(bots.locator('.srow', { hasText: 'Docs Bot' }).first()).toContainText('All workspace projects');
+  await expect(page.locator('#bot-restricted')).toHaveCount(0);
   expect((await request.fetch(`/api/v1/bots/${nb.id}`, { method: 'DELETE', headers: admin })).status()).toBe(200);
   await page.reload();
   await expect(bots).toContainText('No bots yet.');

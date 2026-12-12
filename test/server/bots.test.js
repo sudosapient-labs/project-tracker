@@ -142,6 +142,109 @@ describe('managing bots', () => {
   });
 });
 
+/* Settings installs a bot in one step: workspace-wide (a Member on no list of projects) with its
+   first key, as Linear's Slack app is installed once and used by everyone for everything. */
+describe('installing a workspace bot', () => {
+  const install = (c, body = {}) =>
+    c.post('/api/bots', { name: 'Slack bot', key: { name: 'Slack', scope: 'write', expiresInDays: null, actsForPeople: true }, password: PW, ...body });
+
+  it('makes the bot and its key together, workspace-wide, and shows the token once', async () => {
+    const { t, ada } = await workspace();
+    const r = await install(ada);
+    expect(r.status).toBe(201);
+    expect(r.body.token).toMatch(/^ssk_/);
+    expect(r.body.key).toMatchObject({ name: 'Slack', scope: 'write', actsForPeople: true, expiresAt: null });
+    expect(r.body.bot).toMatchObject({ name: 'Slack bot', role: 'Member', projects: [], keys: [{ id: r.body.key.id }] });
+    expect((await ada.get('/api/bots')).body.map(b => b.name)).toEqual(['Slack bot']);
+    const api = keyClient(t.app, r.body.token);
+    expect((await api.get('/me')).body).toMatchObject({ kind: 'bot', role: 'Member', key: { actsForPeople: true } });
+  });
+
+  it('on its own key, works across every project open to the workspace and creates projects, with no list to keep', async () => {
+    const { t, ada } = await workspace();
+    const r = await install(ada, { key: { name: 'Automation', scope: 'write', expiresInDays: null } });
+    const api = keyClient(t.app, r.body.token);
+    // WEB and OPS are open to the workspace; it's on neither, and needs no checkbox for either.
+    expect((await api.get('/projects')).body.data.map(p => p.key).sort()).toEqual(['OPS', 'WEB']);
+    for (const project of ['WEB', 'OPS']) expect((await api.post('/tasks', { project, title: `In ${project}` })).status).toBe(201);
+    const made = await api.post('/projects', { name: 'Launch', key: 'LAU' });
+    expect(made.status).toBe(201);
+    expect(made.body).toMatchObject({ key: 'LAU', name: 'Launch' });
+    expect((await api.post('/tasks', { project: 'LAU', title: 'Plan it' })).status).toBe(201);
+    // Projects made later are reachable straight away.
+    const owner = keyClient(t.app, await apiKey(ada));
+    await owner.post('/projects', { name: 'Later', key: 'LAT' });
+    expect((await api.post('/tasks', { project: 'LAT', title: 'Picked up' })).status).toBe(201);
+    // A private project stays for the people on it: the bot reaches it only once it's shared with it.
+    expect((await api.get('/projects/SEC')).status).toBe(404);
+  });
+
+  it('acting for people, each person gets exactly their own access, including creating projects', async () => {
+    const { t, ada } = await workspace();
+    const r = await install(ada);
+    const k = keyClient(t.app, r.body.token, { client: 'Slack' });
+    const as = who => ({ 'sudo-acting-for': who });
+    // Bob (Member) creates a project, which is his, "via Slack".
+    const made = await k.post('/projects', { name: 'Bob’s launch', key: 'BOB' }, as('mbob'));
+    expect(made.status).toBe(201);
+    const p = (await keyClient(t.app, await apiKey(ada)).get('/projects/BOB')).body;
+    expect(p.members).toContain('mbob');
+    expect(p.members).not.toContain(r.body.bot.id);
+    // Gus (Guest) can't create a project, nor open WEB, whatever the bot itself could do.
+    expect((await k.post('/projects', { name: 'Nope', key: 'NOPE' }, as('mgus'))).status).toBe(403);
+    expect((await k.get('/projects/WEB', as('mgus'))).status).toBe(404);
+    expect((await k.post('/tasks', { project: 'OPS', title: 'x' }, as('mgus'))).status).toBe(403);
+    // Ada's private SEC: Ada sees it through the bot; Bob doesn't, though the bot is the same key.
+    expect((await k.get('/projects/SEC', as(t.db.get("SELECT id FROM users WHERE email = 'ada@example.com'").id))).status).toBe(200);
+    expect((await k.get('/projects/SEC', as('mbob'))).status).toBe(404);
+    // Admin tools stay Owner/Admin-only for the person asking.
+    expect((await k.get('/bots', as('mbob'))).status).toBe(403);
+  });
+
+  it('keeps nothing when the key can’t be made: a wrong password, or an Admin asking it to act for people', async () => {
+    const { t, ada } = await workspace();
+    const wrong = await install(ada, { password: 'not-it' });
+    expect(wrong).toMatchObject({ status: 400, body: { field: 'password' } });
+    expect((await install(ada, { password: undefined })).body).toMatchObject({ field: 'password' });
+    await ada.sync([patch('members', 'mbob', { role: 'Admin' })]);
+    const bob = t.client();
+    await bob.post('/api/auth/login', { email: 'bob@example.com', password: PW });
+    const admin = await install(bob);
+    expect(admin).toMatchObject({ status: 403, body: { field: 'actsForPeople' } });
+    expect(t.db.get("SELECT COUNT(*) n FROM users WHERE kind = 'bot'").n).toBe(0);
+    expect((await ada.get('/api/bots')).body).toEqual([]);
+    // Without acting for people, an Admin installs one fine.
+    expect((await install(bob, { key: { name: 'CI', scope: 'read', expiresInDays: 90 } })).status).toBe(201);
+  });
+
+  it('only Owners and Admins with a session install one', async () => {
+    const { t, ada, bob, gus } = await workspace();
+    for (const c of [bob, gus]) expect((await install(c)).status).toBe(403);
+    const auth = { authorization: `Bearer ${await apiKey(ada)}` };
+    expect((await ada.post('/api/bots', { name: 'x', key: { name: 'k', scope: 'write', expiresInDays: null }, password: PW }, auth)).status).toBe(403);
+    expect(t.db.get("SELECT COUNT(*) n FROM users WHERE kind = 'bot'").n).toBe(0);
+  });
+
+  it('a bot explicitly made restricted (a Guest on chosen projects, through the API) stays restricted', async () => {
+    const { t, ada } = await workspace();
+    const r = await ada.post('/api/bots', {
+      name: 'Docs Bot',
+      role: 'Guest',
+      projects: ['pops'],
+      key: { name: 'Docs', scope: 'write', expiresInDays: null },
+      password: PW,
+    });
+    expect(r.body.bot).toMatchObject({ role: 'Guest', projects: ['pops'] });
+    const api = keyClient(t.app, r.body.token);
+    expect((await api.get('/projects')).body.data.map(p => p.key)).toEqual(['OPS']);
+    expect((await api.post('/projects', { name: 'Nope', key: 'NOPE' })).status).toBe(403);
+    expect((await api.get('/projects/WEB')).status).toBe(404);
+    // Made workspace-wide later with one change of role, nothing else.
+    expect((await ada.patch(`/api/bots/${r.body.bot.id}`, { role: 'Member' })).body.role).toBe('Member');
+    expect((await api.get('/projects')).body.data.map(p => p.key).sort()).toEqual(['OPS', 'WEB']);
+  });
+});
+
 describe('a bot key acts with the bot’s role and projects only', () => {
   it('as a Guest bot: only listed projects, and Can comment is enforced', async () => {
     const { t, ada } = await workspace();
