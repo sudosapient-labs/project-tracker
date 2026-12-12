@@ -22,7 +22,7 @@ plugins {
 
 def twaManifest = [
     applicationId: 'dev.sudosapient.app',
-    hostName: 'sudo-tracker-production.up.railway.app', // The domain being opened in the TWA.
+    hostName: 'tracker.sudosapient.dev', // The domain being opened in the TWA.
     launchUrl: '/', // The start path for the TWA. Must be relative to the domain.
     name: 'Sudo Tracker', // The application name.
     launcherName: 'Sudo Tracker', // The name shown on the Android Launcher.
@@ -39,7 +39,7 @@ def twaManifest = [
     // - short_name: Shorter string used if |name| is too long.
     // - url: Absolute path of the URL to launch the app with (e.g '/create').
     // - icon: Name of the resource in the drawable folder to use as an icon.
-    shortcuts: [[name:'Inbox', short_name:'Inbox', url:'https://sudo-tracker-production.up.railway.app/#inbox', icon:'shortcut_0'],[name:'My Tasks', short_name:'My Tasks', url:'https://sudo-tracker-production.up.railway.app/#mytasks', icon:'shortcut_1']],
+    shortcuts: [[name:'Inbox', short_name:'Inbox', url:'https://tracker.sudosapient.dev/#inbox', icon:'shortcut_0'],[name:'My Tasks', short_name:'My Tasks', url:'https://tracker.sudosapient.dev/#mytasks', icon:'shortcut_1']],
     // The duration of fade out animation in milliseconds to be played when removing splash screen.
     splashScreenFadeOutDuration: 300,
     generatorApp: 'bubblewrap-cli', // Application that generated the Android Project
@@ -57,8 +57,8 @@ android {
         applicationId "dev.sudosapient.app"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 1
-        versionName "0.1.0-beta"
+        versionCode 2
+        versionName "0.2.0"
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
@@ -200,6 +200,6 @@ repositories {
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     
-        implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4'
+        implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
     
 }
