@@ -41,10 +41,6 @@
     visibility: visible;
     transition-delay: 0s;
   }
-  .shell.collapsed .side .sitem {
-    justify-content: flex-start;
-    padding: 0 8px;
-  }
   .side-scrim {
     display: block;
     position: fixed;
@@ -139,7 +135,7 @@
     left: calc(50% + 6px);
     width: 7px;
     height: 7px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--accent);
   }
   .hide-m {
@@ -307,7 +303,7 @@
   .modal {
     max-height: 92vh;
     max-height: 92dvh;
-    border-radius: 14px 14px 0 0;
+    border-radius: 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .opts,
@@ -346,7 +342,7 @@
     padding: 1px 3px;
     border-width: 0 0 0 3px;
     border-color: var(--c);
-    border-radius: 3px;
+    border-radius: var(--r-xs);
     font-size: 10px;
     line-height: 1.25;
   }
@@ -453,15 +449,11 @@
   .cday .add,
   .pcard .more,
   .fcard .more,
-  .sgroup-h .ibtn,
   .subt .x,
   .attc .x,
   .bcol-h .acts,
   .grp .ibtn {
     opacity: 1;
-  }
-  .sitem .hov {
-    display: flex;
   }
   /* A project card's menu button is always shown here, so the title row keeps clear of it. */
   .pcard > .row:first-child {
@@ -517,7 +509,6 @@
   }
   .prog > i,
   .toggle::after,
-  .sitem .chev,
   .skip {
     transition: none;
   }

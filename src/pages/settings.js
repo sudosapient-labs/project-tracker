@@ -3,7 +3,8 @@
    ===================================================================== */
 import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
-import { timeZones, tzCity } from '../core/constants.js';
+import { APP_NAME, timeZones, tzCity } from '../core/constants.js';
+import { tone } from '../core/tone.js';
 import { isAdminRole } from '../core/access.js';
 import { D, S, canManage, keysRevokedByPasswordChange, me } from '../core/store.js';
 import { av, emptyLine, errAttrs, fieldErr, pIcon, seg } from '../ui/helpers.js';
@@ -82,21 +83,21 @@ function pushDevice(np) {
       'info',
       'info',
       'Push isn’t available on this connection.',
-      'Browsers only allow push over HTTPS. Open Sudo Sapient at its https:// address to turn it on.',
+      `Browsers only allow push over HTTPS. Open ${APP_NAME} at its https:// address to turn it on.`,
     );
   if (support === 'ios')
     return box(
       'info',
       'info',
-      'Add Sudo Sapient to your Home Screen first.',
+      `Add ${APP_NAME} to your Home Screen first.`,
       'On iPhone and iPad, push works only in the installed app: tap Share, then Add to Home Screen, and open it from there.',
     );
   if (support === 'noworker')
     return box(
       'info',
       'info',
-      'This browser isn’t letting Sudo Sapient run in the background.',
-      'Push needs that, and this browser blocks it here (private windows and some privacy settings do). Open Sudo Sapient in a normal window, or allow this site to store data, then reload.',
+      `This browser isn’t letting ${APP_NAME} run in the background.`,
+      `Push needs that, and this browser blocks it here (private windows and some privacy settings do). Open ${APP_NAME} in a normal window, or allow this site to store data, then reload.`,
     );
   if (support !== 'ok')
     return box('info', 'info', 'This browser doesn’t support push notifications.', 'Try a current version of Chrome, Edge, Firefox or Safari.');
@@ -189,7 +190,7 @@ export function settingsBody(sec, title) {
         H('Your workspace name and identity.') +
         `
       <form data-submit="saveWorkspace">
-      <div class="sblock" style="margin-top:0"><div class="row" style="gap:14px;margin-bottom:18px">${wsLogo(d.ws, 52)}<div><div class="label" style="margin-bottom:6px">Workspace icon</div><div class="swatches">${['#2F2E2A', '#5A67D8', '#3B82C4', '#23918A', '#C54B78', '#C48A1E'].map(c => `<button type="button" class="sw ${d.ws.c === c ? 'on' : ''}" style="--c:${c};width:22px;height:22px" data-a="wsColor" data-v="${c}" aria-label="Color ${c}"></button>`).join('')}</div></div></div>
+      <div class="sblock" style="margin-top:0"><div class="row" style="gap:14px;margin-bottom:18px">${wsLogo(d.ws, 52)}<div><div class="label" style="margin-bottom:6px">Workspace icon</div><div class="swatches">${['#2F2E2A', '#5A67D8', '#3B82C4', '#23918A', '#C54B78', '#C48A1E'].map(c => `<button type="button" class="sw ${d.ws.c === c ? 'on' : ''}" style="--c:${tone(c)};width:22px;height:22px" data-a="wsColor" data-v="${c}" aria-label="Color ${c}"></button>`).join('')}</div></div></div>
       <div class="col" style="gap:14px;max-width:440px"><div class="field"><label class="label" for="ws-name">Workspace name</label><input class="input ${S.ui.errors.wsname ? 'is-error' : ''}" id="ws-name" ${errAttrs('ws-name', S.ui.errors.wsname)} data-in="wsForm" data-f="name" data-hold value="${esc(S.ui.wsForm?.name ?? d.ws.name)}">${fieldErr('ws-name', S.ui.errors.wsname)}</div>
       <div><button class="btn btn-primary" data-a="saveWorkspace" id="ws-save">Save changes</button></div></div></div></form>
       <div class="sblock">${srow(
@@ -202,7 +203,7 @@ export function settingsBody(sec, title) {
       );
     case 'appearance':
       return (
-        H('Customize how Sudo Sapient looks on this device.') +
+        H(`Customize how ${APP_NAME} looks on this device.`) +
         `
       <div class="sblock" style="margin-top:0"><h2>Theme</h2><div class="themecards" style="margin-top:12px" role="radiogroup" aria-label="Theme">${[
         ['light', 'Light'],
@@ -210,8 +211,8 @@ export function settingsBody(sec, title) {
         ['system', 'System'],
       ]
         .map(([k, n]) => {
-          const L = { bg: '#FBFAF8', s: '#F2F1EE', t: '#1D1C1A', b: '#E3E1DC', a: '#4B5BD6' },
-            Dk = { bg: '#1D1D1C', s: '#151514', t: '#ECEAE5', b: '#333230', a: '#8E9AF3' };
+          const L = { bg: '#FFFFFF', s: '#F3F3F3', t: '#1B1B1B', b: '#E3E3E3', a: '#0072DD' },
+            Dk = { bg: '#000000', s: '#1B1B1B', t: '#F3F3F3', b: '#303030', a: '#298DFF' };
           const pv = c =>
             `<div class="s" style="background:${c.s}"><i style="background:${c.b};width:70%"></i><i style="background:${c.a};width:55%"></i><i style="background:${c.b};width:80%"></i><i style="background:${c.b};width:60%"></i></div><div class="m" style="background:${c.bg}"><i style="background:${c.t};width:45%;height:7px"></i><i style="background:${c.b}"></i><i style="background:${c.b};width:80%"></i><i style="background:${c.a};width:30%;height:10px;margin-top:4px"></i></div>`;
           return `<button class="tcard ${P.theme === k ? 'on' : ''}" role="radio" aria-checked="${P.theme === k}" data-a="setTheme" data-v="${k}"><div class="tprev" style="${k === 'system' ? 'grid-template-columns:1fr 1fr;display:grid' : ''}">${k === 'system' ? `<div style="display:grid;grid-template-columns:30% 1fr">${pv(L)}</div><div style="display:grid;grid-template-columns:30% 1fr">${pv(Dk)}</div>` : pv(k === 'light' ? L : Dk)}</div><span class="row" style="font-weight:500;font-size:13px;gap:6px">${ic(k === 'light' ? 'sun' : k === 'dark' ? 'moon' : 'monitor', 14)}${n}${P.theme === k ? `<span class="sp"></span><span style="color:var(--accent)">${ic('circle-check', 15)}</span>` : ''}</span></button>`;
@@ -221,16 +222,16 @@ export function settingsBody(sec, title) {
         'Accent',
         'Used for primary buttons, focus rings, and selection.',
         `<div class="swatches" role="radiogroup" aria-label="Accent color">${[
-          ['indigo', '#4B5BD6'],
-          ['blue', '#2F6CD4'],
-          ['violet', '#7348CC'],
-          ['teal', '#1A7F7A'],
-          ['rose', '#B93D68'],
-          ['graphite', '#34332F'],
+          ['indigo', '#0072DD', 'Sudo Blue'],
+          ['blue', '#00468C', 'Deep blue'],
+          ['violet', '#7348CC', 'Violet'],
+          ['teal', '#1A7F7A', 'Teal'],
+          ['rose', '#B93D68', 'Rose'],
+          ['graphite', '#303030', 'Graphite'],
         ]
           .map(
-            ([k, c]) =>
-              `<button class="sw ${P.accent === k ? 'on' : ''}" style="--c:${c}" role="radio" aria-checked="${P.accent === k}" data-a="setPref" data-k="accent" data-v="${k}" aria-label="${k}" data-tip="${k[0].toUpperCase() + k.slice(1)}">${P.accent === k ? ic('check', 13) : ''}</button>`,
+            ([k, c, n]) =>
+              `<button class="sw ${P.accent === k ? 'on' : ''}" style="--c:${c}" role="radio" aria-checked="${P.accent === k}" data-a="setPref" data-k="accent" data-v="${k}" aria-label="${n}" data-tip="${n}">${P.accent === k ? ic('check', 13) : ''}</button>`,
           )
           .join('')}</div>`,
       )}</div>
@@ -380,7 +381,7 @@ export function settingsBody(sec, title) {
       );
     case 'notif-push':
       return (
-        H('Choose what’s pushed to your devices, even when Sudo Sapient is closed.') +
+        H(`Choose what’s pushed to your devices, even when ${APP_NAME} is closed.`) +
         pushDevice(np) +
         srow('Mentions', '', tog('push_mention', np.push_mention, 'np')) +
         srow('Assignments', '', tog('push_assign', np.push_assign, 'np')) +
@@ -406,7 +407,7 @@ export function settingsBody(sec, title) {
       return (
         H('How you appear to others in the workspace.') +
         `<form data-submit="saveProfile" class="col" style="gap:16px;max-width:440px">
-      <div class="row" style="gap:14px">${av(d.me, 'xl', false)}<div><div class="label" style="margin-bottom:6px">Avatar color</div><div class="swatches">${['#5A67D8', '#C54B78', '#3B82C4', '#23918A', '#C48A1E', '#8662C9'].map(c => `<button type="button" class="sw ${me().c === c ? 'on' : ''}" style="--c:${c};width:22px;height:22px" data-a="avColor" data-v="${c}" aria-label="Color"></button>`).join('')}</div></div></div>
+      <div class="row" style="gap:14px">${av(d.me, 'xl', false)}<div><div class="label" style="margin-bottom:6px">Avatar color</div><div class="swatches">${['#5A67D8', '#C54B78', '#3B82C4', '#23918A', '#C48A1E', '#8662C9'].map(c => `<button type="button" class="sw ${me().c === c ? 'on' : ''}" style="--c:${tone(c)};width:22px;height:22px" data-a="avColor" data-v="${c}" aria-label="Color"></button>`).join('')}</div></div></div>
       <div class="field"><label class="label" for="pf-name">Full name</label><input class="input ${err ? 'is-error' : ''}" id="pf-name" ${errAttrs('pf-name', err)} data-in="profileForm" data-f="name" data-hold value="${esc(S.ui.profileForm?.name ?? P.name)}">${fieldErr('pf-name', err)}</div>
       <div class="field"><label class="label" for="pf-title">Title</label><input class="input" id="pf-title" data-in="profileForm" data-f="title" data-hold value="${esc(S.ui.profileForm?.title ?? P.title)}"></div>
       <div class="field"><label class="label" for="pf-email">Email</label><input class="input" id="pf-email" value="${esc(me().email)}" disabled><span class="hint">Change your sign-in email in <button type="button" class="link" data-a="go" data-r="settings" data-sec="account">Account</button>.</span></div>
@@ -418,7 +419,7 @@ export function settingsBody(sec, title) {
         H('Personal defaults for how you work.') +
         srow(
           'Open on launch',
-          'The page you see when Sudo Sapient opens.',
+          `The page you see when ${APP_NAME} opens.`,
           sel(
             'home',
             [
@@ -499,7 +500,7 @@ export function settingsBody(sec, title) {
                 : `<button class="btn btn-danger-ghost" data-a="disable2fa">Turn off two-factor authentication</button>`
             }</div></div>`
           : S.ui.tfaSetup
-            ? `<div class="panel" style="padding:18px;display:flex;gap:20px;flex-wrap:wrap"><div style="width:148px;height:148px;padding:8px;background:#fff;border-radius:8px;border:1px solid var(--border);flex:none" role="img" aria-label="QR code for your authenticator app">${S.ui.tfaSetup.qr.replace('<svg', '<svg width="130" height="130"')}</div>
+            ? `<div class="panel" style="padding:18px;display:flex;gap:20px;flex-wrap:wrap"><div style="width:148px;height:148px;padding:8px;background:#fff;border-radius:0;border:1px solid var(--border);flex:none" role="img" aria-label="QR code for your authenticator app">${S.ui.tfaSetup.qr.replace('<svg', '<svg width="130" height="130"')}</div>
         <div class="grow col" style="gap:10px;min-width:220px"><div><b>1. Scan the QR code</b><div class="muted" style="font-size:13px">Use 1Password, Authy, or Google Authenticator.</div></div><div><b>2. Enter the 6-digit code</b></div><form data-submit="verify2fa" class="row"><input class="input mono ${S.ui.errors.tfa ? 'is-error' : ''}" id="tfa-code" ${errAttrs('tfa-code', S.ui.errors.tfa)} data-hold inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="width:130px;letter-spacing:.2em;font-size:15px" autofocus><button class="btn btn-primary" data-a="verify2fa" id="tfa-verify">Verify</button><button type="button" class="btn btn-ghost" data-a="cancel2fa">Cancel</button></form>${fieldErr('tfa-code', S.ui.errors.tfa) || `<span class="hint">Can't scan it? Enter this key instead: <span class="mono" style="user-select:all">${esc(S.ui.tfaSetup.secret.replace(/(.{4})/g, '$1 ').trim())}</span></span>`}</div></div>`
             : `<div class="panel" style="padding:18px" ><div class="row" style="gap:14px;align-items:flex-start"><span class="ftype" style="--c:var(--amber);width:36px;height:36px">${ic('shield-alert', 18)}</span><div class="grow"><b>Two-factor authentication is off</b><p class="muted" style="margin:4px 0 12px;font-size:13px">Protect your account with a code from an authenticator app in addition to your password.</p>${
                 S.ui.tfaAsk

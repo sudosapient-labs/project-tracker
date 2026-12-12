@@ -21,7 +21,7 @@
   flex-direction: column;
   max-height: 100%;
   border-radius: var(--r-lg);
-  background: var(--sunken);
+  background: var(--well);
   border: 1px solid var(--divider);
 }
 .bcol.collapsed {
@@ -72,11 +72,11 @@
   flex: 1;
 }
 .bcol.over {
-  background: color-mix(in srgb, var(--accent) 6%, var(--sunken));
+  background: color-mix(in srgb, var(--accent) 8%, var(--well));
   border-color: var(--accent-line);
 }
 .kcard {
-  background: var(--surface);
+  background: var(--card);
   border-radius: var(--r);
   box-shadow: var(--shadow-card);
   padding: var(--card-pad) calc(var(--card-pad) + 2px);
@@ -90,16 +90,13 @@
     transform var(--dur);
 }
 .kcard:hover {
-  box-shadow:
-    0 2px 6px -2px rgba(0, 0, 0, 0.08),
-    0 0 0 1px var(--border-strong);
+  box-shadow: 0 0 0 1px var(--border-strong);
 }
 .kcard.dragging {
   opacity: 0.35;
 }
 .kcard.ghost {
   box-shadow: var(--shadow-drag);
-  transform: rotate(1.5deg);
 }
 .kcard .top {
   display: flex;
@@ -120,7 +117,7 @@
   text-align: left;
   font-weight: inherit;
   line-height: inherit;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
 }
 .kcard.done .title {
   color: var(--text-3);
@@ -165,8 +162,8 @@
   min-width: 0;
   max-width: 100%;
   gap: 5px;
-  padding: 1px 8px 1px 1px;
-  border-radius: 999px;
+  padding: 0 8px 0 0;
+  border-radius: 0;
   background: color-mix(in srgb, var(--text-3) 10%, transparent);
 }
 .kcard .meta .who:hover {
@@ -193,7 +190,7 @@
 }
 .drop-line {
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
   background: var(--accent);
   margin: -4px 2px;
   flex-shrink: 0;
@@ -216,11 +213,9 @@
   color: var(--text);
 }
 .composer {
-  background: var(--surface);
+  background: var(--card);
   border-radius: var(--r);
-  box-shadow:
-    0 0 0 1px var(--accent-line),
-    0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--focus);
   padding: 8px 10px;
   display: flex;
   flex-direction: column;

@@ -13,6 +13,7 @@ import { issueToken } from '../routes/auth.js';
 import { dayOf, fromWallClock, instant, isCanonical, label, timeOf } from '../../packages/client/dates.js';
 import { clockOf } from '../lib/clock.js';
 import { LIFECYCLE, createdStatus, settleStatus } from './task-status.js';
+import { APP_NAME } from '../../packages/client/values.js';
 
 export { projectLevel };
 export const isAdmin = ctx => isAdminRole(ctx.me);
@@ -544,8 +545,8 @@ export const RULES = {
       const link = issueToken(ctx.db, ctx.config, 'invite', m.email);
       ctx.mailer.queue({
         to: m.email,
-        subject: `${ctx.me.name} invited you to ${ws?.name || 'Sudo Sapient'}`,
-        intro: `${ctx.me.name} invited you to join ${ws?.name || 'their workspace'} on Sudo Sapient.`,
+        subject: `${ctx.me.name} invited you to ${ws?.name || APP_NAME}`,
+        intro: `${ctx.me.name} invited you to join ${ws?.name || 'their workspace'} on ${APP_NAME}.`,
         action: 'Accept invite',
         link,
         outro: 'The invite expires in 14 days.',

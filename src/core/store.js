@@ -3,6 +3,7 @@
 import { iso, isPast, setTimeZone, today, uid } from './utils.js';
 import { PCOLORS, TEAMS_SEED, validTz } from './constants.js';
 import { zoneOf } from './clock.js';
+import { tone } from './tone.js';
 import { COMMENT, EDIT, canManageProject, projectLevel } from './access.js';
 
 /* Only display preferences are cached in the browser (so the theme applies before the first
@@ -76,7 +77,6 @@ export const S = {
     history: [],
     collapsed: false,
     mnav: false,
-    expanded: { p1: true },
     drawer: null,
     drawerFull: false,
     drawerTab: 'comments',
@@ -137,7 +137,7 @@ export const keysRevokedByPasswordChange = () => D().apiKeys.length + (D().bots 
 export const memName = id => mem(id)?.name || (id ? 'Former member' : '');
 export const proj = id => D().projects.find(p => p.id === id);
 export const task = id => D().tasks.find(t => t.id === id);
-export const pColor = p => PCOLORS[p?.color] || PCOLORS.slate;
+export const pColor = p => tone(PCOLORS[p?.color] ? p.color : 'slate');
 export const visibleProjects = () =>
   D()
     .projOrder.map(proj)

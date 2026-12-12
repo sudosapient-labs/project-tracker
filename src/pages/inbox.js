@@ -1,6 +1,7 @@
 /* ---------- INBOX ---------- */
 import { MOD, ago, esc } from '../core/utils.js';
 import { ic } from '../core/icons.js';
+import { APP_NAME } from '../core/constants.js';
 import { D, S, commentsOf, mem, pColor, proj, task } from '../core/store.js';
 import { av, empty, errAttrs, fieldErr, fmtComment, tabs } from '../ui/helpers.js';
 import { cellAssignee, cellDue, cellPrio, cellStatus } from '../components/task-list.js';
@@ -52,7 +53,7 @@ export function pageInbox() {
 /* The account wants push but this device doesn't get it yet: one tap turns it on (see actions/push.js). */
 function pushNudge() {
   if (!showPushNudge()) return '';
-  return `<div class="alert info" data-push-nudge style="margin:10px var(--gutter) 0;align-items:center">${ic('bell', 15)}<span class="grow">Get notifications on this device, even when Sudo Sapient is closed.</span><button class="btn btn-primary btn-sm" data-a="pushHere" ${pushHere.busy ? 'disabled' : ''}>Turn on</button><button class="ibtn ibtn-xs" data-a="pushNudgeDismiss" aria-label="Dismiss" data-tip="Dismiss">${ic('x', 13)}</button></div>`;
+  return `<div class="alert info" data-push-nudge style="margin:10px var(--gutter) 0;align-items:center">${ic('bell', 15)}<span class="grow">Get notifications on this device, even when ${APP_NAME} is closed.</span><button class="btn btn-primary btn-sm" data-a="pushHere" ${pushHere.busy ? 'disabled' : ''}>Turn on</button><button class="ibtn ibtn-xs" data-a="pushNudgeDismiss" aria-label="Dismiss" data-tip="Dismiss">${ic('x', 13)}</button></div>`;
 }
 function notifText(n) {
   const t = n.task ? task(n.task) : null;
@@ -72,7 +73,7 @@ export function inboxItem(n, on) {
   const p = n.project ? proj(n.project) : t ? proj(t.project) : null;
   const typeIc = { mention: 'at-sign', assign: 'user-plus', comment: 'message-square', update: 'refresh-cw' }[n.type];
   return `<div class="row" style="align-items:flex-start;gap:10px;padding:12px var(--gutter);border-bottom:1px solid var(--divider);cursor:pointer;position:relative;${on ? 'background:var(--surface-2);' : ''}" data-a="selNotif" data-id="${n.id}" role="button" tabindex="0">
-    ${!n.read ? '<span style="position:absolute;left:6px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--accent)" aria-label="Unread"></span>' : ''}
+    ${!n.read ? '<span style="position:absolute;left:6px;top:22px;width:6px;height:6px;border-radius:0;background:var(--accent)" aria-label="Unread"></span>' : ''}
     ${notifIcon(n)}
     <div class="grow" style="font-size:13px;line-height:1.45">
       <div>${notifText(n)}</div>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, emailLink, signIn, signOut, synced, toastWith, watchErrors } from './helpers.js';
+import { OWNER_AFTER_RESET, emailLink, signIn, signOut, synced, toastWith, watchErrors, openMore } from './helpers.js';
 
 // 05-settings changes the owner's password to this.
 const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
@@ -124,7 +124,7 @@ test('opening another file of the app in a tab leaves the offline shell alone', 
   expect(await page.evaluate(async () => (await caches.match('/'))?.headers.get('content-type'))).toContain('text/html');
   await context.setOffline(true);
   await page.goto('/').catch(() => {});
-  await expect(page.getByRole('heading', { name: "Can't reach Sudo Sapient" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Can't reach Sudo Tracker" })).toBeVisible();
   await context.setOffline(false);
 });
 
@@ -567,7 +567,7 @@ test('a tab notices someone else signed in on this browser, and sends nothing as
   // Invite a teammate, who joins from another browser.
   await signIn(page, OWNER);
   await expect(page.locator('.side')).toBeVisible();
-  await page.locator('.side [data-r="members"]').click();
+  await openMore(page, 'members');
   await page.locator('[data-a="invite"]').first().click();
   await page.fill('#inv-emails', LIN.email);
   await page.click('#inv-submit');

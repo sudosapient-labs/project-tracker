@@ -2,7 +2,7 @@
   "name": "@sudosapient/slack-bot",
   "version": "0.2.0",
   "private": true,
-  "description": "Sudo Tracker: the Slack agent for Sudo Sapient. Create, find and update tasks by mentioning it, built on LangChain over the public API.",
+  "description": "Sudo Tracker's Slack agent. Create, find and update tasks by mentioning it, built on LangChain over the public API.",
   "type": "module",
   "bin": {
     "sudo-tracker": "./bin/sudo-tracker.js"

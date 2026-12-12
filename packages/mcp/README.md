@@ -113,7 +113,7 @@ overdue and next tasks are still the soonest due across all of them.
 | `request_access`          | Ask the lead of a project I can't open                                                  | not destructive         |
 | `manage_team`             | Create, change (incl. members), delete                                                  | destructive             |
 | `manage_member`           | Invite, resend, change role / team / title, remove (role and remove: Owners and Admins) | destructive             |
-| `update_settings`         | My profile, preferences, notification settings, favourites, sidebar order               | destructive, idempotent |
+| `update_settings`         | My profile, preferences, notification settings, favourites, project order               | destructive, idempotent |
 | `mark_notifications_read` | By id, or all                                                                           | idempotent              |
 | `manage_file`             | Upload (text or base64, up to 700 KB), rename, attach, detach, delete                   | destructive             |
 | `manage_event`            | Create, change, delete                                                                  | destructive             |

@@ -1,66 +1,132 @@
+/* Sapient Stone, self-hosted (public/fonts). Only the product name uses it (--font-stone). */
+@font-face {
+  font-family: 'Sapient Stone';
+  src: url('/fonts/SapientStone-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ============================================================
-   QUIRE — DESIGN TOKENS
-   Light palette on bare :root; dark redefined (not inverted).
+   DESIGN TOKENS: the Sudo Sapient brand system v1.0
+   (https://brand-identity.sudosapient.dev/, tokens/tokens.css)
+
+   Three colours: black, white and Sudo Blue; grays are black and white
+   mixed, never tinted. No red, green or yellow: status is shown with an
+   icon, a word or a shape, and colour is never the only signal.
+   Light is the brand's Paper theme (bare :root); dark is Void.
+   Corners are cut, not rounded. Every component reads these names, so
+   the look changes here, not in component files.
    ============================================================ */
 :root {
-  /* surfaces */
-  --bg: #fbfaf8;
-  --bg-side: #f4f3f0;
+  /* brand ramps (10 lightest → 100 darkest) */
+  --ss-blue-10: #ecf4ff;
+  --ss-blue-20: #d1e5ff;
+  --ss-blue-30: #add1ff;
+  --ss-blue-40: #7fb7ff;
+  --ss-blue-50: #298dff; /* Sudo Blue */
+  --ss-blue-60: #0072dd; /* buttons, links and focus on white (4.7:1 with white text) */
+  --ss-blue-70: #0061be;
+  --ss-blue-80: #00468c;
+  --ss-blue-90: #002f62;
+  --ss-blue-100: #001a3b;
+  --ss-gray-10: #f3f3f3;
+  --ss-gray-20: #e3e3e3;
+  --ss-gray-30: #cecece;
+  --ss-gray-40: #b4b4b4;
+  --ss-gray-50: #9a9a9a;
+  --ss-gray-60: #808080;
+  --ss-gray-70: #636363;
+  --ss-gray-80: #484848;
+  --ss-gray-90: #303030;
+  --ss-gray-100: #1b1b1b;
+
+  /* surfaces (Paper: layers alternate white and Gray 10) */
+  --bg: #ffffff;
+  --bg-side: var(--ss-gray-10);
   --surface: #ffffff;
-  --surface-2: #f6f5f2;
-  --surface-3: #eeede9;
-  --sunken: #f7f6f3;
-  --overlay: rgba(24, 22, 19, 0.28);
+  --surface-2: var(--ss-gray-10);
+  --surface-3: var(--ss-gray-20);
+  --sunken: var(--ss-gray-10);
+  /* floating layers: menus, dialogs, the task drawer */
+  --surface-pop: #ffffff;
+  /* text fields: layer-01, and one step up when they sit on a raised layer */
+  --field: var(--ss-gray-10);
+  --field-raised: var(--ss-gray-10);
+  /* a card (board card, project tile) and the column or well it sits in */
+  --card: #ffffff;
+  --well: var(--ss-gray-10);
+  --overlay: rgba(0, 0, 0, 0.4);
   /* lines */
-  --border: #e9e7e2;
-  --border-strong: #dad7d0;
-  --divider: #f0eeea;
+  --border: var(--ss-gray-20);
+  --border-strong: var(--ss-gray-60);
+  --divider: var(--ss-gray-20);
   /* text */
-  --text: #1d1c1a;
-  --text-2: #57544e;
-  --text-3: #6b6760;
-  --text-4: #8c8880;
+  --text: var(--ss-gray-100);
+  --text-2: var(--ss-gray-70);
+  --text-3: var(--ss-gray-70);
+  --text-4: var(--ss-gray-60);
   --text-inv: #ffffff;
-  /* accent (swappable) */
-  --acc-l: #4b5bd6;
-  --acc-d: #8e9af3;
+  /* Sudo Blue: the one light. --accent is for lines, marks and text; --accent-fill is a surface
+     with --on-accent text on it (white on Blue 60 is 4.7:1; white on Blue 50 fails, so never). */
+  --acc-l: var(--ss-blue-60);
+  --acc-d: var(--ss-blue-50);
   --accent: var(--acc-l);
+  --accent-fill: var(--acc-l);
+  --accent-fill-hover: color-mix(in srgb, var(--accent-fill) 82%, #000);
+  --accent-fill-active: color-mix(in srgb, var(--accent-fill) 62%, #000);
   --on-accent: #ffffff;
-  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-  --accent-line: color-mix(in srgb, var(--accent) 38%, transparent);
-  /* semantic */
-  --green: #25754b;
-  --amber: #8f5e0e;
-  --red: #b23c30;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
+  --focus: var(--ss-blue-60);
+  --link: var(--ss-blue-60);
+  /* semantic. The brand has no status hues: success is blue, warning is gray, error is the
+     strongest ink (black on Paper, white on Void) and is marked by shape (a heavier rule, ✕). The
+     names are kept so feature code needs no change. */
+  --green: var(--ss-blue-60);
+  --amber: var(--ss-gray-70);
+  --red: #000000;
   /* Text and marks on a --red fill (danger buttons, the urgent icon). */
   --on-red: #ffffff;
-  --blue: #3570c4;
-  --violet: #7652c2;
-  --teal: #1e8580;
-  --rose: #bc4270;
-  --orange: #c0612b;
-  --gray: #8a867e;
-  --green-soft: color-mix(in srgb, var(--green) 11%, transparent);
+  /* categorical marks (labels, project and team colours): steps of the two ramps */
+  --blue: var(--ss-blue-50);
+  --violet: var(--ss-blue-80);
+  --teal: var(--ss-blue-40);
+  --rose: var(--ss-gray-80);
+  --orange: var(--ss-gray-50);
+  --gray: var(--ss-gray-60);
+  --green-soft: color-mix(in srgb, var(--green) 10%, transparent);
   --amber-soft: color-mix(in srgb, var(--amber) 12%, transparent);
-  --red-soft: color-mix(in srgb, var(--red) 10%, transparent);
-  /* status */
-  --st-backlog: #a29e96;
-  --st-todo: #7c7870;
-  --st-progress: #c88a14;
-  --st-review: #7652c2;
-  --st-done: #2e8456;
-  /* elevation */
-  --shadow-sm: 0 1px 2px rgba(28, 25, 20, 0.05);
-  --shadow-card: 0 1px 2px rgba(28, 25, 20, 0.04), 0 0 0 1px var(--border);
-  --shadow-pop: 0 12px 32px -8px rgba(28, 25, 20, 0.16), 0 2px 6px -2px rgba(28, 25, 20, 0.06), 0 0 0 1px var(--border);
-  --shadow-drag: 0 16px 36px -10px rgba(28, 25, 20, 0.28), 0 0 0 1px var(--border-strong);
-  /* radius */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r: 8px;
-  --r-lg: 10px;
+  --red-soft: color-mix(in srgb, var(--red) 7%, transparent);
+  /* status: the icon's shape tells them apart; the tone only adds to it */
+  --st-backlog: var(--ss-gray-50);
+  --st-todo: var(--ss-gray-70);
+  --st-progress: var(--ss-blue-50);
+  --st-review: var(--ss-blue-80);
+  --st-done: var(--ss-blue-60);
+  /* Colours people pick for projects, teams, avatars and the workspace, shown as brand tones
+     (src/core/tone.js maps each stored colour to one of these). */
+  --tone-1: var(--ss-blue-60);
+  --tone-2: var(--ss-blue-80);
+  --tone-3: var(--ss-blue-40);
+  --tone-4: var(--ss-blue-100);
+  --tone-5: var(--ss-gray-70);
+  --tone-6: var(--ss-gray-50);
+  --tone-7: var(--ss-blue-50);
+  --tone-8: var(--ss-gray-90);
+  /* elevation: on Paper shadows may mark floating layers; resting surfaces use a rule */
+  --shadow-sm: none;
+  --shadow-card: 0 0 0 1px var(--border);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--border);
+  --shadow-drag: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--accent);
+  /* radius: cut, don't round. 0 everywhere; 2px only for tiny marks. Round stays round
+     (avatars are square too; radios and switches keep their shape). */
+  --r-xs: 2px;
+  --r-sm: 0px;
+  --r: 0px;
+  --r-lg: 0px;
   --r-full: 999px;
-  /* spacing (4pt scale) */
+  /* spacing (8px grid; 4px half-steps) */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -70,121 +136,155 @@
   --s-8: 32px;
   --s-10: 40px;
   --s-12: 48px;
-  /* type */
-  --font: 'Geist', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --fs-2xs: 11px;
+  /* type: Geist reads, IBM Plex Mono labels. Product body never below 14px. */
+  --font: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Sapient Stone: the company's restricted display face (capitals only, in the style of the logo).
+     Approved for the product name "Sudo Tracker" and nothing else. */
+  --font-stone: 'Sapient Stone', var(--font);
+  --fs-2xs: 11px; /* label-01: mono labels, eyebrows */
   --fs-xs: 12px;
-  --fs-sm: 12.5px;
-  --fs: 13.5px;
-  --fs-md: 14.5px;
-  --fs-lg: 16px;
-  --fs-xl: 19px;
-  --fs-2xl: 23px;
+  --fs-sm: 13px; /* label-02 */
+  --fs: 14px; /* body-compact: the productive set */
+  --fs-md: 15px;
+  --fs-lg: 16px; /* heading-01 */
+  --fs-xl: 20px; /* heading-02 */
+  --fs-2xl: 24px; /* heading-03 */
   /* component sizes */
   --h-xs: 22px;
-  --h-sm: 26px;
-  --h-md: 30px;
-  --h-lg: 36px;
-  --side-w: 252px;
-  --side-row: 30px;
+  --h-sm: 28px;
+  --h-md: 32px; /* small button */
+  --h-lg: 40px; /* field */
+  --side-w: 248px;
+  --side-row: 32px;
   --row-h: 40px;
-  --card-pad: 10px;
-  --topbar-h: 46px;
+  --card-pad: 12px;
+  --topbar-h: 48px;
   /* one horizontal content edge shared by breadcrumb, page headers, toolbars, lists, tables and boards */
   --gutter: 24px;
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur: 140ms;
+  /* motion: productive only. Carbon's curves; no bounce or overshoot in product UI. */
+  --ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --spring: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-drawer: cubic-bezier(0, 0, 0.38, 0.9);
+  --dur: 110ms;
   color-scheme: light;
 }
+/* Void: the default brand stage. A raised surface is one Gray step lighter; no shadows. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #1a1a19;
-    --bg-side: #151514;
-    --surface: #1d1d1c;
-    --surface-2: #252524;
-    --surface-3: #2d2d2b;
-    --sunken: #181817;
-    --overlay: rgba(0, 0, 0, 0.55);
-    --border: #2c2b29;
-    --border-strong: #3a3936;
-    --divider: #252523;
-    --text: #eceae5;
-    --text-2: #b5b2ab;
-    --text-3: #9a968f;
-    --text-4: #6f6c66;
-    --text-inv: #151514;
+    --bg: #000000;
+    --bg-side: var(--ss-gray-100);
+    --surface: #000000;
+    --surface-2: var(--ss-gray-100);
+    --surface-3: var(--ss-gray-90);
+    --sunken: var(--ss-gray-100);
+    --surface-pop: var(--ss-gray-100);
+    --field: var(--ss-gray-100);
+    --field-raised: var(--ss-gray-90);
+    --card: var(--ss-gray-100);
+    --well: #000000;
+    --overlay: rgba(0, 0, 0, 0.72);
+    --border: var(--ss-gray-90);
+    --border-strong: var(--ss-gray-70);
+    --divider: var(--ss-gray-90);
+    --text: var(--ss-gray-10);
+    --text-2: var(--ss-gray-40);
+    --text-3: var(--ss-gray-50);
+    --text-4: var(--ss-gray-60);
+    --text-inv: #000000;
     --accent: var(--acc-d);
-    --on-accent: #12131c;
-    --green: #5cba86;
-    --amber: #d8a443;
-    --red: #e57d70;
-    --on-red: #12131c;
-    --blue: #72a5ea;
-    --violet: #a98deb;
-    --teal: #58c0b6;
-    --rose: #e68aab;
-    --orange: #e3925f;
-    --gray: #8f8b84;
-    --pc-mix: 72%;
-    --st-backlog: #6f6c66;
-    --st-todo: #a6a39c;
-    --st-progress: #d8a443;
-    --st-review: #a98deb;
-    --st-done: #5cba86;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --focus: #ffffff;
+    --link: var(--ss-blue-40);
+    --green: var(--ss-blue-40);
+    --amber: var(--ss-gray-40);
+    --red: #ffffff;
+    --on-red: #000000;
+    --blue: var(--ss-blue-50);
+    --violet: var(--ss-blue-30);
+    --teal: var(--ss-blue-60);
+    --rose: var(--ss-gray-30);
+    --orange: var(--ss-gray-60);
+    --gray: var(--ss-gray-60);
+    --st-backlog: var(--ss-gray-70);
+    --st-todo: var(--ss-gray-40);
+    --st-progress: var(--ss-blue-50);
+    --st-review: var(--ss-blue-30);
+    --st-done: var(--ss-blue-40);
+    --tone-1: var(--ss-blue-50);
+    --tone-2: var(--ss-blue-30);
+    --tone-3: var(--ss-blue-70);
+    --tone-4: var(--ss-blue-10);
+    --tone-5: var(--ss-gray-40);
+    --tone-6: var(--ss-gray-60);
+    --tone-7: var(--ss-blue-40);
+    --tone-8: var(--ss-gray-20);
+    --shadow-sm: none;
     --shadow-card: 0 0 0 1px var(--border);
-    --shadow-pop: 0 16px 40px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-strong);
-    --shadow-drag: 0 18px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-strong);
+    --shadow-pop: 0 0 0 1px var(--border-strong);
+    --shadow-drag: 0 0 0 1px var(--accent);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #1a1a19;
-  --bg-side: #151514;
-  --surface: #1d1d1c;
-  --surface-2: #252524;
-  --surface-3: #2d2d2b;
-  --sunken: #181817;
-  --overlay: rgba(0, 0, 0, 0.55);
-  --border: #2c2b29;
-  --border-strong: #3a3936;
-  --divider: #252523;
-  --text: #eceae5;
-  --text-2: #b5b2ab;
-  --text-3: #9a968f;
-  --text-4: #6f6c66;
-  --text-inv: #151514;
+  --bg: #000000;
+  --bg-side: var(--ss-gray-100);
+  --surface: #000000;
+  --surface-2: var(--ss-gray-100);
+  --surface-3: var(--ss-gray-90);
+  --sunken: var(--ss-gray-100);
+  --surface-pop: var(--ss-gray-100);
+  --field: var(--ss-gray-100);
+  --field-raised: var(--ss-gray-90);
+  --card: var(--ss-gray-100);
+  --well: #000000;
+  --overlay: rgba(0, 0, 0, 0.72);
+  --border: var(--ss-gray-90);
+  --border-strong: var(--ss-gray-70);
+  --divider: var(--ss-gray-90);
+  --text: var(--ss-gray-10);
+  --text-2: var(--ss-gray-40);
+  --text-3: var(--ss-gray-50);
+  --text-4: var(--ss-gray-60);
+  --text-inv: #000000;
   --accent: var(--acc-d);
-  --on-accent: #12131c;
-  --green: #5cba86;
-  --amber: #d8a443;
-  --red: #e57d70;
-  --on-red: #12131c;
-  --blue: #72a5ea;
-  --violet: #a98deb;
-  --teal: #58c0b6;
-  --rose: #e68aab;
-  --orange: #e3925f;
-  --gray: #8f8b84;
-  --pc-mix: 72%;
-  --st-backlog: #6f6c66;
-  --st-todo: #a6a39c;
-  --st-progress: #d8a443;
-  --st-review: #a98deb;
-  --st-done: #5cba86;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --focus: #ffffff;
+  --link: var(--ss-blue-40);
+  --green: var(--ss-blue-40);
+  --amber: var(--ss-gray-40);
+  --red: #ffffff;
+  --on-red: #000000;
+  --blue: var(--ss-blue-50);
+  --violet: var(--ss-blue-30);
+  --teal: var(--ss-blue-60);
+  --rose: var(--ss-gray-30);
+  --orange: var(--ss-gray-60);
+  --gray: var(--ss-gray-60);
+  --st-backlog: var(--ss-gray-70);
+  --st-todo: var(--ss-gray-40);
+  --st-progress: var(--ss-blue-50);
+  --st-review: var(--ss-blue-30);
+  --st-done: var(--ss-blue-40);
+  --tone-1: var(--ss-blue-50);
+  --tone-2: var(--ss-blue-30);
+  --tone-3: var(--ss-blue-70);
+  --tone-4: var(--ss-blue-10);
+  --tone-5: var(--ss-gray-40);
+  --tone-6: var(--ss-gray-60);
+  --tone-7: var(--ss-blue-40);
+  --tone-8: var(--ss-gray-20);
+  --shadow-sm: none;
   --shadow-card: 0 0 0 1px var(--border);
-  --shadow-pop: 0 16px 40px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-strong);
-  --shadow-drag: 0 18px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-strong);
+  --shadow-pop: 0 0 0 1px var(--border-strong);
+  --shadow-drag: 0 0 0 1px var(--accent);
   color-scheme: dark;
 }
-/* accent variants */
+/* Accent choices (Settings → Appearance). The default is Sudo Blue; the others are kept for people
+   who picked them, and --accent-fill stays dark enough for white text. */
 :root[data-accent='blue'] {
-  --acc-l: #2f6cd4;
-  --acc-d: #74a7f0;
+  --acc-l: var(--ss-blue-80);
+  --acc-d: var(--ss-blue-30);
 }
 :root[data-accent='violet'] {
   --acc-l: #7348cc;
@@ -199,11 +299,11 @@
   --acc-d: #ec8dae;
 }
 :root[data-accent='graphite'] {
-  --acc-l: #34332f;
-  --acc-d: #d9d6cf;
+  --acc-l: var(--ss-gray-90);
+  --acc-d: var(--ss-gray-20);
 }
 :root[data-side='compact'] {
-  --side-row: 26px;
+  --side-row: 28px;
 }
 :root[data-density='compact'] {
   --row-h: 34px;

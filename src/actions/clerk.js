@@ -6,7 +6,8 @@
    ===================================================================== */
 import { S } from '../core/store.js';
 import { post } from '../core/api.js';
-import { authScreen, isClerkScreen } from '../core/clerk.js';
+import { authScreen, clerkAppearance, clerkLocalization, isClerkScreen } from '../core/clerk.js';
+import { APP_NAME } from '../core/constants.js';
 import { render } from '../shell/render.js';
 
 let loading = null;
@@ -21,6 +22,8 @@ export function loadClerk() {
     await clerk.load({
       ui,
       telemetry: false,
+      appearance: clerkAppearance,
+      localization: clerkLocalization(APP_NAME),
       signInUrl: here + '#login',
       signUpUrl: here + '#signup',
       // Clerk's own steps live in the hash (#/factor-one); leaving them goes through here: its

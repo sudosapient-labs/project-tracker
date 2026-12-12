@@ -93,7 +93,7 @@
 }
 .tprev {
   height: 84px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   display: grid;
   grid-template-columns: 30% 1fr;
   overflow: hidden;
@@ -114,7 +114,7 @@
 .tprev i {
   display: block;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
 }
 .swatches {
   display: flex;
@@ -124,21 +124,21 @@
 .sw {
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--c);
   display: grid;
   place-items: center;
   color: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
-  transition: transform var(--dur);
+  box-shadow: 0 0 0 1px var(--border);
+  transition: box-shadow var(--dur);
 }
 .sw:hover {
-  transform: scale(1.08);
+  box-shadow: 0 0 0 1px var(--text-2);
 }
 .sw.on {
   box-shadow:
     0 0 0 2px var(--surface),
-    0 0 0 4px var(--c);
+    0 0 0 4px var(--text);
 }
 /* The role permissions matrix (a tick per role, centred). Other tables use .dtable. */
 .perm-t {

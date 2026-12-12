@@ -4,6 +4,7 @@
 import { newId } from './lib/crypto.js';
 import { canSeeProject } from '../src/core/access.js';
 import { wantsPush } from '../src/core/push-prefs.js';
+import { APP_NAME } from '../packages/client/values.js';
 
 export const DEFAULT_NOTIF_PREFS = {
   email_mention: true,
@@ -122,7 +123,7 @@ export function notify(ctx, to, reason, n, task = null) {
       to: m.email,
       subject: headline.slice(0, 200),
       intro: n.snippet ? `${headline}\n\n“${n.snippet}”` : headline,
-      action: t ? 'Open task' : 'Open Sudo Sapient',
+      action: t ? 'Open task' : `Open ${APP_NAME}`,
       link: `${ctx.config.appUrl}/#${t ? `task/${t.key}` : 'inbox'}`,
       outro: 'You can change which emails you get in Settings → Notifications.',
     });

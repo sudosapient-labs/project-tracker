@@ -240,7 +240,7 @@ describe('comments, activity and notifications', () => {
 });
 
 describe('per-person documents', () => {
-  it('stores sidebar order, recent searches, notification prefs and UI state per person', async () => {
+  it('stores project order, recent searches, notification prefs and UI state per person', async () => {
     const { owner, bob } = await team();
     await owner.sync([
       put('projects', project('p1')),

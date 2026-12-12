@@ -54,13 +54,21 @@ export async function synced(page) {
   await expect(page.locator('html')).toHaveAttribute('data-sync', 'saved');
 }
 
-/* Open a project from the sidebar and switch to one of its tabs. */
+/* Open a project with the ⌘K menu (the sidebar doesn't list projects) and switch to one of its tabs. */
 export async function openProject(page, name, tab = 'list') {
+  await page.locator('.topbar [data-a="openPalette"]').click();
+  await page.fill('#pal-in', name);
   await page
-    .locator('.side [data-drag-proj]')
-    .filter({ has: page.getByText(name, { exact: true }) })
+    .locator('#pal-list .pi', { has: page.locator('.pdot'), hasText: name })
+    .first()
     .click();
   await page.locator(`.tab[data-tab="${tab}"]`).click();
+}
+
+/* The Projects page (from the sidebar) lists the project. */
+export async function expectProjectListed(page, name) {
+  await page.locator('.side .sitem[data-r="projects"]').click();
+  await expect(page.locator('.pcard', { hasText: name }).first()).toBeVisible();
 }
 
 /* The newest link emailed to `to` (the e2e server records outgoing mail in its outbox table). */
@@ -72,4 +80,16 @@ export function emailLink(to) {
   } finally {
     db.close();
   }
+}
+
+/* A workspace page that sits under the sidebar's More menu (Members, Teams, Calendar…). */
+export async function openMore(page, route) {
+  await page.locator('.side [data-pop="more"]').click();
+  await page.locator(`.pop [data-a="go"][data-r="${route}"]`).click();
+}
+
+/* An item of the topbar's Create menu (newTask, newProject, newTeam, invite). */
+export async function createMenu(page, action) {
+  await page.locator('.topbar [data-pop="create"]').click();
+  await page.locator(`.pop [data-a="${action}"]`).click();
 }

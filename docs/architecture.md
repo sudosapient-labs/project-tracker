@@ -57,7 +57,7 @@ proxies `/api` to the API on :8787.
   merged in, filtered to what each person can see. A tab's own changes aren't echoed back to it
   (`x-client-id`). When the stream drops, the client reconnects and bootstraps again; a
   bootstrap that fails is retried with backoff (the tab shows offline meanwhile).
-- **Per-person data** (preferences, view settings, favourites, sidebar order, notification
+- **Per-person data** (preferences, view settings, favourites, project order, notification
   preferences) is stored per account (`PUT /api/me/state`), not in the browser. Preferences are
   merged key by key, and the app sends only the ones changed in that tab, so a tab left open never
   puts back one changed elsewhere (a time zone set with the CLI).
@@ -245,7 +245,7 @@ used by touch and closed with the system Back button. "Touch screen" means `(hov
   and the state of the entry it lands on says how many layers stay open. Closing a layer another
   way (X, Cancel, Escape, a pick) steps back over its entry, so Back never seems to do nothing; going to
   a page from an open layer replaces its entry; Forward onto an entry whose layer was closed steps
-  back over it, or on to the page gone to from it (the sidebar's project menu → Open). A layer opened with no tap gets no entry of its own: a link that stays on the page
+  back over it, or on to the page gone to from it (the sidebar's More menu → a page). A layer opened with no tap gets no entry of its own: a link that stays on the page
   makes its own entry that layer (`layers.linkEntry`), a reload keeps the entry it had (stepping
   back to the page's when only the URL's task opens again), and otherwise the next tap adds it.
   Until then Back closes it with the layer under it; in a tab opened on a `#task/KEY` link, Back
@@ -375,6 +375,9 @@ endpoints, `sync/` the bootstrap and sync engine, and `lib/` the pieces with no 
   inside it (a board card opens from anywhere, and its title is the button; a project card, and its
   name is the link). A button's contents are
   read as one name, so a card that was a button hid its other buttons from screen readers.
+- **Sidebar:** `shell/sidebar.js`. The rail holds a "Jump to…" row (⌘K), Home, Inbox, My Tasks
+  and Projects, with Settings and the profile at the bottom; the other workspace pages are under its
+  More menu. It never lists projects: the Projects page lists them all and ⌘K opens any of them.
 - **Settings rows:** `srow(title, description, control)`. A `tog` or `sel` in the row is named by
   the row's title, not by its setting key.
 - **Layout:** every page edge uses `var(--gutter)`, so the breadcrumb, page header, toolbar, list,
@@ -402,6 +405,33 @@ endpoints, `sync/` the bootstrap and sync engine, and `lib/` the pieces with no 
 
 ## Brand assets
 
-The wordmark (`public/logo.svg`, `LOGO` in `src/core/icons.js`), the stacked app icon
-(`public/icon.svg`, `public/icons/*.png`) and the "s" monogram (favicon, small marks) are outlines of
-Archivo Black (SIL Open Font License) with the square accent from the original mark.
+The look follows the Sudo Sapient brand guidelines v1.0 (https://brand-identity.sudosapient.dev/,
+and its `brand.md` for tools). The cut-paper wordmark (`public/logo.svg`, `LOGO` in
+`src/core/icons.js`) and its S mark (`public/favicon.svg`, `public/icon.svg`, `MARK`, the PNGs in
+`public/icons/`, rendered from those SVGs; `scripts/monochrome-icon.js` writes the monochrome ones)
+are the brand kit's vectors: use them as they are, in white or black, never recoloured.
+
+- **Tokens.** `src/styles/tokens.css` holds every colour, type size, radius, shadow and curve; the
+  component styles only read token names. Light is the brand's Paper theme, dark is Void.
+- **Three colours.** Black, white and Sudo Blue, with grays mixed from black and white. There are no
+  red, green or yellow status colours: status is told by an icon's shape, a word, a dashed or heavier
+  rule. `--red`, `--green` and the like keep their names but hold brand values (error is the
+  strongest ink, success is blue, warning gray). Use `--accent` for lines, marks and text and
+  `--accent-fill` under white text (white on Blue 50 fails contrast).
+- **Colours people pick** (projects, teams, avatars, the workspace) are stored as they always were
+  and drawn as one of eight brand tones by `tone()` in `src/core/tone.js`.
+- **Type.** Geist for reading (400, 500 for headings), IBM Plex Mono for labels: tabs, tags,
+  breadcrumbs, table headers, eyebrows and IDs, uppercase by CSS only. Product text is 14px or more.
+- **The product name.** The app is Sudo Tracker (`APP_NAME` in `src/core/constants.js`) wherever
+  it names itself; Sudo Sapient is the company. The sign-in top bar shows the S mark and "Sudo
+  Tracker" (`productLogo()`), and the page the endorsed lockup (`lockup()`): the S mark, "Sudo
+  Tracker", and "by" with the Sudo Sapient wordmark. The name is set in Sapient Stone, the company's
+  restricted display face (self-hosted in `public/fonts/`, approved for the product name only).
+- **Clerk.** Clerk's sign-in and account screens take the brand through `clerkAppearance` in
+  `src/core/clerk.js`: every colour, font and size is a token from `tokens.css`, so they follow
+  Paper and Void with the theme toggle.
+- **Shape and motion.** Corners are square (2px at most on tiny marks); avatars and status dots are
+  squares. On Void a raised layer is one gray step lighter and has no shadow. Motion uses Carbon's
+  productive curves, with no bounce, overshoot or tilt.
+- **Mocks.** `node scripts/capture-mocks.js <dir>` (after `pnpm build`) seeds a demo workspace and
+  photographs the key screens on a desktop and a phone in both themes.

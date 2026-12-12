@@ -131,7 +131,7 @@ describe('odd payloads', () => {
       body: { user: { id: 'UOUT' }, channel: { id: 'C1' } },
       respond: async m => said.push(m),
     });
-    expect(said[0].text).toContain('out@elsewhere.com');
+    expect(said[0].text).toContain('I couldn’t find a Sudo Tracker member with your Slack email (out@elsewhere.com)');
     expect((await w.api.get(`/tasks/${t.key}`)).status).not.toBe('done');
   });
 });

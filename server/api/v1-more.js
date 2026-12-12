@@ -74,7 +74,7 @@ export function registerMore(h) {
     return { rows: page.map(r => JSON.parse(r.data)), nextCursor: rows.length > n ? encodeCursor(page.at(-1).created_at, page.at(-1).id) : null };
   }
   const visibleIds = x => JSON.stringify(x.visible.map(p => p.id));
-  /* The sidebar order as the app has it (sync/bootstrap.js): projects this person hasn't placed
+  /* The project order as the app has it (sync/bootstrap.js): projects this person hasn't placed
      first, newest on top, then the order they saved. Saving the order sends the whole list, so it
      starts from this, never from the saved part alone (that would leave the open app showing only
      what's in it). */
@@ -819,7 +819,7 @@ export function registerMore(h) {
     },
   });
 
-  /* ---------- preferences, favourites, sidebar order ---------- */
+  /* ---------- preferences, favourites, project order ---------- */
   // `preferences.tz` is the zone the person saved (when it is one); timeZone the one in use for them
   // (their own, else the workspace's: never a Sudo-Time-Zone sent with this request).
   const prefsOf = x => {
@@ -868,14 +868,14 @@ export function registerMore(h) {
   route('get', '/me/favorites', {
     id: 'getFavorites',
     tag: 'Me',
-    summary: 'The projects and tasks you starred, and your sidebar order',
+    summary: 'The projects and tasks you starred, and your project order',
     ok: ok(S.Favorites),
     run: favoritesOf,
   });
   route('put', '/me/project-order', {
     id: 'setProjectOrder',
     tag: 'Me',
-    summary: 'Set the order of projects in your sidebar',
+    summary: 'Set the order of your projects',
     body: S.ProjectOrder,
     ok: ok(S.Favorites),
     run: (x, { body }) => {

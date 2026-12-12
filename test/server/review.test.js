@@ -196,7 +196,7 @@ describe('H3 a pending email change dies when the account is secured', () => {
     const { c } = await account(t);
     await pending(t, c);
     const mail = t.db.get("SELECT subject, body_text, link FROM outbox WHERE to_addr = 'ada@example.com' ORDER BY id DESC");
-    expect(mail.subject).toBe('Someone asked to change your Sudo Sapient email');
+    expect(mail.subject).toBe('Someone asked to change your Sudo Tracker email');
     expect(mail.body_text).toContain('new@example.com');
     expect(mail.link).not.toContain('#email/');
   });

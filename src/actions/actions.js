@@ -243,10 +243,6 @@ A.closeMnav = () => {
   S.ui.mnav = false;
   render();
 };
-A.toggleExpand = el => {
-  S.ui.expanded[el.dataset.id] = !S.ui.expanded[el.dataset.id];
-  render();
-};
 A.goTasks = el => {
   const f = el.dataset.f;
   const v = viewOf('tasks');
@@ -1138,7 +1134,7 @@ function writeDesc(ed) {
 export function descConflict(t, mine) {
   const open = S.ui.modals.find(x => x.descConflict === t.id);
   const box = html =>
-    `<div class="rte-body" style="margin-top:6px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;max-height:160px;overflow:auto">${richHtml(html) || '<i>Empty</i>'}</div>`;
+    `<div class="rte-body" style="margin-top:6px;padding:8px 10px;border:1px solid var(--border);border-radius:0;max-height:160px;overflow:auto">${richHtml(html) || '<i>Empty</i>'}</div>`;
   const body = () =>
     `While you were editing <b>${esc(t.title)}</b>, someone else saved a new description. Yours isn't saved.
     <span style="display:block;margin-top:10px"><b>Theirs</b>${box(t.desc)}</span><span style="display:block;margin-top:10px" tabindex="-1" autofocus><b>Yours</b>${box(mine)}</span>`;

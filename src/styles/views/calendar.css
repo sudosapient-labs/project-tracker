@@ -55,11 +55,11 @@
   height: 22px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 0;
   font-variant-numeric: tabular-nums;
 }
 .cday.today .dn {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--on-accent);
 }
 .cday .add {
@@ -82,7 +82,7 @@
   gap: 5px;
   height: 22px;
   padding: 0 6px;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   font-size: var(--fs-xs);
   background: color-mix(in srgb, var(--c) 11%, var(--surface));
   color: var(--text);

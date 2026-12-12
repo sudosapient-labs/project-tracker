@@ -6,11 +6,11 @@ test.describe.configure({ mode: 'serial' });
 // 05-settings changes the owner's password.
 const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 
-test('installable: manifest, icons and the Sudo Sapient brand', async ({ page, request }) => {
+test('installable: manifest, icons, named Sudo Tracker under the Sudo Sapient brand', async ({ page, request }) => {
   const m = await request.get('/manifest.webmanifest');
   expect(m.headers()['content-type']).toContain('application/manifest+json');
   const manifest = await m.json();
-  expect(manifest).toMatchObject({ name: 'Sudo Sapient', display: 'standalone', start_url: '/' });
+  expect(manifest).toMatchObject({ name: 'Sudo Tracker', short_name: 'Sudo Tracker', display: 'standalone', start_url: '/' });
   for (const icon of manifest.icons) expect((await request.get(icon.src)).status()).toBe(200);
   expect(manifest.icons.some(i => i.purpose === 'maskable')).toBe(true);
   // Android's status bar and notifications (and the Android app's notification icon) need it.
@@ -19,8 +19,17 @@ test('installable: manifest, icons and the Sudo Sapient brand', async ({ page, r
 
   await page.goto('/');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.webmanifest');
-  await expect(page.locator('.auth-top svg.logo')).toHaveAttribute('aria-label', 'Sudo Sapient');
-  await expect(page).toHaveTitle('Sudo Sapient');
+  // The product's name up top, on the sign-in screen and in the title; the company in the
+  // endorsement ("by" + wordmark) and the footer.
+  await expect(page.locator('.auth-top .brand')).toHaveText('Sudo Tracker');
+  await expect(page.locator('.auth-c .lockup-by svg.logo')).toHaveAttribute('aria-label', 'Sudo Sapient');
+  await expect(page.locator('.auth-c .lockup-name')).toHaveText('Sudo Tracker');
+  // The product name is set in Sapient Stone (self-hosted), and the font loads.
+  await expect(page.locator('.auth-c .lockup-name')).toHaveCSS('font-family', /Sapient Stone/);
+  await expect.poll(() => page.evaluate(() => document.fonts.check('28px "Sapient Stone"', 'SUDO TRACKER'))).toBe(true);
+  await expect(page.locator('.auth > .auth-foot')).toContainText('© 2026 Sudo Sapient');
+  await expect(page).toHaveTitle('Sudo Tracker');
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'Sudo Tracker');
 });
 
 test('the service worker takes over, and the app still opens without a connection', async ({ page, context }) => {
@@ -32,7 +41,7 @@ test('the service worker takes over, and the app still opens without a connectio
   await context.setOffline(true);
   await page.reload();
   // The cached shell loads and explains the problem instead of the browser's offline page.
-  await expect(page.getByRole('heading', { name: "Can't reach Sudo Sapient" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Can't reach Sudo Tracker" })).toBeVisible();
   await context.setOffline(false);
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
@@ -401,7 +410,7 @@ test('a browser that won’t run service workers here: Push says why, with no bu
   await expect(page.locator('.side')).toBeVisible();
   await page.goto('/#settings/notif-push');
   const state = page.locator('[data-push-here]');
-  await expect(state).toContainText('This browser isn’t letting Sudo Sapient run in the background.');
+  await expect(state).toContainText('This browser isn’t letting Sudo Tracker run in the background.');
   await expect(page.getByRole('button', { name: 'Turn on push on this device' })).toHaveCount(0);
   await page.goto('/#inbox');
   await expect(page.locator('.inbox-list')).toBeVisible();

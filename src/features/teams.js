@@ -4,6 +4,7 @@
 import { esc } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PCOLORS, PICONS } from '../core/constants.js';
+import { tone } from '../core/tone.js';
 import { D, S, TM } from '../core/store.js';
 import { av, errAttrs, fieldErr } from '../ui/helpers.js';
 
@@ -14,7 +15,7 @@ export function teamModal(m, H) {
   return `${H(m.edit ? 'Edit team' : 'New team', m.edit ? '' : 'Teams group the people who work on projects together.')}
   <form class="modal-b" data-submit="submitTeam">
     <div class="row" style="gap:10px;align-items:flex-start">
-      <span class="picon lg" style="--c:${PCOLORS[f.color]};margin-top:22px" aria-hidden="true">${ic(f.icon, 18)}</span>
+      <span class="picon lg" style="--c:${tone(f.color)};margin-top:22px" aria-hidden="true">${ic(f.icon, 18)}</span>
       <div class="field grow"><label class="label" for="tm-name">Team name</label><input class="input ${err ? 'is-error' : ''}" id="tm-name" ${errAttrs('tm-name', err)} data-in="tform" data-f="name" value="${esc(f.name)}" placeholder="e.g. Growth" autofocus>${fieldErr('tm-name', err)}</div>
     </div>
     <div class="field"><label class="label" for="tm-desc">What does this team own?</label><input class="input" id="tm-desc" data-in="tform" data-f="desc" value="${esc(f.desc)}" placeholder="e.g. Acquisition experiments and lifecycle email"></div>
@@ -25,7 +26,7 @@ export function teamModal(m, H) {
       )
         .map(
           ([k, v]) =>
-            `<button type="button" role="radio" aria-checked="${f.color === k}" class="sw ${f.color === k ? 'on' : ''}" style="--c:${v};width:22px;height:22px" data-a="tformSet" data-f="color" data-v="${k}" aria-label="${k}">${f.color === k ? ic('check', 12) : ''}</button>`,
+            `<button type="button" role="radio" aria-checked="${f.color === k}" class="sw ${f.color === k ? 'on' : ''}" style="--c:${tone(v)};width:22px;height:22px" data-a="tformSet" data-f="color" data-v="${k}" aria-label="${k}">${f.color === k ? ic('check', 12) : ''}</button>`,
         )
         .join('')}</div></div>
     </div>

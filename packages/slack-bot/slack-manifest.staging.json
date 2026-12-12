@@ -6,7 +6,7 @@
   "display_information": {
     "name": "Sudo Tracker (staging)",
     "description": "Staging: try Sudo Tracker against the staging tracker.",
-    "long_description": "Mention @Sudo Tracker in a thread or DM it to turn conversations into tasks, update them, and ask about your work. It acts in the Sudo Sapient tracker as its own bot member, only within what you could see and change in the app, and asks you to confirm before changing existing tasks.",
+    "long_description": "Mention @Sudo Tracker in a thread or DM it to turn conversations into tasks, update them, and ask about your work. It acts in Sudo Tracker as its own bot member, only within what you could see and change in the app, and asks you to confirm before changing existing tasks.",
     "background_color": "#1f2937"
   },
   "features": {
@@ -24,7 +24,7 @@
         "name": "Create task (staging)",
         "type": "message",
         "callback_id": "create_task",
-        "description": "Create a Sudo Sapient task from this message"
+        "description": "Create a Sudo Tracker task from this message"
       }
     ],
     "slash_commands": [

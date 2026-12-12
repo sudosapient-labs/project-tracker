@@ -155,7 +155,7 @@
   position: absolute;
   height: 24px;
   font-size: var(--fs-sm) !important;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--c) 16%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
   display: flex;
@@ -217,7 +217,7 @@
   flex-shrink: 0;
   transform: rotate(45deg);
   background: var(--text);
-  border-radius: 2px;
+  border-radius: var(--r-xs);
 }
 .ms-l {
   font-size: var(--fs-xs);
