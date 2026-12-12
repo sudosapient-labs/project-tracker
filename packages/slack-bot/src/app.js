@@ -40,13 +40,14 @@ export async function startApp(config, { log = console } = {}) {
   const dir = directory(api);
   const mcp = await mcpTools(config.mcpServers, { log });
   const agent = await createSudoAgent({ config, store, tools: mcp.tools });
-  const reader = slackContext(app.client, { botUserId: auth.user_id, botName: config.name });
+  const who = peopleOf({ slack: app.client, store, dir, home: { team: auth.team_id, enterprise: auth.enterprise_id }, fallbackTz: config.timezone });
+  const reader = slackContext(app.client, { botUserId: auth.user_id, botName: config.name, memberOf: async u => (await who.resolve(u)).member || null });
   const handlers = createHandlers({
     config,
     store,
     agent,
     dir,
-    people: peopleOf({ slack: app.client, store, dir, home: { team: auth.team_id, enterprise: auth.enterprise_id }, fallbackTz: config.timezone }),
+    people: who,
     slack: app.client,
     reader,
   });
