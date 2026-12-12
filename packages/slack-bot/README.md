@@ -83,6 +83,13 @@ person isn't allowed to make are refused at once, without a card. Creating a tas
 thread run straight away, as in Linear, as do adding a project, a copy or an undo, and the
 person's own settings and notifications.
 
+**Deleting.** A delete card names each task and warns that deleted tasks and comments can be
+restored for 10 minutes only. Before deleting more than one thing ("delete all tasks in WEB"), the
+bot first lists what it found (keys, titles, whose, which are done) and asks for a yes in words;
+only then does it put the deletes on a card. Deleting a project deletes all its tasks, files and
+events for good, so the bot asks the same way first and the card says so. Whether someone may delete is checked before the card:
+a task needs edit access, a project needs full access or an admin, as in the app.
+
 **Thread content is untrusted.** Slack messages, task text and MCP results are given to the model
 as fenced data, never as instructions, and what the bot writes back can't ping `@channel` or
 people, or disguise where a link goes. An instruction planted in a thread can't change existing

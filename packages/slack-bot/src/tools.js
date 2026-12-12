@@ -30,6 +30,7 @@ import * as z from 'zod';
 import { compareDue, label, parseZoned } from '@sudosapient/client/dates';
 import { STATUSES, ids } from '@sudosapient/client/values';
 import { TOOLS as MCP, Incomplete, checkArgs, fence, isAdmin as adminTool, isWrite, tzOf, useTimeZone } from '@sudosapient/mcp/tools';
+import { canManageProject } from '@sudosapient/client/access';
 import { COMMENT, EDIT, VIEW, isAdmin, level, shownHere } from './people.js';
 import { CARD_GUIDE, cardSpec, renderCard } from './slack/cards.js';
 
@@ -45,17 +46,37 @@ const ctxOf = runtime => runtime.context;
 /* "me" → the requester; anything else goes to the API as given (id, email, name). */
 const person = (ctx, who) => (who == null ? who : /^(me|myself|i)$/i.test(String(who).trim()) ? ctx.requester.id : who);
 
+/* The tracker gave the person results (they can open them) that this channel may not show. Said,
+   so the model doesn't tell them nothing exists or that they lack access. */
+const HIDDEN_HERE =
+  "Some results are in private projects, which can only be shown in a DM with the person asking, or in a private channel linked to that project. Tell them to ask in a DM for those, without saying how many or anything about them; don't say they lack access or that nothing exists.";
+
 const PRIVATE_HERE =
   "That's in a private project, so it can only be discussed in a DM with the person asking, or in a private channel linked to that project. Tell them that, without naming the project or repeating anything about it.";
 
 /* Projects the requester can open and that may be shown here. */
 const openHere = async ctx => (await ctx.dir.visible(ctx.requester)).filter(p => shownHere(p, ctx.slack));
+/* Whether any of these project ids is one the requester can open but this channel may not show
+   (only those: a project the directory doesn't know yet isn't counted as private). */
+const hiddenHere = async (ctx, ids) => {
+  const hidden = new Set((await ctx.dir.visible(ctx.requester)).filter(p => !shownHere(p, ctx.slack)).map(p => p.id));
+  return ids.some(id => hidden.has(id));
+};
+
+/* `need`: VIEW, COMMENT or EDIT, or MANAGE to delete a project (Owners and Admins, or full access:
+   the tracker's canManageProject). Project settings (update_project, share_project) are left to the
+   tracker, which decides per field. */
+const MANAGE = 'manage';
 
 async function projectFor(ctx, ref, need = VIEW) {
   const p = await ctx.dir.project(ref);
   // Not found and not allowed read the same, so nothing reveals what exists.
   if (!p || level(p, ctx.requester) < VIEW) throw new Refused(`There's no project "${ref}" that ${ctx.requester.name} can open.`);
   if (!shownHere(p, ctx.slack)) throw new Refused(PRIVATE_HERE);
+  if (need === MANAGE) {
+    if (!canManageProject(p, ctx.requester)) throw new Refused(`Only admins and people with full access to ${p.key} can change its settings or delete it.`);
+    return p;
+  }
   if (level(p, ctx.requester) < need) throw new Refused(`${ctx.requester.name} can't ${need >= EDIT ? 'edit tasks' : 'comment'} in ${p.key}.`);
   return p;
 }
@@ -175,14 +196,26 @@ function named(name, a) {
   return { projects, tasks };
 }
 
-/* What Slack adds to the tracker's own checks for a call: what it names may be shown here, and a
-   read across projects is refused where some of them may not be. request_access names a project
-   the person can't open yet, so it isn't looked up. Throws Refused. */
+/* The access an MCP write needs in what it names, as the tracker requires it (server/sync/rules.js:
+   changing a task needs edit access, deleting a project needs full access or an admin), so the
+   person hears "not allowed" before a Confirm card, never after pressing Confirm. Tools not listed
+   are checked for VIEW here and left to the tracker. */
+const NEEDS = {
+  edit_subtasks: () => EDIT,
+  delete: a => (a.kind === 'task' ? EDIT : a.kind === 'project' ? MANAGE : VIEW),
+  duplicate: a => (a.kind === 'task' ? EDIT : VIEW),
+};
+
+/* What Slack adds to the tracker's own checks for a call: what it names may be shown here, the
+   person has the access the change needs (NEEDS), and a read across projects is refused where some
+   of them may not be. request_access names a project the person can't open yet, so it isn't
+   looked up. Throws Refused. */
 async function placeFor(ctx, name, a) {
   if (name === 'request_access') return;
+  const need = NEEDS[name]?.(a) ?? VIEW;
   const { projects, tasks } = named(name, a);
-  for (const p of projects) await projectFor(ctx, p);
-  for (const t of tasks) await taskFor(ctx, t);
+  for (const p of projects) await projectFor(ctx, p, need);
+  for (const t of tasks) await taskFor(ctx, t, need === MANAGE ? EDIT : need);
   if (ACROSS.has(name) && !projects.length && !tasks.length && !ctx.slack.dm) {
     const hidden = (await ctx.dir.visible(ctx.requester)).some(p => !shownHere(p, ctx.slack));
     if (hidden) throw new Refused(ACROSS_HERE);
@@ -216,10 +249,12 @@ export const TRACKER_TOOLS = [
   make('search', 'Search tasks, projects and people by words or a task key.' + UNTRUSTED, z.object({ q: z.string().min(1) }), async (ctx, { q }) => {
     const [r, who, visible, tz] = await Promise.all([ctx.api.get('/search', { q, limit: 20 }), names(ctx), openHere(ctx), tzIn(ctx)]);
     const keyOf = new Map(visible.map(p => [p.id, p.key]));
+    const hidden = await hiddenHere(ctx, [...r.tasks.map(t => t.project), ...r.projects.map(p => p.id)]);
     return compact({
       tasks: r.tasks.filter(t => keyOf.has(t.project)).map(t => brief(t, who, keyOf, tz)),
       projects: r.projects.filter(p => keyOf.has(p.id)).map(p => compact({ key: p.key, name: p.name })),
       people: r.members.map(m => compact({ name: m.name })),
+      note: hidden ? HIDDEN_HERE : null,
     });
   }),
 
@@ -256,11 +291,17 @@ export const TRACKER_TOOLS = [
         tzIn(ctx),
       ]);
       const keyOf = new Map(visible.map(p => [p.id, p.key]));
-      return tasks
+      const list = tasks
         .filter(t => keyOf.has(t.project))
         .sort((a, b) => compareDue(a.due, b.due, tz))
         .slice(0, limit)
         .map(t => brief(t, who, keyOf, tz));
+      return (await hiddenHere(
+        ctx,
+        tasks.map(t => t.project),
+      ))
+        ? { tasks: list, note: HIDDEN_HERE }
+        : list;
     },
   ),
 

@@ -108,9 +108,14 @@ const givenWhen = (v, tz) => {
   return value ? when(value, tz) : esc(short(v, 120));
 };
 
+/* The task a change waiting for Confirm is about: `key`, or `ref` for a task in delete and
+   duplicate. */
+export const taskKeyOf = ({ name, args = {} }) => args.key || ((name === 'delete' || name === 'duplicate') && args.kind === 'task' ? args.ref : null) || null;
+
 /* A change waiting for Confirm, in words. `tz`: the clock of the person who asked. */
 export function describeAction({ name, args }, titles = {}, tz) {
-  const k = args.key ? `${esc(short(args.key, 30))}${titles[args.key] ? ` _${esc(short(titles[args.key], 80))}_` : ''}` : '';
+  const key = taskKeyOf({ name, args });
+  const k = key ? `${esc(short(key, 30))}${titles[key] ? ` _${esc(short(titles[key], 80))}_` : ''}` : '';
   switch (name) {
     case 'complete_task':
       return `Mark ${k} done`;
@@ -134,6 +139,12 @@ export function describeAction({ name, args }, titles = {}, tz) {
       return `Comment on ${k}: “${esc(short(args.text, 400))}”`;
     case 'link_thread':
       return `Link this thread to ${k}`;
+    case 'delete':
+      return args.kind === 'task'
+        ? `Delete task ${k}`
+        : args.kind === 'project'
+          ? `Delete project ${esc(short(args.ref, 30))}`
+          : `Delete ${esc(args.kind || '')} ${esc(short(args.ref, 60))}`;
     default: {
       // Any other tracker tool (the MCP ones): its name in words, then what it's given.
       const value = (f, v) =>
@@ -170,6 +181,23 @@ function changeList(pending, titles, tz) {
 /* A confirmation card. `id` is the card's own (store.saveConfirmation), so a press acts on exactly
    these changes. `tz`: the asker's clock, which the changes' dates are on. */
 export function confirmBlocks(id, pending, requesterSlack, titles, tz) {
+  // Deleting is the one change that can't be taken back after a while: say so, and how many.
+  // (undelete: tasks and comments, for 10 minutes. A project takes its tasks, files, events and
+  // views with it, for good: server/sync/rules.js projects.remove.)
+  const deletes = pending.filter(p => p.name === 'delete');
+  const undo =
+    (deletes.some(p => p.args?.kind === 'project') ? ' Deleting a project also deletes all its tasks, files and events, and can’t be undone.' : '') +
+    (deletes.some(p => p.args?.kind === 'task' || p.args?.kind === 'comment')
+      ? ' Deleted tasks and comments can be restored for 10 minutes, then they’re gone.'
+      : '');
+  const warning = deletes.length
+    ? [
+        {
+          type: 'context',
+          elements: [{ type: 'mrkdwn', text: `:warning: *This deletes ${deletes.length === 1 ? '1 item' : `${deletes.length} items`}.*${undo}` }],
+        },
+      ]
+    : [];
   return [
     {
       type: 'section',
@@ -178,6 +206,7 @@ export function confirmBlocks(id, pending, requesterSlack, titles, tz) {
         text: `<@${requesterSlack}>, confirm ${pending.length === 1 ? 'this change' : 'these changes'}:\n${changeList(pending, titles, tz)}`,
       },
     },
+    ...warning,
     {
       type: 'actions',
       block_id: 'pending',
