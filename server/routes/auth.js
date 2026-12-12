@@ -33,6 +33,7 @@ import { parseBody } from '../lib/http.js';
 import { listKeys } from '../api/keys.js';
 import { listBots } from '../api/bots.js';
 import { isAdminRole } from '../../src/core/access.js';
+import { APP_NAME } from '../../packages/client/values.js';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const email = z.string().trim().toLowerCase().max(254).regex(EMAIL_RE, 'Enter a valid email, like name@company.com');
@@ -338,8 +339,8 @@ export function authRoutes({ limit }) {
         if (link)
           mailer.queue({
             to: em,
-            subject: 'Verify your email for Sudo Sapient',
-            intro: `Hi ${name}, confirm this is your email address to finish setting up your Sudo Sapient account.`,
+            subject: `Verify your email for ${APP_NAME}`,
+            intro: `Hi ${name}, confirm this is your email address to finish setting up your ${APP_NAME} account.`,
             action: 'Verify email',
             link,
             outro: 'The link expires in 48 hours. If you didn’t create an account, you can ignore this email.',
@@ -394,8 +395,8 @@ export function authRoutes({ limit }) {
     const link = issueToken(db, config, 'verify', user.email, user.id);
     mailer.queue({
       to: user.email,
-      subject: 'Verify your email for Sudo Sapient',
-      intro: `Hi ${member.name}, confirm this is your email address to finish setting up your Sudo Sapient account.`,
+      subject: `Verify your email for ${APP_NAME}`,
+      intro: `Hi ${member.name}, confirm this is your email address to finish setting up your ${APP_NAME} account.`,
       action: 'Verify email',
       link,
       outro: 'The link expires in 48 hours.',
@@ -587,8 +588,8 @@ export function authRoutes({ limit }) {
       if (tfaFailed(db, user.id, now)) {
         mailer.queue({
           to: user.email,
-          subject: 'Someone is entering wrong two-factor codes for your Sudo Sapient account',
-          intro: `There were ${TFA_ACCOUNT_FAILS} incorrect two-factor codes for your Sudo Sapient account in the last 15 minutes, so two-factor sign-in is paused for 15 minutes. Whoever entered them knew your password. If this wasn’t you, change your password now.`,
+          subject: `Someone is entering wrong two-factor codes for your ${APP_NAME} account`,
+          intro: `There were ${TFA_ACCOUNT_FAILS} incorrect two-factor codes for your ${APP_NAME} account in the last 15 minutes, so two-factor sign-in is paused for 15 minutes. Whoever entered them knew your password. If this wasn’t you, change your password now.`,
           action: 'Change your password',
           link: `${config.appUrl}/#settings/password`,
           outro: 'Your account stays protected by two-factor authentication.',
@@ -638,8 +639,8 @@ export function authRoutes({ limit }) {
     const link = issueToken(db, config, 'reset', user.email, user.id);
     mailer.queue({
       to: user.email,
-      subject: 'Reset your Sudo Sapient password',
-      intro: 'We got a request to reset the password for your Sudo Sapient account.',
+      subject: `Reset your ${APP_NAME} password`,
+      intro: `We got a request to reset the password for your ${APP_NAME} account.`,
       action: 'Choose a new password',
       link,
       outro: 'The link expires in 30 minutes. If you didn’t ask for this, you can ignore this email.',
@@ -738,8 +739,8 @@ export function authRoutes({ limit }) {
       const l = issueToken(db, config, 'email', em, user.id);
       mailer.queue({
         to: em,
-        subject: 'Confirm your new email for Sudo Sapient',
-        intro: `Hi ${member.name}, confirm that you want to sign in to Sudo Sapient with this email address.`,
+        subject: `Confirm your new email for ${APP_NAME}`,
+        intro: `Hi ${member.name}, confirm that you want to sign in to ${APP_NAME} with this email address.`,
         action: 'Confirm new email',
         link: l,
         outro: 'The link expires in 24 hours. Until then you keep signing in with your current email.',
@@ -748,9 +749,9 @@ export function authRoutes({ limit }) {
       // someone else's hands doesn't go unnoticed.
       mailer.queue({
         to: user.email,
-        subject: 'Someone asked to change your Sudo Sapient email',
-        intro: `Hi ${member.name}, someone signed in to your Sudo Sapient account asked to change its email to ${em}. Nothing changes unless that address confirms. If this wasn’t you, change your password: that cancels the request.`,
-        action: 'Open Sudo Sapient',
+        subject: `Someone asked to change your ${APP_NAME} email`,
+        intro: `Hi ${member.name}, someone signed in to your ${APP_NAME} account asked to change its email to ${em}. Nothing changes unless that address confirms. If this wasn’t you, change your password: that cancels the request.`,
+        action: `Open ${APP_NAME}`,
         link: `${config.appUrl}/#settings/password`,
       });
       return l;
@@ -781,9 +782,9 @@ export function authRoutes({ limit }) {
       db.run('UPDATE auth_tokens SET used_at = ? WHERE email = ? AND used_at IS NULL', Date.now(), old);
       mailer.queue({
         to: old,
-        subject: 'Your Sudo Sapient email was changed',
-        intro: `The email for your Sudo Sapient account was changed from ${old} to ${m.email}. If you didn’t do this, contact your workspace admin straight away.`,
-        action: 'Open Sudo Sapient',
+        subject: `Your ${APP_NAME} email was changed`,
+        intro: `The email for your ${APP_NAME} account was changed from ${old} to ${m.email}. If you didn’t do this, contact your workspace admin straight away.`,
+        action: `Open ${APP_NAME}`,
         link: config.appUrl,
       });
     });

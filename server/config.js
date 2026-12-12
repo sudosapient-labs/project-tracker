@@ -5,6 +5,7 @@
    responses), so a mistyped or unusual NODE_ENV fails closed. */
 import fs from 'node:fs';
 import { clerkFrontendApi } from '../src/core/clerk.js';
+import { APP_NAME } from '../packages/client/values.js';
 
 /* A size setting in MB: a non-negative number (fractions allowed), else `fallback`. */
 const megabytes = (v, fallback) => (v != null && v !== '' && Number(v) >= 0 ? Number(v) : fallback);
@@ -88,7 +89,7 @@ export function loadConfig(env = process.env) {
     serveStatic: env.SERVE_STATIC ? env.SERVE_STATIC === 'true' : prod,
     appUrl: (env.APP_URL || 'http://localhost:5173').replace(/\/$/, ''),
     resendApiKey,
-    mailFrom: env.MAIL_FROM || 'Sudo Sapient <no-reply@localhost>',
+    mailFrom: env.MAIL_FROM || `${APP_NAME} <no-reply@localhost>`,
     // After the first account creates the workspace, new accounts need an invite unless this is on.
     allowOpenSignup: env.ALLOW_OPEN_SIGNUP === 'true',
     requireVerification: env.REQUIRE_EMAIL_VERIFICATION !== 'false',

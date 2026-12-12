@@ -9,6 +9,7 @@ import { HOUR, INVITES_PER_HOUR, canSee } from '../sync/rules.js';
 import { isAdminRole } from '../../src/core/access.js';
 import { notify } from '../notify.js';
 import { validTz } from '../../src/core/constants.js';
+import { APP_NAME } from '../../packages/client/values.js';
 
 /* Shared with the public API (api/v1-more.js), so a link, invite or request made there is exactly
    the app's. Each takes the request's vars ({ db, repo, config, mailer, engine }) and the acting member. */
@@ -33,8 +34,8 @@ export function resendInvite({ db, repo, config, mailer }, me, m) {
     const l = issueToken(db, config, 'invite', m.email);
     mailer.queue({
       to: m.email,
-      subject: `${me.name} invited you to ${ws?.name || 'Sudo Sapient'}`,
-      intro: `${me.name} invited you to join ${ws?.name || 'their workspace'} on Sudo Sapient.`,
+      subject: `${me.name} invited you to ${ws?.name || APP_NAME}`,
+      intro: `${me.name} invited you to join ${ws?.name || 'their workspace'} on ${APP_NAME}.`,
       action: 'Accept invite',
       link: l,
       outro: 'The invite expires in 14 days.',
@@ -135,8 +136,8 @@ export function workspaceRoutes({ limit }) {
       endOtherSessions(db, engine, target.id);
       mailer.queue({
         to: target.email,
-        subject: 'Your Sudo Sapient two-factor authentication was reset',
-        intro: `${me.name}, the workspace owner, turned off two-factor authentication for your Sudo Sapient account and signed you out everywhere. Sign in with your password, then set two-factor up again in Settings. If you didn’t ask for this, contact ${me.name} straight away.`,
+        subject: `Your ${APP_NAME} two-factor authentication was reset`,
+        intro: `${me.name}, the workspace owner, turned off two-factor authentication for your ${APP_NAME} account and signed you out everywhere. Sign in with your password, then set two-factor up again in Settings. If you didn’t ask for this, contact ${me.name} straight away.`,
         action: 'Sign in',
         link: config.appUrl,
       });

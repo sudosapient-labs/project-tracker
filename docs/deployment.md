@@ -44,7 +44,7 @@ one. Set on the service (Settings): builder Dockerfile, Dockerfile path `Dockerf
    | ---------------- | ------------------------------------------------------------------------------------- |
    | `APP_URL`        | the public URL, e.g. `https://<service>.up.railway.app` or your custom domain         |
    | `RESEND_API_KEY` | your Resend API key                                                                   |
-   | `MAIL_FROM`      | e.g. `Sudo Sapient <no-reply@your-domain>`, on a domain verified in Resend            |
+   | `MAIL_FROM`      | e.g. `Sudo Tracker <no-reply@your-domain>`, on a domain verified in Resend            |
    | `SECRET_KEY`     | `openssl rand -base64 32`; store it somewhere safe as well, and never change it       |
    | `TRUST_PROXY`    | `1`: Railway's edge adds one `X-Forwarded-For` hop                                    |
    | `SETUP_TOKEN`    | optional: a long random string, if you'd rather not take the setup link from the logs |
@@ -126,7 +126,7 @@ Take a backup before deploys that add migrations.
 docker build -t sudo-sapient .
 docker run -d --name sudo-sapient -p 8787:8787 \
   -v sudo-sapient-data:/data -v sudo-sapient-backups:/backups \
-  -e APP_URL=https://tracker.example.com -e RESEND_API_KEY=… -e MAIL_FROM='Sudo Sapient <no-reply@example.com>' \
+  -e APP_URL=https://tracker.example.com -e RESEND_API_KEY=… -e MAIL_FROM='Sudo Tracker <no-reply@example.com>' \
   -e SECRET_KEY=… -e TRUST_PROXY=1 -e BACKUP_DIR=/backups \
   sudo-sapient
 docker logs sudo-sapient   # the [setup] link for the first account

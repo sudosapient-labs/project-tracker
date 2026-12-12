@@ -68,7 +68,7 @@ describe('E24 changing your email', () => {
     expect((await t.client().post('/api/auth/login', { email: 'bob@example.com', password: PW })).status).toBe(401);
     expect((await t.client().post('/api/auth/login', { email: 'robert@example.com', password: PW })).status).toBe(200);
     const notice = t.db.get("SELECT subject, body_text FROM outbox WHERE to_addr = 'bob@example.com' ORDER BY id DESC");
-    expect(notice.subject).toBe('Your Sudo Sapient email was changed');
+    expect(notice.subject).toBe('Your Sudo Tracker email was changed');
     expect(notice.body_text).toContain('robert@example.com');
   });
 });

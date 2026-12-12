@@ -2,8 +2,9 @@
 import { modernZone, validZone } from '../../packages/client/dates.js';
 import * as V from '../../packages/client/values.js';
 
-/** The product's name wherever the app names itself (titles, sign-in, help text). The company is Sudo Sapient. */
-export const APP_NAME = 'Sudo Tracker';
+/** The product's name (packages/client/values.js). */
+export const APP_NAME = V.APP_NAME;
+
 /* ---------- vocab ---------- */
 /* ---------- time zones ----------
    Any IANA time zone the JavaScript engine knows. Whose clock a start or due is read on is decided

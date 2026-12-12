@@ -101,7 +101,7 @@ describe('scheduled jobs', () => {
     await ada.sync([{ c: 'tasks', id: 't1', k: 'put', v: T('t1', { assignee: 'mbob' }) }]);
     const thu9 = Date.parse('2026-11-05T03:30:00Z'); // Thursday 09:00 in Kolkata
     t.db.run("UPDATE notifications SET created_at = ? WHERE user_id = 'mbob'", thu9 - 3_600_000);
-    const digests = () => mails('bob@example.com').filter(m => m.subject.startsWith('Your Sudo Sapient digest'));
+    const digests = () => mails('bob@example.com').filter(m => m.subject.startsWith('Your Sudo Tracker digest'));
 
     expect(runDigests(t, thu9 - 2.5 * 3_600_000)).toBe(0); // 06:30: too early
     expect(runDigests(t, thu9)).toBe(1);
@@ -133,7 +133,7 @@ describe('scheduled jobs', () => {
     const thu9 = Date.parse('2026-11-05T03:30:00Z'); // Thursday 09:00 in Kolkata
     t.db.run("UPDATE notifications SET created_at = ? WHERE user_id = 'mbob'", thu9 - 3_600_000);
     expect(runDigests(t, thu9)).toBe(1);
-    const body = mails('bob@example.com').find(m => m.subject.startsWith('Your Sudo Sapient digest')).body_text;
+    const body = mails('bob@example.com').find(m => m.subject.startsWith('Your Sudo Tracker digest')).body_text;
     expect(body).toContain('• Ada Owner moved WEB-201 to Review: Task t1');
     expect(body).toContain('• Ada Owner assigned you WEB-201: Task t1');
     expect(body).toContain('• Ada Owner mentioned you in a task that’s since been deleted');
@@ -174,8 +174,8 @@ describe('scheduled jobs', () => {
     at('t1', fri9 + 6 * H); // Friday afternoon
     at('t2', mon9 - 30 * H); // Sunday
     expect(runDigests(t, mon9)).toBe(1);
-    const digest = mails('bob@example.com').find(m => m.subject.startsWith('Your Sudo Sapient digest'));
-    expect(digest.subject).toBe('Your Sudo Sapient digest: 2 updates');
+    const digest = mails('bob@example.com').find(m => m.subject.startsWith('Your Sudo Tracker digest'));
+    expect(digest.subject).toBe('Your Sudo Tracker digest: 2 updates');
     expect(digest.body_text).toContain('since your last digest');
     // Tuesday's starts where Monday's ended.
     expect(runDigests(t, mon9 + 24 * H)).toBe(0);

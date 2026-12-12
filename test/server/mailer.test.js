@@ -18,7 +18,7 @@ function fakeResend(...statuses) {
 }
 function setup(env, fetchImpl) {
   const db = openDb(':memory:');
-  const config = loadConfig({ NODE_ENV: 'test', MAIL_FROM: 'Sudo Sapient <no-reply@sudosapient.test>', ...env });
+  const config = loadConfig({ NODE_ENV: 'test', MAIL_FROM: 'Sudo Tracker <no-reply@sudosapient.test>', ...env });
   return { db, config, mailer: createMailer(db, config, quiet, fetchImpl) };
 }
 const row = db => db.get('SELECT sent_at, attempts, error FROM outbox');
@@ -35,7 +35,7 @@ describe('email through Resend', () => {
     expect(r.calls[0].url).toBe('https://api.resend.com/emails');
     expect(r.calls[0].headers.authorization).toBe('Bearer re_test_123');
     expect(r.calls[0].headers['idempotency-key']).toMatch(/^outbox-1-\d+$/);
-    expect(r.calls[0].body).toMatchObject({ from: 'Sudo Sapient <no-reply@sudosapient.test>', to: ['ada@example.com'], subject: 'Verify your email' });
+    expect(r.calls[0].body).toMatchObject({ from: 'Sudo Tracker <no-reply@sudosapient.test>', to: ['ada@example.com'], subject: 'Verify your email' });
     expect(r.calls[0].body.text).toContain('https://app.test/#verify/abc');
     expect(r.calls[0].body.html).toContain('href="https://app.test/#verify/abc"');
     expect(row(db)).toMatchObject({ attempts: 1, error: null });

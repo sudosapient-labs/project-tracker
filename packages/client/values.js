@@ -6,6 +6,10 @@
 /** @param {readonly { id: string }[]} list */
 export const ids = list => list.map(x => x.id);
 
+/** The product's name wherever it names itself (the app, its emails, the Slack bot). Sudo Sapient is
+    the company. */
+export const APP_NAME = 'Sudo Tracker';
+
 export const STATUSES = [
   { id: 'backlog', name: 'Backlog' },
   { id: 'todo', name: 'To Do' },

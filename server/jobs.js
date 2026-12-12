@@ -7,6 +7,7 @@ import { clockOf } from './lib/clock.js';
 import { notifLine, notify, notifPrefs } from './notify.js';
 import { MAX_ATTEMPTS } from './lib/mailer.js';
 import { RESTORE_MS } from './sync/engine.js';
+import { APP_NAME } from '../packages/client/values.js';
 
 const DAY = 86_400_000;
 const tzOf = (repo, uid) => clockOf(repo, uid).tz;
@@ -72,7 +73,7 @@ export function runDigests({ db, repo, mailer, config }, now = Date.now()) {
     };
     mailer.queue({
       to: m.email,
-      subject: `Your Sudo Sapient digest: ${unread.length} update${unread.length > 1 ? 's' : ''}`,
+      subject: `Your ${APP_NAME} digest: ${unread.length} update${unread.length > 1 ? 's' : ''}`,
       intro: `Here's what you missed since your last digest:\n\n${unread.slice(0, 15).map(line).join('\n')}${unread.length > 15 ? `\n…and ${unread.length - 15} more` : ''}`,
       action: 'Open your inbox',
       link: `${config.appUrl}/#inbox`,
