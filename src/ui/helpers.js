@@ -54,7 +54,7 @@ export function stIcon(st, s = 14) {
 }
 export function prIcon(p, s = 14) {
   if (p === 'urgent')
-    return `<svg width="${s}" height="${s}" viewBox="0 0 14 14" aria-hidden="true" style="flex-shrink:0"><rect x="1" y="1" width="12" height="12" rx="3" fill="var(--red)"/><path d="M7 3.8v4" stroke="var(--on-red)" stroke-width="1.7" stroke-linecap="round"/><circle cx="7" cy="10.1" r=".95" fill="var(--on-red)"/></svg>`;
+    return `<svg width="${s}" height="${s}" viewBox="0 0 14 14" aria-hidden="true" style="flex-shrink:0"><rect x="1" y="1" width="12" height="12" rx="3" fill="var(--red)"/><path d="M7 3.8v4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="7" cy="10.1" r=".95" fill="#fff"/></svg>`;
   if (!p || p === 'none')
     return `<svg width="${s}" height="${s}" viewBox="0 0 14 14" aria-hidden="true" style="flex-shrink:0"><path d="M2.5 7h2M6 7h2M9.5 7h2" stroke="var(--text-3)" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   const w = PR[p].w;
@@ -107,13 +107,6 @@ export const ftOf = type => (Object.hasOwn(FT, type) ? FT[type] : FT.other);
 /* Uploaded bytes are only ever served from this origin's /api/files/; any other URL is ignored. */
 export const fileUrl = f => (typeof f?.url === 'string' && /^\/api\/files\/[A-Za-z0-9_-]+\//.test(f.url) ? f.url : '');
 export { fileType, fsize } from '../core/file-types.js';
-/** A file input for an upload control: put it inside the `<label>` that looks like the button. It is
-    hidden only visually (not `hidden`), so Tab reaches it and Enter or Space opens the picker; the
-    label shows the focus ring (`label:has(> .file-in:focus-visible)` in base.css).
-    @param {string} attrs the input's other attributes (`data-in`, `aria-label`, …) */
-export function fileInput(attrs) {
-  return `<input type="file" multiple class="sr file-in" ${attrs}>`;
-}
 export function filePrev(f) {
   const t = ftOf(f.type);
   let art;

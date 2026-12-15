@@ -10,7 +10,7 @@ import { cleanCheckedRich, richTextProblem } from '../lib/rich-text.js';
 import { RICH_MS_PER_REQUEST } from './budget.js';
 import { mentioned, notify } from '../notify.js';
 import { issueToken } from '../routes/auth.js';
-import { dayOf, fromWallClock, instant, isCanonical, label, timeOf } from '../../packages/client/dates.js';
+import { dayOf, fromWallClock, isCanonical, label, timeOf } from '../../packages/client/dates.js';
 import { clockOf } from '../lib/clock.js';
 import { LIFECYCLE, createdStatus, settleStatus } from './task-status.js';
 
@@ -215,34 +215,25 @@ function settleKey(ctx, t, p) {
   t.key = prefix + free;
 }
 
-/* What goes with deleted tasks: their comments, their place in other tasks' dependencies, their
-   files' link to them and favourites. Tasks deleted together (a whole project) share one pass over
-   the dependencies instead of one each. */
-function deleteTasksCascade(ctx, tasks) {
-  const gone = new Set(tasks.map(t => t.id));
-  for (const t of tasks) {
-    for (const c of ctx.repo.all('comments', "WHERE json_extract(data, '$.task') = ?", t.id)) {
-      ctx.keepDeleted?.('comments', c);
-      ctx.repo.del('comments', c.id);
-      ctx.emitDel('comments', c.id, c.project ?? t.project);
-    }
-    // Files stay in the project; they just stop pointing at the task.
-    for (const f of ctx.repo.all('files', "WHERE json_extract(data, '$.task') = ?", t.id)) {
-      f.task = null;
-      ctx.repo.put('files', f, f.project);
-      ctx.emit('files', f);
-    }
-    ctx.db.run("DELETE FROM favorites WHERE kind = 'tasks' AND entity_id = ?", t.id);
+function deleteTaskCascade(ctx, t) {
+  for (const c of ctx.repo.all('comments', "WHERE json_extract(data, '$.task') = ?", t.id)) {
+    ctx.keepDeleted?.('comments', c);
+    ctx.repo.del('comments', c.id);
+    ctx.emitDel('comments', c.id, c.project ?? t.project);
   }
-  const deps = "WHERE EXISTS (SELECT 1 FROM json_each(data, '$.deps') d WHERE d.value IN (SELECT value FROM json_each(?)))";
-  for (const o of ctx.repo.all('tasks', deps, JSON.stringify([...gone]))) {
-    if (gone.has(o.id)) continue;
-    o.deps = o.deps.filter(d => !gone.has(d));
+  for (const o of ctx.repo.all('tasks', "WHERE EXISTS (SELECT 1 FROM json_each(data, '$.deps') WHERE value = ?)", t.id)) {
+    o.deps = o.deps.filter(d => d !== t.id);
     ctx.repo.put('tasks', o, o.project);
     ctx.emit('tasks', o);
   }
+  // Files stay in the project; they just stop pointing at the task.
+  for (const f of ctx.repo.all('files', "WHERE json_extract(data, '$.task') = ?", t.id)) {
+    f.task = null;
+    ctx.repo.put('files', f, f.project);
+    ctx.emit('files', f);
+  }
+  ctx.db.run("DELETE FROM favorites WHERE kind = 'tasks' AND entity_id = ?", t.id);
 }
-const deleteTaskCascade = (ctx, t) => deleteTasksCascade(ctx, [t]);
 
 /* A task moving to another project takes its comments, attached files and activity along. */
 function moveTaskRecords(ctx, t, from) {
@@ -296,17 +287,8 @@ export function removeMemberCascade(ctx, m) {
   // Their deleted comments kept for someone else's Undo go too, so nothing they wrote outlives them there.
   ctx.db.run("DELETE FROM recent_deletes WHERE json_extract(data, '$.by') = ?", m.id);
   ctx.db.run('DELETE FROM users WHERE id = ?', m.id);
-  ctx.db.run('INSERT OR IGNORE INTO retired_members (id, retired_at) VALUES (?, ?)', m.id, ctx.now);
   ctx.db.run('UPDATE auth_tokens SET used_at = ? WHERE (email = ? OR user_id = ?) AND used_at IS NULL', ctx.now, m.email, m.id);
 }
-
-/* A start later than the due moves to the due, on create and when the due changes, whoever writes it
-   (app, API, MCP, CLI). An all-day value is its whole day on the writer's clock. */
-const startByDue = (ctx, t) => {
-  if (!t.start || !t.due) return;
-  const { tz } = clockOf(ctx.repo, ctx.uid);
-  if (instant(t.start, tz) > instant(t.due, tz, true)) t.start = t.due;
-};
 
 export const RULES = {
   tasks: {
@@ -321,7 +303,6 @@ export const RULES = {
       t.desc = richDesc(ctx, t.desc, t.project);
       settleAttachments(ctx, t);
       settleKey(ctx, t, p);
-      startByDue(ctx, t);
       createdStatus(ctx, t);
       if (t.assignee) notify(ctx, t.assignee, 'assign', { type: 'assign', task: t.id, text: 'assigned you', snippet: dueSnippet(ctx, t, t.assignee) }, t);
       return t;
@@ -337,7 +318,6 @@ export const RULES = {
       if (moved || keys.includes('assignee')) needAssignee(ctx, p, t.assignee);
       if (moved || keys.includes('subtasks')) needSubAssignees(ctx, p, t, moved ? null : before);
       if (keys.includes('desc')) t.desc = richDesc(ctx, t.desc, t.project);
-      if (keys.includes('due')) startByDue(ctx, t);
       if (moved) moveTaskRecords(ctx, t, before.project);
       // Every save re-checks attachments, so older records with foreign links heal too.
       settleAttachments(ctx, t);
@@ -411,9 +391,8 @@ export const RULES = {
     },
     remove(ctx, p) {
       if (!canManageProject(p, ctx.me)) throw new Reject('Only admins and people with full access can delete a project.');
-      const tasks = ctx.repo.all('tasks', 'WHERE project_id = ?', p.id);
-      deleteTasksCascade(ctx, tasks);
-      for (const t of tasks) {
+      for (const t of ctx.repo.all('tasks', 'WHERE project_id = ?', p.id)) {
+        deleteTaskCascade(ctx, t);
         ctx.repo.del('tasks', t.id);
         ctx.emitDel('tasks', t.id, p.id);
       }
@@ -506,9 +485,6 @@ export const RULES = {
     serverOwned: ['email', 'status', 'last', 'kind'],
     create(ctx, m) {
       notGuest(ctx, 'invite people');
-      // Someone who left keeps their id on what they wrote; a newcomer with it would inherit that.
-      if (ctx.db.get('SELECT 1 FROM retired_members WHERE id = ?', m.id))
-        throw new Reject('That id belonged to someone who left. Invite them with a new one.', 409);
       delete m.kind;
       m.email = m.email.trim().toLowerCase();
       if (ctx.db.get("SELECT 1 FROM members WHERE lower(json_extract(data, '$.email')) = ?", m.email))

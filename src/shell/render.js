@@ -36,6 +36,26 @@ export const ROUTE_NAMES = {
   states: 'System states',
   archive: 'Archive',
 };
+export const ROUTE_ICONS = {
+  home: 'house',
+  inbox: 'inbox',
+  mytasks: 'circle-check',
+  favorites: 'star',
+  notifications: 'bell',
+  search: 'search',
+  overview: 'layout-dashboard',
+  projects: 'folder-kanban',
+  tasks: 'list-checks',
+  calendar: 'calendar',
+  timeline: 'chart-gantt',
+  members: 'users',
+  activity: 'activity',
+  teams: 'users',
+  settings: 'settings',
+  system: 'component',
+  states: 'layers',
+  archive: 'archive',
+};
 
 /* ---------- URL ↔ route ----------
    #home · #project/web/list · #member/<id> · #team/<id> · #settings/<section>, and the open task
@@ -47,29 +67,26 @@ export function hashFor(route, params = {}) {
   }
   if ((route === 'member' || route === 'team') && params.id) return `${route}/${params.id}`;
   if (route === 'settings' && params.sec) return `settings/${params.sec}`;
-  if (route === 'notfound') return params.path;
   return route;
 }
 /* Route parameters come from a URL anyone can send, so only ids and known tab / section names pass. */
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const okTab = t => PTABS.some(x => x[0] === t) || /^v:[A-Za-z0-9_-]{1,64}$/.test(t);
-/* A link to no page (a typo, a deleted project) shows Page not found and keeps its URL. */
 export function routeFromHash(h) {
-  const notFound = { route: 'notfound', params: { path: h } };
   let parts;
   try {
     parts = h.split('/').map(decodeURIComponent);
   } catch {
-    return notFound;
+    return null;
   }
   const [r, a, b] = parts;
   if (r === 'project') {
     const p = D().projects.find(x => x.key.toLowerCase() === a);
-    return p ? { route: 'project', params: { id: p.id, tab: b && okTab(b) ? b : 'board' } } : notFound;
+    return p ? { route: 'project', params: { id: p.id, tab: b && okTab(b) ? b : 'board' } } : null;
   }
-  if (r === 'member' || r === 'team') return ID_RE.test(a || '') ? { route: r, params: { id: a } } : notFound;
+  if (r === 'member' || r === 'team') return ID_RE.test(a || '') ? { route: r, params: { id: a } } : null;
   if (r === 'settings') return { route: 'settings', params: /^[a-z0-9-]{1,40}$/.test(a || '') ? { sec: a } : {} };
-  return Object.hasOwn(ROUTE_NAMES, r) && r !== 'member' && r !== 'team' ? { route: r, params: {} } : notFound;
+  return ROUTE_NAMES[r] && r !== 'member' && r !== 'team' ? { route: r, params: {} } : null;
 }
 /* On touch screens each open drawer, modal, menu or sidebar opened by a tap has a history entry of
    its own, so the system Back button closes it (actions/back.js sets these). `back` handles a

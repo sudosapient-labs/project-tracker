@@ -152,18 +152,14 @@ describe('MCP over Streamable HTTP (/api/mcp)', () => {
 
     const want = [...mine].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || b.i - a.i).map(x => x.key);
     const mcp = await hosted(t, await apiKey(ada));
-    // The first 30 say there are more, and the cursor gives the rest: none is missed or repeated.
-    const first = (await call(mcp, 'list_my_work')).data;
-    expect(first.tasks).toHaveLength(30);
-    expect(first.more).toMatch(/cursor/);
-    expect(first.tasks[0]).toMatchObject({ key: mine[0].key, title: 'Task 1', due: day(0) });
-    const rest = (await call(mcp, 'list_my_work', { cursor: first.nextCursor })).data;
-    expect([...first.tasks, ...rest].map(x => x.key)).toEqual(want);
+    const listed = (await call(mcp, 'list_my_work')).data;
+    expect(listed).toHaveLength(30);
+    expect(listed[0]).toMatchObject({ key: mine[0].key, title: 'Task 1', due: day(0) });
+    expect(listed.map(x => x.key)).toEqual(want.slice(0, 30));
     // The whole list ends with the tasks that have no due date, newest first.
     expect((await call(mcp, 'list_my_work', { limit: 100 })).data.map(x => x.key)).toEqual(want);
-    const res = unfence((await mcp.readResource({ uri: 'sudo://my-work' })).contents[0].text);
-    expect(res.tasks[0].key).toBe(mine[0].key);
-    expect(res.more).toMatch(/list_my_work/);
+    const res = await mcp.readResource({ uri: 'sudo://my-work' });
+    expect(unfence(res.contents[0].text)[0].key).toBe(mine[0].key);
   });
 
   it('list_my_work sorts locally, and says when it couldn’t read them all, on a server without sort=due', async () => {
@@ -182,60 +178,6 @@ describe('MCP over Streamable HTTP (/api/mcp)', () => {
     const many = await TOOLS.list_my_work.run(oldServer(newestFirst(MY_WORK_CAP + 5)), { limit: 5 });
     expect(many.tasks).toHaveLength(5);
     expect(many.note).toMatch(new RegExp(`more than ${MY_WORK_CAP}`));
-  });
-
-  it('pages lists instead of stopping short, and summarises a project too big to read whole', async () => {
-    const { t, ada } = await workspace();
-    const task = (n, extra = {}) =>
-      put('tasks', {
-        id: `tbulk${n}`,
-        key: `WEB-${n}`,
-        project: 'pweb',
-        title: `Bulk ${n}`,
-        status: 'todo',
-        assignee: null,
-        priority: 'none',
-        due: null,
-        start: null,
-        labels: [],
-        subtasks: [],
-        attachments: [],
-        deps: [],
-        desc: '',
-        estimate: null,
-        created: 1_000_000 + n,
-        updated: 1_000_000 + n,
-        order: n,
-        recur: null,
-        ...extra,
-      });
-    // The oldest is the only overdue one, so a read of the newest SUMMARY_CAP never sees it.
-    await ada.sync([task(1, { due: '2020-01-01' }), ...Array.from({ length: 119 }, (_, i) => task(i + 2))]);
-    const mcp = await hosted(t, await apiKey(ada));
-
-    const first = (await call(mcp, 'list_tasks', { project: 'WEB' })).data;
-    expect(first.tasks).toHaveLength(50);
-    expect(first.more).toMatch(/cursor/);
-    const keys = first.tasks.map(x => x.key);
-    for (let cursor = first.nextCursor; cursor;) {
-      const page = (await call(mcp, 'list_tasks', { project: 'WEB', cursor })).data;
-      const tasks = Array.isArray(page) ? page : page.tasks;
-      keys.push(...tasks.map(x => x.key));
-      cursor = page.nextCursor;
-    }
-    expect(new Set(keys).size).toBe(120);
-    // A list that fits in one page is just the list.
-    expect(Array.isArray((await call(mcp, 'list_projects')).data)).toBe(true);
-
-    const small = (await call(mcp, 'summarise_project', { project: 'WEB' })).data;
-    expect(small).toMatchObject({ tasks: { todo: 120 }, unassigned: 120, overdue: [{ title: 'Bulk 1' }] });
-    expect(small.note).toBeUndefined();
-
-    for (let b = 0; b < 2; b++) await ada.sync(Array.from({ length: 200 }, (_, i) => task(121 + b * 200 + i, { status: b ? 'done' : 'todo' })));
-    const big = (await call(mcp, 'summarise_project', { project: 'WEB' })).data;
-    expect(big).toMatchObject({ tasks: { open: 320, done: 200 }, overdue: [{ title: 'Bulk 1' }] });
-    expect(big.unassigned).toBeUndefined();
-    expect(big.note).toMatch(/More than 500 tasks/);
   });
 
   it('enforces the key’s person: Guests can’t see or change what the app wouldn’t let them', async () => {
@@ -758,29 +700,6 @@ describe('everything else the app does', () => {
     ]);
   });
 
-  it('projects and teams take the icon, colour and milestones the app offers', async () => {
-    const { t, ada } = await workspace();
-    await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
-    const token = await apiKey(ada);
-    const mcp = await hosted(t, token);
-    const api = keyClient(t.app, token);
-    // 01:30 in Kolkata is the previous day in UTC.
-    const p = await ok(mcp, 'create_project', { name: 'Brand', icon: 'rocket', color: 'rose', milestones: [{ name: 'Launch', date: '2026-12-02 01:30' }] });
-    expect((await api.get(`/projects/${p.key}`)).body).toMatchObject({
-      icon: 'rocket',
-      color: 'rose',
-      milestones: [{ name: 'Launch', date: '2026-12-01T20:00:00.000Z' }],
-    });
-    expect(await ok(mcp, 'update_project', { project: p.key, icon: 'palette', color: 'teal' })).toMatchObject({ icon: 'palette', color: 'teal' });
-    expect((await api.get(`/projects/${p.key}`)).body).toMatchObject({ icon: 'palette', color: 'teal' });
-    expect((await call(mcp, 'create_project', { name: 'X', icon: 'skull' })).text).toMatch(/^invalid_arguments: icon is one of: globe, .*sparkles\.$/);
-
-    const team = await ok(mcp, 'manage_team', { action: 'create', name: 'Design', icon: 'palette', color: 'violet' });
-    expect(team).toMatchObject({ icon: 'palette', color: 'violet' });
-    expect((await api.get('/teams')).body.data.find(x => x.id === team.id)).toMatchObject({ icon: 'palette', color: '#8662C9' });
-    expect(await ok(mcp, 'manage_team', { action: 'update', team: 'Design', color: 'amber' })).toMatchObject({ color: 'amber' });
-  });
-
   it('teams, people, files, events, views, notifications, settings and favourites', async () => {
     const { t, ada, gus } = await workspace();
     const mcp = await hosted(t, await apiKey(ada));
@@ -1122,8 +1041,7 @@ describe('tool arguments', () => {
     expect(await err('create_task', { project: 'WEB' })).toBe('invalid_arguments: Missing required argument: title.');
     expect(await err('create_task', {})).toBe('invalid_arguments: Missing required arguments: project, title.');
     expect(await err('get_task', { key: 'WEB-1', verbose: true })).toBe('invalid_arguments: Unknown argument: verbose. This tool takes: key.');
-    expect(await err('list_members', { q: 'x' })).toBe('invalid_arguments: Unknown argument: q. This tool takes: cursor.');
-    expect(await err('list_teams', { q: 'x' })).toBe('invalid_arguments: Unknown argument: q. This tool takes none.');
+    expect(await err('list_members', { q: 'x' })).toBe('invalid_arguments: Unknown argument: q. This tool takes none.');
     expect(await err('update_task', { key: 'WEB-1', status: 'finished' })).toBe(
       'invalid_arguments: status must be one of: backlog, todo, progress, review, done.',
     );
@@ -1254,9 +1172,9 @@ describe('context budget', () => {
     // The whole tools/list result an assistant loads into context, in characters (~4 per token):
     // about 4,100 tokens for a write key's 35 tools (4,400 with the 3 admin tools an Owner's or
     // Admin's key also gets), ~3,900 characters of it the four explicit annotations on each tool. A
-    // read key's 14 tools stay much smaller. Projects' and teams' icon and colour (audit P2-1) added ~600.
-    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_500);
-    expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(19_000);
+    // read key's 14 tools stay much smaller.
+    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_000);
+    expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(18_500);
     expect(JSON.stringify(toolsFor({ scope: 'read' })).length).toBeLessThanOrEqual(5_000);
   });
 

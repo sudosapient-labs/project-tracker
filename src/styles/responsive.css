@@ -145,21 +145,6 @@
   .hide-m {
     display: none !important;
   }
-  /* Above the bottom nav, inside the screen; the buttons show only their icons. */
-  .bulkbar {
-    left: 8px;
-    right: 8px;
-    bottom: calc(65px + env(safe-area-inset-bottom, 0px));
-    transform: none;
-    z-index: 46;
-    overflow-x: auto;
-  }
-  .bulkbar.enter {
-    animation-name: riseIn;
-  }
-  .bulkbar b {
-    margin-right: auto;
-  }
   .ph h1 {
     font-size: var(--fs-xl);
   }
@@ -458,9 +443,7 @@
   /* Keyboard hints (Enter, Esc, a menu item's shortcut) mean nothing without a keyboard. */
   .khint,
   .mi .r > kbd,
-  .pi .r > kbd,
-  .pal-in > kbd,
-  .pal-f {
+  .pi .r > kbd {
     display: none !important;
   }
 }

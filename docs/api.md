@@ -126,9 +126,7 @@ is `YYYY-MM-DD` for all day, or an ISO 8601 date-time **with a zone** for a time
 (`2026-11-09T23:59+05:30` or `…Z`); a date-time without a zone is refused, since it would be a
 different moment on different clocks. Times are stored and returned in UTC
 (`2026-11-09T18:29:00.000Z`): show them in the reader's time zone, not by cutting the string. See
-[dates and times](architecture.md#dates-and-times). As in the app, a task's start that's later than
-its due moves to the due when the task is created or its due changes (an all-day value is its whole
-day on your clock).
+[dates and times](architecture.md#dates-and-times).
 
 **Time zones.** Each person's dates are read on one clock: their own zone, else the workspace's,
 else UTC ([whose clock](architecture.md#whose-clock)). Every Member, `GET /me` and
@@ -264,7 +262,7 @@ the app (select several, a whole column) are one request per task here.
 |               | Request access                                                                                                   | `…/request-access`                                 | `projects request-access`                     | `request_access`                                                  |
 |               | Star, sidebar order                                                                                              | `…/favorite`, `PUT /me/project-order`              | `projects fav`, `order`                       | `update_settings`                                                 |
 |               | Read: list, details, health                                                                                      | `GET /projects…`                                   | `projects`, `projects show`                   | `list_projects`, `summarise_project`                              |
-| Teams         | Create, edit (name, description, icon, colour), set members, delete                                              | `/teams…`                                          | `teams …`                                     | `list_teams`, `manage_team`                                       |
+| Teams         | Create, edit, set members, delete                                                                                | `/teams…`                                          | `teams …`                                     | `list_teams`, `manage_team`                                       |
 | People        | Invite by email, resend an invite                                                                                | `POST /members`, `…/resend-invite`                 | `people invite`, `resend`                     | `manage_member`                                                   |
 |               | Change role 🔑, team, title 🔑 (others’), remove 🔑                                                              | `PATCH`, `DELETE /members/{ref}`                   | `people role`, `edit`, `rm`                   | `manage_member`                                                   |
 |               | Your own name, title, team, avatar colour                                                                        | `PATCH /me`                                        | `me edit`                                     | `update_settings profile`                                         |

@@ -36,12 +36,6 @@ const PRIORITY = V.ids(V.PRIORITIES);
 const RECUR = [...V.RECUR, 'none'];
 const PSTATUS = V.ids(V.PROJECT_STATUSES);
 const { PERMS, REACTIONS } = V;
-/* The icons and colours the app's project and team forms offer (colours by name). The 16 icon
-   names would cost the tool list ~600 characters three times over, so a wrong one is refused with
-   the list instead (iconArg). */
-const ICON = str('e.g. rocket');
-const COLOR = enm(Object.keys(V.PROJECT_COLORS));
-const MILESTONES = arr(obj({ name: str(), date: str(WHEN) }, ['name']), 'Replaces the list');
 const MAX_UPLOAD = 700 * 1024;
 
 /* Drop null, '', [] and false so results carry only what's set. */
@@ -110,8 +104,6 @@ const dateArgs = async (api, a, keys) => {
   for (const k of keys) if (a[k] !== undefined) out[k] = await dateArg(api, a[k]);
   return out;
 };
-/* Milestones for the API, each date read on the person's clock. */
-const milestoneArgs = (api, list) => Promise.all(list.map(async m => ({ ...m, ...(m.date !== undefined ? { date: await dateArg(api, m.date) } : {}) })));
 const names = async api => new Map((await api.all('/members')).map(m => [m.id, m.name]));
 const projectKeys = async api => new Map((await api.all('/projects', { includeArchived: 'true' })).map(p => [p.id, p.key]));
 /* Task keys for task ids (dependencies and favourites name tasks by id; activity, notifications and
@@ -133,10 +125,6 @@ async function taskKeys(api, ids, max = 10) {
 /* An argument the API can't be asked about, e.g. an action missing what it needs: an isError
    result the model can act on, like the API's own refusals. */
 const bad = message => Object.assign(new Error(message), { status: 400, code: 'invalid_arguments' });
-const iconArg = a => {
-  if (a.icon !== undefined && !V.PROJECT_ICONS.includes(a.icon)) throw bad(`icon is one of: ${V.PROJECT_ICONS.join(', ')}.`);
-  return a;
-};
 const need = (args, ...ks) => {
   const missing = ks.filter(k => args[k] === undefined || args[k] === null || args[k] === '');
   if (missing.length) throw bad(`${args.action ? `${args.action} needs` : 'Needs'} ${missing.join(', ')}.`);
@@ -204,15 +192,6 @@ function incomplete({ done, failed: { what, e }, notTried }, extra = {}) {
 const after = p => p.catch(() => null);
 /* Instead of people's names when they can't be read then: their ids, so an assignee doesn't vanish. */
 const byId = { get: id => id };
-
-/* List tools read one page of the API's list (up to 100) and pass `cursor` on. A page that isn't the
-   last says so: { <items>, nextCursor, more }, so a model never takes a first page for the whole
-   list; the last (or only) page is the items alone. */
-const PAGE = 100;
-const MORE = 'Not all of them: call again with this cursor for the next page.';
-const perPage = (limit, dflt) => Math.min(Math.max(Number(limit) || dflt, 1), PAGE);
-const paged = (name, items, nextCursor) => (nextCursor ? { [name]: items, nextCursor, more: MORE } : items);
-const CURSOR = str();
 
 const brief = (t, who, tz, api) =>
   compact({
@@ -285,16 +264,11 @@ async function taskDetail(api, ref) {
    (sort=due) and says so in the answer; a server from before sort=due ignores it and answers newest
    first, so then read up to MY_WORK_CAP of them, sort here, and say if that wasn't all of them. */
 export const MY_WORK_CAP = 500;
-async function myWork(api, { status = 'open', limit = 30, cursor } = {}) {
-  const n = perPage(limit, 30);
+async function myWork(api, { status = 'open', limit = 30 } = {}) {
+  const n = Math.min(Math.max(Number(limit) || 30, 1), 100);
   const query = { assignee: 'me', status: status === 'all' ? undefined : status };
-  const [page, who, tz] = await Promise.all([api.get('/tasks', { ...query, sort: 'due', limit: n, cursor }), names(api), tzOf(api)]);
-  if (page.sort === 'due')
-    return paged(
-      'tasks',
-      page.data.map(t => brief(t, who, tz, api)),
-      page.nextCursor,
-    );
+  const [page, who, tz] = await Promise.all([api.get('/tasks', { ...query, sort: 'due', limit: n }), names(api), tzOf(api)]);
+  if (page.sort === 'due') return page.data.map(t => brief(t, who, tz, api));
   const tasks = await api.all('/tasks', query, MY_WORK_CAP + 1);
   const soonest = tasks
     .slice(0, MY_WORK_CAP)
@@ -308,18 +282,10 @@ async function myWork(api, { status = 'open', limit = 30, cursor } = {}) {
   };
 }
 
-/* Counts come from reading every task, up to SUMMARY_CAP. A bigger project gets the server's exact
-   open and done counts instead, and says the rest were left out; its overdue and next tasks are the
-   soonest due across all of them (sort=due), or, on a server too old to sort, of those read. */
-export const SUMMARY_CAP = 500;
 async function projectSummary(api, ref) {
-  const [p, read, who, tz] = await Promise.all([api.get(`/projects/${seg(ref)}`), api.all('/tasks', { project: ref }, SUMMARY_CAP + 1), names(api), tzOf(api)]);
-  const partial = read.length > SUMMARY_CAP;
-  const tasks = read.slice(0, SUMMARY_CAP);
-  const soonest = partial ? await api.get('/tasks', { project: ref, status: 'open', sort: 'due', limit: PAGE }) : null;
-  const sorted = soonest?.sort === 'due';
+  const [p, tasks, who, tz] = await Promise.all([api.get(`/projects/${seg(ref)}`), api.all('/tasks', { project: ref }, 500), names(api), tzOf(api)]);
   const team = p.team ? (await api.get('/teams')).data.find(t => t.id === p.team)?.name : null;
-  const open = sorted ? soonest.data : tasks.filter(t => t.status !== 'done').sort(byDue(tz));
+  const open = tasks.filter(t => t.status !== 'done');
   const byStatus = Object.fromEntries(STATUS.map(s => [s, tasks.filter(t => t.status === s).length]).filter(([, n]) => n));
   return compact({
     key: p.key,
@@ -334,19 +300,18 @@ async function projectSummary(api, ref) {
     myAccess: p.access,
     members: (p.members || []).map(id => compact({ name: who.get(id) || id, permission: p.permissions?.[id] })),
     milestones: p.milestones?.map(m => compact({ ...m, date: day(m.date, tz, api) })),
-    tasks: partial ? { open: p.openTasks, done: p.doneTasks } : byStatus,
+    tasks: byStatus,
     overdue: open
       .filter(t => isOverdue(t.due, tz))
+      .sort(byDue(tz))
       .slice(0, 10)
       .map(t => brief(t, who, tz, api)),
-    unassigned: partial ? null : open.filter(t => !t.assignee).length,
+    unassigned: open.filter(t => !t.assignee).length,
     next: open
       .filter(t => !isOverdue(t.due, tz))
+      .sort(byDue(tz))
       .slice(0, 10)
       .map(t => brief(t, who, tz, api)),
-    note: partial
-      ? `More than ${SUMMARY_CAP} tasks: open and done are exact; counts by status and unassigned are left out${sorted ? '' : `, and overdue and next are from the newest ${SUMMARY_CAP} only`}.`
-      : null,
     url: p.url,
   });
 }
@@ -358,16 +323,7 @@ async function teamId(api, ref) {
   if (!t) throw bad(`No team matches “${ref}”.`);
   return t.id;
 }
-const colorName = hex => Object.keys(V.PROJECT_COLORS).find(k => V.PROJECT_COLORS[k].toLowerCase() === String(hex).toLowerCase()) || hex;
-const teamView = (t, who) =>
-  compact({
-    id: t.id,
-    name: t.name,
-    description: t.description,
-    icon: t.icon,
-    color: t.color && colorName(t.color),
-    members: t.members.map(id => who.get(id) || id),
-  });
+const teamView = (t, who) => compact({ id: t.id, name: t.name, description: t.description, members: t.members.map(id => who.get(id) || id) });
 const bytesOf = ({ text, base64 }) => {
   if (text != null && base64 != null) throw bad('Send text or base64, not both.');
   if (base64 != null) {
@@ -403,33 +359,28 @@ export const TOOLS = {
   list_my_work: {
     description: 'Tasks assigned to me, soonest due first.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ status: { enum: ['open', 'done', 'all'], default: 'open' }, limit: { type: 'integer', default: 30 }, cursor: CURSOR }),
+    inputSchema: obj({ status: { enum: ['open', 'done', 'all'], default: 'open' }, limit: { type: 'integer', default: 30 } }),
     run: myWork,
   },
   list_tasks: {
     description: 'Tasks by project, status, assignee or text.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ project: KEY, status: str(), assignee: str(), q: str(), includeArchived: BOOL, limit: INT, cursor: CURSOR }),
-    async run(api, { includeArchived, limit, ...q }) {
-      const [page, who, tz] = await Promise.all([
-        api.get('/tasks', { ...q, includeArchived: includeArchived ? 'true' : undefined, limit: perPage(limit, 50) }),
+    inputSchema: obj({ project: KEY, status: str(), assignee: str(), q: str(), includeArchived: BOOL, limit: INT }),
+    async run(api, { includeArchived, limit = 50, ...q }) {
+      const [tasks, who, tz] = await Promise.all([
+        api.all('/tasks', { ...q, includeArchived: includeArchived ? 'true' : undefined }, Math.min(Math.max(limit, 1), 200)),
         names(api),
         tzOf(api),
       ]);
-      return paged(
-        'tasks',
-        page.data.map(t => brief(t, who, tz, api)),
-        page.nextCursor,
-      );
+      return tasks.map(t => brief(t, who, tz, api));
     },
   },
   list_projects: {
     description: 'Projects with open/done task counts.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ includeArchived: BOOL, cursor: CURSOR }),
-    async run(api, { includeArchived, cursor } = {}) {
-      const page = await api.get('/projects', { includeArchived: includeArchived ? 'true' : undefined, limit: PAGE, cursor });
-      const projects = page.data.map(p =>
+    inputSchema: obj({ includeArchived: BOOL }),
+    async run(api, { includeArchived } = {}) {
+      return (await api.all('/projects', { includeArchived: includeArchived ? 'true' : undefined })).map(p =>
         compact({
           key: p.key,
           name: p.name,
@@ -441,19 +392,16 @@ export const TOOLS = {
           favorite: p.favorite,
         }),
       );
-      return paged('projects', projects, page.nextCursor);
     },
   },
   list_members: {
     description: 'People in the workspace.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ cursor: CURSOR }),
-    async run(api, { cursor } = {}) {
-      const page = await api.get('/members', { limit: PAGE, cursor });
-      const people = page.data.map(m =>
+    inputSchema: obj({}),
+    async run(api) {
+      return (await api.all('/members')).map(m =>
         compact({ name: m.name, email: m.email, role: m.role, title: m.title, invited: m.status === 'invited', bot: m.kind === 'bot' }),
       );
-      return paged('people', people, page.nextCursor);
     },
   },
   summarise_project: {
@@ -474,70 +422,56 @@ export const TOOLS = {
   list_activity: {
     description: 'Recent activity, workspace-wide or in a project.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ project: KEY, limit: INT, cursor: CURSOR }),
-    async run(api, { project, limit, cursor }) {
-      const [page, who, tz] = await Promise.all([api.get('/activity', { project, limit: perPage(limit, 20), cursor }), names(api), tzOf(api)]);
-      const lines = page.data.map(
+    inputSchema: obj({ project: KEY, limit: INT }),
+    async run(api, { project, limit = 20 }) {
+      const [page, who, tz] = await Promise.all([api.get('/activity', { project, limit: Math.min(Math.max(limit, 1), 100) }), names(api), tzOf(api)]);
+      return page.data.map(
         a =>
           `${when(a.at, tz)} ${who.get(a.by) || '?'}${a.via ? ` via ${a.via}` : ''} ${a.verb}${a.task ? ` ${a.taskKey || '(deleted task)'}` : ''}${a.extra ? ' ' + a.extra : ''}`,
       );
-      return paged('activity', lines, page.nextCursor);
     },
   },
   list_notifications: {
     description: 'My inbox, newest first, with ids.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ unread: BOOL, limit: INT, cursor: CURSOR }),
-    async run(api, { unread, limit, cursor }) {
+    inputSchema: obj({ unread: BOOL, limit: INT }),
+    async run(api, { unread, limit = 20 }) {
       const [page, who, tz] = await Promise.all([
-        api.get('/notifications', { unread: unread ? 'true' : undefined, limit: perPage(limit, 20), cursor }),
+        api.get('/notifications', { unread: unread ? 'true' : undefined, limit: Math.min(Math.max(limit, 1), 100) }),
         names(api),
         tzOf(api),
       ]);
-      const inbox = page.data.map(n =>
+      return page.data.map(n =>
         compact({ id: n.id, at: when(n.at, tz), from: who.get(n.by), text: n.text, task: n.taskKey, snippet: n.snippet, unread: !n.read }),
       );
-      return paged('notifications', inbox, page.nextCursor);
     },
   },
   list_files: {
     description: 'Files in a project or on a task, newest first.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ project: KEY, task: KEY, cursor: CURSOR }),
-    async run(api, { project, task, cursor }) {
-      const [page, tz] = await Promise.all([api.get('/files', { project, task, limit: PAGE, cursor }), tzOf(api)]);
-      return paged(
-        'files',
-        page.data.map(f => compact({ id: f.id, name: f.name, size: f.size, task: f.taskKey, uploaded: when(f.uploadedAt, tz) })),
-        page.nextCursor,
-      );
+    inputSchema: obj({ project: KEY, task: KEY }),
+    async run(api, { project, task }) {
+      const [files, tz] = await Promise.all([api.all('/files', { project, task }, 100), tzOf(api)]);
+      return files.map(f => compact({ id: f.id, name: f.name, size: f.size, task: f.taskKey, uploaded: when(f.uploadedAt, tz) }));
     },
   },
   list_events: {
     description: 'Calendar events by date, on the person’s clock.' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ project: KEY, from: str('YYYY-MM-DD'), to: str('YYYY-MM-DD'), cursor: CURSOR }),
+    inputSchema: obj({ project: KEY, from: str('YYYY-MM-DD'), to: str('YYYY-MM-DD') }),
     async run(api, { from, to, ...q }) {
       const [f, t] = await Promise.all([dayArg(api, from), dayArg(api, to)]);
-      const [page, keys] = await Promise.all([api.get('/events', { ...q, from: f, to: t, limit: PAGE }), projectKeys(api)]);
-      return paged(
-        'events',
-        page.data.map(e => compact({ id: e.id, title: e.title, date: e.date, time: e.time, project: keys.get(e.project) })),
-        page.nextCursor,
-      );
+      const [events, keys] = await Promise.all([api.all('/events', { ...q, from: f, to: t }, 200), projectKeys(api)]);
+      return events.map(e => compact({ id: e.id, title: e.title, date: e.date, time: e.time, project: keys.get(e.project) }));
     },
   },
   list_views: {
     description: 'Saved views (named task filters shown as project tabs).' + UNTRUSTED,
     annotations: READ,
-    inputSchema: obj({ project: KEY, cursor: CURSOR }),
-    async run(api, { project, cursor }) {
-      const [page, keys] = await Promise.all([api.get('/views', { project, limit: PAGE, cursor }), projectKeys(api)]);
-      return paged(
-        'views',
-        page.data.map(v => compact({ id: v.id, name: v.name, type: v.type, project: keys.get(v.project), filters: v.filters })),
-        page.nextCursor,
-      );
+    inputSchema: obj({ project: KEY }),
+    async run(api, { project }) {
+      const [views, keys] = await Promise.all([api.all('/views', { project }, 200), projectKeys(api)]);
+      return views.map(v => compact({ id: v.id, name: v.name, type: v.type, project: keys.get(v.project), filters: v.filters }));
     },
   },
   get_settings: {
@@ -787,8 +721,6 @@ export const TOOLS = {
         name: str(),
         key: str('1–8 letters'),
         description: str(),
-        icon: ICON,
-        color: COLOR,
         status: enm(PSTATUS),
         lead: str(),
         team: str(),
@@ -796,15 +728,12 @@ export const TOOLS = {
         due: str(WHEN),
         private: BOOL,
         members: arr(obj({ who: str(), permission: enm(PERMS) }, ['who'])),
-        milestones: arr(obj({ name: str(), date: str(WHEN) }, ['name'])),
       },
       ['name'],
     ),
-    async run(api, { team, members, milestones, ...a }) {
-      iconArg(a);
+    async run(api, { team, members, ...a }) {
       const p = await api.post('/projects', {
         ...(await dateArgs(api, a, ['start', 'due'])),
-        ...(milestones ? { milestones: await milestoneArgs(api, milestones) } : {}),
         ...(team ? { team: await teamId(api, team) } : {}),
         ...(members ? { members: members.map(m => compact({ member: m.who, permission: m.permission })) } : {}),
       });
@@ -819,24 +748,23 @@ export const TOOLS = {
         project: KEY,
         name: str(),
         description: str(),
-        icon: ICON,
-        color: COLOR,
         status: enm(PSTATUS),
         lead: str('"" for none'),
         team: str('"" for none'),
         start: DATE,
         due: DATE,
         private: BOOL,
-        milestones: MILESTONES,
+        milestones: arr(obj({ name: str(), date: str(WHEN) }, ['name']), 'Replaces the list'),
         archived: BOOL,
       },
       ['project'],
     ),
     async run(api, { project, lead, team, start, due, archived, milestones, ...rest }) {
-      iconArg(rest);
       const body = {
         ...rest,
-        ...(milestones ? { milestones: await milestoneArgs(api, milestones) } : {}),
+        ...(milestones
+          ? { milestones: await Promise.all(milestones.map(async m => ({ ...m, ...(m.date !== undefined ? { date: await dateArg(api, m.date) } : {}) }))) }
+          : {}),
         ...(lead !== undefined ? { lead: clear(lead) } : {}),
         ...(team !== undefined ? { team: team ? await teamId(api, team) : null } : {}),
         ...(start !== undefined ? { start: await dateArg(api, start) } : {}),
@@ -854,7 +782,7 @@ export const TOOLS = {
             p = archived === cur.archived ? cur : await api.post(`/projects/${seg(cur.key)}/${archived ? 'archive' : 'restore'}`);
           },
         });
-      const view = p => compact({ key: p.key, name: p.name, icon: p.icon, color: p.color, status: p.status, private: p.private, archived: p.archived });
+      const view = p => compact({ key: p.key, name: p.name, status: p.status, private: p.private, archived: p.archived });
       const r = await steps(list);
       if (!r.ok) incomplete(r, p ? { project: view(p) } : {});
       return view(p || (await api.get(`/projects/${seg(project)}`)));
@@ -904,14 +832,10 @@ export const TOOLS = {
   manage_team: {
     annotations: writes({ destructive: true, idempotent: false }),
     description: 'Create, change or delete a team; members replaces who is on it.',
-    inputSchema: obj(
-      { action: enm(['create', 'update', 'delete']), team: str('Id or name'), name: str(), description: str(), icon: ICON, color: COLOR, members: arr(str()) },
-      ['action'],
-    ),
-    async run(api, { action, team, color, ...a }) {
-      iconArg(a);
-      // The API keeps a team's colour as hex; the app picks it by name, as projects do.
-      if (color !== undefined) a.color = V.PROJECT_COLORS[color] || color;
+    inputSchema: obj({ action: enm(['create', 'update', 'delete']), team: str('Id or name'), name: str(), description: str(), members: arr(str()) }, [
+      'action',
+    ]),
+    async run(api, { action, team, ...a }) {
       if (action === 'create') {
         need({ action, ...a }, 'name');
         const t = await api.post('/teams', a);
@@ -1227,11 +1151,7 @@ export function unfence(text) {
 export const RESOURCES = [{ uri: 'sudo://my-work', name: 'my-work', description: 'My open tasks', mimeType: 'text/plain' }];
 export const RESOURCE_TEMPLATES = [{ uriTemplate: 'sudo://project/{key}', name: 'project', description: 'Project summary', mimeType: 'text/plain' }];
 export async function readResource(api, uri) {
-  if (uri === 'sudo://my-work') {
-    // A resource can't be asked for its next page; the tool can.
-    const r = await myWork(api);
-    return r.nextCursor ? { ...r, more: 'Not all of them: call list_my_work with this cursor for the rest.' } : r;
-  }
+  if (uri === 'sudo://my-work') return myWork(api);
   const m = /^sudo:\/\/project\/([A-Za-z0-9_-]+)$/.exec(uri);
   if (m) return projectSummary(api, m[1]);
   return null;

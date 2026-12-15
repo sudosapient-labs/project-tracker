@@ -1034,28 +1034,6 @@ test('list rows on a phone are one plain line, and line up: checkbox, group arro
   expect(await errors()).toEqual([]);
 });
 
-test('the bar for selected tasks sits above the bottom bar, inside the screen, and each of its buttons can be tapped', async ({ page }) => {
-  const errors = watchErrors(page);
-  await signInPhone(page);
-  await visit(page, `project/${key}/list`);
-  await row(page, 'Gear one').locator('.c-check input').tap();
-  const bar = page.locator('.bulkbar');
-  await expect(bar).toContainText('1 selected');
-  const box = await bar.boundingBox();
-  const nav = await page.locator('.bottomnav').boundingBox();
-  expect(box.x).toBeGreaterThanOrEqual(0);
-  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
-  expect(box.y + box.height).toBeLessThanOrEqual(nav.y);
-  for (const name of ['Status', 'Assignee', 'Priority', 'Delete', 'Clear selection'])
-    await expect(bar.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
-  await bar.getByRole('button', { name: 'Status' }).tap();
-  await expect(popup(page)).toBeVisible();
-  await page.keyboard.press('Escape');
-  await bar.getByRole('button', { name: 'Clear selection' }).tap();
-  await expect(bar).toHaveCount(0);
-  expect(await errors()).toEqual([]);
-});
-
 test('settings switches and lists are named by their labels, and a board card has each button reachable', async ({ page }) => {
   const errors = watchErrors(page);
   await signInPhone(page);
@@ -1167,25 +1145,8 @@ test('keyboard hints are left out on a touch screen, and kept on a desktop', asy
   await page.locator('.addrow[data-a="startComposer"]').first().tap();
   await expect(page.locator('#composer-in')).toHaveAttribute('placeholder', 'Task name');
   await page.goBack();
-  // The palette's key hints (↑↓ navigate, ↵ select, Esc).
-  await page.locator('.topsearch').tap();
-  await expect(page.locator('.pal-f')).toBeHidden();
-  await expect(page.locator('.pal-in > kbd')).toBeHidden();
-  await page.goBack();
-  await expect(page.locator('.pal-f')).toHaveCount(0);
-  // A tooltip isn't left behind by a tap (the touch screen keeps :hover on the tapped button).
-  const bell = page.locator('.topbar [data-tip="Notifications"]');
-  await bell.tap();
-  await expect.poll(() => hash(page)).toBe('#notifications');
-  expect(await bell.evaluate(el => getComputedStyle(el, '::after').content)).toBe('none');
 
   const desk = await onDesktop(browser);
-  await desk.page.locator('.topsearch').click();
-  await expect(desk.page.locator('.pal-f')).toBeVisible();
-  await desk.page.keyboard.press('Escape');
-  const deskBell = desk.page.locator('.topbar [data-tip="Notifications"]');
-  await deskBell.hover();
-  await expect.poll(() => deskBell.evaluate(el => getComputedStyle(el, '::after').content)).toBe('"Notifications"');
   await desk.page.evaluate(k => (location.hash = `project/${k}/board`), key);
   await desk.page.locator('.bcol[data-drop-col="todo"] .addcard').click();
   await expect(desk.page.locator('.composer')).toContainText('Enter to add · Esc to cancel', { useInnerText: true });
