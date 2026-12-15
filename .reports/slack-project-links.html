@@ -1,0 +1,190 @@
+<title>Slack Project Links</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a verdict strip, then each check as a log entry with its evidence. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1c2230;
+  --muted: #5d6677;
+  --line: #dfe3ea;
+  --accent: #3a5bd9;
+  --pass: #1f7a4d;
+  --pass-bg: #e6f4ec;
+  --warn: #8a5a00;
+  --warn-bg: #fbf1dc;
+  --code-bg: #eef1f6;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151c; --surface: #1a1f29; --fg: #e4e8ef; --muted: #9aa3b4; --line: #2c3341;
+    --accent: #8ea6ff; --pass: #6fd39f; --pass-bg: #173326; --warn: #f0c060; --warn-bg: #3a2e14; --code-bg: #222938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151c; --surface: #1a1f29; --fg: #e4e8ef; --muted: #9aa3b4; --line: #2c3341;
+  --accent: #8ea6ff; --pass: #6fd39f; --pass-bg: #173326; --warn: #f0c060; --warn-bg: #3a2e14; --code-bg: #222938;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+main { max-width: 760px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2 { text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h2 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 8px; }
+.lede { color: var(--muted); max-width: 62ch; }
+.verdict {
+  display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;
+  background: var(--pass-bg); color: var(--pass); border-radius: 10px; padding: 14px 18px;
+}
+.verdict b { font-size: 1.05rem; }
+.verdict span { color: var(--fg); }
+section { display: grid; gap: 12px; }
+.check { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.check-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; }
+.pill { font: 500 0.75rem var(--mono); letter-spacing: 0.04em; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.pill.pass { background: var(--pass-bg); color: var(--pass); }
+.pill.note { background: var(--warn-bg); color: var(--warn); }
+.steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 12px; min-width: 0; }
+.t { font: 0.8rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.slack {
+  border-left: 3px solid var(--accent); background: var(--code-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 0.9rem; display: block; min-width: 0; overflow-wrap: anywhere;
+}
+.slack .who { display: block; margin-bottom: 4px; font: 500 0.75rem var(--mono); color: var(--muted); }
+.ok { color: var(--pass); font-weight: 600; }
+code { font: 0.85em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.75rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.key { font-family: var(--mono); font-size: 0.82rem; white-space: nowrap; }
+td.dim { color: var(--muted); }
+ul.plain { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.fact { display: grid; gap: 2px; }
+.fact .n { font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fact .l { color: var(--muted); font-size: 0.85rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 480px) { .steps li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">Sudo Tracker · Slack bot · 12 Dec 2026</div>
+    <h1>Slack project links: set up and tested</h1>
+    <p class="lede">Every channel link was cleared, nine projects were linked to their Slack channels, and the bot was tested live in Slack for both jobs: posting a project's progress in its channel, and answering when someone tags it.</p>
+  </header>
+
+  <div class="verdict" role="status">
+    <b>All checks passed</b>
+    <span>Tested live on the real tracker and Slack workspace, 08:35 to 08:37 UTC (14:05 to 14:07 IST).</span>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><span class="n">9</span><span class="l">projects linked to a channel</span></div>
+    <div class="fact"><span class="n">16 s</span><span class="l">new task to Slack post</span></div>
+    <div class="fact"><span class="n">27 s</span><span class="l">task update to Slack post</span></div>
+    <div class="fact"><span class="n">0</span><span class="l">bot errors since start-up</span></div>
+  </div>
+
+  <section>
+    <h2>1. Old links cleared</h2>
+    <div class="check">
+      <div class="check-head"><b>Every channel unlinked before starting again</b><span class="pill pass">PASS</span></div>
+      <p>The tracker had no project linked to a channel. One old link was stored inside the bot itself for <code>#p-sudo-tracker</code>, made with <code>/sudo project</code> before the tracker kept links. It was cleared by running <code>/sudo project none</code> in that channel as Sabari.</p>
+      <div class="slack"><span class="who">tracker bot · #p-sudo-tracker · 08:31 UTC</span>Unlinked this channel from its project. Its new tasks and changes aren’t posted here any more.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Projects linked</h2>
+    <p class="lede">Linked as Sabari through the tracker, the same as setting the Slack channel in each project's settings. A linked channel gets that project's new tasks and changes, and the bot defaults to that project there.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Project</th><th>Key</th><th>Slack channel</th></tr></thead>
+        <tbody>
+          <tr><td>sideprojects/candoproject</td><td class="key">CANDO</td><td>#sq-can-do</td></tr>
+          <tr><td>Yogi / teenfin</td><td class="key">TEENFIN</td><td>#cl-yogi-teenfin</td></tr>
+          <tr><td>Tammul / hirefast</td><td class="key">HIREFAST</td><td>#cl-taamul-hirefast</td></tr>
+          <tr><td>Tammul / bank-analysis</td><td class="key">BANK</td><td>#cl-taamul-bank-analysis</td></tr>
+          <tr><td>Audesy / brand-beat</td><td class="key">BRAND</td><td>#cl-audesy-brandbeat</td></tr>
+          <tr><td>Audesy / adbeat</td><td class="key">ADBEAT</td><td>#cl-audesy-adbeat</td></tr>
+          <tr><td>Shipzy / whatsapp-automation</td><td class="key">WHATSAPP</td><td>#cl-shipzy-whatsapp</td></tr>
+          <tr><td>JgSaw / jgsaw</td><td class="key">JGSAW</td><td>#cl-jgsaw-live</td></tr>
+          <tr><td>bhavya schools 365</td><td class="key">BS</td><td>#lead-bhavya</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede">None of these channels is shared with another company, and the bot is a member of each.</p>
+  </section>
+
+  <section>
+    <h2>3. Progress posts in the linked channel</h2>
+    <div class="check">
+      <div class="check-head"><b>A marked test task in CANDO, followed in #sq-can-do</b><span class="pill pass">PASS</span></div>
+      <ol class="steps">
+        <li><span class="t">08:35:11</span><span>Created <code>CANDO-206</code> “[Test] Slack channel link check (safe to ignore)”.</span></li>
+        <li><span class="t">+16 s</span><div class="slack"><span class="who">tracker bot · #sq-can-do</span>🆕 New task in <b>sideprojects/candoproject</b>: <b>CANDO-206 [Test] Slack channel link check (safe to ignore)</b><br>Unassigned<br>• Sabari K created it <i>(via Claude Code)</i></div></li>
+        <li><span class="t">next</span><span>Commented on the task, then completed it.</span></li>
+        <li><span class="t">+27 s</span><div class="slack"><span class="who">tracker bot · #sq-can-do</span>✏️ Updated in <b>sideprojects/candoproject</b>: <b>CANDO-206 [Test] Slack channel link check (safe to ignore)</b><br>• Sabari K commented on it <i>(via Claude Code)</i><br>• Sabari K completed it <i>(via Claude Code)</i></div></li>
+        <li><span class="t">08:35:55</span><span>Deleted the test task. The channel may show one more update for that deletion.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Tagging the bot</h2>
+    <div class="check">
+      <div class="check-head"><b>A read-only question in #sq-can-do, with a real @mention</b><span class="pill pass">PASS</span></div>
+      <div class="slack"><span class="who">Sabari K · #sq-can-do</span>@tracker Test, please don’t change anything: which project is this channel linked to, how many open tasks does it have, and who is @anson in the tracker?</div>
+      <div class="slack"><span class="who">tracker bot · reply in the thread</span>I didn't change anything. Here's what the tracker shows: • <b>Project:</b> this channel is linked to <b>CANDO</b>, sideprojects/candoproject. It's still in planning. • <b>Open tasks:</b> 1. That's CANDO-203 <i>can-do-project (shopify setup)</i>, a high-priority task assigned to gokul krishnan and waiting for review. Two other tasks are done. • <b>Anson N:</b> Anson N (anson@sudosapient.com) is a <i>Member</i> of the workspace with the title "Member". He's on the same team as you, but he hasn't been added to CANDO. The project's people are you, Janith N Reddy and gokul krishnan.</div>
+      <ul class="plain">
+        <li><span class="ok">✓</span> Named the linked project, CANDO.</li>
+        <li><span class="ok">✓</span> Open-task count matches the tracker: exactly one, CANDO-203, high priority, in review.</li>
+        <li><span class="ok">✓</span> Resolved the Slack mention <code>@anson</code> to the tracker member Anson N, by his Slack account (the fix from PR #165).</li>
+        <li><span class="ok">✓</span> Changed nothing, as asked.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Bot health</h2>
+    <div class="check">
+      <div class="check-head"><b>Running on the right key, no errors</b><span class="pill pass">PASS</span></div>
+      <ul class="plain">
+        <li>The latest deploy is healthy. Its log: “tracker is running as @tracker in Sudo Sapient, acting in the tracker as slack-bot (Socket Mode).”</li>
+        <li>It uses its only key, “Slack”, with Acts for people on, so each request runs with the asking person's own access.</li>
+        <li>No alert or request errors since start-up. The only message is one retry at start, while the tracker was restarting from the same merge.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Not covered</h2>
+    <div class="check">
+      <div class="check-head"><b>Left for Sabari</b><span class="pill note">OPEN</span></div>
+      <ul class="plain">
+        <li>Six projects have no channel yet, because no channel clearly matched: Vencuts / odoo, JgSaw/Amasol, General, Internal Operations, Insight Miner and Yogi / influencer-pirates.</li>
+        <li>The live posting test ran in one channel, #sq-can-do. The other eight links were checked in the tracker's settings, and they use the same mechanism.</li>
+        <li>Anson isn't a member of the private #sq-can-do channel, so he won't see its posts there unless he's added.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Tests run by Claude Code against the production tracker and Slack workspace. Test task CANDO-206 was deleted afterwards; the @mention test changed nothing.</footer>
+</main>
