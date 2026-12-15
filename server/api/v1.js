@@ -285,7 +285,6 @@ export function v1Routes({ limit, uploads }) {
       favorites,
       resetFavorites,
       askedTz,
-      dir: null, // the people this person sees, read on first use (directory below)
       // Each member's clock once per request (activity and events read the caller's on every row).
       V: views(config, me, favorites, keyOf, clock, () => onAsked(clock(me.id), askedTz)),
     };
@@ -301,35 +300,17 @@ export function v1Routes({ limit, uploads }) {
     if (!t || !x.visible.some(p => p.id === t.project)) throw notFound('task', field);
     return t;
   };
-  /* People as this person may see them (Guests don't see everyone's email), read once per request
-     (routes look up to 1000 people in one body) with findMember's lookups; write() drops it. */
-  const directory = x => {
-    if (x.dir) return x.dir;
-    const all = x.repo.all('members', 'ORDER BY created_at, rowid').map(m => memberFor(m, x.me, x.projects));
-    const byId = new Map();
-    const byEmail = new Map();
-    const byName = new Map();
-    const byFirst = new Map();
-    const add = (map, k, m) => (map.get(k) || map.set(k, []).get(k)).push(m);
-    for (const m of all) {
-      if (!byId.has(m.id)) byId.set(m.id, m);
-      const email = m.email && m.email.toLowerCase();
-      if (email && !byEmail.has(email)) byEmail.set(email, m);
-      const name = m.name.toLowerCase();
-      add(byName, name, m);
-      add(byFirst, name.split(/\s+/)[0], m);
-    }
-    return (x.dir = { all, byId, byEmail, byName, byFirst });
-  };
-  const people = x => directory(x).all;
+  /* People as this person may see them (Guests don't see everyone's email). */
+  const people = x => x.repo.all('members', 'ORDER BY created_at, rowid').map(m => memberFor(m, x.me, x.projects));
   /* 'me', an id, an email, a full name, or a first name when only one person has it. */
   const findMember = (x, ref, field) => {
     if (ref === 'me') return x.me;
     const lc = ref.trim().toLowerCase();
-    const d = directory(x);
-    const hit = d.byId.get(ref) || d.byEmail.get(lc);
+    const all = people(x);
+    const hit = all.find(m => m.id === ref) || all.find(m => m.email && m.email.toLowerCase() === lc);
     if (hit) return hit;
-    const first = d.byName.get(lc) || d.byFirst.get(lc) || [];
+    const named = all.filter(m => m.name.toLowerCase() === lc);
+    const first = named.length ? named : all.filter(m => m.name.toLowerCase().split(/\s+/)[0] === lc);
     if (first.length === 1) return first[0];
     if (first.length > 1) throw new ApiFail(400, `More than one person matches “${ref}”: use their email.`, 'ambiguous', field);
     throw new ApiFail(400, `Nobody in the workspace matches “${ref}”.`, 'invalid_request', field);
@@ -357,8 +338,6 @@ export function v1Routes({ limit, uploads }) {
     const { results, failed, links } = x.c.var.engine.apply(x.c.var.auth, ops, null, { via: x.c.var.via, atomic: true });
     // Invite links, for servers that expose them (development).
     x.links = links;
-    // The write may have changed who's in the workspace (or what they're called).
-    x.dir = null;
     if (!failed) x.c.set('committed', true);
     if (failed) {
       const m = /^(\w+): (.*)$/.exec(failed.error);
