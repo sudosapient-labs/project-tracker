@@ -124,12 +124,10 @@ function richDesc(ctx, desc, pid) {
     err = e;
   }
   ctx.richMsLeft -= performance.now() - t0;
-  // A description the checks refused says why, however long that took: the time still counts
-  // against the rest of the request.
-  if (err) throw err;
   // Over the time budget: refused even if it was sanitised (alone in its request: for good).
   if (ctx.richMsLeft < 0 && typeof desc === 'string')
     throw fresh ? new Reject('desc: This description takes too long to process. Simplify its formatting.', 413) : busy();
+  if (err) throw err;
   return out;
 }
 function settleDesc(ctx, desc, pid) {
@@ -287,7 +285,6 @@ export function removeMemberCascade(ctx, m) {
   // Their deleted comments kept for someone else's Undo go too, so nothing they wrote outlives them there.
   ctx.db.run("DELETE FROM recent_deletes WHERE json_extract(data, '$.by') = ?", m.id);
   ctx.db.run('DELETE FROM users WHERE id = ?', m.id);
-  ctx.db.run('INSERT OR IGNORE INTO retired_members (id, retired_at) VALUES (?, ?)', m.id, ctx.now);
   ctx.db.run('UPDATE auth_tokens SET used_at = ? WHERE (email = ? OR user_id = ?) AND used_at IS NULL', ctx.now, m.email, m.id);
 }
 
@@ -486,9 +483,6 @@ export const RULES = {
     serverOwned: ['email', 'status', 'last', 'kind'],
     create(ctx, m) {
       notGuest(ctx, 'invite people');
-      // Someone who left keeps their id on what they wrote; a newcomer with it would inherit that.
-      if (ctx.db.get('SELECT 1 FROM retired_members WHERE id = ?', m.id))
-        throw new Reject('That id belonged to someone who left. Invite them with a new one.', 409);
       delete m.kind;
       m.email = m.email.trim().toLowerCase();
       if (ctx.db.get("SELECT 1 FROM members WHERE lower(json_extract(data, '$.email')) = ?", m.email))

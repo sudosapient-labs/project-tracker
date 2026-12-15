@@ -933,8 +933,7 @@ export function registerMore(h) {
       if (b.name !== undefined) v.name = b.name;
       if (b.color !== undefined) v.c = b.color;
       if (b.brand !== undefined) v.brand = b.brand;
-      // As the zone database spells it ('asia/dubai' → 'Asia/Dubai'); null unsets it.
-      if (b.timeZone !== undefined) v.tz = b.timeZone && validTz(b.timeZone);
+      if (b.timeZone !== undefined) v.tz = b.timeZone;
       if (Object.keys(v).length) write(x, [{ c: 'ws', k: 'patch', v }]);
       return wsView(x);
     },

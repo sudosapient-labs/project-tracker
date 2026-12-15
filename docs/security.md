@@ -18,9 +18,6 @@ How Sudo Sapient protects accounts and data. Production behaviour applies whenev
 - New accounts verify their email (`REQUIRE_EMAIL_VERIFICATION`), except those who signed up through
   an emailed invite, which already proves the address.
 - Passwords: at least 10 characters including a number or symbol, hashed with scrypt.
-- A member id is never given out twice: the id of someone who left stays on what they wrote, so a
-  new member with it would inherit (and could edit) their comments and history. Creating a member
-  with a retired id is refused (`409`).
 
 ## Sessions
 
@@ -180,9 +177,7 @@ open` only opens (or prints) a link on the workspace's own origin.
 
 - Every response carries a strict CSP: scripts only from the app, `base-uri 'none'`,
   `form-action 'self'`, `object-src 'none'`, `frame-ancestors 'none'` (styles and fonts also allow
-  Google Fonts), and `X-Frame-Options: DENY` to match. Requests from the page (`connect-src`) go only
-  to the app and PostHog's US endpoints: product analytics, on the live site only
-  (`src/core/analytics.js`), with every text and input masked and people kept anonymous.
+  Google Fonts), and `X-Frame-Options: DENY` to match.
 - Every `/api` response, file downloads included, carries `Cache-Control: no-store`, so no data
   is kept in the browser's cache or a shared one; signing out also sends
   `Clear-Site-Data: "cache"`.

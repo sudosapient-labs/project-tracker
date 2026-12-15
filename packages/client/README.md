@@ -53,13 +53,8 @@ try {
   `parseWhen` or `fromWallClock`. `checkWhen` is the API's input check. Don't take a timed value's day
   with `slice(0, 10)`: that's its UTC day.
   `validZone` says whether something is a time zone (an IANA name such as `Asia/Dubai`, not an
-  offset) and gives it spelled one way (`asia/dubai` → `Asia/Dubai`), and `modernZone` also gives an old name under today's (`Asia/Calcutta` → `Asia/Kolkata`):
+  offset), and `modernZone` also gives an old name under today's (`Asia/Calcutta` → `Asia/Kolkata`):
   the same check the server makes.
-
-- `@sudosapient/client/values`: the values a field can hold, defined once for the app, the server,
-  the CLI, the MCP server and the Slack bot: task statuses, priorities and labels, project statuses,
-  colours and icons, repeats, reactions, permission levels, roles, saved view types and filters.
-  Add a value here, not in a client.
 
 Endpoints, fields and errors are in the workspace's API reference (`/api/docs`) and in
 [docs/api.md](../../docs/api.md).
