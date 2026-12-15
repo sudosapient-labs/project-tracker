@@ -1,12 +1,12 @@
 /* =====================================================================
    SETTINGS · AUTH · ONBOARDING · DESIGN SYSTEM · SYSTEM STATES
    ===================================================================== */
-import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
+import { ago, dOff, dayKey, esc, fmtDate } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
 import { timeZones, tzCity } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
 import { D, S, keysRevokedByPasswordChange, me } from '../core/store.js';
-import { av, emptyLine, pIcon, seg } from '../ui/helpers.js';
+import { av, pIcon, seg } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
 import { page404 } from './errors.js';
 import { SHORTCUTS } from '../overlays/modals.js';
@@ -320,7 +320,7 @@ export function settingsBody(sec, title) {
       );
     case 'members':
       return (
-        H(`${plural(d.members.length, 'person', 'people')} ${d.members.length === 1 ? 'has' : 'have'} access to ${esc(d.ws.name)}.`) +
+        H(`${d.members.length} people have access to ${esc(d.ws.name)}.`) +
         `<div class="row" style="margin-bottom:12px"><button class="btn btn-primary" data-a="invite">${ic('user-plus', 14)}Invite member</button><button class="btn btn-secondary" data-a="go" data-r="members">Open member directory</button></div>
       <div class="panel" style="overflow:hidden">${d.members.map(m => `<div class="mini" style="min-height:52px;cursor:default" data-ctx="member" data-id="${m.id}">${av(m.id, 'md', false)}<div class="grow"><div style="font-weight:500">${esc(m.name)}</div><div class="faint" style="font-size:12px">${esc(m.email)}</div></div>${m.status === 'invited' ? '<span class="badge amber">Invited</span>' : ''}${m.role === 'Owner' ? `<span class="pillbtn">${ic('crown', 13)}Owner</span>` : `<button class="pillbtn bordered" data-a="pop" data-pop="role" data-id="${m.id}">${m.role}${ic('chevron-down', 12)}</button>`}<button class="ibtn ibtn-sm" data-a="ctxBtn" data-ctx="member" data-id="${m.id}" aria-label="Options">${ic('ellipsis', 14)}</button></div>`).join('')}</div>`
       );
@@ -346,7 +346,7 @@ export function settingsBody(sec, title) {
           ),
         ) +
         srow('Show completed tasks on boards', '', tog('showDoneBoard', P.showDoneBoard !== false)) +
-        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button><button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button></div></div>`).join('') : emptyLine('No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.')}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
+        `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button><button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button></div></div>`).join('') : `<p class="faint" style="padding:12px 0">No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.</p>`}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
       );
     }
     case 'permissions':
@@ -559,7 +559,7 @@ function apiSection() {
             );
           })
           .join('')
-      : emptyLine('No keys yet.')
+      : `<p class="faint" style="padding:12px 0">No keys yet.</p>`
   }</div>
   <div class="sblock"><h2>Docs</h2><p class="muted" style="font-size:13px">REST reference and a console to try requests: <a class="link" href="/api/docs" target="_blank" rel="noopener">API docs</a> (<a class="link" href="/api/v1/openapi.json" target="_blank" rel="noopener">OpenAPI</a>). MCP endpoint: <span class="mono" style="user-select:all">${esc(origin)}/api/mcp</span>. Changes made with a key show in Activity as “via” the app that made them.</p></div>`;
 }
@@ -576,7 +576,7 @@ function botsSection() {
   const projPick = (name, on = []) =>
     projects.length
       ? `<div class="row" style="gap:6px 14px;flex-wrap:wrap">${projects.map(p => `<label class="row" style="gap:6px;font-size:13px"><input type="checkbox" class="check" name="${name}" value="${esc(p.id)}" ${on.includes(p.id) ? 'checked' : ''}>${esc(p.name)}</label>`).join('')}</div>`
-      : emptyLine('No projects yet.');
+      : '<span class="faint" style="font-size:13px">No projects yet.</span>';
   const roleSel = (id, v = 'Member') =>
     `<select class="select" id="${id}" style="width:auto;min-width:120px" aria-label="Role">${['Member', 'Guest'].map(r => `<option ${r === v ? 'selected' : ''}>${r}</option>`).join('')}</select>`;
   const who = id => (id ? esc(D().members.find(m => m.id === id)?.name || 'Former member') : 'Former member');
@@ -585,7 +585,7 @@ function botsSection() {
     const m = b.id === open;
     const head = srow(
       `<span class="row" style="gap:8px">${av(b.id, 'sm', false)}${esc(b.name)}<span class="badge accent bot-badge">Bot</span><span class="badge">${esc(b.role)}</span></span>`,
-      `${plural(b.projects.length, 'project')} · ${plural(b.keys.length, 'key')} · Created ${when(b.createdAt)}`,
+      `${b.projects.length} project${b.projects.length === 1 ? '' : 's'} · ${b.keys.length} key${b.keys.length === 1 ? '' : 's'} · Created ${when(b.createdAt)}`,
       `<button class="btn btn-secondary btn-sm" data-a="openBot" data-id="${esc(b.id)}" aria-expanded="${m}">${m ? 'Close' : 'Manage'}</button>`,
     );
     if (!m) return head;
@@ -599,7 +599,7 @@ function botsSection() {
             ),
           )
           .join('')
-      : emptyLine('No keys yet.');
+      : '<p class="faint" style="padding:8px 0;font-size:13px">No keys yet.</p>';
     return `${head}<div class="panel" style="padding:14px;margin:4px 0 12px" id="bot-panel">
       <form data-submit="saveBot" data-id="${esc(b.id)}" class="col" style="gap:12px">
         <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-edit-name">Name</label><input class="input ${e.botEdit ? 'is-error' : ''}" id="bot-edit-name" data-in="botEditName" data-hold maxlength="80" value="${esc(S.ui.botEditName ?? b.name)}">${err('botEdit')}</div>
@@ -622,7 +622,7 @@ function botsSection() {
       <div class="row" style="gap:8px"><input class="input mono" id="bot-token" readonly value="${esc(fresh.token)}" style="flex:1" aria-label="New bot key"><button class="btn btn-primary btn-sm" data-a="copyText" data-text="${esc(fresh.token)}">${ic('copy', 13)}Copy</button><button class="btn btn-ghost btn-sm" data-a="dismissBotKey">Done</button></div></div>`
       : ''
   }
-  ${bots.map(row).join('') || emptyLine('No bots yet.')}
+  ${bots.map(row).join('') || '<p class="faint" style="padding:8px 0">No bots yet.</p>'}
   <form data-submit="createBot" class="col" style="gap:12px;margin-top:14px"><h3 style="font-size:13px;margin:0">New bot</h3>
     <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start"><div class="field" style="flex:1;min-width:200px"><label class="label" for="bot-name">Name</label><input class="input ${e.botName ? 'is-error' : ''}" id="bot-name" data-in="botName" placeholder="e.g. Release Bot" maxlength="80" value="${esc(S.ui.botName || '')}">${err('botName')}</div>
     <div class="field"><label class="label" for="bot-role">Role</label>${roleSel('bot-role')}</div></div>

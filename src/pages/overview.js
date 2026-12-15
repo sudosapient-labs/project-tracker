@@ -3,7 +3,7 @@ import { compareDue, diffD, esc, fmtDate, parse, relDate, today } from '../core/
 import { ic } from '../core/icons.js';
 import { STATUSES } from '../core/constants.js';
 import { D, allTasks, canSee, isOver, mem, pColor, progressOf, tasksOf, visibleProjects } from '../core/store.js';
-import { av, emptyLine, pIcon, pStatus, progBar, stIcon } from '../ui/helpers.js';
+import { av, pIcon, pStatus, progBar, stIcon } from '../ui/helpers.js';
 
 export function pageOverview() {
   const ps = visibleProjects().filter(canSee);
@@ -30,13 +30,13 @@ export function pageOverview() {
     </div>
     <div class="grid2">
       <section class="panel"><div class="panel-h"><h2>Portfolio</h2></div>
-        <div class="dtable-wrap"><table class="dtable portfolio"><thead><tr><th>Project</th><th>Lead</th><th>Status</th><th>Progress</th><th class="ctr">Open</th><th class="ctr">Overdue</th><th>Due</th></tr></thead><tbody>
+        <div style="overflow-x:auto"><table class="perm-t portfolio" style="min-width:560px"><thead><tr><th style="padding-left:14px">Project</th><th style="text-align:left">Lead</th><th style="text-align:left">Status</th><th style="text-align:left">Progress</th><th>Open</th><th>Overdue</th><th style="text-align:left">Due</th></tr></thead><tbody>
         ${ps
           .map(p => {
             const ts = tasksOf(p.id);
             const pr = progressOf(p.id);
             const ov = ts.filter(isOver).length;
-            return `<tr data-a="go" data-r="project" data-id="${p.id}" data-tab="overview"><td><span class="row">${pIcon(p, '', 14)}<span class="pname" style="font-weight:500" title="${esc(p.name)}">${esc(p.name)}</span></span></td><td><span class="row">${av(p.lead, 'sm')}<span class="muted trunc">${esc(mem(p.lead)?.name.split(' ')[0])}</span></span></td><td>${pStatus(p.status)}</td><td><span class="row">${progBar(pr, p.status === 'complete' ? 'green' : p.status === 'risk' ? 'red' : '')}<span class="num faint" style="font-size:11.5px;width:30px">${pr}%</span></span></td><td class="num ctr">${ts.filter(t => t.status !== 'done').length}</td><td class="num ctr" style="${ov ? 'color:var(--red)' : 'color:var(--text-3)'}">${ov}</td><td class="num muted">${fmtDate(p.due)}</td></tr>`;
+            return `<tr style="cursor:pointer" data-a="go" data-r="project" data-id="${p.id}" data-tab="overview"><td style="padding-left:14px"><span class="row">${pIcon(p, '', 14)}<span class="pname" style="font-weight:500" title="${esc(p.name)}">${esc(p.name)}</span></span></td><td style="text-align:left"><span class="row">${av(p.lead, 'sm')}<span class="muted trunc">${esc(mem(p.lead)?.name.split(' ')[0])}</span></span></td><td style="text-align:left">${pStatus(p.status)}</td><td><span class="row">${progBar(pr, p.status === 'complete' ? 'green' : p.status === 'risk' ? 'red' : '')}<span class="num faint" style="font-size:11.5px;width:30px">${pr}%</span></span></td><td class="num">${ts.filter(t => t.status !== 'done').length}</td><td class="num" style="${ov ? 'color:var(--red)' : 'color:var(--text-3)'}">${ov}</td><td style="text-align:left" class="num muted">${fmtDate(p.due)}</td></tr>`;
           })
           .join('')}
         </tbody></table></div>
@@ -62,7 +62,7 @@ export function pageOverview() {
             .join('')}
         </div></section>
         <section class="panel"><div class="panel-h"><h2>Upcoming milestones</h2></div><div class="panel-b">
-          ${ms.map(m => `<div class="row" style="height:32px;font-size:13px;cursor:pointer" data-a="go" data-r="project" data-id="${m.p.id}" data-tab="timeline"><span style="width:9px;height:9px;transform:rotate(45deg);background:${pColor(m.p)};border-radius:2px;flex-shrink:0;margin:0 3px"></span><span class="grow trunc">${esc(m.name)} <span class="faint">· ${esc(m.p.name)}</span></span><span class="num muted">${relDate(m.date)}</span></div>`).join('') || emptyLine('No upcoming milestones')}
+          ${ms.map(m => `<div class="row" style="height:32px;font-size:13px;cursor:pointer" data-a="go" data-r="project" data-id="${m.p.id}" data-tab="timeline"><span style="width:9px;height:9px;transform:rotate(45deg);background:${pColor(m.p)};border-radius:2px;flex-shrink:0;margin:0 3px"></span><span class="grow trunc">${esc(m.name)} <span class="faint">· ${esc(m.p.name)}</span></span><span class="num muted">${relDate(m.date)}</span></div>`).join('') || '<div class="faint">No upcoming milestones</div>'}
         </div></section>
       </div>
     </div>

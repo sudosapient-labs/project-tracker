@@ -30,7 +30,7 @@ export function pageActivity() {
         ['projects', 'Projects'],
       ].map(([k, n]) => ({ on: f === k, attrs: `data-a="set" data-k="actFilter" data-v="${k}"`, html: n })),
     )}
-    <select class="select select-sm" data-in="actWho" aria-label="Filter by person"><option value="all">Everyone</option>${D()
+    <select class="select" style="height:26px;width:auto;font-size:12px" data-in="actWho" aria-label="Filter by person"><option value="all">Everyone</option>${D()
       .members.map(m => `<option value="${m.id}" ${who === m.id ? 'selected' : ''}>${esc(m.name)}</option>`)
       .join('')}</select></div>
     ${

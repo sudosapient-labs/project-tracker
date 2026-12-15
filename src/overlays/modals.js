@@ -1,5 +1,5 @@
 /* ---------------- MODALS ---------------- */
-import { $$, ago, dayKey, esc, fmtDateTime, MOD, plural } from '../core/utils.js';
+import { $$, MOD, ago, dayKey, esc, fmtDateTime } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PCOLORS, PICONS } from '../core/constants.js';
 import { D, S, canManage, canSee, me, mem, memName, pColor, proj, task, teamsList } from '../core/store.js';
@@ -82,7 +82,7 @@ export function modalHtml(m) {
     case 'saveView':
       return wrap(
         'sm',
-        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input ${S.ui.errors.svname ? 'is-error' : ''}" id="sv-name" data-in="svform" data-f="name" value="${esc(S.ui.svform?.name || '')}" placeholder="e.g. Design review queue" autofocus aria-invalid="${!!S.ui.errors.svname}" aria-describedby="sv-name-err">${S.ui.errors.svname ? `<span class="err" id="sv-name-err">${ic('circle-alert', 12)}${esc(S.ui.errors.svname)}</span>` : ''}</div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type" data-in="svform" data-f="type">${['list', 'board', 'table'].map(t => `<option value="${t}" ${(S.ui.svform?.type || 'list') === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div>${m.nf ? `<div class="hint">${plural(m.nf, 'filter')} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
+        `${H('Save view', 'Save the current filters as a tab on this project.')}<form class="modal-b" data-submit="saveViewSubmit"><div class="field"><label class="label" for="sv-name">View name</label><input class="input ${S.ui.errors.svname ? 'is-error' : ''}" id="sv-name" data-in="svform" data-f="name" value="${esc(S.ui.svform?.name || '')}" placeholder="e.g. Design review queue" autofocus aria-invalid="${!!S.ui.errors.svname}" aria-describedby="sv-name-err">${S.ui.errors.svname ? `<span class="err" id="sv-name-err">${ic('circle-alert', 12)}${esc(S.ui.errors.svname)}</span>` : ''}</div><div class="field"><label class="label" for="sv-type">Layout</label><select class="select" id="sv-type" data-in="svform" data-f="type">${['list', 'board', 'table'].map(t => `<option value="${t}" ${(S.ui.svform?.type || 'list') === t ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select></div>${m.nf ? `<div class="hint">${m.nf} filter${m.nf > 1 ? 's' : ''} will be saved with this view.</div>` : '<div class="alert info">' + ic('info', 14) + '<span>No filters are active — the view will show all tasks. You can add filters after saving.</span></div>'}</form><div class="modal-f"><span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="saveViewSubmit">Save view</button></div>`,
       );
   }
   return '';
@@ -246,7 +246,7 @@ export function shareModal(m, H) {
           if (!x) return '';
           const perm = permOf(x);
           return `<div class="row" style="height:44px">${av(id, 'md', false)}<div class="grow"><div style="font-weight:500;font-size:13px">${esc(x.name)}${id === D().me ? ' <span class="faint" style="font-weight:400">(you)</span>' : ''}</div><div class="faint" style="font-size:11.5px">${esc(x.email)}${id === p.lead ? ' · Project lead' : ''}</div></div>
-          ${id === p.lead || !edit ? `<span class="muted" style="font-size:12.5px;padding-right:8px">${perm}</span>` : `<select class="select select-sm" style="border-color:transparent;background-color:transparent" data-in="sharePerm" data-id="${p.id}" data-mid="${id}" aria-label="Permission for ${esc(x.name)}">${PERMS.map(q => `<option ${q === perm ? 'selected' : ''}>${q}</option>`).join('')}<option value="__remove">Remove access</option></select>`}</div>`;
+          ${id === p.lead || !edit ? `<span class="muted" style="font-size:12.5px;padding-right:8px">${perm}</span>` : `<select class="select" style="width:auto;height:26px;font-size:12px;border-color:transparent;background-color:transparent" data-in="sharePerm" data-id="${p.id}" data-mid="${id}" aria-label="Permission for ${esc(x.name)}">${PERMS.map(q => `<option ${q === perm ? 'selected' : ''}>${q}</option>`).join('')}<option value="__remove">Remove access</option></select>`}</div>`;
         })
         .join('')}
     </div>

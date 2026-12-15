@@ -45,12 +45,12 @@ export function pageProjects() {
       })
       .join('')}</div>`;
   else
-    body = `<div class="panel dtable-wrap"><table class="dtable ptable"><thead><tr><th>Project</th><th>Status</th><th>Lead</th><th>Team</th><th style="width:16%">Progress</th><th class="ctr">Tasks</th><th>Start</th><th>Due</th><th>Last activity</th><th></th></tr></thead><tbody>
+    body = `<div class="panel" style="overflow-x:auto"><table class="perm-t ptable" style="min-width:860px"><thead><tr><th style="padding-left:14px">Project</th><th style="text-align:left">Status</th><th style="text-align:left">Lead</th><th style="text-align:left">Team</th><th style="text-align:left;width:16%">Progress</th><th>Tasks</th><th style="text-align:left">Start</th><th style="text-align:left">Due</th><th style="text-align:left">Last activity</th><th></th></tr></thead><tbody>
     ${ps
       .map(p => {
         const ts = tasksOf(p.id);
         const pr = progressOf(p.id);
-        return `<tr data-a="go" data-r="project" data-id="${p.id}" data-ctx="project"><td><span class="row">${pIcon(p, '', 14)}<span style="font-weight:500">${esc(p.name)}</span></span></td><td>${pStatus(p.status)}</td><td><span class="row">${av(p.lead, 'sm')}${esc(mem(p.lead)?.name)}</span></td><td class="muted">${esc(TM[p.team]?.name)}</td><td><span class="row">${progBar(pr)}<span class="num faint" style="font-size:11.5px">${pr}%</span></span></td><td class="num ctr">${ts.length}</td><td class="num muted">${fmtDate(p.start)}</td><td class="num muted">${fmtDate(p.due)}</td><td class="muted">${p.last == null ? '—' : ago(minsAgo(p.last))}</td><td><button class="ibtn ibtn-sm" data-a="ctxBtn" data-ctx="project" data-id="${p.id}" aria-label="Options">${ic('ellipsis', 14)}</button></td></tr>`;
+        return `<tr style="cursor:pointer" data-a="go" data-r="project" data-id="${p.id}" data-ctx="project"><td style="padding-left:14px"><span class="row">${pIcon(p, '', 14)}<span style="font-weight:500">${esc(p.name)}</span></span></td><td style="text-align:left">${pStatus(p.status)}</td><td style="text-align:left"><span class="row">${av(p.lead, 'sm')}${esc(mem(p.lead)?.name)}</span></td><td style="text-align:left" class="muted">${esc(TM[p.team]?.name)}</td><td><span class="row">${progBar(pr)}<span class="num faint" style="font-size:11.5px">${pr}%</span></span></td><td class="num">${ts.length}</td><td style="text-align:left" class="num muted">${fmtDate(p.start)}</td><td style="text-align:left" class="num muted">${fmtDate(p.due)}</td><td style="text-align:left" class="muted">${p.last == null ? '—' : ago(minsAgo(p.last))}</td><td><button class="ibtn ibtn-sm" data-a="ctxBtn" data-ctx="project" data-id="${p.id}" aria-label="Options">${ic('ellipsis', 14)}</button></td></tr>`;
       })
       .join('')}
     </tbody></table></div>`;
@@ -58,10 +58,12 @@ export function pageProjects() {
     <div class="ph"><div><h1>Projects</h1><p>${visibleProjects().filter(p => p.status !== 'complete').length} active · ${visibleProjects().filter(p => p.status === 'complete').length} completed</p></div><div class="acts"><button class="btn btn-primary" data-a="newProject">${ic('plus', 14)}New project</button></div></div>
     <div class="row" style="margin-bottom:16px;flex-wrap:wrap;gap:8px">
       <div class="inwrap">${ic('search', 13)}<input class="input search-sm" id="proj-q" data-in="projQ" placeholder="Search projects" value="${esc(u.projQ || '')}" aria-label="Search projects"></div>
-      <select class="select select-sm" data-in="projStatus" aria-label="Filter by status"><option value="all">All statuses</option>${Object.entries(PSTAT)
+      <select class="select" style="height:26px;width:auto;font-size:12px" data-in="projStatus" aria-label="Filter by status"><option value="all">All statuses</option>${Object.entries(
+        PSTAT,
+      )
         .map(([k, v]) => `<option value="${k}" ${st === k ? 'selected' : ''}>${v.name}</option>`)
         .join('')}</select>
-      <select class="select select-sm" data-in="projSort" aria-label="Sort">${[
+      <select class="select" style="height:26px;width:auto;font-size:12px" data-in="projSort" aria-label="Sort">${[
         ['recent', 'Recently active'],
         ['name', 'Name'],
         ['due', 'Due date'],

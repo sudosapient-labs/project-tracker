@@ -19,7 +19,7 @@ export function tlControls(key, p = null) {
     ].map(([k, n]) => ({ on: S.ui.tlZoom === k, attrs: `data-a="set" data-k="tlZoom" data-v="${k}"`, html: n })),
     { style: 'margin-left:4px' },
   )}
-  <select class="select select-sm" style="margin-left:4px" data-in="tlGroup" aria-label="Group by">${[
+  <select class="select" style="height:26px;width:auto;font-size:12px;margin-left:4px" data-in="tlGroup" aria-label="Group by">${[
     ['status', 'Group: Status'],
     ['assignee', 'Group: Assignee'],
     ['project', 'Group: Project'],

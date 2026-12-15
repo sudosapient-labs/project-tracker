@@ -1,4 +1,3 @@
-// @ts-check
 /* MCP over Streamable HTTP: POST a JSON-RPC message (or batch) and get the reply as JSON. There are
    no server-initiated messages, so GET has no stream (405) and DELETE has nothing to end.
 

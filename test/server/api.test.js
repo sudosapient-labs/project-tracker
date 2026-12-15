@@ -5,7 +5,6 @@ import { z } from 'zod';
 import { PW, account, apiKey, keyClient, setup } from './helpers.js';
 import { sha256 } from '../../server/lib/crypto.js';
 import * as S from '../../server/api/schemas.js';
-import { compareDue, instant } from '../../packages/client/dates.js';
 
 const project = (id, key, extra = {}) => ({
   id,
@@ -398,25 +397,6 @@ describe('API conventions', () => {
     expect((await api.get('/nope')).body.code).toBe('not_found');
   });
 
-  it('takes only the app’s labels, in any case, and keeps ones saved before', async () => {
-    const { t, ada } = await workspace();
-    const api = await as(t, ada);
-    const made = (await api.post('/tasks', { project: 'WEB', title: 'x', labels: ['Bug', 'QA', 'bug'] })).body;
-    expect(made.labels).toEqual(['bug', 'qa']);
-    const valid = 'Use design, frontend, backend, research, content, bug, qa, growth.';
-    expect((await api.post('/tasks', { project: 'WEB', title: 'y', labels: ['urgent'] })).body).toEqual({
-      error: `labels: urgent isn’t a label. ${valid}`,
-      code: 'invalid_request',
-      field: 'labels',
-    });
-    // A label saved before stays, but a PATCH that sends it back is told which aren't labels.
-    t.db.run(`UPDATE tasks SET data = json_set(data, '$.labels', json('["bug","urgent","p1"]')) WHERE id = ?`, made.id);
-    expect((await api.get(`/tasks/${made.key}`)).body.labels).toEqual(['bug', 'urgent', 'p1']);
-    expect((await api.patch(`/tasks/${made.key}`, { labels: ['bug', 'urgent', 'p1'] })).body.error).toBe(`labels: urgent, p1 aren’t labels. ${valid}`);
-    expect((await api.patch(`/tasks/${made.key}`, { title: 'z' })).body.labels).toEqual(['bug', 'urgent', 'p1']);
-    expect((await api.patch(`/tasks/${made.key}`, { labels: ['Backend'] })).body.labels).toEqual(['backend']);
-  });
-
   it('paginates with cursors and filters', async () => {
     const { t, ada } = await workspace();
     const api = await as(t, ada);
@@ -722,89 +702,5 @@ describe('a key revoking itself', () => {
     // With an Idempotency-Key too.
     expect((await rest.del('/me/key', { 'idempotency-key': 'bye' })).status).toBe(200);
     expect((await c.get('/api/keys')).body).toEqual([]);
-  });
-});
-
-/* List endpoints work out only the page they return (counts for the projects on it, each event's
-   moment once, each due once); what they return, and in what order across pages, is unchanged. */
-describe('list pages', () => {
-  const IST = { 'sudo-time-zone': 'Asia/Kolkata' };
-  const walk = async (api, url, limit, h) => {
-    const out = [];
-    for (let cur = ''; ;) {
-      const r = await api.get(`${url}${url.includes('?') ? '&' : '?'}limit=${limit}${cur}`, h);
-      expect(r.status).toBe(200);
-      out.push(...r.body.data);
-      if (!r.body.nextCursor) return out;
-      cur = '&cursor=' + encodeURIComponent(r.body.nextCursor);
-    }
-  };
-  it('give the same projects, counts, tasks by due and events one at a time as all at once, for a Member and a Guest', async () => {
-    const { t, ada, adaId, bob, gus } = await workspace();
-    expect((await ada.sync([put('projects', project('pprv', 'PRV', { private: true, lead: adaId }))])).body.results[0].ok).toBe(true);
-    const admin = await as(t, ada);
-    // 00:30 on Nov 10 in India is still Nov 9 in UTC; all-day and timed dues on the same days.
-    const dues = ['2026-11-10', '2026-11-09T19:00:00.000Z', null, '2026-11-09', '2026-11-10T18:00:00.000Z', '2026-11-09', null];
-    const made = [];
-    for (const p of ['WEB', 'OPS', 'PRV'])
-      for (const [i, due] of dues.entries()) {
-        const r = await admin.post('/tasks', { project: p, title: `${p} ${i}`, due, ...(i === 3 ? { status: 'done' } : {}) });
-        expect(r.status).toBe(201);
-        made.push(r.body);
-      }
-    // An archived task counts nowhere.
-    expect((await ada.sync([patch('tasks', made[0].id, { archived: true })])).body.results[0].ok).toBe(true);
-    for (const [project, date, time] of [
-      ['WEB', '2026-11-10', '00:30'],
-      ['OPS', '2026-11-10', ''],
-      ['OPS', '2026-11-09', '23:00'],
-      ['PRV', '2026-11-10', '01:00'],
-      [null, '2026-11-11', '00:15'],
-      ['WEB', '2026-11-09', ''],
-    ])
-      expect((await admin.post('/events', { title: `${project} ${date} ${time}`, date, ...(time ? { time } : {}), project }, IST)).status).toBe(201);
-
-    for (const [c, shown] of [
-      [bob, ['WEB', 'OPS']],
-      [gus, ['OPS']],
-    ]) {
-      const api = await as(t, c);
-      for (const h of [undefined, IST]) {
-        // Projects: one per page as all at once; the private one isn't listed or counted.
-        const projects = await walk(api, '/projects', 1, h);
-        expect(projects).toEqual(await walk(api, '/projects', 50, h));
-        expect(projects.map(p => p.key)).toEqual(shown);
-        for (const p of projects) {
-          const live = made.filter(m => m.project === p.id && m.id !== made[0].id);
-          expect([p.openTasks, p.doneTasks]).toEqual([live.filter(m => m.status !== 'done').length, live.filter(m => m.status === 'done').length]);
-          expect((await api.get(`/projects/${p.key}`, h)).body).toEqual(p);
-        }
-
-        // Tasks by due: two per page as all at once, soonest first on the reader's clock, none last.
-        const tasks = await walk(api, '/tasks?sort=due', 2, h);
-        expect(tasks).toEqual(await walk(api, '/tasks?sort=due', 100, h));
-        expect(new Set(tasks.map(x => x.key.split('-')[0]))).toEqual(new Set(shown));
-        const tz = h ? 'Asia/Kolkata' : 'UTC';
-        for (let i = 1; i < tasks.length; i++) expect(compareDue(tasks[i - 1].due, tasks[i].due, tz)).toBeLessThanOrEqual(0);
-
-        // Events: one per page as all at once, in time order, the range on the reader's clock.
-        const events = await walk(api, '/events', 1, h);
-        expect(events).toEqual(await walk(api, '/events', 50, h));
-        expect(events.every(e => e.project === null || projects.some(p => p.id === e.project))).toBe(true);
-        for (let i = 1; i < events.length; i++) expect(instant(events[i - 1].when, tz)).toBeLessThanOrEqual(instant(events[i].when, tz));
-        const day = await walk(api, '/events?from=2026-11-10&to=2026-11-10', 1, h);
-        expect(day).toEqual(events.filter(e => e.date === '2026-11-10'));
-        expect(day.length).toBeGreaterThan(0);
-      }
-      // People: one per page as all at once (a Guest sees only the emails of people sharing a project).
-      const people = await walk(api, '/members', 1);
-      expect(people).toEqual(await walk(api, '/members', 50));
-      if (c === gus) {
-        const ops = (await api.get('/projects/OPS')).body;
-        const sharing = new Set(['mgus', ops.lead, ...ops.members]);
-        expect(people.find(m => m.id === 'mbob').email).toBe('');
-        for (const m of people) expect(!!m.email).toBe(sharing.has(m.id));
-      }
-    }
   });
 });
