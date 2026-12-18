@@ -181,3 +181,35 @@
 .ro-note {
   margin: 10px 0 0;
 }
+
+/* Boot screen: the brand loader (src/brand/loader.svg), centred on the page background in the
+   theme's text colour. The brand shows nothing for waits under a second, so it fades in after one,
+   and it is never narrower than 96px. With reduced motion main.js holds it still on the logo. */
+.boot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+}
+.boot-logo {
+  display: block;
+  width: clamp(96px, 40vw, 200px);
+  height: auto;
+  opacity: 0;
+  animation: bootIn 0.2s ease-out 1s forwards;
+}
+@keyframes bootIn {
+  to {
+    opacity: 1;
+  }
+}
+/* Before the script can pause it, the loader would move: with reduced motion it stays hidden until
+   holdBootLoader() (pages/auth.js) has held it still. */
+@media (prefers-reduced-motion: reduce) {
+  .boot-logo:not(.ready) {
+    visibility: hidden;
+  }
+}

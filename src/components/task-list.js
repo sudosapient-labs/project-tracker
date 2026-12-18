@@ -136,6 +136,27 @@ export function bulkBar(ids) {
 }
 
 /* ---------- activity rendering ---------- */
+/* The icon for what an activity entry did, from its verb (core/activity.js has the verbs that carry
+   a date). The person is named in the words, so the icon shows the action, not their avatar. */
+const ACT_ICONS = [
+  [/^completed|^restored/, 'circle-check'],
+  [/^commented/, 'message-square'],
+  [/^created|^added subtask/, 'plus'],
+  [/^moved|^converted/, 'arrow-right-left'],
+  [/^assigned/, 'user-plus'],
+  [/^renamed/, 'pencil'],
+  [/^archived/, 'archive'],
+  [/file/, 'paperclip'],
+  [/priority/, 'flag'],
+  [/\blabels\b/, 'tag'],
+  [/\bdependencies\b/, 'link'],
+  // Whole words: "updated labels on" has "date" inside it.
+  [/\bdate\b|\brepeat\b/, 'calendar'],
+  [/^estimated/, 'timer'],
+  [/^changed status/, 'circle-dot'],
+  [/^exported/, 'download'],
+];
+export const actIcon = verb => ACT_ICONS.find(([re]) => re.test(verb || ''))?.[1] || 'activity';
 export function actHtml(a, opt = {}) {
   const m = mem(a.by);
   const t = a.task ? task(a.task) : null;
@@ -147,7 +168,7 @@ export function actHtml(a, opt = {}) {
       : '';
   // A start or due on this reader's clock (core/activity.js).
   const extra = actExtra(a, fmtDateTime);
-  return `<div class="fitem">${av(a.by, 'sm')}<div class="grow"><b>${esc(m?.id === D().me ? 'You' : m?.name || 'Someone')}</b>${botBadge(a.by)}${a.via ? ` <span class="faint">via ${esc(a.via)}</span>` : ''} <span class="muted">${esc(a.verb)}</span> ${obj} ${extra ? `<span class="muted">${esc(extra)}</span>` : ''}${opt.proj && p && t ? ` <span class="faint">in ${esc(p.name)}</span>` : ''}</div><time>${ago(a.at)}</time></div>`;
+  return `<div class="fitem" data-act="${esc(actIcon(a.verb))}"><span class="act-ic" aria-hidden="true">${ic(actIcon(a.verb), 13)}</span><div class="grow"><b>${esc(m?.id === D().me ? 'You' : m?.name || 'Someone')}</b>${botBadge(a.by)}${a.via ? ` <span class="faint">via ${esc(a.via)}</span>` : ''} <span class="muted">${esc(a.verb)}</span> ${obj} ${extra ? `<span class="muted">${esc(extra)}</span>` : ''}${opt.proj && p && t ? ` <span class="faint">in ${esc(p.name)}</span>` : ''}</div><time>${ago(a.at)}</time></div>`;
 }
 /* A compact task row (Home, Favorites, a project's Coming up). Its status icon is its one control:
    it shows the status and completes or reopens the task. */

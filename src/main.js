@@ -60,6 +60,7 @@ import './actions/session.js';
 import { S, D } from './core/store.js';
 import { A } from './actions/actions.js';
 import { boot } from './actions/session.js';
+import { holdBootLoader } from './pages/auth.js';
 import { registerServiceWorker } from './actions/push.js';
 import { startAnalytics } from './core/analytics.js';
 import { go, render } from './shell/render.js';
@@ -73,6 +74,7 @@ import { go, render } from './shell/render.js';
     l.setAttribute('aria-live', 'polite');
     document.body.appendChild(l);
   }
+  holdBootLoader();
   boot();
   registerServiceWorker();
   startAnalytics();
