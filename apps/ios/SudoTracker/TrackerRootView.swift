@@ -49,6 +49,7 @@ final class TrackerModel: ObservableObject {
       let path = url.path.isEmpty ? "/" : url.path
       let hash = url.fragment.map { "#\($0)" } ?? ""
       target = AppConfig.url(path: path + hash)
+      guard AppConfig.isAppURL(target) else { return }
     } else if AppConfig.isAppURL(url) {
       target = url
     } else {

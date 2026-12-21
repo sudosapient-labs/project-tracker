@@ -17,7 +17,15 @@ enum AppConfig {
   static var startURL: URL { origin }
 
   static func url(path: String) -> URL {
-    URL(string: path, relativeTo: origin)?.absoluteURL ?? origin
+    // A reference that starts with "//" is a network-path URL and would leave this origin.
+    var safe = path
+    while safe.hasPrefix("//") { safe.removeFirst() }
+    if safe.isEmpty { safe = "/" }
+    else if !safe.hasPrefix("/") && !safe.hasPrefix("#") && !safe.hasPrefix("?") { safe = "/" + safe }
+    guard let resolved = URL(string: safe, relativeTo: origin)?.absoluteURL, isAppURL(resolved) else {
+      return origin
+    }
+    return resolved
   }
 
   static func isAppURL(_ url: URL) -> Bool {
