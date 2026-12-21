@@ -227,7 +227,8 @@ made from the favicon's outline by `node scripts/monochrome-icon.js`. The Androi
 ### Phones
 
 On a phone, in the Android app (this web app shown full screen by Chrome) and in the iOS app (the
-same web app in a WKWebView), the app is used by touch and closed with the system Back button. "Touch screen" means `(hover: none)`
+same web app in a WKWebView), the app is used by touch. Android and the browser close what's open
+with the system Back button; iOS uses the same history stack with the swipe-back gesture. "Touch screen" means `(hover: none)`
 (`touchUI` in `src/core/utils.js`, the same test the CSS uses); desktop browsers behave as before.
 
 - **Back closes what's open first.** Each menu, popover, modal, the command palette, the task

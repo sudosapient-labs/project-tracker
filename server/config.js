@@ -39,12 +39,13 @@ function androidApp(env) {
 
 /* The iOS app that /.well-known/apple-app-site-association vouches for. Same fail-closed rule as
    Android: a malformed Team ID or bundle id stops startup, rather than serving a file Apple would
-   reject. Team IDs are 10 alphanumeric characters; bundle ids follow the same shape as Android
-   application ids. */
+   reject. Team IDs are 10 alphanumeric characters. Bundle ids are reverse-DNS labels of letters,
+   digits and hyphens (Apple allows hyphens; Android package names do not). */
 const APPLE_TEAM_ID = /^[A-Z0-9]{10}$/;
+const IOS_BUNDLE = /^[A-Za-z0-9][A-Za-z0-9-]*(\.[A-Za-z0-9][A-Za-z0-9-]*)+$/;
 function iosApp(env) {
   const bundleId = (env.IOS_BUNDLE_ID || '').trim();
-  if (bundleId && !ANDROID_PACKAGE.test(bundleId)) throw new Error(`IOS_BUNDLE_ID must be an iOS bundle id such as dev.sudosapient.app (got "${bundleId}").`);
+  if (bundleId && !IOS_BUNDLE.test(bundleId)) throw new Error(`IOS_BUNDLE_ID must be an iOS bundle id such as dev.sudosapient.app (got "${bundleId}").`);
   const teamId = (env.IOS_TEAM_ID || '').trim().toUpperCase();
   if (teamId && !APPLE_TEAM_ID.test(teamId)) throw new Error(`IOS_TEAM_ID must be an Apple Team ID (10 letters and digits, got "${teamId}").`);
   return { bundleId, teamId };

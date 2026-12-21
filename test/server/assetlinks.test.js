@@ -149,13 +149,17 @@ describe('apple-app-site-association', () => {
     const bad = [
       { IOS_BUNDLE_ID: 'sudosapient' },
       { IOS_BUNDLE_ID: 'dev.sudosapient.app/' },
-      { IOS_BUNDLE_ID: 'dev.1app' },
+      { IOS_BUNDLE_ID: 'dev.sudo_sapient.app' },
       { IOS_TEAM_ID: 'SHORT' },
       { IOS_TEAM_ID: 'A1B2C3D4E5X' },
       { IOS_TEAM_ID: 'A1B2-C3D4E' },
     ];
     for (const env of bad) expect(() => setup({ ...IOS, ...env }), JSON.stringify(env)).toThrow(/IOS_(BUNDLE_ID|TEAM_ID) must be/);
     expect(loadConfig({ NODE_ENV: 'test' }).ios).toEqual({ bundleId: '', teamId: '' });
+    expect(loadConfig({ NODE_ENV: 'test', IOS_BUNDLE_ID: 'dev.sudosapient.app-test', IOS_TEAM_ID: 'A1B2C3D4E5' }).ios).toEqual({
+      bundleId: 'dev.sudosapient.app-test',
+      teamId: 'A1B2C3D4E5',
+    });
   });
 });
 
