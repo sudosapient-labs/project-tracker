@@ -259,6 +259,12 @@ does, same-origin with the session cookie and the `X-Requested-With` header the 
 package name and the SHA-256 fingerprints of its public signing certificates, which anyone with the
 APK can read anyway; the signing key itself never touches the server.
 
+## iOS app links
+
+`/.well-known/apple-app-site-association` is public and needs no session. It lists only the Apple
+Team ID and the iOS bundle id, which anyone with a signed build can read anyway; the signing
+certificate never touches the server.
+
 ## Your data
 
 Settings → Account downloads your data as JSON. The Owner's export also covers the workspace, but only

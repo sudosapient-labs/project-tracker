@@ -195,6 +195,7 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
   // new key needs no build; re-checked on each load so a change rolls out. Any other /.well-known
   // path is a 404, never the app's HTML (which a verifier would read as a broken file).
   const { packageName, fingerprints } = config.android;
+  const { bundleId, teamId } = config.ios;
   const notFound = c => c.json({ error: 'Not found.' }, 404);
   app.get('/.well-known/assetlinks.json', c => {
     if (!packageName || !fingerprints.length) return notFound(c);
@@ -205,6 +206,17 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
         target: { namespace: 'android_app', package_name: packageName, sha256_cert_fingerprints: fingerprints },
       },
     ]);
+  });
+  // Apple App Site Association for the iOS app: Universal Links open https://<host>/… in the app
+  // only if this file lists TEAMID.bundle.id. Apple fetches it with no session and no redirect.
+  app.get('/.well-known/apple-app-site-association', c => {
+    if (!bundleId || !teamId) return notFound(c);
+    c.header('Cache-Control', 'no-cache');
+    const appID = `${teamId}.${bundleId}`;
+    return c.json({
+      applinks: { apps: [], details: [{ appIDs: [appID], components: [{ '/': '/*' }] }] },
+      webcredentials: { apps: [appID] },
+    });
   });
   app.all('/.well-known', notFound);
   app.all('/.well-known/*', notFound);

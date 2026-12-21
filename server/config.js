@@ -37,6 +37,19 @@ function androidApp(env) {
   return { packageName, fingerprints };
 }
 
+/* The iOS app that /.well-known/apple-app-site-association vouches for. Same fail-closed rule as
+   Android: a malformed Team ID or bundle id stops startup, rather than serving a file Apple would
+   reject. Team IDs are 10 alphanumeric characters; bundle ids follow the same shape as Android
+   application ids. */
+const APPLE_TEAM_ID = /^[A-Z0-9]{10}$/;
+function iosApp(env) {
+  const bundleId = (env.IOS_BUNDLE_ID || '').trim();
+  if (bundleId && !ANDROID_PACKAGE.test(bundleId)) throw new Error(`IOS_BUNDLE_ID must be an iOS bundle id such as dev.sudosapient.app (got "${bundleId}").`);
+  const teamId = (env.IOS_TEAM_ID || '').trim().toUpperCase();
+  if (teamId && !APPLE_TEAM_ID.test(teamId)) throw new Error(`IOS_TEAM_ID must be an Apple Team ID (10 letters and digits, got "${teamId}").`);
+  return { bundleId, teamId };
+}
+
 /* Sign-in through Clerk (server/lib/clerk.js): on with both keys, off with neither; one without the
    other stops the server from starting rather than leaving sign-in half set up. The app's own origin
    is always an authorized party (a token minted for another site isn't accepted here).
@@ -127,5 +140,8 @@ export function loadConfig(env = process.env) {
     // ANDROID_PACKAGE_NAME and ANDROID_CERT_FINGERPRINTS: served as /.well-known/assetlinks.json
     // when both are set.
     android: androidApp(env),
+    // IOS_BUNDLE_ID and IOS_TEAM_ID: served as /.well-known/apple-app-site-association when both
+    // are set.
+    ios: iosApp(env),
   };
 }
