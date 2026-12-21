@@ -1,0 +1,329 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		62ADF78D80101CFD17227F4A /* TrackerWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60DF61BD77F32392BA649FF3 /* TrackerWebView.swift */; };
+		7B82383DE9A0A16F08E88EA7 /* SudoTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E55539FE5CC3A14D7E7C3775 /* SudoTrackerApp.swift */; };
+		A003E3D7E6A7C670E8027237 /* TrackerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D321646BF117D9EC91766E69 /* TrackerRootView.swift */; };
+		BC18664F15EBDA2C0FB143D1 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A931A1E85848488E19732D15 /* AppConfig.swift */; };
+		BCB6AA190A4B180CC181F918 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5F7F46E4B5A3AC58A577F5F /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		4A47B12A0C9909EB697B44C1 /* SudoTracker.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SudoTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		60DF61BD77F32392BA649FF3 /* TrackerWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerWebView.swift; sourceTree = "<group>"; };
+		697E498A8559D86AA62C1851 /* SudoTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SudoTracker.entitlements; sourceTree = "<group>"; };
+		6C614C641DEB55790D367173 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A931A1E85848488E19732D15 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		D321646BF117D9EC91766E69 /* TrackerRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerRootView.swift; sourceTree = "<group>"; };
+		E55539FE5CC3A14D7E7C3775 /* SudoTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SudoTrackerApp.swift; sourceTree = "<group>"; };
+		E5F7F46E4B5A3AC58A577F5F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		08BFAB7B5C449A3B0CDF89CE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4A47B12A0C9909EB697B44C1 /* SudoTracker.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7CC61FDD83B744E3DCF3DA53 /* SudoTracker */ = {
+			isa = PBXGroup;
+			children = (
+				A931A1E85848488E19732D15 /* AppConfig.swift */,
+				E5F7F46E4B5A3AC58A577F5F /* Assets.xcassets */,
+				6C614C641DEB55790D367173 /* Info.plist */,
+				697E498A8559D86AA62C1851 /* SudoTracker.entitlements */,
+				E55539FE5CC3A14D7E7C3775 /* SudoTrackerApp.swift */,
+				D321646BF117D9EC91766E69 /* TrackerRootView.swift */,
+				60DF61BD77F32392BA649FF3 /* TrackerWebView.swift */,
+			);
+			path = SudoTracker;
+			sourceTree = "<group>";
+		};
+		DE23152DE57C3750C4F12F93 = {
+			isa = PBXGroup;
+			children = (
+				7CC61FDD83B744E3DCF3DA53 /* SudoTracker */,
+				08BFAB7B5C449A3B0CDF89CE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		732356C3B15A091E97A01E73 /* SudoTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFED698160A005DAAD9E93A3 /* Build configuration list for PBXNativeTarget "SudoTracker" */;
+			buildPhases = (
+				5BA7015D1AAD1F201645B86D /* Sources */,
+				99787C3EF6A95EC85A47086C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SudoTracker;
+			packageProductDependencies = (
+			);
+			productName = SudoTracker;
+			productReference = 4A47B12A0C9909EB697B44C1 /* SudoTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		881CA077F815CD61B60EDA82 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 67EF2FF040D1F3B1395EBA30 /* Build configuration list for PBXProject "SudoTracker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DE23152DE57C3750C4F12F93;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 08BFAB7B5C449A3B0CDF89CE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				732356C3B15A091E97A01E73 /* SudoTracker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		99787C3EF6A95EC85A47086C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCB6AA190A4B180CC181F918 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5BA7015D1AAD1F201645B86D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC18664F15EBDA2C0FB143D1 /* AppConfig.swift in Sources */,
+				7B82383DE9A0A16F08E88EA7 /* SudoTrackerApp.swift in Sources */,
+				A003E3D7E6A7C670E8027237 /* TrackerRootView.swift in Sources */,
+				62ADF78D80101CFD17227F4A /* TrackerWebView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		02F04DCD36F51971BDA4FC71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TRACKER_DISPLAY_NAME = "Sudo Tracker";
+				TRACKER_ORIGIN = "https://tracker.sudosapient.dev";
+			};
+			name = Debug;
+		};
+		23088018F654B9068C16C1DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SudoTracker/SudoTracker.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SudoTracker/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sudosapient.app;
+				PRODUCT_NAME = "Sudo Tracker";
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A4F26EA8DEBEFE72E9DF41D8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TRACKER_DISPLAY_NAME = "Sudo Tracker";
+				TRACKER_ORIGIN = "https://tracker.sudosapient.dev";
+			};
+			name = Release;
+		};
+		DB3D99BBA87017E36E68E544 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SudoTracker/SudoTracker.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SudoTracker/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.sudosapient.app;
+				PRODUCT_NAME = "Sudo Tracker";
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		67EF2FF040D1F3B1395EBA30 /* Build configuration list for PBXProject "SudoTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02F04DCD36F51971BDA4FC71 /* Debug */,
+				A4F26EA8DEBEFE72E9DF41D8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CFED698160A005DAAD9E93A3 /* Build configuration list for PBXNativeTarget "SudoTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB3D99BBA87017E36E68E544 /* Debug */,
+				23088018F654B9068C16C1DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 881CA077F815CD61B60EDA82 /* Project object */;
+}

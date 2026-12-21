@@ -33,6 +33,10 @@ const server = serve({ fetch: app.fetch, port: config.port, hostname: config.hos
     console.warn(
       '[api] WARNING: only one of ANDROID_PACKAGE_NAME and ANDROID_CERT_FINGERPRINTS is set, so /.well-known/assetlinks.json answers 404 and the Android app shows an address bar.',
     );
+  if (!config.ios.bundleId !== !config.ios.teamId)
+    console.warn(
+      '[api] WARNING: only one of IOS_BUNDLE_ID and IOS_TEAM_ID is set, so /.well-known/apple-app-site-association answers 404 and iOS will not open links in the app.',
+    );
 });
 
 function housekeeping() {
