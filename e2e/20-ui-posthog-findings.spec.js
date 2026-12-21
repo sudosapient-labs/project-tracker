@@ -40,10 +40,12 @@ test('a click on a calendar day’s empty space starts a task due that day', asy
   await page.setViewportSize({ width: 1440, height: 900 });
   await signIn(page, await ownerNow(request));
   await page.evaluate(() => (location.hash = 'calendar'));
-  const day = page.locator('.cday:not(.out)').nth(20);
+  // Earlier journeys leave some days full. A click on a chip or "+N more" opens that day's
+  // list, so pick a day whose cell is still empty under the date.
+  const day = page.locator('.cday:not(.out):not(:has(.cev)):not(:has(.cmore))').first();
   await expect(day).toBeVisible();
   const box = await day.boundingBox();
-  // Bottom-left corner: below the date and any task chips.
+  // Bottom-left corner: below the date, on the empty part of the cell.
   await page.mouse.click(box.x + 8, box.y + box.height - 8);
   await expect(page.getByRole('dialog')).toBeVisible();
   expect(await errors()).toEqual([]);
