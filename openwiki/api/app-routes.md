@@ -5,7 +5,7 @@ description: Every route under /api outside /api/v1, with method, full path, who
 tags: [api, routes, http, authentication, rate-limits]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:18:17.420Z
+    at: 2026-12-23T19:35:32.102Z
 sources:
   - id: openwiki-source-424c11a0927114c7d1aefa13
     resource: repo://packages/client/values.js
@@ -45,7 +45,7 @@ sources:
     resource: repo://server/sync/engine.js
   - id: openwiki-source-8e39bd9d09efe5ea5d37fe9d
     resource: repo://server/sync/rules.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T18:58:27.469Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:35:32.102Z" }
 ---
 
 # App routes
@@ -77,7 +77,7 @@ Every method other than `GET` and `HEAD` must send `X-Requested-With: sudo-sapie
 | --- | --- |
 | `/api/auth/*` | 64 KB |
 | `/api/sync` | 10 MB |
-| `POST /api/files` | Not capped here; uploads have [their own limits](#files) |
+| `POST /api/files`, `POST /api/v1/files` | Not capped here; uploads have [their own limits](#files) |
 | Everything else | 1 MB |
 
 Going over a cap gives 413. A body that is not JSON, or fails validation, gives 400; validation errors also name the `field`.

@@ -1,10 +1,19 @@
 # What OpenWiki must not read or describe when it writes openwiki/ (gitignore syntax).
-# Secrets and local data
+# Secrets and local data. OpenWiki doesn't read .gitignore, so what it lists there is repeated here.
 .env
 .env.*
 !.env.example
 data/
 backups/
+*.log
+.railway/
+apps/android/local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pass
+*.pass.txt
 # Dated snapshots, not the current state of the code
 docs/audit/
 docs/redesign-mocks/

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ae0f4c9dc63b15857d088a7138b5a5f571581b23fe56d95c47f7ceb10ff57d6f",
+  "pageVersion": "sha256:98fbb6c17c82526a3e4080849332fe347e879fac452ad032865f7c2f2e6ec21c",
   "claims": [
     {
       "id": "claim_6159f6a56ddf4206a88c413579c1115b",
@@ -46,7 +46,7 @@
     },
     {
       "id": "claim_3899857c936c485083fa725bffcf613c",
-      "statement": "Request bodies are capped at 64 KB for /api/auth/*, 10 MB for /api/sync and 1 MB for other routes, answering 413 when exceeded; POST /api/files bypasses these caps.",
+      "statement": "Request bodies are capped at 64 KB for /api/auth/*, 10 MB for /api/sync and 1 MB for other routes, answering 413 when exceeded; uploads to POST /api/files and POST /api/v1/files bypass these caps and have their own limit.",
       "evidence": [
         {
           "resource": "repo://server/app.js#L147-L164",
@@ -705,6 +705,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:18:17.420Z"
+    "at": "2026-12-23T19:35:32.102Z"
   }
 }
