@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:601464876ec55d995662ee9d5008b7ecf77c77002ac6b93544f7fdef857b7d4c",
+  "pageVersion": "sha256:26709a2c1e9cf43af37b3563ea9666c26237cb1d073b9832ecd43207943ebb8f",
   "claims": [
     {
       "id": "claim_e792c58368dd48e89913cd91cdf2cf8b",
@@ -14,11 +14,23 @@
     },
     {
       "id": "claim_6f883c16c4fb490da234677a8e91d01b",
-      "statement": "requireAuth offers session, account and member levels: account requires two-factor to be complete, and member (the default) also requires a verified email when verification is required; requireAuth refuses a request without a valid session before reading its body, but the /api body cap runs first and answers an oversized request with 413.",
+      "statement": "requireAuth offers session, account and member levels: account requires two-factor to be complete, and member (the default) also requires a verified email when verification is required; requireAuth refuses a request without a valid session before reading its body, but the /api body cap (Hono's bodyLimit) runs first: it answers an oversized request with 413 and reads a body sent without a Content-Length up to the cap.",
       "evidence": [
+        {
+          "resource": "repo://package.json#L35-L35",
+          "version": "repo-lines-v1:sha256:cd8467447a8aa481b0027507f33c479fe85441f943c5233944cbeb6388e0d585:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q4NDY3NDQ3YThhYTQ4MWIwMDI3NTA3ZjMzYzQ3OWZlODU0NDFmOTQzYzUyMzM5NDRjYmViNjM4OGUwZDU4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q4NDY3NDQ3YThhYTQ4MWIwMDI3NTA3ZjMzYzQ3OWZlODU0NDFmOTQzYzUyMzM5NDRjYmViNjM4OGUwZDU4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQzNDc3YWI2MDQzNTUxZjlhMTNmOWQ2NjI0ODZhOGIyY2M2YjNmYzk1NzliNWJhMmQ0ODVhY2NhOGIwMTczMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNhYjFjNzYwODQzODFkMjc3ZjM3NGFjMjYyNjExNmJiNjFlZDUyMzkxMWJhYTgyNWY0MWQ5M2U0NjllZjZiNCJ9"
+        },
+        {
+          "resource": "repo://server/app.js#L147-L152",
+          "version": "repo-lines-v1:sha256:b78110fcd6d92698081089a07c78593b5ddf3f6bf4697f8b7fd7c51fcc08ab5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEyZGU0NjM4MDA4OThmMTE0NDcwMDY4ZWY4MTA2MDgzNDU2ZDE2NzVlZWMwZGE4YTlmZDZlYTVjMDg5NzhmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNmOGFhNDA0ZmM1MjM2ZjRlZTcxNzM1ZGIwMzFkZDRjMjUyMTk0ZWY1ZTUxNjc3MzdlMGE5MjgxODk4MmM0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MzYTExMTdkOWE4NDM3ODlkYzlkMDJkZTZhMmI0YTVjZjM5MDE2NjM5ZDEyYjIyYjIxOTM3YjkzNGRhNWI5MyJ9"
+        },
         {
           "resource": "repo://server/app.js#L160-L164",
           "version": "repo-lines-v1:sha256:5441458da6b4dc1d7d614af47baa1af225693a0f29a7185835956e282316e321:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAxMjM1OTNhNjI1MjgzNDZhYWRhZWVkYTA4NWFhYjkwMjc5MjFmZjg5YjBhN2FlZWY2NzA2YjU2YTJkNTVkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJlMzYwZDc1NmY1OTQyNDJhMmY5MDJmZDA3ZDllYTU1Zjc3ZmFiNDI1OWFlYjE0YTBlYWU1MjdjODliNTcxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFmNmVmODg0ZDgxMTRmMjk5NGExYzdkZDk4NThjOThhZDIzODJlOWEyYTU1ZWU2NjkwNDM4YjQxYjFiOTMxZiJ9"
+        },
+        {
+          "resource": "repo://server/app.js#L6-L6",
+          "version": "repo-lines-v1:sha256:b9c1e2fd6a02dc51378adb18cbd50a83b6aaa5a76a1da881a5420b176df47e58:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjljMWUyZmQ2YTAyZGM1MTM3OGFkYjE4Y2JkNTBhODNiNmFhYTVhNzZhMWRhODgxYTU0MjBiMTc2ZGY0N2U1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjljMWUyZmQ2YTAyZGM1MTM3OGFkYjE4Y2JkNTBhODNiNmFhYTVhNzZhMWRhODgxYTU0MjBiMTc2ZGY0N2U1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGIwYmQ4NTYwZTZmMGFhY2Q3NTVhNWFmN2YwOWY1YTFlMzllNzMxOTAwNDA4MTQwMTQ2Yjc3YTBkOTFmNGU4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FlOGYxZWM5Y2NjMWRhZjBiMDNiOTdhOGI4ODRkYTEwZjZiZTMzY2MyZDlmNzhkY2U1Njk2YzNkNTkwNjRiZSJ9"
         },
         {
           "resource": "repo://server/auth.js#L138-L161",
@@ -623,6 +635,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:51:55.480Z"
+    "at": "2026-12-23T19:55:35.377Z"
   }
 }

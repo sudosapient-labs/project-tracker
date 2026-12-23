@@ -5,10 +5,12 @@ description: How people sign in with a password or Clerk, how sessions, two-fact
 tags: [security, authentication, sessions, two-factor, clerk, csrf, rate-limiting, csp]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:51:55.480Z
+    at: 2026-12-23T19:55:35.377Z
 sources:
   - id: openwiki-source-7501e61db97f4591cd581692
     resource: repo://docs/security.md
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-dcfe835b868188e15d4221a5
     resource: repo://server/api/keys.js
   - id: openwiki-source-af0a28d68220442f3202d3c1
