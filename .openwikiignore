@@ -1,5 +1,5 @@
 # What OpenWiki must not read or describe when it writes openwiki/ (gitignore syntax).
-# Secrets and local data. OpenWiki doesn't read .gitignore, so what it lists there is repeated here.
+# Secrets and local data. OpenWiki doesn't read .gitignore, so ignored paths that matter are repeated here.
 .env
 .env.*
 !.env.example
@@ -23,6 +23,15 @@ packages/*/CHANGELOG.md
 pnpm-lock.yaml
 dist/
 node_modules/
+test-results/
+playwright-report/
+.gradle/
+apps/android/out/
+apps/android/build/
+apps/android/app/build/
+*.apk
+*.aab
+*.idsig
 assets/
 apps/android/app/src/main/res/
 apps/android/gradle/
