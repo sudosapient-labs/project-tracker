@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3376da50963007a08203f06512d0189aefe9871c13254aff708938799edbf38d",
+  "claims": [
+    {
+      "id": "claim_c555c4604d704330a46afb465537efa0",
+      "statement": "CI runs on every pull request and on pushes to dev and prod; newer pushes to a PR cancel its previous run, while branch pushes are grouped by commit and not cancelled.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L3-L14",
+          "version": "repo-lines-v1:sha256:a4e0773bf2b97e64b5680f681d404f2422b4bae4d68c7ae161731db781b40250:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiY2I0NDM0MjI1ZDljMjU4Y2UxOTUxM2Y4MTUyYmM4YWQ5Y2MxMTMxNzM3ZjI3NWYwMzAzZThlNDIwNjMzYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMWQ3MGQ3MmJhZDIzMWQ0M2M1NzVhY2VmNjk0NjU4MGU0MzljODc5Nzk0ZWQyZWExZjRhNDAzNDAyNDUxNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_785175f0217347feb910b8b34d42d3c1",
+      "statement": "ci-ok always runs, depends on all other CI jobs including docker and pr-title, and fails if any failed or was cancelled while accepting skipped jobs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L108-L124",
+          "version": "repo-lines-v1:sha256:617fae86af662f11abc3e6a8c6af9fc6bf72e06907567d5aaf3cae9972a25010:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDc4NDhhNDM2NjY1NmIyYmE2MTk3YmUwMmI5MjA4MTQ1NDZmOWQ5YWQwYjUzMzllNGMyNmEyYzk0NjUxMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzA3MzdhMjFmYWIzYjUzMjU2OWUxNGJkYTkyMzc0YjQ4NDc4NGNhZWZhOTgyZDIzYjU0ZjRhNjhjNDc4YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMmUzNDVhZDdmODExZjY2ZGFjY2M5MjQ1Njg2N2ViZDQ1ZDRhOGFiYjdiY2M3NDgyYjFhZDViYWVkNjE4OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e96570eec333468eac77b3ff2f57d094",
+      "statement": "The e2e job waits for build and runs Playwright in Chromium against the uploaded dist artifact, desktop journeys before phone checks, uploading traces on failure.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L43-L76",
+          "version": "repo-lines-v1:sha256:1bdaf525084cd344a9b64581e8d563de54b365d32b6966b1598f3717faa2cab4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZDdjYzI1MGQwMjFjNTJjYjcwMjRkNDFlNzI0YzljODhlZTk2YWRkY2NiMzEzYmViZjdkZWUyZGU4NGJjYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjYzc1OTAwNDdhYmY4YjUyYmEyYWM2YmUwOTcxYzI4NDk4ZDAzZTc3ZWE4MTQ1NGUwNWI0YWM4OWI0OTUwYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMDg2N2RkYjNiYjNlOGQzOTMxYzdjZjgyZjBhOGU3ODc3Yzg3MTk3MjIzMWIwNGY3M2ZhYTFkYjZmZmQ1NTQifQ"
+        },
+        {
+          "resource": "repo://playwright.config.js#L17-L23",
+          "version": "repo-lines-v1:sha256:31264e4b78bc608f86bb7b91079da465ebc94cc7bfc871f3e92b242d68b7e77c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E4MTUyYzRhNGIzMWRmMTZhMmVjNzVhYzZhMjE5OGI0NmVmMzMxZTVjYzVmNTBhZmIyNWJiNDE4MmI4MzJjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGMxZTFkNzc2NDE5ZTkyMjkwNTI1YzMyMmFkZmMyZTBmOTM0ZDkwNzIwYzI3YjczNThlZTM1YjFiMTIzODg3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce36b6167fd4472692e57b65cb7fbefe",
+      "statement": "The docker CI job builds the app and Slack bot images, polls the app's /api/health up to 60 times, and checks that the Slack bot image can import its code.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L78-L97",
+          "version": "repo-lines-v1:sha256:a7d3f62b2736cdb42c8626b1911f22fed2d819cd5f0630335641b5fbc5983c3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYTUxMDA3MTJhYzEzZjVjYmZiMzkwNzc2MzQ3MTdjZWQ5MTc1ZjZiNGQ4OGMyNzI1MDYwM2M4MmFlZjgzZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZmE3OTA4ZTJkODQ5ZTc1MWYxYzQ2NzY1YjNkOTM1NWUwZGU4ODM2ODE3N2I5ODA4M2E1YTI3NGM4YjFhOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOWUwY2UwOTRlYmRkYmNlMjg3YmJkNDAzZTQ2Y2UwNTVhZTk1OTNjNGIwOTYzNDY5MTQxZWM2OTAyY2U0MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMmNiNTU3YzFiNmRhZDYyNzY1MmExNWNhNWU1NmQ4ZDJjOWRjZDc2ZDhiMTE5ZWY4NzY2MjZlYWZmYzZhMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0a6c15538f946ed89adc035948590a9",
+      "statement": "The lint, typecheck and test CI jobs run ESLint plus the Prettier check, tsc, and Vitest over root and package tests respectively.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L19-L42",
+          "version": "repo-lines-v1:sha256:2aea853bcf43f347dd333c3c1b08d2281651d7f067ded7fea7aaf19fd339baee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmI3Mjc3ZmRkMjBkMmY4NDY2ZmM3M2I1ZTQyNzA0Nzg5YjA5OTkxNjYyODlkY2IxOTM1YzAwNDg1MTZlZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MDVmYTc0NmI3NzE0OGFkNmIwZTg3NDllYThmNDhiODY5OTFkZWRmMGI4NWFmNjg5ZWY0MGQ1MGQ2YjY2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjZGRhZTRlN2E2MzZjMjBmNTUwYWNiNmE1NGYyNzA5YWUyY2I0Y2RhNDE1ZDNhN2U1MjQxZTM3MTg1Njg5MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMWRiYzg4ZjBhYzhiMGRmN2U5Yzg5NmQzODk4MmM4NWNiMjc0MzdlNDg0MTIyMDBjYTIwYTMyNDg5YmI5MDEifQ"
+        },
+        {
+          "resource": "repo://package.json#L17-L24",
+          "version": "repo-lines-v1:sha256:f6a21ef3fa6868b1e12803a69013c986fefc534013802dfd75ab57c6001b0c3d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQxZmMyNDllZmE3MWIwZTdhOTdmN2Y0ZWI4Yjg5NDk0YTU5Y2IzZjg3ZDcxYmU2YWFkNjNhYTNiYTVlM2QzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEzYWNlMzM3NDY2MTVjZTg1OWZjNTdjZjEzMWNmZTdhNWYwZTY1Yjc2ZmQ2YTU4YzczMWY1NTA1ZTU4ZmQxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQ2YmQwZmE2OWVjMTQ0N2ZjZThjZTUxNjY3ZmRlNWRjMjUxYTc4MmJkNzI1OWRjOWQ2YTA0Nzk0YzI4YTEwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcyMzVjNTA4Mzk5MWU5MzY0ODhkYjE0OGE2ZmVjYjZmMzJmZTk1MjhmZWY0ZDA4NGIxNGY5YmIxNWY0ZTNjZCJ9"
+        },
+        {
+          "resource": "repo://vitest.config.js#L3-L6",
+          "version": "repo-lines-v1:sha256:cd768bcd7f995762bd0fb041d9c49e83a926b81bd25f13b30f52d4707dcac445:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJjZWNiMTQ0YTQ2ZjVkY2YxMmE2MTY5ZmNlZWQ3Njk1ZTgyOTRiMDkwZGU3NmYzNjYxY2RkMDI0OTMwMDE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwODQ0ZDVjZDg1NzFjMTBkNzkzZmFiMTNlMmVlMWUwNmUxOWJlMmVlODJhMzQyNWVlZjJhN2UwMGRkM2IzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQwMDBhMDFmOGY4MDhjMDY5OGMyOWEzM2MzNzNiZDcwYmZhZjM3ZWY3YjI2Mjc3MDEyNjZiMzY5ZDYwZTYyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNlMzgwNzMzOWM4ZDQzZTA2ZWQ0NDY4ZjE3N2E3ODFlZWU2NDY3M2ZlNjQ4MmZhN2I3NTZhYWRkOWRkZjVlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9009c087ee19451d9153baea772a67be",
+      "statement": "Type checking applies only to JavaScript files that opt in with // @ts-check, because checkJs is off.",
+      "evidence": [
+        {
+          "resource": "repo://tsconfig.json#L2-L12",
+          "version": "repo-lines-v1:sha256:d65b9dd6f84b9c82936255d99926bcdea3474a1bb8a47cecc8580446204c4229:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZmU2MmNmYTUzZGQyMTljNTMzZmQ0YTRkYTdjMDc2Mzc0Zjk1ZDEyYjI4NDY3NjhlNWQ5MjVhNGUyYmFiYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTQxZWU4MDc4ZTAzMjAxNzQzY2JjYzM5MzQ5ZTg2MWQwMjkwZGMzYTA3ZTIxMWMxZGVjZTQyZjk5Y2RmOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkY2Y0NTZiODJlZWNkZjc0OTNmNjI3NzU2ZjBhNzgwM2UxNGU3ZmVmOTUxNmQ4MjNlODIzYjM3NTU4NWJjOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebb750d21d4d4ab8a218cf46ca4532c4",
+      "statement": "The pr-title job requires a Conventional Commit PR title and runs only on pull requests.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L96-L106",
+          "version": "repo-lines-v1:sha256:5b76731ed91ca23f32d4573bb41ebf23c80b9dfa17c9bb968c17b7f89a642988:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjODMxNGJhZTNhMTBmMzU2ZWI2ZjA0MDQzMzU2MzM2Mzc2ZTNiY2M0MDViMjY4N2RmOTFmNTQ5MjNiNmUxZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmIwNDdmNjdjZjhlYjdhYjhhODMyNzRhYTYzM2JkYjQwZGFjNTZlMWM3ZjA5MWU5MzRjMzQ4YzEyZmNjYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1OTMyNDQ0NzBjOGY0ZGE3YzQ4ZGY0NjllNjIxNGY4OGFkNTE5OWVjZjNjNjA4ZWMzNmQ5YTdhOTlhYzFkNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_945be6e0de99471aa0f96b27461630a7",
+      "statement": "The shared setup action uses Node from .nvmrc (24), a pnpm cache and a frozen-lockfile install.",
+      "evidence": [
+        {
+          "resource": "repo://.github/actions/setup/action.yml#L6-L13",
+          "version": "repo-lines-v1:sha256:1a911d764c09e0d42df45fc1945f54d4431900f86f3dc688255f3e9077abc407:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNhYzZlMGQ4NGI1MDVjNTNiNzIxMzZlNDNiNDI1ZjY5OTYwZTcwYWY4MDc3ZDdiYWYzYzQyMzk5YjcwNmIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUxMzZkNWJjNGI5MjI0NzMwY2ZjOGM3ZWZiZjA0NmY1N2YyYmQ5OGZmOTdhZTNlOTU2ZjQ1NmJhY2EyN2RlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJkNDgyOTdhOWE4NjhkNGExZGJmODVmNzFkMWJiMTMwMzBkNjZmYzczZmVhMDljZGU3ZTYyZTY2YmMxMzVjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.nvmrc#L1-L1",
+          "version": "repo-lines-v1:sha256:68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhjYTNmYmEzYjdlODY0NzcwY2I2MWFlYjMwNmQ0YmQ0MzU0YjY4YWI0ZGQzODQ1MDg2MGM1ZDgyM2U0MmE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhjYTNmYmEzYjdlODY0NzcwY2I2MWFlYjMwNmQ0YmQ0MzU0YjY4YWI0ZGQzODQ1MDg2MGM1ZDgyM2U0MmE1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_12e76079a43c4a05a1c5a8d22f1a6fcb",
+      "statement": "The documented branch process squash-merges short-lived branches into dev (staging), then merges dev into prod (production) with a merge commit so release-please reads each Conventional Commit; urgent prod fixes are merged back into dev.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ci-and-releases.md#L5-L20",
+          "version": "repo-lines-v1:sha256:c65946177d1b046ce8723cb62257999a733ef720fac49c782a74d9ff2a47eac4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZmFhY2ZlOGI3OGU3YjE5MzU1ZGVlNjc4OGYzNzIxOTk1NmE1NGViZmRjYWYxYjA1N2YwYzRkODUzMGNlYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YjYyMTg3YWVjZDE4ZmI3NmY2MTUyYzcxZTI2OWJlODE3ZTkxMTdlMmI0ZDBkMzY3ZTU0NzgzNzQwMGRlOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3M2U1ZGY1ZDM5ZGYwZjFkOGIzNGRmZGMzMzE5YTFkMjBkZjA1MGNkYmM0ZGQ2NzE4YzhiMjBkZDFjOTA1YTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_faf119e549ed4869ab611f63dace99c4",
+      "statement": "release-please manages five separately versioned components: the app tagged without a component name, and client, cli, mcp and slack-bot tagged with theirs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L3-L7",
+          "version": "repo-lines-v1:sha256:bc1f9563f2568933937ed0e85c16e18d719c49c4228666edb87631ad2007f84d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk5NDUzZDM4NmMwNWFkYWU2YmNhMGI0N2YzMTIwNTgxZmY0MTAyMWViMDNhYWU3MzA0ZDFkNGZmYzdmZGRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVkNDAzZTE1YzAxZWY5NjUyMWQ1NTBmZDdkY2EzMDZkODE5N2JkMzFkYTczNDY1MDVlYzUyNTRkYmM4OWE2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY5Y2FlNDE0MThhNWY4ZjRhMWE4MjlmZGRkMDJiZjc3NDgyZTBiOTAyZDNjMGI0ZmZjMTFhODc0ZmU0ZDFlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJkZTc2OWQyNTcwOWZhNjk1MDlhYjExYzAyNzUwYWI2ZmY0Mzg3OTU1MjMzOWEwOWIzZWU1N2E0MjhkMmIzNCJ9"
+        },
+        {
+          "resource": "repo://.release-please-manifest.json#L1-L7",
+          "version": "repo-lines-v1:sha256:1feda4e6c2b1290f27513de10c2c3138e306f6720da6bd92efd118a13d9a849d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://release-please-config.json#L3-L47",
+          "version": "repo-lines-v1:sha256:30e297c719bc532f14890d84c3881f14d904ea60bef2a0c287aa3d30d995a33f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzAwNDdmN2NjNGM5NzFjYWRhYjRjMjk1NzUyNzZkY2JiMTJkZmMyM2E3ZDkwZWFlNTQyZTU3NWZlMjBjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNjMyYTExZTlhNGUxMmJlZWM1Yzk5ZjZmMTE2OTk4NWNjYjY3MjgwMjQ5YWY0MTI4ZjkwNTc3NjZjMmI0YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21cbd8e636f74a6d847ddc0f69b35f70",
+      "statement": "Commits touching only packages or apps do not count toward an app release.",
+      "evidence": [
+        {
+          "resource": "repo://release-please-config.json#L4-L12",
+          "version": "repo-lines-v1:sha256:9c8020ede5e37533f05c824acc365aaaef8aa464c7a9b2a5003d1dbabef72ab8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZlNDhiZDViYzc3YzhjNzcwMDQ0NjNiZTc3Njg4NWUxMTQwNzcxN2RjYTM5MmQ2NjI5OGIyNjU0Yzk1NWIzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNiMzFjNjhmYmY1YzYxZDJkN2JkM2FkOTFjYjRlOTgxZTFkMWJmMzYyMWY0NTBlNDYwYTg0OTkxOWE4ZDExZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTczODNiMjEzMDRmMzQwNWYwZjViZjM4MGRhMjIwZGY5NmMzOGIzYTg4MDBmMzAxZmMxMTE0MTllNGNmZTE0NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_55d8811241354801a828808b24f7e189",
+      "statement": "Fixes give patch releases and features minor releases; breaking changes give minor releases below 1.0 and major releases afterwards.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ci-and-releases.md#L81-L82",
+          "version": "repo-lines-v1:sha256:20fc9b0ee9d54011778c91fb89869a9d1cdece1e03d9973a08221333470a2d9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc0NDI2OTRlYjYwYjViY2FkNjc0NDg5YWJmMjk1ZmYwYjVhYjU1Nzg0NDMwY2JiYWVhYTNmNWJmMDVlZWI5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODdkMWM0Y2FmNzFiYzQyNjM4NjQ4YjMwYWU2YTg3YTJhYWZiOTVmNjdmNDczOWYwNDE2OWZiODgzMmIwNzgzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE1MDI0NTVmYzRmZGVhODRkN2YyNjYxY2JkOThkMGZkOTNmZTA1YzM3OTAzN2M4NzBjM2RkMTE0OWM5MmI1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzkyM2ZkNDkxNGY3ZDM3NzlhMWJiOGMxZGYyODJlNmYyOWNjNjAxNzVlZjdlYzE3MjJjNTlkMzUxODI4YTY1OSJ9"
+        },
+        {
+          "resource": "repo://release-please-config.json#L9-L10",
+          "version": "repo-lines-v1:sha256:af5ba53e9c0f86ade00f2d15ddb59518b5c47e25a09e32294181d8f06267ac85:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ2ZGI3NDQ5YTczZTA3NjA5MGZiZTNhYjQzYTk0OWRjYTliZDc3YjMzZTVlMDdmYmY3NWFlNDQyZTI2Mzk0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4Njk5NDdkYTk0ZjUyZTNiOTRhZDljMWU0Y2E1Y2ViYTc0YWRmNjdkZWIxOGJkN2U2ZjhhODQ1MjM1ZDhjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhlYzNiNzJjOTcxNTU5YmI0NWRkZmY5MDk0MjAxNTgyZjZlZjE5Yzk1N2VjMTVkZDk1MTljOTRjMzVjOTQ3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTUwNWY3MTZiMmM1NDJhNzY0MThkZTMzYmI0ZjcwNzAyMzNjZjA0ZGVkYWE2ZGEyZDIwNWI5MmRiYjY1MjIzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c81e7bc595eb4e289945d98929ce4d92",
+      "statement": "release-please updates the CLI and MCP source version constants as extra files, and tests require them to match each package.json.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/test/cli.test.js#L421-L430",
+          "version": "repo-lines-v1:sha256:92be18ac98255b856bd3ac932121f9edc17b2a384614ccbc4c1fe0c0c1b4c21f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNjNlZjM2MWVhOGNhY2ZmZmYwZjNhNWU4NTgzOTZjNGYwMTAxOGRkYzFkYmQ1ZTAzOTlhM2RhMDM1MGRlZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NTc1NTVjYTI1N2UwMjg0YTAwYjA2MDYwMWNmNjQ0YTljZDBjZTgwZjkwYjhkOWZkNTU4M2Y5MTQwYmMwYzEifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/test/mcp.test.js#L1311-L1321",
+          "version": "repo-lines-v1:sha256:a7f0b55b1bc381da2f42a920c43dae7d91321c2479269cad9591143d189a52ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNjNlZjM2MWVhOGNhY2ZmZmYwZjNhNWU4NTgzOTZjNGYwMTAxOGRkYzFkYmQ1ZTAzOTlhM2RhMDM1MGRlZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyY2E2NDk4MDZkNTgxZGJjYjZhNTZiMDhiZTg1YTg3MTM1N2E2M2QyMmU1MThmNDNhMzVmODlhNWY4MWRhOTEifQ"
+        },
+        {
+          "resource": "repo://release-please-config.json#L21-L38",
+          "version": "repo-lines-v1:sha256:84598f478bcffad474d4faa6b3498d64cbab487d799f2fc4b8cddb1f743cccbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYTdjOWIwM2MxZTVhMjEwYTY1MDljZGYzMzgwZTE2ZWQxZjM5NDIzZDcyM2FiODM1OGU0MGViNzkxYzg1ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZjJhNzMyMjJjMjk2NDc3ODA5NDcwNzQ5YTBhNjg3OTUzOWYwNDM4NjEwYzAzOWM1MWJkOWEyOTc2OWQxMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhMjI5ZDljOGI3ODE2ZDk1MGNmYmU3YThlMjQxYTI3YTQ3Y2NhODYwNjQ2NTViNDk2YWJhNjVjYmU5MTcwMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c941b6a361094e888c4bd825c1844093",
+      "statement": "Each push to prod runs release-please, which maintains a release PR; merging that PR creates tags and GitHub releases, and the workflow does not deploy the app because Railway deploys prod itself.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L3-L13",
+          "version": "repo-lines-v1:sha256:7d710bee3a55b284b04aaa1961abd2d15ed14f315e814db20055c5d8c77fc519:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTQ1M2QzODZjMDVhZGFlNmJjYTBiNDdmMzEyMDU4MWZmNDEwMjFlYjAzYWFlNzMwNGQxZDRmZmM3ZmRkZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyODgzOGE1MTczMTk2Mzk1MGU2MTVjN2JmMjU3OWI3Mzc0OTg0ODYzNGZjMTJlMThjYzE5MjUxZTdhNzQzYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmOWNhZTQxNDE4YTVmOGY0YTFhODI5ZmRkZDAyYmY3NzQ4MmUwYjkwMmQzYzBiNGZmYzExYTg3NGZlNGQxZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5da44f5e607c4e4d96b9089f9b17563c",
+      "statement": "The npm jobs start only when a released path contains packages/, and publish-npm waits for both check-npm and pack-npm.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L129-L131",
+          "version": "repo-lines-v1:sha256:2a3a1a75bb1fc0a56e038f304251da1162cca2d686180937d3414ebed49f69e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjExY2M0MDhiNGMxZGZhNzUwMjEyMWY4MDBhZmM3NjI1ZjEwOTdlMDRhZGMwNGViZDk4NTRkM2U2ODFmNDc3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjlhZWNmYTdjMTlhZDYwZWQ4NjFjZThkMzEwZWI5MGQ1Y2Y4ZjA5MDlmOGU5ZjA1YzAxNzU1ZmI4YTdjNGYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGUxNTdhYTExOGUxYzdlNGM4NWVjYWQ1MTY0MGUwYTVkZWMyMjExNDRiYTk0OWViY2M5NWQyOWNjY2QzNDNlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmU4YjA0ZmI4ZmMyNDRmYjkwN2Y3NjllNzMxZmMyOGIzZDZlYjJlZjhjNmM4NWY3YTg5NDBhNDUzM2VhZTM1YiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L37-L45",
+          "version": "repo-lines-v1:sha256:07d2326a8768b7c21ccec68d8fcc4132c0cf662b2810b8a1a70d2f197e7f61a6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3NDhkMGE2ZWNjYTg5NzU1MGFhMTExYmEwY2JkN2FjMWI3OWE0NTk1ZDQ2Y2RlOWExYWRlZmQxY2RjMjg1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTkzZmRmNzA1NjhhMGUwOWU4YmY0YjY1MDE5YzY5NWI5MmEzMDJmYWU3ZGU1M2JiZGUwYjliMTcxNmE0YjVjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUyZTIzOTMzYjhhNjA0M2Y4NWMwYWQwZmQ5ZWQyNjk4MTUzMmM4NzcwNjRhNGFiMjA0ZjE3OTU3YWMyOWNjMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L62-L71",
+          "version": "repo-lines-v1:sha256:da64cdd9aa4b14de83b38ab64d645e160eb561ab74326bcd6d3c9bb6fb9014c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MTc0ZmQyNTVjZTU2NzBiNDc4YWYwNDZjZDQzYzY3MzRmMjA2NTljZDExMjM4NWY3NTMzMDc1ODNiZmNkZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZmI2ZTEwMjRjZDYzYWYzN2Q3YzljOWI3NzRiMThhZjBlYzM0MWNhNDFkNzNkNTY1YjVhNGVkOWU1ZmI2ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMDU4MjhkMmNhODkwYjdjYTM0NzAyYzU2ZThhZjY3OTljOTYzY2M5ZmM0YTJmYjZjOGUxMDY3ZGY3Y2JjZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbedb9446cb043518d877764df5c1f20",
+      "statement": "check-npm installs without a dependency cache and reruns lint, typecheck and tests with read-only contents permission.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L41-L61",
+          "version": "repo-lines-v1:sha256:2b44806da9e96532fa49f4df05f77e5356ad809d38741a7a09ca03bf54ba3de8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMDJkNWU2YmFlNDM3MWEwNjgwNjkwNmQ3OGJlZDNmNmViMmU2ZWQwYTRmNGIzOTI3OTM0NTVlY2EwZjVmNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MDVmYTc0NmI3NzE0OGFkNmIwZTg3NDllYThmNDhiODY5OTFkZWRmMGI4NWFmNjg5ZWY0MGQ1MGQ2YjY2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZTY3NmQ4ZDdiMzc1YjcyY2M5NDQyM2QyZGE2NWUzZDZmMTM4MDNkMjcxNDgxYmQ1NDU0NTE0NDJlMDQ2NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMGI0NzE5YjA5MzA0NjFiMmYzNTAzNTc3YjZlMTQ1ODU1MTdhYmQ1Yzk5ZjlmNGY5M2U1MDMyZDQ5NTcyYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a1837d735de4557afe3a3a4e53b56ee",
+      "statement": "pack-npm installs no dependencies and uses pnpm pack to resolve workspace dependencies, failing if a workspace: dependency remains or node_modules exists.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L62-L113",
+          "version": "repo-lines-v1:sha256:74ce7276273752b362928218ce1ff512a19152667cd2737f7e7164b18b355937:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OGIwZTM5OTMwNTM0MzMxODcxYWQyY2Q4OWFmYWQwMDIzZjg3MDFjMDdmYWVkNmU2ZTUzMjhmZDNmMzVmY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZmI2ZTEwMjRjZDYzYWYzN2Q3YzljOWI3NzRiMThhZjBlYzM0MWNhNDFkNzNkNTY1YjVhNGVkOWU1ZmI2ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyYzFkN2I4YWQ2YzZjOTFjMjAyYzkwNzBiYTM3ZmYyNGU3ODU3YWRmMTcwMDdjODdhYzMwZjlhNjAzZDE0OTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b268c6ac315541b6977281b08f6fd49c",
+      "statement": "publish-npm is the job with id-token: write; without checkout or install it publishes the packed tarballs with provenance through npm trusted publishing, client first.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L123-L145",
+          "version": "repo-lines-v1:sha256:ba787e80834f0cf49972e2f3a301f25fbd570d040ce535615d4ea95297881cce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOGNhN2ViZTJkN2MzZDA2YzYzOTgzMjZjNWRmNGVmYzYxYmY1MTZkMzA2MmNiNTViMmZjZjJjNDhmZDQ4MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3YmQzZDVlZGM4N2IzNTZmNjA3YTlkMjAzYzkxZGNkMjhkYzYxNmY1NTQ1OTk1ODYwNzhkMWJjYTczYzBkZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYTUyMzliZmNlNDc0OGY3ODdjYTAxOWRkNGQxOGNjZWQwYzlhMjFhZDE0YTZjN2FkZjYyNmMzMTQyYzY3OTQifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L158-L184",
+          "version": "repo-lines-v1:sha256:43dfd2925e61114779821a9ce3be80d070f89a38ee1f06df30be989cfd198ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MTMzM2RmNjZkNTk1YzYyMjM3NDEyZTdkMTYwN2I1Y2ZiMDExNDdmMGYzYTlkYjdiN2FjNGU3MjljNDNkMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NmY4MTNhOWZkZTU4ZGIwZWMyNjZhMjg5MjNiODU4YTNjMzIzM2RlYjJjYjliMzg1NTQxMjIwZGRhMzUwMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d2d6f3cff2b46e9b62174433d842a7c",
+      "statement": "npm trusted publishing authorizes the workflow by filename, so npm publish must stay in release-please.yml.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L9-L10",
+          "version": "repo-lines-v1:sha256:dba98c5b4d733c567c4e063ac71873a28d17873de04721cf5431cf38bd60eeae:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBmMDVhZDdiM2MwNGY2ZTA0NWFjMWZmYTQ1YmE1Yjc4YWNmYjY2OTg4OWI0NmQzZDJkZjlkNDIxMGE4NzlkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI3MmYzNDdmMWEyMTZiMjM1ZTMyYzM3MjM5ZDM3MDA2Y2IyZmRhZWM2MmMxMWUwMzRiNzZmMWNiZmI3ZmIwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ2YjlhOGVhNGNjMmJmNDM3NWJhMDE1ZTk3MDc3ZmY5NjAyMGFlMDZhZjU5ZWYyY2U3NmQzNzcxYjI5NWUwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODk1MzYxMjk4MWEzOGJhM2QwZTQ0ZmE3YjVlYTEwM2U1YTIzOTZjOGUxZWUxNzE2ODg4NDlmMGJkYjFiODk5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8107940b8d9e4c30af167f201d1e01a9",
+      "statement": "A failed publish-npm can be rerun because tarballs are retained for 7 days and versions already on npm are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L119-L125",
+          "version": "repo-lines-v1:sha256:de7827c54d92dd2abcbfd31695c3f00224ad8b94ebf387ffff336852d0cab160:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUxODY5N2MyMjU2OGE3MjBlOTNjNGY0MzJhMjMzNmZhNmE1MzZhNmJiYTY2ZTJhNWE3OThmNDNlYjc0YmQ1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VkYWY1ZjI1ODEyYzcwNWI5MDgzMjI1NzM5YTUzMWNmZjk2YzgwMTczZTIxMmYzMDNlZmNiODllZTQwNzc3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkZDYwMzA5NjFjNjZlZGE2ZDQ2MTkzMmI4YWY2MTI1NmFlMjgzZWI0M2VmNmI5OTJkNDVhZjg0NzkyYTBlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUxNTdhYTExOGUxYzdlNGM4NWVjYWQ1MTY0MGUwYTVkZWMyMjExNDRiYTk0OWViY2M5NWQyOWNjY2QzNDNlMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L172-L183",
+          "version": "repo-lines-v1:sha256:7b22f90c57c0a9da73764446238318f24f32f46d8515ad497ead4bcd244aa443:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNjI0ZGIwN2IwNTY0Y2ZkNjk0OTg3NzA2YjcxYWFkOGYyMTNiMTMzZWY3Nzg5MTAyOTE4YTY2MzI1MWVkYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZjIxODFiOWIzNDA0OTRjNzljYzBiNmNiNTUxYjJiMjY0NDFiYWZlMTRlYzc3ZDhjNzc3MDIyMWE2MWE0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZWY5ZTg2NjhjNTRjMDAyZDY2MDg2Y2MyYmMzNzcwZTMxZGNjNGNmNGY2NTU1NGJmMDMyM2Y3YTVkNzRkNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MTMzM2RmNjZkNTk1YzYyMjM3NDEyZTdkMTYwN2I1Y2ZiMDExNDdmMGYzYTlkYjdiN2FjNGU3MjljNDNkMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23b45f9ef84a47799ca4abfef85a9a25",
+      "statement": "A release containing only the private Slack bot starts the npm jobs, but pack-npm packs only client, cli and mcp and therefore fails with no artifact files.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L119-L125",
+          "version": "repo-lines-v1:sha256:de7827c54d92dd2abcbfd31695c3f00224ad8b94ebf387ffff336852d0cab160:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUxODY5N2MyMjU2OGE3MjBlOTNjNGY0MzJhMjMzNmZhNmE1MzZhNmJiYTY2ZTJhNWE3OThmNDNlYjc0YmQ1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VkYWY1ZjI1ODEyYzcwNWI5MDgzMjI1NzM5YTUzMWNmZjk2YzgwMTczZTIxMmYzMDNlZmNiODllZTQwNzc3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkZDYwMzA5NjFjNjZlZGE2ZDQ2MTkzMmI4YWY2MTI1NmFlMjgzZWI0M2VmNmI5OTJkNDVhZjg0NzkyYTBlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUxNTdhYTExOGUxYzdlNGM4NWVjYWQ1MTY0MGUwYTVkZWMyMjExNDRiYTk0OWViY2M5NWQyOWNjY2QzNDNlMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L66-L68",
+          "version": "repo-lines-v1:sha256:0c898fff1e65093c241517196539f2dba13fb95411e0f1bcf8faebfab2926689:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUwZWRmZjhiZDIyOTBiNWQ4NzQ3ZDgzYjUzMDZjOTkwMjQ1ODEwZDI5M2U1MTFiZjNkNmM5M2E1MDhkOGRiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjlhZWNmYTdjMTlhZDYwZWQ4NjFjZThkMzEwZWI5MGQ1Y2Y4ZjA5MDlmOGU5ZjA1YzAxNzU1ZmI4YTdjNGYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhkNTM4NzI1MWVjNjg5ZDAwMzg3MTU3ZGJkZjE3MTM2ZmM5NzJlNTdiYjM2ZDMyZmQ0OTFjNGY2NWUxNmNjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhlYjY2ZGQwMjhjNjBlNWI1YjQwNjM2MmNhNDJhNWQ3Yzg2ZTQwNGFlY2NhODdiZmQ4NThkN2IzNWVmMDVhNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L93-L97",
+          "version": "repo-lines-v1:sha256:627b1ad89ff643e83fccd128035563f9f639f452f4366e3536b89d3146935cec:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA1NmEzZjM3NGVhNjc4NTU4Zjk0ZDBmYTQ2NTJlNDIyOWViMmFjZGFmZDNhMGJiZDdmYTEzODE1NWMwODMzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE2YWVmZjQ4NWZjNWNmMmExMzJiNDViMzFjMGIzNzE2MjI0YjQ3ZTViY2RlYTNiM2FhOWEyZWU1ODA5NDJlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzYzMTFiNDAxZjljMzUzZWVlM2IwOGRiZTcyZjgxOTUzYTJmYzAxMWRiYmE1NGNhMDZmOGQ1OWJkZjhlZDliZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzIyY2FiM2JjMzIxZmFhNjUwMDU3OWYzZDIwYjFjMGNiNzE1NWVhMGY5M2I4YWM3ODEzZTRkNjZkYTNlNTIxYSJ9"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L116-L119",
+          "version": "repo-lines-v1:sha256:49549359cc93520b0bbb96f540b7b94833a9aab59fe971f6acaa23338bbfb451:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNkZDgwMGMxMjU2NTBmZGI5MzdlMTMwMzcwM2Q5Zjg5NzI3MTMwYjAzZDM1MWQzYmRhNDhhOTRhYzdkNDQ1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM3NDNjODgwODA0MDMzYzNmM2JkMGFjNzU3MWExOTMzMjBjNDIzOTczMDdlMDcwYmJjZThiMGM4ZWNiOGJmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTljMWMxN2JhMThmMDgzZmY2NDE4MDNiYTg5YzkxMzQ2YmJkZTk5MTM2NzVhYTgyMDBkNTZhYzIwYzAyM2VhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFiYjdmMDM3OWY1OWE2ZjkyOTY1NmIxYTE4ZTczYWQ3ODdmOGU0MmM0ZjhjMzgyMmExYjkyNjAyZWEwZTVmMyJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/package.json#L2-L4",
+          "version": "repo-lines-v1:sha256:12e57b245d380dbcbc895d263350487f6730324be1d9944f92c784258c9a1eec:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFiZGMyYTRhZjQ4ZmQwMDZlYzdjNDk5M2VmNmRiMzFlOWM2MzllODI5ZWQ1YmY2NThjNTU5ODFiMzc0MTQzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmYTZiN2M3YWRjMTFjZTA5OGE0YTljZjc1MmViZDg1ZGQzZTU4YWMwZjhlODA0ZDkzMjljYWY5YjRhYmZlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZiZjcwMDkzZjU3ODYyOWIzMWYxOTNmMmNjZjM1ZmUzZDMyMmZjMjE3ZDJjMWM3ZTdhNzYyZDQyMDg4ZTRkYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b072bf7741e54e2a90e847159d4f6a29",
+      "statement": "According to the docs, Railway may wait for the Release workflow as well as CI, so a failed or pending npm publish can hold back the app deploy.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ci-and-releases.md#L162-L169",
+          "version": "repo-lines-v1:sha256:fe05143823d37ff8d86df3abfefc3dd3ee363549a4cc541050e13fa58812f50d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI0ZGMwZTdiYjJhOTMwYzFjODU2NmVjMGFkMjJiNGQ2Zjk0ZjQ1MDZlNzE1NjU3ZjNiZjk1YzZmMzVjNWEyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY2MDJmMDIxNjU5YzkzMjU1NWJmZTZkYjc1MGE0Y2Y2ZmI1YzVhMGMwZjQ1MzkzYzE2YmQ1MTRhYWY3ZGFmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFlYWQ5NTUxNDRkMzRmNDRlZTEyNDQ0ZTFlMzk1ZTRlMThkMWJkYzRhN2ViYWIzYzY4YzRiYjg1OGEzNjcyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDcxZDAzMzdjYWE3OWM3NTUwZmY4NWQxYzBmNDI5Y2UxZGUzZDY4NzIxY2M1ZmI4MDkyYzA5ZjNjZmI0NDQ3MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8663e65cfdbb4166bb28d1a48bd1fd54",
+      "statement": "Release PRs opened with GITHUB_TOKEN do not start CI; the optional RELEASE_PLEASE_TOKEN secret is used instead when present.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L28-L35",
+          "version": "repo-lines-v1:sha256:e32dcf9e4b939f4d4f94b0fbbe7cfbabed340c3ba42b248cd396518d30ad3707:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRkYmQyODZhODJmNjlkN2QzNmZjNzRhYTVkMmZiMGU1MjI1YjkzNzEwMzEyZTllOTBkY2M3OTU5NmMxN2FkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4ZDdjMWIyMDI5MzhlNmM0M2I3YWFlZTNkYTMyMDJkMzQ4OGY5NDVjYWY1NTBkYjdjMWY2YTNjZDc5MGE2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZmZTQ4YzZjZTQ2OTc5NjZiMDU5OThmMTQ5NGMxYmU3MjIyNGUwNmJmZDY2N2YwNGM2YmJjNGQwMzA3MTQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQxYjA2YzQ4OTI1YjZjZDYxYjY5YjkxZmU5NzI2YWFlMzE3YTlkOGU4NTA2ZmMwYWZmNGI0MGFhZDAyYzFmYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4974643d69243669448253c3bc0d1aa",
+      "statement": "The first version of each npm package must be published by hand because npm attaches a trusted publisher only to an existing package.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ci-and-releases.md#L178-L181",
+          "version": "repo-lines-v1:sha256:9f2774254bc6caf75851b35e4247d3325593fc9673d31faafac44aaf6ea81cc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRiNGI0ODMyMDZiZmQyZThhNDcxMjcwYTJkNDU1YzUzNGFkOTNkYWRmYTQ0ODE5YWIzOGY5ODZjZDA3NTM3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM0ZjIwZGMxZjNlMDdkZDc3ZGQ5MGM1ZWQxMzc3NzNmYTAzOGJiNTg3YTRhYzc4NTNkNTE5NmIxZDJmY2FiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJmMzg4YjFiYmFlNmNmMzAzOTdkNzEzNjEwNTZiMDliM2QxZTdiYjJiOGNiZWIwZDY3NTliZDZmZjU2MjU2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkzYzMwODZlNWE3YmQ4Mjc1M2ZlOThkY2IwMzdiN2ZiYTY2NjAyNGU0NDVhNmMwMWU1YTRlZGM3ODM4NmUyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3334e01d8d824b2ab210c2b38e9a0386",
+      "statement": "Dependabot checks npm, GitHub Actions and Docker weekly, but its Docker entry covers only the root directory and not the Slack bot Dockerfile's pinned base image.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml#L2-L31",
+          "version": "repo-lines-v1:sha256:5d21d95e3d90096ebb95feb8483d255627a0d4bf66ac17cb2580fdcb09d5cb25:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NGFiOWJjYjk4YjU2ZTIwYjRiN2RhN2Y1N2U1NzUzMzYzNTk0NTgzZWUzZGU2ZDNiNWJkYTAyNGY3MmNiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZTc0NGY4MzkxYmNkYzgxZTU0NGRiNzFjY2VhZTc3YmZlMGNjMWIxOTM2Njg5YjZmMWUzYTNkYjQzZjEyNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZTBkMWFmZDZlOTYwMzZiNzc2YWIyMDY4NGRhMzVmMDc1YzUwZDZmM2MwZmQ1OTlkZGM4MjE4ZWJiZGZiNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/Dockerfile#L18-L18",
+          "version": "repo-lines-v1:sha256:d38f7aea2b4443dfa694c464a1438514434b276b0219d2378a922cd538a06109:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM4ZjdhZWEyYjQ0NDNkZmE2OTRjNDY0YTE0Mzg1MTQ0MzRiMjc2YjAyMTlkMjM3OGE5MjJjZDUzOGEwNjEwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM4ZjdhZWEyYjQ0NDNkZmE2OTRjNDY0YTE0Mzg1MTQ0MzRiMjc2YjAyMTlkMjM3OGE5MjJjZDUzOGEwNjEwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGRiMThjOWFhNDg5ZmEzN2MzYTkxNzAzYzJjOGZiNDA0NTI1NjIzYjkzYTYzZjE0NWUxZDk5ODA5MTU2MWE3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY4ODBkMmRjMzVkMTY0NjRkZTEwZGNkNjc1NTA5MGRlYzg1ZDIwN2ZiMTcwMmU2MTcxODk5YTNmZmFlYWZmMiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/Dockerfile#L4-L4",
+          "version": "repo-lines-v1:sha256:9a1341790b2aeeb849b0c810711713cf5e9821b0e1258a1d170a505d077642c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWExMzQxNzkwYjJhZWViODQ5YjBjODEwNzExNzEzY2Y1ZTk4MjFiMGUxMjU4YTFkMTcwYTUwNWQwNzc2NDJjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWExMzQxNzkwYjJhZWViODQ5YjBjODEwNzExNzEzY2Y1ZTk4MjFiMGUxMjU4YTFkMTcwYTUwNWQwNzc2NDJjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjExMTdmNGZhMWYxYmY1ODJiZTNiN2JiZTIzYTFlNWJmYTE2ZjM1OTMyOWU3YjcxYWIwZTkxNTM2NWRhMTM2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGE0Y2YxNDk0MGJjNmI2ZjY1NGQ5MTlmMjQzYTAyODVlNzgwZmViZmY0ODJiYWEwNjA3MzZlNDI5M2E0Y2UxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9800c070c2947a3861454cd939a637e",
+      "statement": "The CI documentation omits the docker job from its diagram and table although ci-ok requires it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L112-L114",
+          "version": "repo-lines-v1:sha256:7a97fd49fc7e1e1637ce1f6abb0da1be65af0a44c6b0ff3552b985fbe2b2154d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc5NTYxZDA3M2VlOTM1OGM4Zjg0N2Q0MjNlYjQ1OTBhMWIyODczNTBjNDAyNzdlM2ZhYjc5OWJiNTFjZmQ5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZkZTRlMWJiNmMxYzc2YWEzZDk4ZTlmNjEzNDg0NDNjMTZkNTk4MTgyNjcxMmZjNTgxZDFmZjkwMmI4ZThjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFkNjM2OGM0OTYxZGYwOWRkNTFhZmM0NmZlZGQzMDU5NTAyNDcyZmU5Y2QxZDllMjJkYjcwMDk2ZjJlMzBmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY1NzJlMjI5NDgxYTgxYjBlNDIxYzA4Yjk0ZjA5Njc5MDQzMzA1OTIxZDc5OGQwYjdmY2QyNDUzYjNjYTczYSJ9"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L46-L62",
+          "version": "repo-lines-v1:sha256:c46ede85c0cbdcfa535cb4b18124dc19cb7592a0e7284b869f3e6ff886b67297:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NjJiODg5M2RhZjE0MTFjZDYyOWMxZmMwZmEzYzllYmUwZjI0NGFlMzQ0OTdlMmQ4MjE2MzFhYjcxMDcwODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlMzRjZmQ4NjFmM2YxMTBiZDRiMzhkNDYwZGQwNWM5NzRhZjljOWU3ZWYyZjVlOTg3YmYyYTk1M2RhMjI2OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2M2ZkZTRjMzE0N2RmMDIyMGYzMzVhMThkMzE1NWU3MTI0ODc4MDE1NjJiYjAxYmRiODgwZjkwNmQ2Njk2ZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75feb7b6af5845aeb2bc0a6539a08fa2",
+      "statement": "The docs say the release PR changes only package.json and CHANGELOG.md, but release-please is also configured with a manifest file and CLI and MCP extra files.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L34-L36",
+          "version": "repo-lines-v1:sha256:e93fdf70568a0e09e8bf4b65019c695b92a302fae7de53bbde0b9b1716a4b5c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZiMGVhMjQzNWI2ZmM5YmM3OWMzOWZkMmM1YjU1Y2IwNDliMmMyYTI1ODBhMmMzYTgyZWQ0YTE1NGU1MjdjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M1NTk0MzFhZTc1MjUwYjQzNzBlNDI0MmZlNmFkZGY2ZDFhMjRhZjVjMTVjY2E0ZThiNTEzNTMyNTg0ZDMxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjlkYjc2OThiZmIwODVjNDczMTdjZjRiNTE4ZDdmNWM2NDgxMTQ2MDU2YTk2YTZiYTMyM2VkYTViMzUyOWQ2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZkOWJiNWJhOTEwMDgxMDk0NDE1MTYxY2ViNDM5YmZiMzI5YTc1ZDc1NDEwNGE4NTgzY2RmZTJlNmE3ZDdmOSJ9"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L94-L95",
+          "version": "repo-lines-v1:sha256:85e29d8668c6ad27829e75acfefa700409aee1f6519e08932ffa7f48162f64f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ5OTZjYjFjYzgwNzUxM2NjNTczNTk2OTRhYzM1YjBjZjNmMjExNzY2NmQyYjYyOTRkYjJjOGI1YTMxNTM2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVjMTg4ZDMxYTRhZTkzNTYxZjU1Y2JmNjIwNGVjNTM0MThhYjM0MjZjYWU1NzkwNzI1ZTRlYmZkMTBiNzYzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDhmNDQ3OTY2OGY1NjZjNGYxYTdhZjE2NzJhMWE2ZjFmNmI2YTNmOTRmYzI3NGZlYzhiODVjMTU0NGE4NWYwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ4MzNlNjdiYjMzMGU1ZDAzMjJhYTgwNzNlOWZlZThiNzAxNDIzNjNkYWYzYzg1ODJhMjdiNDE5ZmVhMDg5YiJ9"
+        },
+        {
+          "resource": "repo://release-please-config.json#L21-L38",
+          "version": "repo-lines-v1:sha256:84598f478bcffad474d4faa6b3498d64cbab487d799f2fc4b8cddb1f743cccbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYTdjOWIwM2MxZTVhMjEwYTY1MDljZGYzMzgwZTE2ZWQxZjM5NDIzZDcyM2FiODM1OGU0MGViNzkxYzg1ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZjJhNzMyMjJjMjk2NDc3ODA5NDcwNzQ5YTBhNjg3OTUzOWYwNDM4NjEwYzAzOWM1MWJkOWEyOTc2OWQxMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhMjI5ZDljOGI3ODE2ZDk1MGNmYmU3YThlMjQxYTI3YTQ3Y2NhODYwNjQ2NTViNDk2YWJhNjVjYmU5MTcwMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e7ba1586aa14f9984a59d4f479f2660",
+      "statement": "The docs describe dev and prod branch protection as a convention, with a ruleset requiring PRs and ci-ok only suggested.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ci-and-releases.md#L29-L33",
+          "version": "repo-lines-v1:sha256:6e85b706a74a60ac76a94b252bccfbbbfc26c512292080abcf6ea49e0159f3f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJiZGMxYTNiMTU2YmFhMThmZDFmOWIxMGFmNjM4OWE4NTJjM2I4YTQxNDk1ZjAyNDUyZWRlYTg2OTYyNGM0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU1OGNiYmI3ZDA0MWVhYTZjZmRjNGExNDNlYWFhNGU2YjkwODc5ZmFjZWExOGViOGI3YjBlYjQ4MjQwMGZmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQxMDg2YmMxY2ZhNjI0OWNkZTlhOGFhZDljZDc4ZjA2OGM4NTNiYmQzOWI4YTkyM2EwMjZjZTA3ODQyY2VlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzk4ZGM3ZjgzNDNlNjYyNjU4Zjg3ODJjMTQ1MDJkNjhkNDU3MDBjZGIxYzVmMjIzNmMyZGYwNjQ2YzllOGFlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffb4295f272e46aa90e219577ae322bf",
+      "statement": "The wiki is updated by hand, with nothing running on a schedule, following docs/openwiki.md.",
+      "evidence": [
+        {
+          "resource": "repo://docs/openwiki.md#L22-L23",
+          "version": "repo-lines-v1:sha256:58aca6925f423fe892ae0414f89cce084039b4d1f2abf371eb09b88e43d585c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYyYTlmYjg3NWM5YmI0YWFjYzZkNTQ2MzFhZjQ4YjFhOGViNWMzMjJlM2FiNzJhYzdjYzkwMWEyNGE2NDQ4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY5MzQyN2U4YTJmMGRkYTAyNGQzNmIzODc4OWI3YWJjYmY3YWNkOGI4MzljMGY3MzVmYzAzNzIxMjYyOGExMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWYyZTM0YjQzYTVmN2YwMzdhYTVlYWVmYTc3MmM0YTNiN2U2ZDkzYjI2Y2M3MjA1MTFjNWI4OTJjNTk4Y2JiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTA0NTI2MDQ5MTNjYzUxMGNhMGZmMDRmNjk1NzU1MzU1NTM3NzFmNjBjZjc1NjQ4Nzk2OTk1MWEyMzQ3YjRmZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa253855af614308b59c3b9ab17aefdd",
+      "statement": "The only secrets the workflows use are GITHUB_TOKEN, for the PR title check and as release-please's fallback, and the optional RELEASE_PLEASE_TOKEN.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L99-L109",
+          "version": "repo-lines-v1:sha256:ee090f16bd6b695810fe60bf90280e19804bacea183b52b4896ae72add9c189d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNmU1ZmUxYTc5MzVkM2VjMmE3OTdiYTI0NGRmZWI0M2Q4Y2E1MWJhMjkwNGY5MDg4Nzg0Nzg0NzJjZjM0MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZDYxZWQwNzg3MzRlMzM2ZGIyYWU5YjIyYTY4ZjNmOTZlNGUxMTQ3MDE3YmQxZDZlNzg5NDAwOTYwYzc3OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmYjlhMWQyNGU1Y2NmMDkwODYwMWNiZjAzNDE4OGRmZDAwNTE2OTFkMTdhNGIzOWU5ZTc0Y2M2ZjgxZTdhMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyNDQ1OTBiNTY3ODFkZDJmMGE1MWJlYTk0NjNhMzg5Njk4YzU3MWJhNGQwNzNiYTY3MDRiYzc5NTY0YTM1ODEifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/release-please.yml#L28-L35",
+          "version": "repo-lines-v1:sha256:e32dcf9e4b939f4d4f94b0fbbe7cfbabed340c3ba42b248cd396518d30ad3707:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRkYmQyODZhODJmNjlkN2QzNmZjNzRhYTVkMmZiMGU1MjI1YjkzNzEwMzEyZTllOTBkY2M3OTU5NmMxN2FkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4ZDdjMWIyMDI5MzhlNmM0M2I3YWFlZTNkYTMyMDJkMzQ4OGY5NDVjYWY1NTBkYjdjMWY2YTNjZDc5MGE2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZmZTQ4YzZjZTQ2OTc5NjZiMDU5OThmMTQ5NGMxYmU3MjIyNGUwNmJmZDY2N2YwNGM2YmJjNGQwMzA3MTQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQxYjA2YzQ4OTI1YjZjZDYxYjY5YjkxZmU5NzI2YWFlMzE3YTlkOGU4NTA2ZmMwYWZmNGI0MGFhZDAyYzFmYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_978ccdb6a62f470f9b668a84a3a7246b",
+      "statement": "CI has no job that builds or tests the Android app, and the lint and format gates skip its generated project.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L18-L124",
+          "version": "repo-lines-v1:sha256:8899bec1ebe895ff97f2dfc5e343958e53b475dfacef958a5855979752595f2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOWQ4MDE1NGVkNDJmYzVjNzc5YjEzMzE1NzhiNThiODljODAxZWFjZTc0ZjI0Y2Q0OGViNGEyMzU3OTQwYTk1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjMjMwNzM3YTIxZmFiM2I1MzI1NjllMTRiZGE5MjM3NGI0ODQ3ODRjYWVmYTk4MmQyM2I1NGY0YTY4YzQ3OGExIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2ZjFkNzBkNzJiYWQyMzFkNDNjNTc1YWNlZjY5NDY1ODBlNDM5Yzg3OTc5NGVkMmVhMWY0YTQwMzQwMjQ1MTcyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://.prettierignore#L6-L9",
+          "version": "repo-lines-v1:sha256:4961a3b8be8cef3baf2bb43777ff96861a7e4cd2609a35385fd50ca34e5f4927:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM0ZjY1MzEyMTMzZGIxOWU0YjBmM2I4NThjMzllOTYzMWVmMjJlMTM0Mzg3NDJmZjMwZjdmYTg0MDJjY2QxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYwNDExZjZlOWNkZDIzMTNhNmJhYjZkZjA3NzJkODFlY2M2ZDFmOTIxZDc1MWY2NmEzNDVkMGI3ZTc2ZTM3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzEzYzI3NTc5MWYyMGFjMWVmZTBlNWNjYjY0ZmZmZGE3MDJiYzU5YThmMGQ0ODU3ZTBkNzIyZjg4ZmMyYWU0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA1ODk5ZmU1MjkwN2FkOTEzYjJmYjU2YTE2NGI0Y2Q5ZTk3ZTA1ZWMwNmU3YWIxNTQxMDg1N2MzMDEyODNiYiJ9"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L101-L105",
+          "version": "repo-lines-v1:sha256:610da4340730978895685a53eebdbcdf038fd4c78da9c09c1868d32e81d7b86e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExMWYyN2M1MGZhODRhNTExOWY0OTFiOWVhYTk3ZTJkOGVjMGJmOTViYWZlZDE5MWU5Y2I5YmE3ZjI1ZDMxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEwYjQ5OTUzZDRhNDBmNGM0NDA0ZTFiOTM5MjczNjdhNjZhYzFjM2VhNzYyYmZiMDkwMGYxZDRmMGFlYzQxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU3Mjg0ZTQzZGE4ZTUyOGRiMjNiY2JiYTlmNWM2MjE4ZWU5YzMyODE5YTMwMmM5OWFmNWQwNTIyMGE3MjZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MyNjY3MGMzZWI5YTcyODI0NGZiODZhOGMzMzQwYTkyNTQ4MDZkMTdlZGE1MTVlNWM0OGFhNThjZTY5ODVlMyJ9"
+        },
+        {
+          "resource": "repo://eslint.config.js#L5-L6",
+          "version": "repo-lines-v1:sha256:8530001eeed212c712390e357ec20d0ae00ec43d5574983fda352652b95f5540:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNjMTkxYmIxNTVjNTcwYTJjZWQ3M2E5NWM4M2M1OTEwYjhiNGM2YzY0OWViNWU1YjE2N2RkZjUyYzc4ZDZjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZjZGM1ZDA4YjA4OTEyY2MxMzk1NDEwODdkYTE5Yzg5ZDRhNTM2MzVkN2EyNzNhODEwOGU0NGE5Mzg1NDhkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODgwY2JiNGJmNGJmOWEwY2EyZTZkNWQ2NDUxMjE4MTdkZTBjMWQzOGE0MzRjNjllZDU3YTNlZTIxZDRmMzIyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q1M2EzNWU3ZTcxMjM0ZjgyMmU1ZTBkYjhiMjk1ODliMDBkOThhM2RkMThkYmNmODBjNzhmZmNhZDQzOWYyZSJ9"
+        },
+        {
+          "resource": "repo://vitest.config.js#L3-L6",
+          "version": "repo-lines-v1:sha256:cd768bcd7f995762bd0fb041d9c49e83a926b81bd25f13b30f52d4707dcac445:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJjZWNiMTQ0YTQ2ZjVkY2YxMmE2MTY5ZmNlZWQ3Njk1ZTgyOTRiMDkwZGU3NmYzNjYxY2RkMDI0OTMwMDE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwODQ0ZDVjZDg1NzFjMTBkNzkzZmFiMTNlMmVlMWUwNmUxOWJlMmVlODJhMzQyNWVlZjJhN2UwMGRkM2IzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQwMDBhMDFmOGY4MDhjMDY5OGMyOWEzM2MzNzNiZDcwYmZhZjM3ZWY3YjI2Mjc3MDEyNjZiMzY5ZDYwZTYyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNlMzgwNzMzOWM4ZDQzZTA2ZWQ0NDY4ZjE3N2E3ODFlZWU2NDY3M2ZlNjQ4MmZhN2I3NTZhYWRkOWRkZjVlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c5559277ff8472bade64e457d10659e",
+      "statement": "The Android app is not a release-please component; its version is appVersionCode and appVersion in apps/android/twa-manifest.json, raised by hand for each APK handed out.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/README.md#L221-L225",
+          "version": "repo-lines-v1:sha256:23865619a0ed3d92b76e0647e5e6da6d9140e5899482d46630abeda54fa5a49c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRjMmE2ZDE3NDgxOGM3NjIyN2ZmMGI1YmViZmVmZGRjNzFjMzY1ZjMyZWU2NTEwYzU0OWYxNDY4ZWRlNmQ2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFlOGU2N2I4ZTIyYzFhZjgzZDcyNTRiZjRkMmM5NjZiZGQ3NTdhN2IwYjk1YzJlNjZmMmQ5YjI3ZGEyZWYxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVjMDc4MzA5MzUwYjYzYjQ1YWY3NDQ1Njg2OTc4YjM5Y2U3Njc1OWIzY2ZiMTkzYzkyYzg2OTcwMGQwNTFhNiJ9"
+        },
+        {
+          "resource": "repo://apps/android/twa-manifest.json#L21-L22",
+          "version": "repo-lines-v1:sha256:6c60dee45966323d690342c6de5a49ab45d678ddf12c9270dd90b0009028045f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZkZGM0ZTAzZDk0YzM5Y2UzMzI4Y2QxMzNlMzA5NDBhZTA3NDY0ZjllYmU3NDUwMjQ1OWQyN2U2ZGI3MzhkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM3OGU4ZTBlMzI5ZGFiNzVhZjJkYzg5ODdkNzI2ZmE5YWNkMTAzMmMyMzEwZjMyYzNhNTEwZTdiOTIzYzBjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI5ZGUxNTY1NThmODFlMjNhMDUwYTRhNzAwY2NlNzAyODFjZjc2NjIxNWE4YjBiNjRhNWYxNzA0ZGQzZDE5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdlNDQyOGViNjgwNjU4YTEwYzliZGQ0ZWY5ZGFjZjhhODIzN2E5MzBhYjM4YTU3Zjk3YzRjNGNiODBkZjA5YyJ9"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L101-L105",
+          "version": "repo-lines-v1:sha256:610da4340730978895685a53eebdbcdf038fd4c78da9c09c1868d32e81d7b86e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExMWYyN2M1MGZhODRhNTExOWY0OTFiOWVhYTk3ZTJkOGVjMGJmOTViYWZlZDE5MWU5Y2I5YmE3ZjI1ZDMxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEwYjQ5OTUzZDRhNDBmNGM0NDA0ZTFiOTM5MjczNjdhNjZhYzFjM2VhNzYyYmZiMDkwMGYxZDRmMGFlYzQxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU3Mjg0ZTQzZGE4ZTUyOGRiMjNiY2JiYTlmNWM2MjE4ZWU5YzMyODE5YTMwMmM5OWFmNWQwNTIyMGE3MjZlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MyNjY3MGMzZWI5YTcyODI0NGZiODZhOGMzMzQwYTkyNTQ4MDZkMTdlZGE1MTVlNWM0OGFhNThjZTY5ODVlMyJ9"
+        },
+        {
+          "resource": "repo://release-please-config.json#L3-L47",
+          "version": "repo-lines-v1:sha256:30e297c719bc532f14890d84c3881f14d904ea60bef2a0c287aa3d30d995a33f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzAwNDdmN2NjNGM5NzFjYWRhYjRjMjk1NzUyNzZkY2JiMTJkZmMyM2E3ZDkwZWFlNTQyZTU3NWZlMjBjOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNjMyYTExZTlhNGUxMmJlZWM1Yzk5ZjZmMTE2OTk4NWNjYjY3MjgwMjQ5YWY0MTI4ZjkwNTc3NjZjMmI0YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e348641220234e38bd40c8f8a33c1092",
+      "statement": "According to the docs, every push to dev deploys to staging, a separate Railway environment with its own volume, database and secrets.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ci-and-releases.md#L14-L15",
+          "version": "repo-lines-v1:sha256:238e008624ec2c5a81e176da4ce2357b8d60085fbc66575ab2c646b90576f70c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODMxYjczMzMzZDM4MDQzYzgyNDhlNDY4YTcwY2M5MWQ4YjZiNjhmNDA5MDk2OTEwNjk3ODBlNzI0NTJhOGY1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU5NzhlNjMxNjc4YzUxZjQxNzAxYmNjZmYzZjI1MTAzMmJiODdjYTk5ZDk3MDU3MWVmZWMwNjlmODA2MDZmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZjMjhjMDBmODc3ZWU2NzNjOTM2YjYzOWYxMzY2Y2VjYjNhNjkxZjA0MTM3ZjRkZGU0MzljNWExOTdiYzE3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE5NjM1YzE5MTRiZDY5YmIyODNjMTdmMWNkM2E1M2FjNzljYTUwYmMwZGNlODNiYjNhYmNlNDM3Njg0MWQ5NyJ9"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L21-L21",
+          "version": "repo-lines-v1:sha256:6523c4cdc459771ef828eb0eaeb34264062167a2b4c3ec9f31f9e0e96cea71a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUyM2M0Y2RjNDU5NzcxZWY4MjhlYjBlYWViMzQyNjQwNjIxNjdhMmI0YzNlYzlmMzFmOWUwZTk2Y2VhNzFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUyM2M0Y2RjNDU5NzcxZWY4MjhlYjBlYWViMzQyNjQwNjIxNjdhMmI0YzNlYzlmMzFmOWUwZTk2Y2VhNzFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgyNWQxZWNjZTY3YWNkYTc1NDVkNGRjYzBmOWQzZjYzZDI1YTYyODc2MzdiMTJjMjU2YjQxOTE2ZTU2MWNjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVlZTU1ODA1Yjg1NjM3MTM4ODlhMTFlZmRmYWVjNTJlN2UwMzAyYjQwYTgwMDE4NTZiMzg2YzYwMzE1YmViYiJ9"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L5-L10",
+          "version": "repo-lines-v1:sha256:1fc516fd8ac4981f45509040e88191aab40bfdb3cc0589e2f9472004e71c14fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJmYWFjZmU4Yjc4ZTdiMTkzNTVkZWU2Nzg4ZjM3MjE5OTU2YTU0ZWJmZGNhZjFiMDU3ZjBjNGQ4NTMwY2VjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFhZWJkOTU2Njc5NmUyMGEwOTgyYjQzN2Q5NDgwYWE3MGNiMmYzOWJjM2Q0ZDVjZThhNzczYjc5MjIwNWY5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTViNjIxODdhZWNkMThmYjc2ZjYxNTJjNzFlMjY5YmU4MTdlOTExN2UyYjRkMGQzNjdlNTQ3ODM3NDAwZGU5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZjMjhjMDBmODc3ZWU2NzNjOTM2YjYzOWYxMzY2Y2VjYjNhNjkxZjA0MTM3ZjRkZGU0MzljNWExOTdiYzE3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d15968c201be4e80a85558121ed8f737",
+      "statement": "The ESLint gate uses the recommended rules with browser, Node or service worker globals by path, and ignores build output and the generated Android project.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.js#L4-L35",
+          "version": "repo-lines-v1:sha256:24b086b543924ceb5f0ed7b0d886f4afc1c86c06136d46f73dc5093af59f62df:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NjdlMTBkYTY3NDI3ZWE5NDk1YTFjMDk1NTMzZDg3ZGE0ZmE0NjYxNTdlNGMxMDYxMTExMGMyNGYzNmYzYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNjZhZmVjNmFjZGRiZWE5Mzc5YTk0MjQxY2ZkZWFkMDQzMzQ3Mzg4NDQ2ODUzNmQzMjY3Y2QyMTU2MjI3NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b237e9f911c4bb6b435fcd5b4c4c8a2",
+      "statement": "The Prettier gate uses a 160-column, single-quote, trailing-comma style without parentheses around a lone arrow parameter, and skips build output, the lockfile, changelogs, the generated Android project and openwiki.",
+      "evidence": [
+        {
+          "resource": "repo://.prettierignore#L1-L11",
+          "version": "repo-lines-v1:sha256:ff8a73f1898eae17214f991f997a2ba781ae8f27d3d36002383e69cb66a54a2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMzNmYjZjYTk4NmU3YjU3MjQ1YzQ0MDA5MzNiMDRjY2RiOTJlM2NmNzhhOGU2ZDI4Yzc2MGNmNDdkMDdkNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NWJjOTE5ZjkwYzRiZTEzN2M3ZGEwODgxZDJkZGU4ZDhmNWU4YmQ3YTI0OGQ3MDhhZGE0NGU5MzY2NTA5MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.prettierrc.json#L1-L6",
+          "version": "repo-lines-v1:sha256:ac7d1ee5533fc829497347fd82d153a78286ec981cb7cec22ed3be19389672c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a14e9d7ac50743e09c7d747e51058997",
+      "statement": "Editor defaults are UTF-8, LF and two-space indents, and Git checks text files out with LF except .bat files, which get CRLF.",
+      "evidence": [
+        {
+          "resource": "repo://.editorconfig#L3-L9",
+          "version": "repo-lines-v1:sha256:7aecca27de94b1b6badc383bca2f24ee0b89cf62c7c9d880ec5f9aaac1479a73:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFhMDI2ODlkYWFlNDc0MmM4OTZjYjE3NWUwZTYxNGFjYjQwMzM1Y2M4MWU0MDhiZjYyY2RiNTBkMzIwYWE2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwMTg0ZTY2OTU5YWIwMjQ5YTgwNTIyOGRlYjliODk2M2NmYzJhM2Q1YTNlZTE1MzgxMmI1YWVkNzA2ODYxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWJiZWIzYjg2OWM0MDQ5NzNlZjg3YjYwY2RmOTFkOTExODRhNmE4ZjI4Y2Q1N2NhNWIzMjY3MzcyNmZkYzQ2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.gitattributes#L1-L4",
+          "version": "repo-lines-v1:sha256:b39b61839a08944c59dd6055c68d8b5a6c5065673a745fdb5e4183614bfa9bca:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYwZjM1MmQwZGIxNDA0YzcwYWZiNGJiOGIyY2EzZmQxYzYxMDU3MmFhNDA3MjBlOGEwYjdiYWE3ODg1NDE4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjViMTAyMzYyM2ZiODc4NDliMGQ3ZTdhMzkxNDFiZDlkMjY2MmQ5OGRjZDU1ZmVmYzllOGJmMTY4M2QyZDkzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:18:17.420Z"
+  }
+}

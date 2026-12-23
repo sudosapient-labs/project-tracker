@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1c7ae37187efb006e766e999dbd5f7c15862f587d8765d6bee7d66150361c9a1",
+  "claims": [
+    {
+      "id": "claim_01b7346455114968825de2e2f690f76b",
+      "statement": "Start, due and similar date values are stored in exactly one of two string shapes: an all-day 'YYYY-MM-DD' with no zone, or a timed UTC instant in Date#toISOString form.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L2-L20",
+          "version": "repo-lines-v1:sha256:297401c82fb99dacc7fe64d292f8308820b8fee5e4787ddc0efc02c85a15be1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYTQ5NmI5NzM5NTk0N2E0MmZmNTVhOWU0YTAzNjdjYjMyNTI0MDBiYTM3OWM5YTcwYTA1MDYzYzU5OTNkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNmJkZmQ0ZTU1ZWQ1OWEyNTQ2NDBiMGNlN2UyYWYzNzA4OWE4NzcxM2Y0MzYzM2Q0ZmMxMjdkMDA3M2Q4ZjIifQ"
+        },
+        {
+          "resource": "repo://packages/client/dates.js#L36-L42",
+          "version": "repo-lines-v1:sha256:c5a109fc7106c3916973a687467fff60161660fbc819e7fcd0f815c142c5678a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlZTYwZmU2OGFiMjc0OTAzZWQwOTZlMTYzZjVlNGYwMmUxZTc2ZjIxMjk0ZGJiZGI3Y2NhYTE0ZTg4Y2RkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2NDRlYjQwOGRkM2RhYTM4ODgyNDVkZDZhMjk2MmVjNTIyZjQ4MWE4NTU5ZmRlNDMzMDFjMjdmOWMwOWMzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU0MTc4MWZhOGM3YjllZGQ3NmU2NDE2OTEwNzNjOGEyOWRiN2E3YjI0OWJjMmJmYzMwMjhkNzcxMGE1ODQ0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJiYTViMTcyODRlZTIxNzQwYWRmYmRjNjI2NjUyMTFlNjY3M2RkMTYyOGQzMDNlYWZkNTFjY2Y0M2RmOWQ4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cc96281a3684ff79b655dc29517c950",
+      "statement": "checkWhen keeps a real calendar day, converts a date-time with Z or an offset to UTC, and refuses a date-time without a zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L44-L60",
+          "version": "repo-lines-v1:sha256:0876e38f3493284d963f4d45c440ef002334004c57c20a7aae5ce10a0ff2b564:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZGRkN2RhNzg2NTNmMjA2OGY2MDFlMGJkYmIwNWUzOWE1MDQzY2FiYzQ3MTY5OGZiYmU0YzY2MGI1NzE0M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YWFhNTYyZmMzNDI2MmQ1OGVmOWE5MzQ5ZDAwMmY1YjgyMjNlNzViMWM4MWFjNTM5NTAxYTMzOTIyYWNkYTQifQ"
+        },
+        {
+          "resource": "repo://packages/client/test/dates.test.js#L20-L28",
+          "version": "repo-lines-v1:sha256:02df5b73f873ec82732dcadf2b5c0bc4da74586ca17a9977216c5f5c4463410c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZkYWRmMjBmZmUyMTFhNDliYzU1ZTZjMWNjMWI1NTE0YzIxZmE1Nzk2OTAyMThmYWQ0OTExODQ4ZTJmNGMwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTMzNTA0NGFhNjI1Yzc2ZTM5MjcxOWUzNGI3MmI0YWE5NTg4Y2Q1N2FkOWYwMGYwY2ZmNWQwNWU1YjFjOTJkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVhMWMyZTFhNGFlZjk5ZjVhZmQ3YTQ5YTIxMDA1NmI3YzQwNDk4ZDFmMTMzOTEyNDMwYTlkYTUzMDVkZDZhYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dca2f262db8645f6a949a645294b404c",
+      "statement": "An all-day value counts as the end of its day in the reader's zone for overdue checks and for due ordering.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L198-L229",
+          "version": "repo-lines-v1:sha256:11ba4a39fae208d05eba748a82af52ed79e8e9a13a59f9b27b8437db02283c9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MGU0MjYwNTg1ZDRkOWNjMDg5MzA2YjY3MjdiN2VlN2MxNGUxNTcyODE1MjVmOGYzNmEzY2UzZmRkN2U0YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzNzQ1ZWE0NThjOTQ3ZjM2YWE1ZjBmY2NmM2UyN2NjYTljMTdhYTI1ZjBhZTE3YjQ5OTBmYTE3MjMyYjE4ZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ddd59e56a9c46f9a1060fa3b7a08414",
+      "statement": "Row columns created_at and updated_at are INTEGER Unix milliseconds set from Date.now() on write, separate from the start and due strings held in the row's JSON data.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/001_init.sql#L73-L80",
+          "version": "repo-lines-v1:sha256:71ab8d2219f94e5aae586001f7f23cc3acc3c2a05cd0fce51e4be07664cf8e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTU2MWY2ZDk5MTczZTgzNzQ3ZjhkMDUxYTdkNDBiYmNhMmUwYzI3NzI0OTYxNDgwMWI3NmNiMGIyYWEzOTdjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc5ZDk2YzViZTg3ZWUzOTc0NDk5YWE0YjE3ZjcxMWU4OGJmYTlmYzZkNWFjNzBlM2I3NGUxZWEzZGNhMjFjNiJ9"
+        },
+        {
+          "resource": "repo://server/migrations/012_canonical_dates.js#L30-L33",
+          "version": "repo-lines-v1:sha256:084e9556c06b41070f93ecf7aaa784f31c793b7a9296ca88744f2501ab88045c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhhOGQzNWJiNmQ1MzBkZDNkMTVlMzc4OWFjOTJkZTU0ZWUyYjc3MTA0NmQxMDg4YTRlZDkxMjlkMWI4N2U5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE4N2ZmNjhiYmUxZmQ2ZDhiODE2MzU5N2VjYzYxM2Q3YTk5NDA1NTc3YzIxZjhhYzhkYThiZDM1NjA3N2IyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjA3Y2RhMzQ0N2RlMDAxZmZiYTk1ZWQ0YjFjNmRiODQ3MDAwMThkY2QzMGFmYjQwY2Y2OWNjY2JlM2JiOGVlNiJ9"
+        },
+        {
+          "resource": "repo://server/repo.js#L37-L60",
+          "version": "repo-lines-v1:sha256:04bb072a9ad7196035f7f7674a9868e86de2cd27537aa06252f867445c11db41:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZDU5Nzc3YWFkMmVkMGUwMDQ4YTU3NWM5ZWY2NmIwNTUwNDY3NTI5YzBhMzkxNTljNzcxZjBmMmNiZWE1MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWM4MmNlYjU0MGVkNDM5YjQ3ODY4ZTcwYWVhODMwZjRjZGY0OTVlMjgzMDA0M2JmNzBiYzE3MmI0NzllYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiOTJkNjUxYzRlMWQ5NjllYTZhMDBmYmYyN2JiMjhhMTVjZmYzNzRiZTQ0NGFjNTUxNGRlNDk0YTVjNjkxYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMWM3ODA5ZGNkNWNlMjZhYjM1YzMwMGY4YTJiNjM1MDY2YTVhNjg4YTE4NjUzYTU4NDlhMjc2NTAwOWIyNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb32281bff534ca194ceacd3289537a1",
+      "statement": "The server's clockOf resolves a member's zone as their valid saved zone, else the workspace's valid zone, else UTC, and reports the source as person, workspace or default; an invalid saved zone counts as none and the machine's zone is not used.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/clock.js#L2-L32",
+          "version": "repo-lines-v1:sha256:0827a504c1ab82b090c3edb380d63d7f6b4c0a9f2e775e1a9e486b12a1cac641:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NmI1MTkwYzY3YjAwYWQwMDFlMmI4NDJjYzQ4MTU1ZGQzZGRmZTVmYTJlMDJiYzYyYmYwOTRlNGVmNzJkM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/server/time-zones.test.js#L62-L86",
+          "version": "repo-lines-v1:sha256:6c799f640d3decc0c140768925d889f0feaeb9a25295ebd5f5db89f4c63397e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NWJkODYwMjI4ZDFlZDNmNTU0YWRkMjMzYmM5ZDQ5ZTQyZjM0MWFmNzUwYzlhZTFjNWNhMzI1ZDI1YmQwYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNjZjMDc1MGI0ODU4N2E0OTU2NGRkZGMwZTNjOTkwMjg4MjQwMWI4MzhjNmUxZTI3OWFhOTJiMTYzZGNmOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YjE0OTIxMzFlNDQ0NTgxY2QxOTBkMzlmYzM2OWFiMGFhMzM1MzlmYWRjOGY0NTE5NWY0NWFiYTZkZjEzNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4840bdce86974ec08dd1c0c8c27b0b29",
+      "statement": "The Sudo-Time-Zone header overrides the caller's zone for one v1 API request only; invalid zones are ignored, the key owner's time format is kept, nothing is saved, and notifications, reminders and repeats keep their own clocks.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1.js#L41-L51",
+          "version": "repo-lines-v1:sha256:3c637c6a61661a19c317af178a7941a5f75c79c5d889e5ef9023072e58958068:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ODA0NmViMTVlNjdlYzAzY2Q3OTcxM2NjNzMxZDVmZGU5YTI5ZjU3NGFlZDI4NzMwZjAyZjFjMzQ2MjVhMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MTcwZGY4OWQ3NTg0OGYzZmJmNWFlOThjZmE2MDhlZWM2YmJhZjhmMTMxODFkNTU2Njk3OGNlYzVlMmVmMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MmEzZjVhZjU3NWYyZDA2YmRkM2UyMzZjYzgyMDkzNTlmOGJkYzhiZjMwMmY5ZmRjY2M1OTdiZDkyNTA5YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2NDkwZDI1YzZkNWU1OTJlOGI1OTE5M2UwYmQxYWVhNWQzNjM2YzAzOGJmMWM4ZjhmZTNhZDljZmEwNmE5NzUifQ"
+        },
+        {
+          "resource": "repo://test/server/reader-clock.test.js#L209-L290",
+          "version": "repo-lines-v1:sha256:4b26c80b8c65caac485b6b5e9186c4f066e61738a423c52bf1afe78133f996b1:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3YjdmZmMxZGU1MGJmYzJiZDM4YTUzMjY3ZjMwYTE5MDE5ZjQyNTgyN2U3YzlhNzM5ZjlkMWNmMTM3NzU2NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ODRiNDg0YmMxYTdlNjg3OWZjNWNjNWU1YTZkOWZhMGYyNWQyOWNkM2FiZmIwOWEzMGFmMDkwOGQzMTgxYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3M2EyNGZhMmY1YzkyZmFhNTk2YWFhYmZiNjYyMmNkMDZjODZhODlhZDRlYmNiNzBiMWI4ZjIwNTIxMTZlYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMTg3ZGFkMjNjN2FjMWY0MDE5OWI4NDkzNWY2YTcwOTc1Y2QxZWMwNDQxMjhlNzZhZWU0NWUzMzgwYmRkMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ac8b056e3ec47f9963c8b90e49fbf8e",
+      "statement": "The web app resolves its zone as the person's saved zone, then the browser's, then the workspace's, then UTC.",
+      "evidence": [
+        {
+          "resource": "repo://src/core/clock.js#L2-L24",
+          "version": "repo-lines-v1:sha256:78dee046c6e7fa1822725d4ac18780b0cd15b0ee1be99df12d3d53644d761a81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNzE4NTc0MTc4OTk3OTFkOGM4MDAyMTRlYTkwZmIyOWJlZDRmYThkYzg5NmVlNzU0ZDFiNjlkY2UxMjQ4NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNTIyNzc4N2NkZDE1NzdkZGE1NTI3MWRjNDY2NTA2NjI5ZjNkMTFiMDllODExOTI5OTY2MjIyZmY1OGZhNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a72bf51721144dac80c8aa63f67eff15",
+      "statement": "The CLI uses the server's timeZone from /me/preferences and falls back to the computer's zone only when the server gives no valid zone or the request fails.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/clock.js#L2-L18",
+          "version": "repo-lines-v1:sha256:42e63def384723f48f8586d2a8199426e735ecf0908eecf7700cd656756f3ecd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YzQ4N2FmNWY2ZmU4YTIxNzE3NDEwMTM5YWE2ZTkzMmY3NTY5YTZlZWQzMGVhMzMzYTc3NDMzZDIzZDU3OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNDE1NzkzN2E4NWRmYmNkYWIyNTA3ZDYxYjg3NzlhMTkwODg2YTI2Y2EzMjM0Y2VmZGI1ODBmZTk0Yzc0NzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d633f9837824fc5829df00d9c244910",
+      "statement": "The MCP server uses timeZone from /me/preferences, then the saved preferences.tz, then the computer's zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L55-L73",
+          "version": "repo-lines-v1:sha256:fc4d734ba59887c64ba5d4508c293d79cc5e095102c48d2ffaa434a99ab676d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MjExZjU2OTZmMTJhNDJjMzJiNDVlMTk1OWY0ZjkyY2Y2NmJiYWY3Y2VhYTA5YjY4N2MxODZjODY5OGMyYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNDllZDcyMjAwZTAwM2NlNmU3MTQzODQzNDgzYTNhZmVjYzUzMzI2YjcyOWU4Y2E4ZmEyODRhYTVjNzhlZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNjkwMzJiMzQ1NjM1NzFiOGE4Njg1Njg5MDMzZDljZTMxNWYzYjg1MDY5ZDYwNTU3NTU0NjYzOGM5YmE3ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjODAyNWI2MGViOGI2ZjZhMTQ0ZGVhNGUzYTc5NTBkZGMwMTQ1ZTdiMGZhY2RkNDcwM2Y1NGVkMzJlYmQyNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e004c6f98679453ebe6b29f443cfd994",
+      "statement": "The Slack bot reads a request on the asker's tracker member timeZone, and uses their Slack profile zone and then the configured fallback only when the tracker gives no zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/clock.js#L4-L42",
+          "version": "repo-lines-v1:sha256:a8407498809a559ce58ab934076a0c80c6a50e1a6b41a5ea9381eb0ae634ef06:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYWY2YzViMTk2NjllZmQ1NzM5OWVlZmQ2ZjUwMWI0N2IxMmFhMTA5MGY4YzJmMGJkYjlhNTI2ZTA4NGM0OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMWE0NDJmNTVmZGUzZWRhZWViODk1NjZkOWQ4ZDdkOTM4ZTZlYzRmZGJlM2Y2ZGViYzA5YTc2NzQ5MWU4ODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMmQyY2RlNjcyYzdkMzFmMjI5MDdiMjUyNDkwYTMwMjVlZmI4ZDZkN2VkN2FjYjI5YzBhNjI1Y2NhYTg4ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cad895a1667d46d58a43424f70b5fc2f",
+      "statement": "The app's utils.js wrappers, including dayKey, timeOf, instant and compareDue, apply the selected zone to the shared dates.js helpers.",
+      "evidence": [
+        {
+          "resource": "repo://src/core/utils.js#L65-L95",
+          "version": "repo-lines-v1:sha256:095fc62199b342334a4cc8b23c6802b0c687019d1f0b76e3845eb7590d6fcc70:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MzQ1MjA2ZGE3YTc2MGYzMGJkYjU5YjdkZmFjOWQyYzIzZWU2NGNlYmJhOWYzODk3ZWNkN2RhOTNkMDYyNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZTdmMGMyNjcxNGI2NGU4MGFlZDFkNjk3YzIxMmMzN2M0OWI4NTk2YjVjNGMzODU0YTZmN2I5MTg0YmFjZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiZTEyOGMzODkyZjgwNzg0NDc1YmIxOGEyMDBlM2NlYjRhODZhMTI0MmZlMTM2YTEzMmRkZGNmMWVlYTdjNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkZDMzYjA0YmI0YTQ5NjE1ODczNjE5ZDUxNzQ0NmZmZGM5YzY1MWUxNGIxZGMwMDRmNDVjNjc5NDVjNDNjODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21a02f6f2869441f9b3ca1ed43ed9ca1",
+      "statement": "shiftDays moves a value by days while keeping its shape and, for a timed value, its wall-clock time in the given zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L230-L239",
+          "version": "repo-lines-v1:sha256:66d5c7d42c466eb26c6d072d21d92e392d31df37b6507087d755123bebc8647b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMTZmMGNhODgzYjkyMWMxY2IzYmQzMzU3MjM0Nzk1NGViNGU1MjU2MjcxMGM4OTE3MmJkZDM5YWMwNWZlMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYWMzNjNlYTE4YjJiYTA0ZDJhZTc0MTA5NTY2NWEyNTA4Mjg4MDQwNjgyMTIyMmI4MzEyM2Y1Yjk4OGU2MGIifQ"
+        },
+        {
+          "resource": "repo://packages/client/test/dates.test.js#L67-L74",
+          "version": "repo-lines-v1:sha256:0900faa373f2697f333cc7c3e0c2856b64f40f42d4fbab4827774d18996d8b64:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyMjAyZTQ2OTg2ZTFlNTAyZDUzZDk4ZjYwYmEyMjAwZTljMDJiYjI1ZTRiOGNjZGVkYmRhZjViMDIyNDA1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE0NTNjYjg4Y2JjMWYwOWEzZjFlZTYwYjFjN2E4YjhhZjJjNTVhZGE2Yzk3Nzg1MDllYTJiNmYwMzA0NTM5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ1MGQ4NDA1OTczMDk4YTliNWM3M2ZlZDE3NjdkNGRiZjM4NTdiYjAzM2IzY2FlNGM5MDJmNDlhY2JiOGFlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd67bce380e641e3a90aa45eaf280942",
+      "statement": "The instant 2026-11-09T20:30:00.000Z reads as 02:00 on November 10 in Asia/Kolkata, which tests check both in the helpers and in API activity text for a workspace on that zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/test/dates.test.js#L31-L38",
+          "version": "repo-lines-v1:sha256:6d5031cc29ccf4ee175badc9a9c7f91f3ef330851bd09d9cdfc78dee226876af:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVjN2I3NWM4OWMwMDRlNWVkZGVkNmYxZDhlODRhOWRjNjQ2OGYzZjUyMjdiYmY3YjU2MTFlZTdmZTljZGQ4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1NjA2YjZhZTdjN2YwMWE3ODNiNzgxNTk4YWQ2M2Y4YjUzYzcyOGE0NjIwYTFiNGFkYjc2ZTJkM2Q3NmI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMxYjA1Mzc0YjgwZTFiZDRmNzI0YjBmMTI3NDBjZjMwNjhlNzM5MDU3OWNlMmJjZDUyNGUzNmQ5MWY0YmFlMSJ9"
+        },
+        {
+          "resource": "repo://test/server/time-zones.test.js#L88-L98",
+          "version": "repo-lines-v1:sha256:7095cff85f658c84afbebb51fdbb93a449328c77c8ca9577602b4e0fb0bd91a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxOGZiMjgyYjE4MjY4ZWQzMzAwYmVmYjZmODg0MTQ5NDlmNzRjMzg3MjE0ODNmMTYwNjE1YjZkODJkMTgxNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwOWM3YjdjYjViYjVhOTllN2FjN2ZmMmRkOGY5N2NhYjMzNmQ5NGI3YTU0Njk5NDdiMDQ3ZWVjYjFlODE5ZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f06e22601b241f7bbc2d91337414d3e",
+      "statement": "AGENTS.md asks time zone changes to include a test time between midnight and 05:30 in Asia/Kolkata, which is the previous day in UTC.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L58-L63",
+          "version": "repo-lines-v1:sha256:2500c036bd8b24245fb4de1c3f34dc7ca46b64579844028dd37825caa611f516:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU3ZjRiMzZhYzljZTBkMDZkY2Q3MmNjYzI0ZWIyOTBlY2NhM2RhZGNlZTM2Y2Q2NDE2ODlhMjgwNDhjODU0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIxOGYyMjU3ZWFmZDkxOWJiYmUxMWM2OTI4Mzk1YmM1MmVkMWI3NWFiYTY0ZjVlZmQ2NjU5ZmRhMjAwODc4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDE5MjY1NGM3NjM3MjliNmU0OWUyODJmZTVmNTExZjU1OWVhODkzYzNlZWViMzE5NDUyYmI3YzUxNmQyMjk3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVkMzRiMTJiMDUwNGFlNDE0MGJiNzVlMmZmMTY1YTQyYTgxODFhMzM2NGNhZTQ3MGJiZjRiOWU2MTA3ZGEzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ddb92c027784d6e8e489ac2f0bd0fdb",
+      "statement": "The convention test scans only .js files in server/, src/, packages/client/ and the src/ directories of the CLI, MCP server and Slack bot, skipping node_modules, test and migrations directories, so those three packages' bin/, scripts/ and evals/ code is not checked.",
+      "evidence": [
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L9-L18",
+          "version": "repo-lines-v1:sha256:957aba7b9dec51924da9a15ca3499d7af2f3f372e6f01d62927ac9845424098d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1M2MyZWJmMDg0YzcyYThlZmQwMGY0OTU2YzcyMDQwYWZmYmY3MTYxZTE1MWZlMTE1M2I0ZjU5NGVmYjliNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzg5MGZkNDQyNzRlMWMwYzJlNjFmZjViY2JkZmIzZmQyNmU1ODRhNTRhZWFhM2E3ZGVlMjM5N2Q3ZTcxZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMzY3MmNkMDZhYmRiMmE3Mzc1MTQ4ODIwM2U0OGFjZjAzNzVjNzQzODllOGQwOGEyNmRmNjRkYmE0YmUzNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ea9eb0d59c245458b0475f842f3d8eb",
+      "statement": "The convention test rejects start, due, date or when values cut with slice(0, 10), '9999' string-fallback comparisons, and, in the app only, event date or time read as saved.",
+      "evidence": [
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L20-L29",
+          "version": "repo-lines-v1:sha256:95821965967819c9830ffc9d238b237438a7097165a79b015a4ec13a2421e774:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxODAyZTc5OThkYzAzZjdmOWI2ZjlmMTIzZmVkMTA2Y2YzMTdmOTJjOTkwNzQ1NjljYjU4NjU4YzYzNjMyMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzZTg5MWQwYjZlYTRmNTc4YzEwNzFlMzc5OWZiZDJkNGM3NDY5OGE1NzBjNjkwNWE2YzEwOGFkYjI0NjZmYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMmEwNWRlMGNkZDBhNjUzZWI0NGY5MzI4YjUxMGQzNDRlMmE1ZGI0ODUzNDQyZTU3NmFkNTE5MTZkNmQ4ZWUifQ"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L88-L100",
+          "version": "repo-lines-v1:sha256:eed588f8c8a208a49c6eb7d494abc8f04ba02e856130fc864f31d55ab423a534:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2Y2QxMmMzZDkwMmM0MzExYmRjMmY5NGJiMzlhN2VlODEzYzAzMWI4ZWI5NGMyNmRkYWE1OTljMGNkYmFhNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZmRkZmFkMWRlNDZkMDRmOTBiYjA3MDY0NzdhNmQ2NTkxM2NkNDIwODU4Y2ZjYTQzMTI3NzZlNDhlN2MzY2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f5e967483e0428384aebb00fe0451ce",
+      "statement": "The convention test allows reading the machine's time zone only in src/core/clock.js, packages/cli/src/clock.js and packages/mcp/src/tools.js, and rejects machine-local day and time reads or formatting in the server and packages.",
+      "evidence": [
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L31-L67",
+          "version": "repo-lines-v1:sha256:c7365e0291668dd59b6e9724fa454512da6feae940bd63318a0ae45009b07e15:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMGQxYTJhZTBkOTdhZjg0MTFjMWQ1MjcxMGZiN2MwYTA4MTQ5YWEzYmM4ZjgxZmM5ZDY1MGJiN2E4YjEyNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1YTQxYWVkMjIyY2RkYmQ1MjAzNmNmZmFlY2E0NTA4ZjUzMjkxYmY0OTcyOGUyZGRhMzUxYzRiZmY0MWE1YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlYWE1YjA4OGRlMjM4NTgyNjVjYTdkOWU1ZDU4MDUzZTUzMmIzNDQzNDY0MmQ2ZDMzMjYwNzMxZjI0MTVhZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5abf85f6d09247c990a16f8e682659a9",
+      "statement": "The convention test allows zone validation and the renamed-zone list only in packages/client/dates.js.",
+      "evidence": [
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L69-L86",
+          "version": "repo-lines-v1:sha256:ec990c0a2ff4f1cdff8d36ba775293b25fc0a422bb5f89a51c936793aa49b7c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMTJkZGEyNGVlOWZhMTgxNDU5ZmQ0NTg5MzUxNTVkMjI3Yzg3MmE5YThlNTkyOTM2ODQzZTFkNGVlN2ZlYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNzdlYzUxMzVmN2JkOTBhOGNiZjkyNGIyNDJmZWE5Mzk1OTM2ZDBjZTcyYjE5N2JiNzNmMmU4NjYyYzg5NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93109de42d3b41b1a04fb82c9338c33f",
+      "statement": "The convention test rejects UTC days cut from moments, UTC getters, string comparison of starts and dues, and dates formatted without timeZone, with exemptions for dates.js (UTC day cuts and getters) and src/core/constants.js (UTC getters).",
+      "evidence": [
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L125-L196",
+          "version": "repo-lines-v1:sha256:6f7dae762783990437ebbf84d848a742821b32e5803511edf28f4deddd95e382:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMWZhZTExN2I2OWM1ZGRiNzI5M2IxODIzMjFmNjU5ZTBlYjkyNGJhMjRlZTkxNzBhNjY2MjEzNWZiYjU0MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMjI5NGRkN2RiMjc3OWM2NzNlNzdmYWI3NzVlY2M4ZjYzOTMxNDgyMzIxZTllOWFiM2Y0NzcyZWI1OWNhODIifQ"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L236-L243",
+          "version": "repo-lines-v1:sha256:7c177a65ebf827ba0c854d617ee497fd62be9b1c92cd0b2a511f0012316553d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUxOWM2MjU0MWI2OWYyYjNmZmEyMzIyYmUwZGQzZDQ1YmEwOTRhYjhmMDI2MTg4YzY0YmYxNDY2MDA0OWZmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThhOTE3NTk3MmZlMTVlMmE5NjQxYWIxMzFmNTcxZTZjN2NhYmNhMDY4Mzc2MmViYTVmMjM1M2U0ODNjM2Q1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTExYTg4NGZmNjdjZjlhZmE2ZGNlZWM5YTE4MWJhMTRlOWVmMDc4ZjVjNGE2ZjllZTUyNWJmNGNiMGY2NmRjZCJ9"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L259-L268",
+          "version": "repo-lines-v1:sha256:f03120d8e2de035dd481b41c61b3ddd733fecbd6837a200cbb45c0353bc07c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NzEyY2Y2NjBkODA1NmNkYTE3MDJjOTVjODdjYzY0OGNlYWJiODkwNjQ3NWU3YzM4N2M4YjJkYThlMjU1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MDEwMDdjNzFjMzk1NTMwMjI1MGNiMTI5MTdmYWQ3NThkNDMzZTIyMGVjYWQxMDQ1M2YxNjg5ZTBiM2ZiODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NzU0ZmY5Y2U1NDM4MjI5NTdkYTM5NjAyYjk5N2I5NDM5MGNhOGMyY2NjZGI1Nzc4ZGRmZjhmZThiYTNmNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7ecd933caaf4d12879a6dbe0eb5be5b",
+      "statement": "The convention test rejects app code that reads a moment on the browser's clock, directly or through a held Date, except in src/core/utils.js and src/core/clock.js.",
+      "evidence": [
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L197-L234",
+          "version": "repo-lines-v1:sha256:9d97f4ac6bca984cfa14fc8e451b2d5d42be5d15d350487bf1a213ae40392c6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZDJmNjZkODJmMjcxNjFiYWEwZWI5ZGY3MjA0M2RhNzk0NTkzMDdlMmM3YTMwNWVhM2MzYWIyODhkOWZlODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkOTgxMzZjNTY4OWQ5NGY3NDU1MjdjOTlmN2MwMDRmOTE3NWU0YjYzNWM4NmRmYTkyNmI5MDYwYWFhZTljOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMWMxOWZhYWIwNzIyZjhjZjhlMjc1MDI1ZWRmN2U5ZjVkNjhiZTVkNWEyZDZkZDcwNGNlYzFmMmMwM2EyZTgifQ"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L244-L246",
+          "version": "repo-lines-v1:sha256:a11a884ff67cf9afa6dceec9a181ba14e9ef078f5c4a6f9ee525bf4cb0f66dcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ4MTJiMjUyZTdiMTdiYzQxZWEyMTJjZjA4NzYyOTA4YzQ3ZThmZjBjYzAzYTZhMDRhMTdiYjY4MTFmMjRjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM0YzI5YWY5YzNjMTA3Y2Q0NGE3ZWUwMzQ5NmVmMTBlOWJkNjRhYTI0MzU4ZmRjMmU2ODMxM2Q2NTMxNDY1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2E1ODhhMGRjODRhYzFlOTQ5Mjg3NmI2MjA0ZDk3MDM0MTk3ZTIxOWM4MDA5OWRhNzgyODQ3ZGNmZTcwZjIxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VhYTVmNjRmZDIwYmZkNjZlNWI3NGIwYjc4ZDU4MmNmMmI2M2FlMjhkMTY3YmU4NjI3MWQxZDNiMTU2ZDgzOCJ9"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L269-L277",
+          "version": "repo-lines-v1:sha256:bcf8ae2c989b55d45a069f87db9091dad935631df9caec74688223d294fb1eb0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM5NzMyMGJlNjVmNDNhNzNiMmQxMTYyNGYxZWU0MjJkMjM2ZDQ1NGVjNWE3ZGQzZmE5NTA2ZjczYTEyY2EyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk0ZjgyZWRmNWFkOTY1YmM3YzE2NDY1ZDdlODE2NTg2YWJjNjhiNDkwYjkzMDlhZmYyNDdkOTI1ZjYzNmE2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdlMDg5MzE5N2ZiZjIxNTY1MDUxMDk4YjFiYWRjMzE5MTMyZWQ0YTNkNmJkNDcwZWFmMmFiZGNhZjY1ZmZiNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_86bf1d587787469e9932e4ca760ab5eb",
+      "statement": "The convention test runs its later rules against known bad and good samples and checks that most exempt files still contain the code they are exempt for, but for the app browser-clock exemptions (src/core/utils.js and src/core/clock.js) it checks only that the files exist.",
+      "evidence": [
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L244-L257",
+          "version": "repo-lines-v1:sha256:4ac636870cac937a90d3a08fa927966337674f773f44bb3f0c824ccbb08bf820:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ODEyYjI1MmU3YjE3YmM0MWVhMjEyY2YwODc2MjkwOGM0N2U4ZmYwY2MwM2E2YTA0YTE3YmI2ODExZjI0YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNTg4YTBkYzg0YWMxZTk0OTI4NzZiNjIwNGQ5NzAzNDE5N2UyMTljODAwOTlkYTc4Mjg0N2RjZmU3MGYyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMGVmOGRiZTI4MThhNDIzZjEwMDI3M2I0NzlmZWM3YTBlYTAzYmY4MWRiMDcwMDNkNzI5NjUxMTRmZWQwZjIifQ"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L278-L291",
+          "version": "repo-lines-v1:sha256:37ee166cfc015bafee1b32e4de23c4bd1cefd9efa32de9f79d99c9c064996197:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZWVkYjRmZGI0ODE2OTM3NzA0Y2ZlZWMyMTZkYTRjYmEwNDM0NTExMGJiZDY1NTE5NWMxNmIyZWRjODIzNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NGY4MmVkZjVhZDk2NWJjN2MxNjQ2NWQ3ZTgxNjU4NmFiYzY4YjQ5MGI5MzA5YWZmMjQ3ZDkyNWY2MzZhNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L64-L66",
+          "version": "repo-lines-v1:sha256:0ffa50f210fc4e0c27943e1fb051eb7a1cab831e7450f82cd83c57c2c174cc4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MxODFlMGQ3ZTU0MWQ1ZWMyOTAxMGJiYzRhMjBjYmE3MzkyOGZiMDk5NmYxYWRmZDE0M2NmNzYxYzAxMzY5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU2OTViZWE4ZmUzM2JlMzM0NjYxYWZhMzk0YjM4MDM1MzA4YjdkNzIwMDI0ZDIzOWZlOTkzMDBmNDMwZWY4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQ5YTBlZmQ4ZDY5NzVkZmVjZDkwNGE2ZTY2OGU5ZmZhYjFhN2Q1NjAxNTM4YmM3NWUxYzNmMmZhYTM2Y2IwMiJ9"
+        },
+        {
+          "resource": "repo://test/core/dates-convention.test.js#L82-L85",
+          "version": "repo-lines-v1:sha256:900b65652d9c78eb4c0b2a5671f8c9d50acd19ee52d9d88d44922df08397a7f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg0OTA3Yzk4MDZmZDFlZmY0M2E5MzYzZmQwYmUyZjNjMDZmNjJjZWE4MTFmNTJmZGE4ZjFlYWRkNzNmOTY3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmEyMTk3NThiZmIzODQ3NDRlNjY0NTJjMDM4YmQzOWExMDE0ODZiODdjZGFjNzAxNjJhNjQyNjFmNDJiOWNhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjRlM2E5ODkzYmI5ZTRkZGZjOWY1YzRkODQ5Yjg5NzRlY2U2YmIwNjY3ODA1NGRhNWYzNzdhZmU1NmEzMTFjYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74082287144744e2b222e216a6e300b5",
+      "statement": "Migration 012 made task, subtask, project and milestone dates canonical, reading zoneless date-times as UTC and clearing unreadable values.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/012_canonical_dates.js#L1-L38",
+          "version": "repo-lines-v1:sha256:69787e50b39d9f1d7531086ce4b1639761eb507fb02f3fa9a3456d7d0e1f0718:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODM0YTlkMTk5NjZiMGQzZWIzN2Y5NGI4MWFhYWNhNjFjOTViYTNkNGRlZTMwYWQwMzEwOTdhZDIyNThkNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_365b276673a74fcd9bec8d6267b0f1d8",
+      "statement": "Migration 014 gives a workspace without a valid zone the one most current members saved, breaks ties by earliest updated_at, and leaves it unset when nobody saved a valid zone.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/014_workspace_time_zone.js#L13-L34",
+          "version": "repo-lines-v1:sha256:d62ff91a848872c5b78a06577466a507b7bd2644b17c58e6ec323a02fe950889:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYmRkYWNmMGU2NzlmNjI2OTVmZjdmOWIyMGNhNThiZTZmNWI1MjlkMTZhYzRmZWU4YzNiNjRmNDBkZWI4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NTE4MmQ1NWQ2NjcwNjY4YzdkZjY2MTRmNWFlNmZjOGNiMGEzNDg5NzQwZmRlM2NmODM5OTY5MzUzOTAwMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af70e484da194d5e9604f5391cf23fa6",
+      "statement": "Migration 015 adds a canonical when to calendar events by reading their old day and time on the workspace's zone, else UTC, and keeps date and time for older apps.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/015_event_moments.js#L1-L22",
+          "version": "repo-lines-v1:sha256:0ea43f1d6b63593574f790dfc402ace1b30bc77757b27e249d48d58057b2b910:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWQ0MDhhZDE0NzUzN2Q2ODI0NmNjNWJiNTBmNTFjZTMzMmU2OWU3Y2IzMjFkMGIzNDQ4NWJlMThlY2JiZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea2ff2dd747b417cb398f23685357058",
+      "statement": "When the app loads a person's data with no valid saved zone, it saves the browser's zone as theirs and shows a message, so the server's person-first order then agrees with the app's; a valid saved zone is never replaced.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/session.js#L45-L64",
+          "version": "repo-lines-v1:sha256:937bb001d51a95eb265d68fc88c0066327be493b6345b44b4425ecd96774da36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDVmNDBkYmYwMGE2ZTk4YTNiNmY1NzM3ODNiNWRlMWY3YmU2NWRmNWUzMGVjNTUzMjY2ZjQ4MWE4MWQyOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmYzgyMDU0MmM1MTcxYWZiMTkyMGQ4NDdmOTU4YjZmY2NlM2MyN2UwMzY1OTY1ZjYyMTRlMDA3NjNjYTQ0ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhM2U3ZDg1OTRkOWI3NmJmMDQ0MDQxM2Y2ODM3MmNkNjg0ZDU2M2IwOTMyYzgzNjQyMzBkOTFjNzI0ZWY1YTEifQ"
+        },
+        {
+          "resource": "repo://src/core/clock.js#L2-L8",
+          "version": "repo-lines-v1:sha256:9759950246530df5bca341cdc094cc27223e0383ab3479e4c30161c9e8a44392:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM3MTg1NzQxNzg5OTc5MWQ4YzgwMDIxNGVhOTBmYjI5YmVkNGZhOGRjODk2ZWU3NTRkMWI2OWRjZTEyNDg3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJkZWY5ZGUyMjI0NGQ0MGUwMWMwZjdkYzg2N2FhYzM0ZjY2ZTg0NTBhN2M3MGNiMWNhZDMxNzlkY2RhMTVhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDMwNTI0ZGM0MjIxYjE1MmE2MjVmNTk1ZWMxMmE3OGZjYzE3YTAyMWY0Y2VkYmI3ZmQxMzZmMDQ5ZDUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM2Zjg3M2VhNWM0Y2MwN2MxODQyZmM0NGNkZDc0ODkzYjM3MWJmMDFhMTk5YzQyZWE1NmNkMTliYjc3ZDBmNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc92fd81da0d4c3c8f50bcc363ed78a3",
+      "statement": "parseWhen reads typed dates in the given zone and returns an all-day value without a time, a timed value with one, or null when the input can't be read.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L320-L359",
+          "version": "repo-lines-v1:sha256:a10ff45c6f6a23324fa69cfa3fa16c83475f504bfd8b933bb6e1a1f3cfc283eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMWM4NTU0MWNlMjY2NDk2Njg4NzI2NDdkNGY1MWQzMzEyNTkxMzU0YzZjOGE4MWZjMWNlOGVjODQ4OGU4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNzQ4MjFmYTczMmNjY2MxNjQxY2NiYTEwZTBkNTZjZmQwYmIyOWI3MWU4M2UzNDQ4N2JhMzQxMDY0ODYyOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YWFhZDFiMWQ2YmMzNjdhZjFhMjk1MWIzYTM5Nzk1Y2RkMjhkOGFhNjA2MmE3NDdhODczYjIwMWViMzA1ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNzMyYzUzYWU4MWE1YWUxNjk0NzBkMjllZGJkYzU4NWY3ZGU3MTcyMDViNjgwNTEyNWY2YTYzYzdjMWIxYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7901609f8d5848f1ba528f880dabe0a3",
+      "statement": "parseWhen resolves a weekday to its next occurrence counting today, 'next week' to the next Monday and never today, +3d and 2w to days or weeks from today, and a time alone to today at that time.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L336-L347",
+          "version": "repo-lines-v1:sha256:165867fe375a1f2f11cc18e957800279f7dd0b880f911bd79505b80e00480499:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MDQ5MTM3NWNiOTMwYjY1OTA3YTNmOTljMTkxMTIwM2ViYzBlNmYxZTliNzUwMzBjNDA5ZGQxZGFkYjdkNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMzk0MDYxZDE1ODFjYmE2MjkwYjU3OWRhOGI5Nzg3N2MyMzAxODA2NzRlYzU2NGI5MWRjOTUyOTkyNzk0ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwYWExNTE1ZWQ4MjUwYjM1YzRiYjllYjI5Nzk1ZTIxMmUxZTEwMjQ4OTk1NzExMDAxYThiODU2OWQ5YWVjY2MifQ"
+        },
+        {
+          "resource": "repo://packages/client/dates.js#L360-L380",
+          "version": "repo-lines-v1:sha256:99d0a1978a9558b75658c98962a3661302d8d3f08b18f0fae516a016fe43f118:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmZjIwNGYxMWUzODZiYzIxYmM2YTY5ZjY1YjYyZWFiOGJmMWM1MGE3YzNjNzMxYTg5NDVlZjAyYzUwYWY4MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMmI0ZmJkM2I0MTY3NDVlZDg1MTQyY2JlZDQ4NWRlNjI4ZGExMDkwMWM4YjgyMDliMTFkODdjZTE2MjRhZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cab0e679ef548a48f6da3b7c3e05a75",
+      "statement": "parseZoned reads back a label that names its zone only when that name matches the given zone at that moment, and returns null when it names another clock's zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L274-L292",
+          "version": "repo-lines-v1:sha256:c525e4e2a033cda941b46116b68dae2b793b6a7c92294f1b590ec47e4cf2deee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OWYxZmY4NTUzM2E1MDM5YTRjYWU0OTMyMjAzNjU5ZDA0NjRjZWYwYzVjYTYzNzcxNWVlYWVmOWNlOWY4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYzIyMjQ0ZGQ1ZWFhMmQ0NTI4MGU4ZjZmM2U1OGYyOTBlODE3NzE1YzU5MzYzODM3ZDRhNzE5YjRkNjA2Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExMmJjOThmODY4Mzc2NDhiYzBkYTE0YjIyMzg4MTEwNDMyMmEzOTc5ODZhNDM0YTQ3MDA3ZjQ4NDNiMGVlNmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bdf4961209454daaa4728d51909ae544",
+      "statement": "Activity entries that set a start or due store the value in when, null if cleared, and actExtra words it on each reader's clock, falling back to the writer's extra text when when is missing or not canonical.",
+      "evidence": [
+        {
+          "resource": "repo://src/core/activity.js#L2-L40",
+          "version": "repo-lines-v1:sha256:c9a872ab621bf2a69788d38ee29fffede2f3f9d2aea493aa359aee12e36019f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZjhlMTZmZmEzODdmNGVjZWNjYTllOGRkNzdmM2Q2NjIxN2EwMmIyZTk3ZWEwNDJjZDE3MmEyM2MwNDU5OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdc8d1ed13f44ce585babaf2222608b8",
+      "statement": "sudo-cli search prints task dues without passing a zone, so timed dues are formatted on the computer's clock, while sudo-cli ls passes the person's zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L238-L239",
+          "version": "repo-lines-v1:sha256:9ab33fd2c1696ebb3b7a7db7678a6f1ecac22701370ec9c35cb87a954162371b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EwMWNiMTU1OWVmNGY0OWM0MjNmZDUzNzRlOTMyMWQyNjY5MWJlNTc5MGE3NGQ1ODNjNjVjODczZjU2NGUwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU1MDI4MDljODU5OGQyOGRmOWE3YjVjZGQ2MjI3ODAwYWUxNGNlMzY3NmM4NTYwYTk1Mzk2NWE2OTYyZDQ1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg5NGU0YjU5MjJiNDVmZWYyZDE2N2VjYjlmZWUwZjJjZmFmMGFjNWZiODZjODA5NTg1ZWM5YzA0OTUyYjk0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThhMzA1ZDMxOWQzMTRmYWRhMDE2OGJlM2E5ZWU0NGE4YjZjYTYzNWJmZWY5Y2YxOGM0YTIwZDAwMzJhOTQyMyJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L346-L353",
+          "version": "repo-lines-v1:sha256:f7acc1e1fd436accaf4debeb558ef138cc6daed8ad849289fe6abeee71055b3f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRlNGU3NmQwODQ2NTZiMjcwOGFmYzc0ZmE2YTJmNGYyYzQwMGE0YWExY2Y3MTY0ZDRmMTA1ZTc0YWYyNjBjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY1NmRiMjMwOWVlYzdkY2ZiMGFlNzQ2NjkwZGI4MTM5YzczZDVkMmU5MThlNjQ2YzNkOWYyODJhYzFlNTBmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI3YTNmYzNlYzE3NWE4M2IxNTY1NmM4YWEzZjJkYTE0ZDliZjc5MDg2ODk5MGRkOGE1NjhkZTQwOTZmY2Q5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE0YTM4Mzc5YTIyODJiMGQyNWYyMWMyNDc1M2M3MDNkOTI2MDkzMDg4ZjQ1NmQ4NDUxNDI1MDMzMDdkOGFmOSJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L489-L497",
+          "version": "repo-lines-v1:sha256:e5141c6757e9365cb19c685922ee11b9283314690cc310678a01b115a89980c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMThiNWUwNDdhMzQyODVjYjFkYTgzMDg5ZTljNjVkZWE1ZjhlM2UzOWQyMWU4OTRiZjIxMDBhZjRiZTc5MWEzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY3YzM0ODQyOGE3ZjJkZDc2ZGZhMjA2YmFiMjRjODUxYzVhM2NmNWVlYzAxZjFhZTY5MzMzZjA1OWQ3YWM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdkNGJhZTI2ZmFhOWQ3OGE4ZDIwNWJjY2U0ZjEyY2ViM2I2ZmIzMWJkOGQ4Njg2NTNlYjI1YjkwOTNmNTk5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGIwYmFhODdkZjJhYTEyOTU1YWJhZDI4MDYwN2FjMzJkZDYyM2RkYWZlNjRmY2U4OGZmZTZiODg5YjVmOWM2NiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/clock.js#L19-L20",
+          "version": "repo-lines-v1:sha256:bb4157937a85dfbcdab2507d61b8779a190886a26ca3234cefdb580fe94c7475:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JiN2EyMjMxYmRiZjg3OTY5MTZmNzRlMmI5ZWQwMzQxYjBlZTIxYzRjOTdhODMxZWZjYzMzZTk1ODEzYjVmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVkYmNhNzM5MDNjNzdiNzZlZmZmYWVlOTQ3ODQ3ZjBmYWRiMzY3ZTY1ZGQ3NjlmODMzZWYyNDBiYTc3ZDMxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFhZDdkM2Y2MmFkYzFjMTgzY2MxNDViNDVmNjM2N2ZhMDMwNmZmNDI4ZTdmYThiNzkyOWFiOTJmOTMxYjljNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/client/dates.js#L136-L149",
+          "version": "repo-lines-v1:sha256:4a8890f90c0cf029f9920d91315355e229570fd11d43b6a91149248e908209bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMmU2NWQ0ODkwMDNkNTUzMzZmMGMwMDFlNTI5ZTVmYmYxZWJkNzg2MDY2ODUyODkxN2YzMjg4ZWM0NzFlYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNzM2NGNmNTUzNzgwZjViNzU5YzRlNjhkMzg3Y2I3ZTJkYmNiNjNhMzE3ZDk3YWUyMzg4ODBjMzgxMmIyNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZTJhNzNiZDE1YWM2NTQ5NzhiZDFkNGRlM2Y4MDM1YzkzOTkwMzM0MzQ0ODE2Y2RhY2U3NmJiNmE1YjYxMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4ZDMyZWJlZGNiMGFhOTViYmQ3OTIxZGUxYmY1NjNhYjBhYWJkODZhZDQ1OTk3ZGZiMWU4YmRiZWFhYWExZGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T18:58:27.469Z"
+  }
+}

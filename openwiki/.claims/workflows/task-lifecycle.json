@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:04782a379bcbe652f08c70bbb443b0c191b69536d211432be4b5f51d6fe5b723",
+  "claims": [
+    {
+      "id": "claim_1c18033a0847469ca3c14c5b8b3565fa",
+      "statement": "App sync and the REST API both apply task writes through the same engine and tasks rules, so status consequences are decided by the server for every surface.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1.js#L1-L8",
+          "version": "repo-lines-v1:sha256:13f047b4a0c06203f9aeb0f0786b7f754a14f557f9c536898ad8fa81a253acd5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY5NzYzM2Q1MWU0NDg4MTMyNTU1NjYzNzkxODE5MGI2NjRkN2EzZWQzNjI3ODk5MDViZGQ1YTkwZjUyNDFiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcwYzA5Y2IyNTNhNjU5OWM4N2IwYWU4MjBmYzU0NTI3OTU0ZTZkZmJjZjBmNWNjNDEyYzA1ZWQ2NDVjNGM3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ3MGJkYzUyM2NjNzBmY2I5NzhkOTE2Mzk4YWE1OTE4ZjQ1NzkwY2Y2MmZiOTcxYTdmNDcwMTMwYzc3YWJkMiJ9"
+        },
+        {
+          "resource": "repo://server/api/v1.js#L368-L382",
+          "version": "repo-lines-v1:sha256:4c3228eb01c91253ff158025b96c7d86aa2cc9c88e824bf118613e7d25f52309:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZDM4YzU1YTY1MTYyMThiMjk1YmJmNTVmYTNlY2NmOTY0ODBiZTQyYzA5Njc0NzEzMzlhN2FhNmM3YmE1MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGZkZWQzODdkNDFhZTM0Nzc1MDQyYTNlMGI5MzVhZWMyNjVmNjBjNDY1ZDJkZTgyMmRmZTNiNzgzYjU3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3OGFjOGVmYjZjYjgzOWYyZGM3YmIzMzU0NzQ0YjA4YjU5NWEwMWE1ZjhhOThiN2FjOGFmZWM0OTJhZWYwNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MGM0ZTUwMmViYzNlZjY3MDRiMDMzMDdmYTExNzE0OTc0Y2QyMjYyOTBlYjA4NGIyZjU5Zjk1MjkxNTRkZTQifQ"
+        },
+        {
+          "resource": "repo://server/routes/data.js#L67-L67",
+          "version": "repo-lines-v1:sha256:11dd9fb45aa1c64cf71f148a4114b793c1cc846144a1a4dfba2bda40bfa460a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkZDlmYjQ1YWExYzY0Y2Y3MWYxNDhhNDExNGI3OTNjMWNjODQ2MTQ0YTFhNGRmYmEyYmRhNDBiZmE0NjBhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkZDlmYjQ1YWExYzY0Y2Y3MWYxNDhhNDExNGI3OTNjMWNjODQ2MTQ0YTFhNGRmYmEyYmRhNDBiZmE0NjBhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDVlMzRiNzYzM2Q2OWZmNTZhYzA5NWZiZTg5ZjI1NzM2OWU3NDI5YTgxNjhhODhjOTk4OTU3ZmFlM2UyNmFiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTU5OThiY2U1NjYxZWE1YmVhMDAzYTI5YzQ4Y2U3NDM2MjViZGEzNTRlYWQ5ODE4YjMyYmNjMjhkMDAxOWIxZiJ9"
+        },
+        {
+          "resource": "repo://server/sync/task-status.js#L2-L13",
+          "version": "repo-lines-v1:sha256:66c434ea13ed70a0c4c841e3db415f4323098965fb6e373262577f5ee31d8421:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOGZkMTU5YmM1ZWQ5MTk5YWI2NTUxYzQ1MDdmMzZmODQ4NWQxMjVjZDVjYjQzYzdkY2I0ZDUzYzUwYzZmMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNDIyMGFmOTY3ODE3ZjNjOWFlMmQ3NDFkMjk4YWYyNDVjNzdjNDVlYWM3YTcxM2IzYzZjM2JiZWU3OTgwNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiMzM3MTM1ZjQ5ZGU1N2Y2MjlkMTY1ZWNkMTEzYzU1N2M2ZDQwNGQ2OWVmZGM3MWQ1OTMzYmEwZWZmZTFhN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_08c5c425097d4209b7b5c3213c876ea3",
+      "statement": "Task statuses are backlog, todo, progress, review and done; the lifecycle logic acts only when a change crosses into or out of done.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/values.js#L13-L19",
+          "version": "repo-lines-v1:sha256:05daffae8bea8063c6eb8edb8c43d73a18a8d38700bb961765052cb2c550b946:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ0MGJjMjM1NDA1N2IyNjAzZmVmOWE5ODY1ZTNjZDFlMTU1NTRiZWRjMTgzZDRkMjYyNjBiY2VlMDM1YzY2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjk1NGM0YWQ5NDM0NDQ0YzY1NDViM2U4N2JhMjE1ZWM5ZGFhNGVlMGE0MzlmZmIxZjViM2M5Njk5ZTU5YjlkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjMxYzM3ZDFkOGRiZTk4MDA5M2U1MDcyYzFkMGQyNDkwMjNjZWU0NTRiZmIxZDkxOGEzMjZjYWQyODE4ZTIzNiJ9"
+        },
+        {
+          "resource": "repo://server/sync/task-status.js#L65-L88",
+          "version": "repo-lines-v1:sha256:75e661a816c5744b6aae4cec7c179dfcdcd78c4d4c4cfbde08122931f1987971:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MDJjYmU5YjAwMjFhZTgxNjU0YjBiYmVkN2NjNjFmY2E2NWJiMmU1MGNjOTY4Nzc5ZWM1N2YwY2QyMGM5NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlYTcwZDRjYTRiZmEwMmNiOTQzNzEyNjIzOGQ2ODM5YjM5MWY3ZGRiMTg1YzI5ZjdkZWJmY2UzN2RhZWY2ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMWViNDQ0MDgxMTVhNWMxMjMyZDJhMzA1N2E1ZTM3YWI5Y2EzMzc2MDc4YjU2MzlhYmVjYjY5MjNjMDBlOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3307f07b3b8a4f9b8852819f1138e0fc",
+      "statement": "completedAt, prevStatus, nextId and repeatOf are server-owned: client values are discarded on create and overwritten with the stored values on update.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/engine.js#L204-L212",
+          "version": "repo-lines-v1:sha256:c4b44371199f76224098be02bcceb5289026dd1f3e4a148fcc4b5a6088e4c9f1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZiNDA5YzFhMTZhZjdkNTQ1ZDMzN2ZjMmQyZDdmYWZlOGVlZjQxYjMzMjA1ZWU1NWQ4ZWU4Njk0YjhmNjk4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRmYzFjNzFhYmFlYzJjZTQyMjc3ZTMzNDc2ZWM4ZDMxY2E1NDY1NTEyM2ZlZjRiNGYwNGU3ZWM2ZWY5MmQ0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDZiNzI0NDE4YTFiYWUxYTNmZDQxODhhZDI3ZTRkMmMwZGRiOTQzNmIyZjRmNDZjM2IxNDU5Mzg5ZGQ4YzZlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkwZWE3YjgzZjQ3ZTIyMTdkNmNiNjNjZDVjOTAwNmU4ODQxNTgwZDA5NWI3MTExZTBmNmY4NDZhYWI4YTU2MyJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L335-L336",
+          "version": "repo-lines-v1:sha256:4156ed746ca236598b39648279dce2933cafe025629f47809c926d508911df4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU1MmU1Y2U5ODMyYzk4YWRjNTliYzAyN2Y5ZGI2YWRiM2FmOTBmN2M1YjQxY2IxNDZkYjkxNDc3OGM2ZDIzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE4MTlkNDQzY2NjMjE5ODk2YTBhNzhmMzg3NDEwYzNhYjkyM2E1Y2E5ZjA2NGRkMjU1MDg2Zjc4ZDBjMjVkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGE2OWE0ZmY0YTIyNjVlYTY0OGI1OGU5MjRiMmEwNGNhNDQwNmI5NGJmYjZiZmQ0NmU1OTVhM2I4NjQ5MWNiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZjYzMzZDM3Y2NjMDUyYWZiZGE4NzM3YjAxZTMxNjBiNmUwYTU5NzQ4MjA2YzQ0ZWMzY2U0MGQ5NjMyNjc4NiJ9"
+        },
+        {
+          "resource": "repo://server/sync/task-status.js#L23-L23",
+          "version": "repo-lines-v1:sha256:bf4e3ada6c216039a9748b4081539bb5510e059317b1eab8c9c6f166bb16fc04:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY0ZTNhZGE2YzIxNjAzOWE5NzQ4YjQwODE1MzliYjU1MTBlMDU5MzE3YjFlYWI4YzljNmYxNjZiYjE2ZmMwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY0ZTNhZGE2YzIxNjAzOWE5NzQ4YjQwODE1MzliYjU1MTBlMDU5MzE3YjFlYWI4YzljNmYxNjZiYjE2ZmMwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTdjNDM4MzRmNjA4Y2ZjNTYzYzFhYTIxYmUxNjc4ZDA3YTBhMDNmNjE4YThhOWZkNDFhZTQ4N2RkYWJiNTRkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWNlNjA2NTAwZmI4ZmY4YTBhOTIxNjg5ZGM0ZjExMThkZTNiODVmOTVlMWFhNjI3YjQwNmFkYjY2OTIwNTg0YyJ9"
+        },
+        {
+          "resource": "repo://server/sync/task-status.js#L49-L54",
+          "version": "repo-lines-v1:sha256:fc105b22767f7084f832e13c62a79c1824a50fb3f9460ad9d9562367ff4013c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2OGNjMjMyMThmOGExZmZjZWI0NGYyZjYwZDUzOWFhMGJjMzE3NGYxMmVmNjM3MTFjOTkxNGZmNWU4OTRmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRiZWUxZDRlMjE5MDFlYjk5NjE0ZTQ5NDlkY2YyYmM3NWFjZWVlNzU5N2YzYzI4OTUyNjE5MzYxNGUyODE4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE2MzJkYTM4MTk2MWZjMTBlNmRlOGJiYjVhMDk5MmI2YWY5ZjAzNDlmOTFhNzhhZmMxOWYxNjNhOWFjYjRhYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f85db7f276b4e5da10ce563835e2ca0",
+      "statement": "Completing a task stamps completedAt from the server clock and prevStatus; reopening clears both. A task created as done gets completedAt but schedules no repeat.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/task-status.js#L49-L54",
+          "version": "repo-lines-v1:sha256:fc105b22767f7084f832e13c62a79c1824a50fb3f9460ad9d9562367ff4013c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2OGNjMjMyMThmOGExZmZjZWI0NGYyZjYwZDUzOWFhMGJjMzE3NGYxMmVmNjM3MTFjOTkxNGZmNWU4OTRmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRiZWUxZDRlMjE5MDFlYjk5NjE0ZTQ5NDlkY2YyYmM3NWFjZWVlNzU5N2YzYzI4OTUyNjE5MzYxNGUyODE4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE2MzJkYTM4MTk2MWZjMTBlNmRlOGJiYjVhMDk5MmI2YWY5ZjAzNDlmOTFhNzhhZmMxOWYxNjNhOWFjYjRhYSJ9"
+        },
+        {
+          "resource": "repo://server/sync/task-status.js#L65-L76",
+          "version": "repo-lines-v1:sha256:b7dbac0648e788811cfc37106737cd632815c08134f032a9809747abaafd6fa7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MDJjYmU5YjAwMjFhZTgxNjU0YjBiYmVkN2NjNjFmY2E2NWJiMmU1MGNjOTY4Nzc5ZWM1N2YwY2QyMGM5NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNWE5YmEyZTVmN2U2YTcwNDMwYTMzMmFkNDMyNWFhOWI4NjQ3NjAwMGFlZjY5ZjI2ZGMzODdmMDg2ZGE5ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlYTcwZDRjYTRiZmEwMmNiOTQzNzEyNjIzOGQ2ODM5YjM5MWY3ZGRiMTg1YzI5ZjdkZWJmY2UzN2RhZWY2ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YWZjY2I3NjIxZjAxZThiM2Q4ZDE0ODRjYmJhMmExMGIzZTFiYWVlYzU1OTk0OWU5NzcyYTNlOThkODBjOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e18a2ba69f242938bece4817cda0fd2",
+      "statement": "The app's done checkbox and the completion toast's Undo reopen a task to prevStatus, falling back to todo.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/actions.js#L535-L542",
+          "version": "repo-lines-v1:sha256:f36fd8548ad6e07a2ffc76bbe8baeb68742c94b0af41f3719bcaf77db88c3ced:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFhZmRmYjhiMjkxNGM4NmM2YTJlZWExNDg4MDcyNTY1NzNmYTFkMDhmYzlmYTM5ZWRmODYwYTkwNDA0OWU3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJhNDYxM2ViYTFhZTQ2NmUxNzg4ZDM0Y2Q4Mzc1ZmI2YmYzNzEzMDAyZTk0MWYxMDgyNmM5Yzc3NDA2YzUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjYyMGQ1ZjNlNWE5OTkzOTI4MWE4Y2Q0ODA5Njk5NWI0NjM5MzgwY2VhYTQyOWMyYjZiYzJmZWYzMTU3ODhlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e7b48f399c24a85a8a94f58b843caa3",
+      "statement": "A status change notifies the task's assignee unless the same write changes the assignee.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L364-L384",
+          "version": "repo-lines-v1:sha256:0ccbc13694d539bf828e4fe02fbfa4ee46bdadbd7650bfcc4e99d68cb72b09a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZTcwYzRjMTliYmYzNDE5ZTNmOGQ0MWZkOGQyOTRiMWQxMGUzZGE2MGY5ZmQ3OWM4YzAzMzc3OTRkOGMzZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiOWI0ZDgwY2I3MjhmNDg0OTVkNzMyMmRiMWIxNGMwNDFiNzAxYmRmOWVkOWUzZTlkODE2OTc5N2NlYmM1ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZGVhODMwZDk4YTM2YTdmZmE0NGMwMjQyODMzNGU5OTQ4MWM3MWViMWM4NTE2ZDEwZTJhYmE1NzVjNDhhOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10e517f9ca0449e7a95aa6a66e85aa6b",
+      "statement": "Completing a task with a repeat and a due date creates one next occurrence in the same transaction unless its previous one still exists, so concurrent completions make only one.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/task-status.js#L56-L73",
+          "version": "repo-lines-v1:sha256:5b626bf0161d902f5cc2fc1011502aa016fb4ef86d78ece15de8bfe14a22b48b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MDI0NTBiMjU1MjRkZWFmY2FlYTVjYjgzN2U5ODRmODU5NGYwYjY3MTk4YTJlNzExZmZlMmRkMWU5MGNmYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZmJlMDlkMzhlY2VlYTNiZDk2NjYzYTcwYWQ3NDI4NGZlOGI2ZmU1MjA1MjExMjRiYWRkMTUxYmUyNGU4NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2NDY3ZDAyNzFhMGUwZTA5YmIwNjcwNmI5YTRlYmI5MDA2ZTI3NTA5ZDA3NGFmM2YzZDhjZTUxMGEwYzc4NGQifQ"
+        },
+        {
+          "resource": "repo://test/server/task-status.test.js#L110-L120",
+          "version": "repo-lines-v1:sha256:1e1c0ed40e38281d84d9d57196c35894d093babe3722618b02cdbe04e6053642:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YmE3OTk5YWI3NGU4OWUwZWMwNjYzZTgzNjkwZmZmMTcyMDhhYmNlNzMxMTZlZGIyNDhhZmVkYWRkNDY2MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMGI1YzQxYzRjZjY1ZTdmMjFkZGQ4OTJiYzk1ODUyNjZiZjBhNTUwYTNlMTg1ZDQyZjgyMTkyNTk0OTEwMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjOWVkZjRhOTBlYjc3MjRhNWM3ZWQ0MWU5MzE2ZTU5N2JmNTZiZjcyZTE4YjVjZDY4MzBkZWM0ZWQ4NDFiNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1N2RlYzg3NTUwNGMyZDUyNWZkOTZmNzBlZTNkODVmNGQ0MGVhYmVlNjI1OGM0MjQwZGYwZThkZjgxOTQwNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_043c8fec0ead4cee934e810dc5880b09",
+      "statement": "The next occurrence starts as todo with due and start set to the shifted due date, unticked subtasks and no attachments, and drops assignees who can no longer see the project.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/task-status.js#L90-L128",
+          "version": "repo-lines-v1:sha256:89b7175ca6d510af675d725b54d489ef424ed934b6d8c8eb41b3302c9871d489:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MzA0Njk5ZjIzYjlkYTZkMzMxYTMxMDBkZWM5MjdiNDRmNDY4ZWM5ZTc5NjA4MTZlMjRlMGQ5M2RlYTFiZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MmY3Yjc2MDAxOGQ0Nzc1NGQzYTlhZDZiY2ZkZWM2YzMzMWUwZWM5YjYxMGU0ZDUwZGQ5N2VkYmI0ZmZmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8218b31014aa4b0888311c9c497c8903",
+      "statement": "Repeats shift the old due date by 1, 7, 14 or 30 days for Daily, Weekly, Every 2 weeks and Monthly, keeping a timed due's wall-clock time in the finisher's time zone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L230-L239",
+          "version": "repo-lines-v1:sha256:66d5c7d42c466eb26c6d072d21d92e392d31df37b6507087d755123bebc8647b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMTZmMGNhODgzYjkyMWMxY2IzYmQzMzU3MjM0Nzk1NGViNGU1MjU2MjcxMGM4OTE3MmJkZDM5YWMwNWZlMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYWMzNjNlYTE4YjJiYTA0ZDJhZTc0MTA5NTY2NWEyNTA4Mjg4MDQwNjgyMTIyMmI4MzEyM2Y1Yjk4OGU2MGIifQ"
+        },
+        {
+          "resource": "repo://server/sync/task-status.js#L93-L98",
+          "version": "repo-lines-v1:sha256:5ef15d9896ae01f020f7922b92bae252ef9f2cc377b0f8acbb22c9baa379e29a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IxNmE5MDFjZWZiYjdkZDM0NjM1MDViNmU3ZmM0MGZlYmQ3ZmM5YzJlYjQ3ZmQ1NTBjNWY4MGMxNWJmOGM1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY5MzI1OWE1YzBiN2Q1ZWZlMzQ0ZTk1ZTU0MmNlZTViZWQ3Zjg2Y2U0MjUxZjQyMzIxNDRkMjE1OThiZTM3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTcwOGE2N2MwNDBmNmU1MzhmY2JhNGE1MjhkZjdhMmI4YjU0OTI2ZjJkYWE1ZjJlYjY1ZGNkMjc2NGM4YWQ5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhjOTcyNTdjYzFjNjBjNmRjNWVlOGIyMjhiYWUzODJiZWRkYjUyYjdiZGU0NmJhMDI2ZmIwNThiMDJjN2NkYSJ9"
+        },
+        {
+          "resource": "repo://src/core/constants.js#L98-L98",
+          "version": "repo-lines-v1:sha256:91f9a37ed1dc06d74e1bb4c89dbb80a32d6e57423268b3f7ea635dadc107157f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFmOWEzN2VkMWRjMDZkNzRlMWJiNGM4OWRiYjgwYTMyZDZlNTc0MjMyNjhiM2Y3ZWE2MzVkYWRjMTA3MTU3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFmOWEzN2VkMWRjMDZkNzRlMWJiNGM4OWRiYjgwYTMyZDZlNTc0MjMyNjhiM2Y3ZWE2MzVkYWRjMTA3MTU3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMyZjYwY2E3ZjQ5ZGEzZTQyYzEwNjkxODMwOGRkOGI1ZDJhMDYyNDY3ZjJkYTQ1MmY1ZDJiZTE2YTQzMzkyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU4NjdiZTlmMTVkNmRlN2EwMTU1MjQ0ZDQ1Y2E4M2I5ODEzZjc3ZjdlZjdlMzdkODIxYTkwMzU0MTFkNWY4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_46432166adce465eb0ef776794a8c23a",
+      "statement": "Reopening a repeating task deletes its next occurrence only if the occurrence's fingerprint still matches, it has no comments and the person can edit its project; otherwise it stays linked and completing again adds no other.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/task-status.js#L25-L47",
+          "version": "repo-lines-v1:sha256:291fef739b6ff4d9089ea717714af6921137728632b1f48b01b1e39739bdc3ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NjhlZGE0OGI1MTRjN2RjMjNhY2M3YzY0YzJkN2U4YTk0MTVlNmEzNDM0MjEyZDU2ODRmNGFjZTQ0MjdlY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNzRlOGY3Y2ZkMDg3YTMwMTdiZWYxOGJkNzA4MzY5ODFkNzRhMTA2ZDdmMmM0MTljODk3ZjZmYzIwNTA0ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3MTg4MTE2Y2U2MGM3MjAzZGQ4NWJmMjhjZTE1OWFhMGQ1MGIyYWI5NzhkNWZmMTFlYzE3OTNhZDMyMDUxNjQifQ"
+        },
+        {
+          "resource": "repo://server/sync/task-status.js#L74-L88",
+          "version": "repo-lines-v1:sha256:6885fc7ed56232deea3099f8343d0e8ad09d1716ffabac48be35ddf0dd6fb467:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNTVhYmQ0MTJkYjQ1NjRhNzA3MzRjODUyYmQyYzQzMGM1MjNlOTkyM2Q5ODdiYmUzOTcyZGU2ZTM1MmUzYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMzE0MWE4N2Y0NGQ4MmNkZGIyYTczODUwYjFjMjZmYWQyZmNkYTE2ZTEwYzc4OTQ5YTU5OWFiZTJkNjc2ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMWViNDQ0MDgxMTVhNWMxMjMyZDJhMzA1N2E1ZTM3YWI5Y2EzMzc2MDc4YjU2MzlhYmVjYjY5MjNjMDBlOGMifQ"
+        },
+        {
+          "resource": "repo://test/server/task-status.test.js#L144-L159",
+          "version": "repo-lines-v1:sha256:c51c9bf7069eeeef6bb2123184d0cf9c4dc5c00b1267ddaa4c68472cc90b5918:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NjhlYTEyYTg5NjYzOTFmOTA0NTFkOWNkNWNlNWVhZTljZmJlMWM5ZmIyNDhmMjc2MjUzNzIxNjRlMjUyYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MWU3NWVhYWJkZjg0MzQ2NTExNWU1M2RmYmRiNDc3YmFkNzBmODJlZWZmYWU0NDExMzQzYTNkZTdlOWE2MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MGUyYTE3ZjcwNzgyMDFhMTIzNmUyNGRkYTgxNjZhNzIxYTgzNDNiNGI0OTk1MjhhZTY3ZWQzZGVlYzcyODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_15ec4c608753472b9d6a4fb65d64fef5",
+      "statement": "Migration 013 links existing occurrences to their originals and gives those that look edited a null fingerprint, so reopening always keeps them.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/013_repeat_links.js#L1-L15",
+          "version": "repo-lines-v1:sha256:2246192d60d4c4db4844d21558cce2c44491eced290058fadaa2457b4aec438d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNjY5YjYzMDMxZGQ4MmNkMzE1NzIxZmVjNDYwMjk3MzBlYTZkMGMyNmFlZjRkYWIzM2FiNDIzNzczMzI5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDIyZjQ4YTgxZjE3MjRiNmFjNGNjYjAyNTM4MDYyNTE5MGJiMDVhZDY4NGM2MzI4ZjU4M2IwNDRkMmU3ZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNjQ5N2JiY2I0NWI0YWQ2ZTVkY2Y4YzQzNzM2OTYwYmI3Njg4NGE0Mzc5NDdhMDhlYzg1ZGEwZGI2NDcyMWYifQ"
+        },
+        {
+          "resource": "repo://server/migrations/013_repeat_links.js#L25-L41",
+          "version": "repo-lines-v1:sha256:ea2710fdecc45be26e8be97c1117ede8b4f1423a9b063976404a660a356626ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYTg0MmZmM2MzMzU0OGE1MTliYWQ0NmE0NTdiMDQwNmI5ZDA0ZWNhODczMDZkMDIwYTdjMzAyOGZmMTcyZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NGRjNTUxYjM4YjBmNjA4ZDc4ZmQ3MmRhN2Q1NWIwNzhmOTZkNTk5MjE2NzdkNjQzOGQ2Y2YwMzdmMDA5NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NGJkM2VhN2RhNjY1ZDExOGU2NWY2ZDdhNjRlMjM4ZmUwZjlhZmFhNjFmZTQ5ZGNlNjY0YzE5NWVkYTE4OGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6ddc34a0ff14cc88a39f7b635436dcb",
+      "statement": "Moving a task requires edit access to both projects, settles a key in the destination, requires assignees to be able to open it, and moves the task's comments, files and activity.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L248-L256",
+          "version": "repo-lines-v1:sha256:3037b63bc7a2ef347e6361277ae0406563b9545ce9dfa2e4c723639b0fd16f92:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmEwZDhhZjg0ZGYzMmMyMTMzMjUzYmQyOGQ0MjUzOTkyYTI0YzA2MmNhZmRhMjRlNTBmNzVlNzEwYWExZmIwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhhNjYyYTc2ZDFhY2U4NzE5ZWEwOTQwZGU2OWVhNzJiYjBlOGU2YjE2N2M2MzgyYzE4ZWRkYzA5YmVmMjljZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAyMmI3YTYyNmI4NDBhNWMwNDY4M2FlMjQyOGZkMzBlNDIxOGViOGE3NjliN2RlZTRmMTE4Nzk5NzM0M2E5MyJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L349-L361",
+          "version": "repo-lines-v1:sha256:a91d782e71e1265f84b65da8f24af508c495666bb05d6b71745ee0034b5cee61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZDljOGI1NjFhY2YyZjMwNzhmYjEyNDU1YmJhZjc2MDUyNTFmZDI0YmFhMmE2NGFlMjA2MTg2MzljNGRlNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYmYwNDE1ZDBlZGYzYjhjNjdlNGViYmU3ZmQ0NjQ1M2JlOTY3NjE5ZTYwYjg5YzYyNTBkMGFlMDljMTk0ZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxODY1ZjNmNDcxOGIwNDQ3ZmZjYzJiM2NjMTkxNzA3NjNkMGRhOTRmNDg1ZjAyNzFhZDU5NTVhMDQ2ZjE3OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0Yjc0ZjVlYmY2MWY2Yjk5NDE5ZGMyMjZiNzQwZDE4NzVkMmNmMzRkZDEwYWE0MGM0MzUwMmY4OGMwMWNkZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_78de022fd3ee40f599575643769981e5",
+      "statement": "When a task moves into a project a connected person cannot see, the live stream sends them a removal if they could see the old project.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/engine.js#L418-L425",
+          "version": "repo-lines-v1:sha256:a60d5fcde8a41034c7541eb41a625590cf8d132562017ddf8c66c03b49235c2a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU2MDY1ZWQ4YTNjNjYwMjEzNDhjYWEzMzRjNWEwZDk4NTEwNzFjMTRiZGU0MmM0YjI1YTcyNDIzODQwMWNmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY5OWFkZGUzNDQ2ZDUwYjJjNWNmM2NlMjcwYzg2MDk2YTQxNmZmZWRhNmMwNzY3OTBhMjI4MTE2MDJkNDA2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjljOWNlYTQ0MjY5MjA1YTZiMWFlZDU1OTVhYjZlOWIzZTczZjEzY2JiZDc0NDcwYWZmMjRiNWVlZmUzNjU5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmUwMjc2ZmFmYjBkYzc1MTEwYzVmMjI2ZDQ4NWNlZDI1NDkwMWE1OGQwNDAyYjhmYmU3YTg4MDkyYzg5YTk5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_64d6d72cf05249fe9fc3fe003492495c",
+      "statement": "Archiving is a flag separate from status: the REST archive and restore routes change archived and archivedAt, and do nothing if the task is already in the requested state.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1.js#L660-L677",
+          "version": "repo-lines-v1:sha256:c87595f55a277c122b8d43ff3b1e334afd20959a1c13d9344f9fcaf817b4eabf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMzI1NDg4ZGRhZGU1OWM4ZjM2YjBhNGViZDE3NWEyZmUwY2VjYWRiYjc1NjAwNWY0N2MxNTVkODg0ZWY2OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMzZlN2I3MDU0MmU4M2Q2YjkzODY5N2RhZDNlZjJiZjUxYjZlYzhlOGU1YTY3M2U3MWNiYzZiM2ZkOGM4ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_378831f4cd094e81b3f39b57da3198f8",
+      "statement": "REST task lists exclude archived tasks unless includeArchived=true, and search always excludes them.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1.js#L564-L564",
+          "version": "repo-lines-v1:sha256:4621355cc794fb58f0b28fb31725037ce4442a8ce00ace993da161b55d9700ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYyMTM1NWNjNzk0ZmI1OGYwYjI4ZmIzMTcyNTAzN2NlNDQ0MmE4Y2UwMGFjZTk5M2RhMTYxYjU1ZDk3MDBhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYyMTM1NWNjNzk0ZmI1OGYwYjI4ZmIzMTcyNTAzN2NlNDQ0MmE4Y2UwMGFjZTk5M2RhMTYxYjU1ZDk3MDBhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQzMjM1MmI1MjJkYjNlMzk1NTRkZTM1ZGE5NWE3ZWNhMTYwY2VlMGRlNGQyZDY2ZmU4NDlmM2FiY2UzNWMwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY2NGE1MDBjNDNlNTAwOWMzNDE2MTEyNDM5Y2FkNzM0ZTFlYjllNmM0ODhiODk2ZTE1NmYzZmI3Nzk0OGI4ZSJ9"
+        },
+        {
+          "resource": "repo://server/api/v1.js#L769-L774",
+          "version": "repo-lines-v1:sha256:d7da7a09015f9646d52c736e09dbe70ee2bebb2a25c20ad7a1655ff580b3333b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY3NTRkNDZlZTBjNWY1YjZhNDZhMzcyNWQ0MmM0NWVkZGRjMjI4NmNjYjY3NjhjMjJmZDRlMmI0YzgwNjFjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY4NjUxNDA4ZmYzYjJiMGMwN2Q2NWVhMjY0YzBkZDI0ZDcyM2JkNTNhODhjZDBhNjg3NjMwMjFlZTJkMzZmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWYyNWIyNzkzMGE2YTNmNjkxYWFiZDMzNTQ5YTNiNzNlZjY5YjdjMDllNzlhZGY4MjQ4ZjJhZGU4ODE4NTUzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDMzNzgzZGVmODVkZjllNDUwZDI4ZGE2OTU3MTgxMTZkNmU1MTkzNzgyOWZmNDc4ZDI5ODZhYzc4NWM0MDQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d87f64222125443482528969bbc62677",
+      "statement": "The app's Archive page lists archived tasks in projects the person can see, excluding tasks whose project is itself archived.",
+      "evidence": [
+        {
+          "resource": "repo://src/features/archive.js#L8-L13",
+          "version": "repo-lines-v1:sha256:d5094720d2f7a173238fa6d458c901a8a4e51c10093f8f8db3c9dbaa7e2bd633:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUzZjU1MzA3ZWZhY2VhNTM2ZDkyNmZmNGI0MzU3OTRlZDZkMzQ3OWMwN2JlNzlkOTg2MDk3NmY0YjFlZmY0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhkNjFmNTE0MGYwZWM3OWEzMjFiY2RhZTI5ZjJhYTMxNTVmOWY2ZGMxNDBhYWM5ODcyOGU1Y2IzM2IzODBmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIyYmQ0NWQ2ZWQxMmRmZWE5YjE3NjM5NTRiMWUzZmUxZjNhZjcyMmM1ZGU3NDBjZjkxOTI5OTMzODRiNGM4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY5MDM5NWEwMTdiNTFmZjk4MmFkZmY1YjM0ZDBhZTI2YTBmYjJlYTU5OGQyMTEyNTUwYTIyMWU2MDI5YmJkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f0b473d42964c2f844eed848524e188",
+      "statement": "Deleting a task deletes its comments and favourites, removes it from other tasks' dependencies, and detaches its files while leaving them in the project.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L219-L246",
+          "version": "repo-lines-v1:sha256:ab89c23434efa1f25b6e0b8abdfcfdcb3f8ac517bfd3f44dcb92b17b965c0981:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2Yzg5YzZlNmE3OWJhNzQ4NGJhMzNjMjBjYzM1NjY3OGFhYTI2ZGU3ZDI1ODNhYTYyNTljNjAzNDZkODQ3NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiYjcxMDA0YjJlNTA0Nzg1ZDE3ZTg3NmZmNWYwNjE0MmVkMDcyYjIzNDU2ZDI4MzgzNTc1MWQ1ZTY4MTE3MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3M2QxZThjNDVkNDE1ZTdmZTI4MzQwMGJkNDAwMmE3MjE4NjRmYmM3NDRhNWNiYWY0YTM1ODQzZTQzYWMzMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyZGNhYzkzMWI1OGRhYWNiNDc1NjAzNzBjMzZmZjE1N2YxM2UxMDgxMGEyNDg2ODhlNjAyMjA5YWUzOWNkYTAifQ"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L385-L388",
+          "version": "repo-lines-v1:sha256:7b3a45859968b1791bf9088a6e39cd8f05c7a77fd88cd4b8e92c7aeb4b8bf7b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYxYjczYzI5NmI5YWI5OGQzZDM2NjU1NGVjZTg1MDVjNTdiMTMxYjlkMTMxOTgzZTVmYjkyNTM4OTkwZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZkMWJiMzkzMDA1MWNmYjY4YmFmOGZiY2ZlMWJjNmEzMzVkODA0NTVhNGVlZDQ5NmQwYTU2YTdhZTA5OWUyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmMzA5NzQ0YjBjMTFkYzFhOGE3YmZkZGY3NWUxNTY5ZjlmZmVkMWRhOWNmZjkxZDllZTNiZjY1NjZlM2U3MiJ9"
+        },
+        {
+          "resource": "repo://test/server/cascades.test.js#L62-L76",
+          "version": "repo-lines-v1:sha256:8b7f1b2d4f68555b3ce6c430b008b6f3c1db84bf43096e903921f56566d096ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YWVlNDg5MDM5YTE4ODk1YmFmMmE3ZWQ1YTZjZjg0ZDQxMjQyNDU0YjJkNGMyNzg4OGE4MjMwZGMxNjA0YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5M2M1ZmFiZTE0ZmMzMjU5Yzc1NGEyMTBmMjc2OTkzODY3ZDY1ZGE4ZDQwZjk0Njc2ZTk3ZWRjNTczMTA3MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ZmRlNmQ5YzFjMjE4YjRjODhkNGRiMGIyMmE4NzhlZjk4NmNhNzVmNmYxYTBhMTcyYjkyYjNhYzdiNjQ0NzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ffd4d4211ce4d328715e62633b21da0",
+      "statement": "A deleted task and its comments can be restored for 10 minutes, only by the person who deleted them; a restore whose copy is unavailable is refused with 410.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/engine.js#L190-L203",
+          "version": "repo-lines-v1:sha256:40a61fc86ab69379c074b0c3f7c1575400b0c24da2ca5708cb88200324698176:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyODcwOWYyMzUzNDRkMjU2MDRlZDFiM2ZlNzFjNDNhYTUzZTY4MjljNmI1NmQ4ZDYyYjc3ODdjMzdjNzkyZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ODkxNTI3NjQxOTU5YjY0MDE3Y2M0MDAzOTA5MDY0ZDZkZWMyNGI3OWMzYTNkNTdhMmMyZDY4MjQ1MTI4YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5N2M5OTE2YmQ3YmQzNzE1NTllMTUzYTA1ODE2OWY5NzkxYjgzNmUwOTIyMGUxZmQ3N2QyNzVkOWExNzBjOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2Mzg3ZmE4MDcwYzA1ZDg2MzQ5YmQzYWNkYjJmMGI1ODhmNmEwYjU5Nzk2ZjUyMjAzZmQ2YTNkM2NlZGVmNGYifQ"
+        },
+        {
+          "resource": "repo://server/sync/engine.js#L27-L28",
+          "version": "repo-lines-v1:sha256:a4166c1566c35ca60a247003d42fda41df36f208a2ae845b471c848e70e9b8a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdmMmQ0NDdjNWFmNzRiMzAwOTExNGE0NTQ4MDUxZmVmMTNmZmM4OTk4YjVjMTEwZGE4ZDExYWY3YjNmYzExMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5OWY0ZWJmYmNiZjQ3Zjc5M2IyZGY0Yjc4YzUwN2QyMDRkYzc5MjQyOWVhMzliY2ZkYjA2ZTFiZWU4NmE2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTY5MTU1ZDZmOTQ4MGIzMTk0MWY1MTUwZjhhYTY0YjgxYjFiNTBlMGNlZGU4NjYxZjVmZGE1OWY3MGY3YzFhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGFjZjM1MzQ0ODZmYTdkZWFlZmQ2ZjM2YmNiY2U3YWNhODM4MGZmNzZhZmExNTYxODIxNjU0NzFiNTVjMmE5OSJ9"
+        },
+        {
+          "resource": "repo://server/sync/engine.js#L87-L101",
+          "version": "repo-lines-v1:sha256:1af6385eb6a61d1a06031a4351ea5403296886d8ce11d86ed21ddc0189407d50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMTJiNDM0M2YyMWY1MDk5ZmIyNzMzNjZmOGU4NjQ1Nzk0M2VkZjllOWU1ZWYxY2E5MzU2NDJiNjc2Y2FlZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjN2MyNWYzMWZiZDBhNzcxMWE5YWRkZDJkM2U1YmE4NmU0M2RhZjUxNzkwYmUwODkwZGIyMGIwZWQyOGU3ZWQifQ"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L225-L229",
+          "version": "repo-lines-v1:sha256:5b8ea0609682244a5670e89729115b8d6d2d18d7a8329dc760ab16e6da41086f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMwNmJkMmIzOTA0NzRmMzM5ZGE5MDYwZjBmMWUwMzNiOTZkZDFiMWY0YjM5Yzk1MTFkMTRiMDA3YTE2MDNkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc4NDJmODZhN2MyMzA2Mjk0OTBhMWFmY2VhN2YxYzU3MDExYmI2N2M2OWQ0MzkwYWFlMDc2NzhjNmRlN2E5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkOThlOGZkZDk4N2E3NDlkNjliMDE5YTlmYjUxZTI5MGZmYzc3MWIxYjM1MDE0NjVmZTY5NTQzMjY2NWUyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f937d1e52174af2988d19b9db28c38f",
+      "statement": "Restoring a task uses the server's copy without notifying anyone again, drops assignees who lost access and replaces a key taken in the meantime.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L389-L401",
+          "version": "repo-lines-v1:sha256:27824f882a8c1212e2d7f37ddd3002939ba766f74cfdf749859a2dc41304e6e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NTZjZjQxNzUxMGI0ZGFmMTIyMTNlOTVlODFiYzQ2ZDRjNzE0M2U0NWEwMzMwNDAwZGJhZTQ5OTUyYTEwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwOTFkODcwNTcxYWM0ZjlhZTY5YmFkMjNhOTcyZmNhNzk1NDJhN2E5NmE0ODlmMjgxNzY3MDU4MTExYzQzZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MDFhYjAwNzliZWIxNDVmNDU3MWNlOGQ1MjUyZWM3MWZlMzBhZTUwMzcxZDI2NTA0MWJiN2ZmZWZiMzhkNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b36360fa54c24712afc90f14e42add4d",
+      "statement": "The app's Undo compares before and after snapshots and reverts only what the action changed, keeping later edits; deleted records are sent to the server as restores.",
+      "evidence": [
+        {
+          "resource": "repo://src/shell/sync.js#L188-L210",
+          "version": "repo-lines-v1:sha256:5b2eef1ae3e9661567b168f69e3a438dec3ffdeb466f6f3612151b7dcd3a1298:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMmUzYzI1ZDcyMDk3NmIxNDQwODkxYjMzOTFiNDdhY2QxYjZkMDliYjllNDlhNDljOGI1MmI4Y2I5NDNhNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYTljYzczMDMzMTc3NTgwMzhkY2NkZTg1NjFiMzM2NjM5ZTFlNmI4ODQzNjI3Y2Q4ZDVkODMxYjRjNjM3NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ODgxNjk0N2RkMjJiYjc5ZjhjNmY2MjhiY2M3MTE1N2JjOTMyYmNjMTVkYzdiODQ0YWMxZWJhYmM3ZjI5ODgifQ"
+        },
+        {
+          "resource": "repo://src/shell/sync.js#L947-L995",
+          "version": "repo-lines-v1:sha256:c60af9376988a207b658d8531ec3e3fdb938dd8620ff9f393f829c6526e2dd1e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzU5ZDlmMWZkZWZhMTI3ZWQxYWUzNDQwMTkzNjVmMDU0ZjdhODU1Mzc2YjcwNTQ0MjIyOGQ0MThmMDhiYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjhiNjNkODA3OTJkYjc2ZWI0MjM5MjE5MGI0NmQwMmQzZjhhNTM2NTE0NTkwZTE2NWYyNDc4NDhlMTliNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8287d4657f37494fb615b623717f0393",
+      "statement": "REST undelete restores the task together with every comment on it that the caller deleted within the Undo window, and refuses a task that still exists.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1-more.js#L357-L396",
+          "version": "repo-lines-v1:sha256:4fd4d0dba4f53b23247ac44bbb3fee88c6b59b187a16a9343ad156fe22667a0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZDc4OGFlYjM0M2MyMTBmNmJjMzBkYzY0Mjk5M2VkZDVjYmY0NDcwNGVjNzgzYzk0MWZhMjliNWU4MzZjMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4ZjlkNGI1MDgxZWZmMzczYmU5MTk0ZGZmZGMxNDk2YWZhMzRlYmU1NjQ5NTQyNDM4OGI3ZTU0MjA1MGQ2MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMWVlNjQ5NWU0M2Y4MzMwYjNhMjM3ZDAxYjQyNTYzNGNjZjE2NTdmYzk3ZjcwODRjMzU4YzcyMmE1MzM4ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_269bbac08be745ea8f3dfd723a535469",
+      "statement": "Permanent deletion from the app's Archive page offers no Undo, and although its dialog says attachments are deleted, the server's task delete keeps the files in the project.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L231-L236",
+          "version": "repo-lines-v1:sha256:d7ee79fa34a58a748aecddd68a7e2df6b9439a367ac56222d72c1018abc5d780:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYwOTZhYTY3Y2JmN2QxZWE2NGVkY2ZmZTI3ZjAxN2Y2ZWJjOGEyZTM1MjdiMzkwMWFhMzFlNmM5OThjZWYwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjliMWM5NzJlNmFmY2NmOGJkNTMwNWIyYjM5ZTNiMmE5ZWM2MDgzOTM3NTJmZDY0ZDk3OGI1ZmM0OGVkOWY0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJiZWYwMDIyZjcyOGMwOWI4NDA4OTQzZTM2OTY3ZWEzMzEzZWI4ZTUxNmI4YzM4YzI2YzFjZjU3ZGU1YTkzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVhOTc5NmI0MDY0OTk3NjIwNzBkYjIzNmYzOTI0MzA1YmU2OTkzZDZiOGE2ZTE3MjFlM2IxNTRmNGIxZTQxYSJ9"
+        },
+        {
+          "resource": "repo://src/actions/archive.js#L20-L31",
+          "version": "repo-lines-v1:sha256:46c994ada316eac44a45f7bff272d2d7d0e06901e7cad7a86ee8e2556444bd6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMWZlOTQzYTUzMDJmOWFiNzI3OTZiZmY4Njk1Y2NiODIzMDRmYjFhZTUyNjRmZDUxZTIzNDUwMjdjODBmZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4Yzc3MTUwODI3MTY0NDdhMTRkNGQwYzZkYmQ5NDVlMDRhNjNiNGU3ZTIyNDhlYTQzNWQyZGE2YjcyNTAxNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a347447f5ad4479810850777816cf18",
+      "statement": "The CLI, MCP server and Slack bot expose task deletion and undelete, and the MCP and Slack update_task tool can archive or restore a task.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L212-L230",
+          "version": "repo-lines-v1:sha256:4f741cc9d0269417a391deca322e74ae5b6115070a1ed8640007261e7a18411b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZjdlMDUwMmIwNTdjOTE3N2E1OTRiNGY1MmUyNTFhYjZjNjQyM2IwMjE5MGQ5NDdlZDAxMmRmMWQ1MDcwZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNmY4MjdkMjUzZGMyMjQ4NmRhMjgwMTEyYWJjZDkzY2NiYmE5Mzg0YTRiMDJjNzMyYWMzMmIzZWFkYzMzYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmZDBmOTE3NjkzNDZiOTgzNDFiMTA4Yjg4YmU5NDhhYWRkMzJkYWI3NzQ1ZjIxMzM0ZTFhZWI3NGY2M2JjMGEifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L645-L691",
+          "version": "repo-lines-v1:sha256:8688e21201ff54700d94513779206d5cbd3738341f95367bf35c79f7eb308727:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMzIyYTFjYjk2NzkxNzM2OTIxOGEwM2I3MDMyNzg2ZTNmMjBjODY2OWFiNGVlMjcxNjU0YjNlZjY5M2VlYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MzQzMjUwYWM3MzVjMmU2ZDAwNGZiMGEzMWZjMTI1M2NjMjk2YmI1ODIyMWQxZTkyNWExMjkxMjAwZjEyNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyZGU5NmEyN2EyYzMwYjM3ODk3ZTNlMDhlZTUwNDhmNzViM2EwNDlkMGU1MTRkYmE3YzMxMDFmYzYwZTIxMTcifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L788-L805",
+          "version": "repo-lines-v1:sha256:1a7846f62db079f6d3e9bfba2514f9c690534dcfcd7b4b33433467ca08f475b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZmIzYTM4ZGFhZmFhMDkzNDU4MzYxMTZhOWI1ZWYwZmYxZWI3MmFhMjY0Zjc1ZmMyY2M2MTY1NzcxYWM1NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZmQwYWNhNTE5MjI2MGUxNjkwZTM0ZWQyNDlkYWY1ZDg1MzYwNzU1YWI5OGY4MTM2NzQyYWViOTIxNTdjZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YjY4MzkyNGVhNmE0Y2NmMzZjMDJmMGY1ZjVlNWZlZjE1MjViZDIzMDQ4N2I0N2FjYTkyNjY0MWJmNWUyMWMifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L19-L41",
+          "version": "repo-lines-v1:sha256:d4bd67536ae70df9c62e48b01f869fa2f01dfa7f4776135392691d0d54d172f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzYmZlMWI4NDVjYTllN2IxMTY0ZmI5ZTE5ZDBlYjljM2JiZWZiOTZhNzE4Y2I5MmFlYTdmZjZjYmY5NGM4ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliODAyMDBlMTNlMDhmOTc1YTQ4NTlkOTBiYzQ2NjI5YmZkMTI3MDAyNzk4Y2FhNzg0NjdlMGVmZjgyOTFhMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NzRmNzJmNzNmMDQ3ZDRjZGZiNmZiMjFhMTg0NWUzNWFmNTdkNWVjNWVjYmQzNjMxZjMyMDRmOWE1YzkzNDEifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L353-L359",
+          "version": "repo-lines-v1:sha256:78c91912a126e202b20ea0e75d58c8025e03876a2101f1103668864527d16237:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYwM2NkZTc2ZjliNTcxYzEzNjJhODA4YjE2ZTkyMTk0Y2QzYjQwZTU1NzBlYzI3MWNiNzViMDgzOTk5NTYyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlNmZjZGQ0ZDcyNzQ4N2U4YjhkN2E0Mzc3ZjA2MmNkMWJjZTU5NDQ0ZDZkNzNhYTg4Y2E1ODQ4Zjk0YjRlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdiYjAyNDIxYWExNDU5ZGRjYWUyZDFhMTBjNmVmMTQ4MjAyZjQ3NzNkNDU1ZWI5ZTYzMzMwZDNlYTViODk1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmY2NWQyZmRmYThjYjRjMGMyZGQzZmU2ZTk3NTdjY2Q4OWY5MDYwOWRiMmNkNDZlMzkyNmUwOWMwM2M0ZGI5ZCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L438-L440",
+          "version": "repo-lines-v1:sha256:be5450f344b4c62d9f6e69d97ac20fe11f61745d8410c8813188da4341fecb04:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhiOGVlOWJhNmJlM2RjMzFjMGFjMjZiMjViMTQyMzQ3NDc0MWMzZjFjOGI3YzVmMmJlNjk1ZGNiYzBkNGNlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5NzhhYmJjY2MxYmE5NDkwODNjOWFlYjM5ZDEyZTJhNzI5ZWYzYTFhZGNhOTQ5NTc3MTM5ZTI4OGJjY2VkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFlZWM3OTVmMTA4YzIwYjAxZmRlYWI5MDA5ZmY5YzYyMWM0YTQ3NjJiNzljZjA4YTFiZDc3NGNjYjJhZjI4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ1YzAyZmQwNGIwYzM4YmRhNDM0NDg0ODE0YzQxZTg4ZTYwMmM5MWU3OTUyYWQ0N2EyN2VmN2NmNDRkYjcxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7098c9a8492c407484be7543112dcbe2",
+      "statement": "Converting a subtask creates a separate task, done if the subtask was done and otherwise todo, and removes the subtask from its parent.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1-more.js#L525-L555",
+          "version": "repo-lines-v1:sha256:d14f5c284304c54ecbe037280b2972599adf1008cc8751ceccfc5667503152fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDYxMTNjZjdkMjNkNzc2YjVhZTA5ZDQ3ZjM1YTQwZmM2M2IyZDhmN2VkNTViNTVmZTQ4NTkwMDU3YzA3YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NTBmNzU2MGNjM2ZmZDJiNzIyYTVlZjljZGEwN2ZiMjRkNDVkNzJhNjAwMmE0YzQzNTA0OTViNjYxNTAwMjIifQ"
+        },
+        {
+          "resource": "repo://src/actions/subtasks.js#L54-L75",
+          "version": "repo-lines-v1:sha256:cf7a328b7baa60813889bfeb3cd1394be8019f5433ca673bf457b3d3d94c739f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMTc2N2IxYzIwN2Y0ZjhiMjMzODIyNDZiYjllYzYwYzAyZmE4OWZhNGU0ZTg5NzRlNjczYTlkYTAyYzQyMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjNDFmZDAwMzNkODljZDA4Y2RhNDk3YzAwMDliYmUwOTRhYzZmOWI1Mzg1ZmY0MjhlODMzYzNhYmVjZTc1NzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e99e703f1bcf48919c73606bceeeb484",
+      "statement": "The Complete button and Status menu on a Slack task card call the REST API directly as the person who clicked, without the agent or a confirmation, after checking that they can edit the task's project.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L365-L388",
+          "version": "repo-lines-v1:sha256:7de55bd2fd5041a5d8fe43df611636d5eb96ffef06da7f338b94c6668a4ece4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NDFkMjU2ZDE0NzFlNDRiNjFmNWEyZDZhZDlmMWE1NjI3YzQ1M2RjYzYxYjEwMTkxOGY5YmQzMTVmZDRhNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1NWM0NjQ4NDg1Yzg3ZGI5Y2I3MTBiMDljY2I4MjY4ODBlMjljZDYzMTMzZDhjZDMwMzdmYTU1N2U2MDAyY2YifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L771-L778",
+          "version": "repo-lines-v1:sha256:02aa31c9cfab185e3a64b76a0ff036e96a4af7e1320b33e5e26bfb436974e5f9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ4OWQyNWMwOWQ0NGU5NWVkYzdlMDdjYjFmMDNmMjFlODljYzMwYjQyOTgzZDRmNzI0OWZjNjM1MDViMGRjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA3OWZkYWJiOTkxNGJlY2M4NGU3ZDhlYzRiMTk0MjUyNjk3ZjY4YjQ0NGFkNGFjOWEzZWQyMjI5YzE0NzI4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY0NWJlZDg3YWZiMGRkZmI4MDY2YzEzMjA0MDBkMjdhZTMyZjUwNmJjMGRkOTI0YTJiNzY1ZmE4NWE4N2M3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc2799ad13a449afb51a4e6298b0fa3f",
+      "statement": "Slack task cards show the Complete and Status controls only for tasks that are neither done nor archived.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/format.js#L80-L95",
+          "version": "repo-lines-v1:sha256:f6926469227e1720dcdd474541877610c9fe5cef5db755852d6ba383a52ba301:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMDdjMzZlODBmMGIwOTllNTBjNDM2NGI1NWJkYzZhOTRkMWViNTYzYWQ2Y2NiOWYzNzUyNjA1MjU1NmU2MGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMTY1MDRmMWJiY2YxMmFlM2Q4MWEyYTNhN2Y4NDE1NzkzY2Q5MWVlMDM3NWNkNWFlZmYyNWFhNWIzODY5NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZDA5NTgzNzY1YzZlNGZmMmNhOTY1ZjhkY2FlYmYxZjZjYzZmM2YwMjkxNjRlMDg0NDY2NmRlMGE3NGM3MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NzY5MjM4OTllZDgzMzkyZTM0ZTljYzZhZTg3YWQ3NDU1ZWFiOGQzMTJlNTc0YTliYWM2Y2FlYjA1MTJiNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ad830134d89487292e90626fc964304",
+      "statement": "By default the Slack agent's update_task, complete_task and delete calls wait for Confirm while undelete runs straight away; SLACK_BOT_CONFIRM selects a policy in which every write or none waits.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L77-L99",
+          "version": "repo-lines-v1:sha256:3c27d9bf7b5732b3c1c8b545ce37a6f51e791f8acf914f06a53d89e740387111:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZWRiNjA0MjI1YTExMWU0NDdmNmU3ZmExYWUxZWU5ZjhjNzNjNWM3N2M4ZGYzYzU5M2Q0OWYxNjY0YmQ0MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NzdkMmYwMzFlOThiNWU5MTFjNWFkNGZiOWIyMTg2YTkzMjUyMmU4ZjQ2ZWU0MGJhYmZhZTNkYTAwZmMxMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NzAzZWJiODcwMTA5YTk5MGIwOWUxYThjYmJjZGE1NTk3ZjgzNjQwYTk5MjM2Y2MzYzhhMTUxY2FhOTFlYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYWNlMmJmZjQ3NmM4OWY4MzY4MTk1MzlmOGMxMGI2MGJkMjYwNmQ4MTBkMzgyZTk2ZDMyZmY4ZDAxZjZiMmIifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L13-L46",
+          "version": "repo-lines-v1:sha256:a9dd43be2d5c19bed924b73dba33c3349a0b81aecb9e6e293c1631f3418ccab4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYmNlYzAyZGQ1ZjQzY2QyMTBlNjBiOTExNmEyMmM3ODg2NWNiZTNlMGFmZDk5ZDExNzE3ODc0MDY2MTdlNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2YTQxZjIzZDIwZTVjMmQ5N2QyOWQ2YzllMjlmYTRiMWE3NjA1YzMwODgzMWI5N2E2NjBjODM1NGI4MWQ1OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZWQyMmY1ODc5OTg1Yjg4ZDRmODIyMWM0NmQ4YTc2NDQ5ZTA0NWMxYzZlM2QzZTEwMzhiZjAzNzdkNjNhMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwOWFkN2QzYzE0ZjRhMWIxMTQ4ZWVkZjE0MDhmNzg0ZjE2MjAzODExYTQwMDU3YjBmMDEyNmFlNGFhODMyYzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:26:59.156Z"
+  }
+}

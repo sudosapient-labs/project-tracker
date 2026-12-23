@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dc0e23273739411f638da9fc8361c40d35079eb660030becbbf48562a47ec21e",
+  "claims": [
+    {
+      "id": "claim_74bc9b3826074a17ab00b3223c2a9188",
+      "statement": "Hosted MCP tools reach /api/v1 in-process: server/app.js supplies a request function wrapping app.request, and the MCP route gives it to the API client as fetch with an empty base URL and the caller's own key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L55-L55",
+          "version": "repo-lines-v1:sha256:b49dacd35007d16dd17c4e3d6a8a3c5cb07d519ad4d4a085661ce1c7293612a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ5ZGFjZDM1MDA3ZDE2ZGQxN2M0ZTNkNmE4YTNjNWNiMDdkNTE5YWQ0ZDRhMDg1NjYxY2UxYzcyOTM2MTJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ5ZGFjZDM1MDA3ZDE2ZGQxN2M0ZTNkNmE4YTNjNWNiMDdkNTE5YWQ0ZDRhMDg1NjYxY2UxYzcyOTM2MTJhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg0ZTQzZjFhZGM5ZWQ1NWNmMWVmZjk4MTQxZDE4MjM2NjMwNjJjMmE3YTRlNGNiNjBiYTc3MWI2OWMwMDI1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmZjNDEyNDk1NzNlOTU5M2JmYTY4ZDljZDY5NjFhNTc3M2RlMTE1NDM1ODkyMTE0Y2Q1NjVhYmVlNWE0MGZiOSJ9"
+        },
+        {
+          "resource": "repo://server/app.js#L173-L174",
+          "version": "repo-lines-v1:sha256:cb5cbf5326ecd991de788a5bc272110f9bbfefca1c35a8390d72ccafbb82698e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVjMDI0ZTJiNzAxZWVmNTQyMTEyOTBmZTA0MTRmZmQ5YzcxNzgyZWU2MGViZDQ1NDJmNDZmMjdhNGIxYWZhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU2ZjEyMzFmNWZiOWNlODM5MDg2OTc5NWRlNTY0M2RmODg5YzhjMmM0ZjhjMzE2Y2Y2MDliMWNlMTU5YjlmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM0N2UzZWFmYzFlZTlhNjJmYThmM2M3ZTU0YWFmMmE1MzYyNjE5NTUxN2ZmMzgwOTliYWUzOWZiMTNiN2VkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjI0ODk4MDA4OWQxNDkxMTRlOGVjZjI3ZjI3YjI4ZDlkNzNkODBiODNmYWYxMWQ5OWRmODFmNjA5OTY4OTU2YyJ9"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L48-L56",
+          "version": "repo-lines-v1:sha256:9ed1b5005a35bd0824d1118c94101a889d3b9c72718e4e177196bf2d4ab23ed3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRmZWFhNWM2MDBiOTZkNjRiOGE5NjQxZTc5ZjczNGQxMDllNGFjYTRiZWNlOGYxNWY5MTU1NTMwNmFjYzUyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODZiMmQyZmM5MzM5YjkzMDUxZGE0ZGQ4OWI5NjQyNDE3YTE1ODBhNDFkMTcyNDljOWQwNmQwNTk0ODgzODQzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMwMmUwOTVhN2ZlMmNmOWJiOWIzNjVjMTkzNTlmMDcxNmU2MDJkY2JjNTQ4ZTRlNzdkMGQ3MzVmZTc2OTU5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWYzYWRiM2JlNjVlNjU5ZWJkNWVjZjJhZTRkZTc0NzdjYTVmOWY1OGExNjdjMjdkMDlhMDA1ZjQ5ODEzMjgyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f6de8dbf80c4d0a95ba86ea4aabef2a",
+      "statement": "The hosted route checks that the bearer key exists and has not expired before handling MCP messages, answering 401 with WWW-Authenticate for a missing or bad key, and refuses Sudo-Acting-For with a 400.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/keys.js#L67-L78",
+          "version": "repo-lines-v1:sha256:8c08b63d2f172e4691e42d1c14482f573f5b2a8fee52d32db7aad80b3b295d27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZTc2MjJhZmQxMWVlMzk4ODQ0MTM2MWQzMWQ3YjZlN2EzNDUyMTZkOTk2MmU2NDc4ZjQwMTFiYjMyOGM4ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyMGEyZGRjZWE1OWY0MjQxYzZhZDU3ZWEzZDhiMDJmMjE1NTUwYzNiNGE0NWRjNGE5Mjg2MDgwZDUyMWIyOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YzJiMGYyZDJkZDc2ZmJjMzk4OGQ5YWY4ZjFlZGY4MTgyY2JhZDY4MTQ5NGJhNjI3Yzg1MDU3MWVlMGQ0MTMifQ"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L17-L34",
+          "version": "repo-lines-v1:sha256:0bcb7e7342c40d99e290bf8e33f3ce73ac50e8f0b8e1c38ea237c64b37083a62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YzljY2YyZGZmYjVlOGFkY2ExOTNmNmE5YTc3OGUyNWI3NzA3Y2I4YTZkZWFhNzE1YmM4YmI3ZjkyNGYzYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMWYwNDViNjEyM2E4NzU3MGQ1NDQ0YWNhZTA5MTdiMmEyMjQxNDM3ZTkxMDZlOWJkMDgwMzI0NDM0OGRhNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNDM4OGYwMDgxZGFhYTU5ZWMzZDY4MWQ5ZmRhY2E3OTRjOTYwNWEwYmEzY2ViMzczMWM3Njg3OWM3MTFiYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNjJjOWIyNDJkMDk4MjA1NTZhZTViMjBmN2U2ZTJkZjMwNTlmNGQzZDRlYjA2YmVlYWM5MmUzNTA4NTA4NzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea72ac51105b4a82b9e7decc0eb1db98",
+      "statement": "The hosted route takes one unit from a per-person mcp bucket before the method, Origin or body is examined, so GET, DELETE, refused origins and malformed JSON cost one too, and a batch is charged for its remaining messages after parsing but before any of them runs.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/http.js#L24-L43",
+          "version": "repo-lines-v1:sha256:2ddba5e6e9afb36083dbefab77c638d67c25054092fdf19f6b348eb0ef427ca5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODZhYmM4ZDM4ZWZjNmJkMGI3NWU2YzM4MDllMzFiNzBkZTRlYzBmMTFkOTNiNGQ4NDZlNTdlN2I1NDg0NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNTA3N2Y3NWZjNzQwZDBkNDI1YzRlNGYyNDg5NDAxM2I1OTg4ODMzZmMwNDU4Njk0NDBlZTUyOTVhMzM1NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlZmRkODZiMDRkNzM3OTFkNGE1YzQzYTNjMzNlM2E5NDkzMGQ3NzM4ODY2M2Q0MmY1OTg2Y2U1ODRjZjBiODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkZjI5MzE3MzMzYzMyYmQyZmRhOWJiNGE1YmY1ZDhlZGNmYjZkYzg3YWYxMTMzMDNhMGE1NzI3YjE1MDRlNzYifQ"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L35-L58",
+          "version": "repo-lines-v1:sha256:df2247b5b937ff33dea8b059281b4f8631d4ba532ca4d71b105726ff83adf98c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYWRmOTUyYmE5YzJhNzRhMTk2MDZiZjI4M2M0NWZjZjAxNTNiMmMwNTc5NDNlZGZhNzdhNjE5MGM4OTk0NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNjI2YmU1ZTM0NTYwODQ2ZDhiZDQ1MDlhNjFlMTE0OTI4YjgzODA3NGM5ZTQzMTgyN2MxZmNhZTM2Y2UwODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZTY1ZTBjZTNjY2IzYWMwYThjNGYwM2JmYWQxNTZkMTJjMmQ5NjhhYTEyMzMwMjZjNGMyZGU1YTgwNTM4ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b6bc4f537684049913ad76eb89b1592",
+      "statement": "Hosted tool calls retry rate-limited API requests up to 2 times within 20 seconds in total, while the client default used by sudo-mcp is 3 retries, at most 60 seconds each and 120 seconds in total.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L22-L22",
+          "version": "repo-lines-v1:sha256:6b209e7b79b47478d085c7d1658d8497c9f996da032bb93b7611d7f7ad5eebdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIyMDllN2I3OWI0NzQ3OGQwODVjN2QxNjU4ZDg0OTdjOWY5OTZkYTAzMmJiOTNiNzYxMWQ3ZjdhZDVlZWJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIyMDllN2I3OWI0NzQ3OGQwODVjN2QxNjU4ZDg0OTdjOWY5OTZkYTAzMmJiOTNiNzYxMWQ3ZjdhZDVlZWJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQ3N2EyNmU5ZjQ1MDg2MzhkYzkwNWRiM2E2YzE0OWE3MGFkNzM0MGJmYmMyYzQyOGIwODRiMmVmZGQwNjEzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg0M2RiOTlkYTlmNDIwY2NmYWM2NDJhYzI4OGRkN2FiNGNiMjVkNTQ2NjQxYjhlYTkzMTFiNzYzZTQzOTkyNSJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/bin/sudo-mcp.js#L62-L68",
+          "version": "repo-lines-v1:sha256:b1337dfb9765ee8b65d0320b606462b6ba2bbe4cad22dd9beb51ed2fc9634f13:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjMwMGRhY2QyM2UyMzlmZGE4YjhkZTNiMmVhNWJiNjAyYWRmMmI4ODdhOGExZDlmNjJhYWU0MWU0NjRkODZkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE4ZWEyYjYzN2JiOTgzZTc3MTRhNmUxY2VjYzU2ZTI5NTY1M2RmZjFjMGZhOTlmODExMTQxZDA3ZWE5N2Q2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODUxYjM4NmU4ZWFhY2E3NmMyZWMwMmQ3ZjAwYjI2YmQ3MjlkMTk5ODUxZGE2ZjA1MThmMDUzNjdmZjA5Y2JmMyJ9"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L13-L13",
+          "version": "repo-lines-v1:sha256:c0f3c4117b6757743cdd13df9dff4088d889302d57c136423efd3b0236ba23ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBmM2M0MTE3YjY3NTc3NDNjZGQxM2RmOWRmZjQwODhkODg5MzAyZDU3YzEzNjQyM2VmZDNiMDIzNmJhMjNmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBmM2M0MTE3YjY3NTc3NDNjZGQxM2RmOWRmZjQwODhkODg5MzAyZDU3YzEzNjQyM2VmZDNiMDIzNmJhMjNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjIxMGJiNjg0Nzg5MmZlODYwZTVmNGY5ODViNzUyNjgwMzI1YjEzNjA0MmM3Y2Q5YWIwYjdlMjViMzk2MTIzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA0Mzg4ZjAwODFkYWFhNTllYzNkNjgxZDlmZGFjYTc5NGM5NjA1YTBiYTNjZWIzNzMxYzc2ODc5YzcxMWJhZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f7ee175485748fea1551eb0990f97e7",
+      "statement": "The Streamable HTTP transport is stateless: the session id carries only the client's label and random bytes, every request brings its own Authorization header, GET returns 405, DELETE returns 204, and disallowed origins get 403.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/http.js#L1-L48",
+          "version": "repo-lines-v1:sha256:2c64b52be2492cc9eac05c207563cd9ac9b476f1addc57a8b201911d0fb9443b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2RhYzIzMjg4MGMyOWU1N2RmNGY2ZDEzZWE5MzFiMDFjZTY4YjhhNjI0MzNmMzMwYTY0ZWQ1YzVjMmIxYzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ba8c64d769a412fbfc35c19a8d56fbf",
+      "statement": "HTTP MCP request bodies are capped at 1 MB both in the hosted app and in sudo-mcp --http.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/http.js#L11-L12",
+          "version": "repo-lines-v1:sha256:727a97f37509e9a77dd2963b8b014ac0ebd7b34c56e678cc2f0901cfc4ef504b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwNzc0ODI2MGNkNTFjZDY0OThhMjY2MWM2YzVjYzNjNmE2MjU3ZjY4YzJmZjBmNDFmNTliZDg3NjRjZmI1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTcxMThmNjViNWM2YjliNTdjOGZhZWY1N2NlMjM4NDkwMWRjNjZjNGFiM2Y5ZGRkMjk5ZDk3N2ZkNTYxMzMxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RhYjA5M2ZkOWIxYWVhMmIzNGI5MzRlNWFhOTRlODA2YzUyMTk1YTYxMTE1MjcwNGZmNDI0ODk0MTY4MjE4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFkYWFkOGM4NjkyMDk4YzU2MTI1YmQ2NjBhY2UwZmIxZjM4ZjhlODg3MmEwMGNkNWRiYjMwNWRmZjJhOTg3MyJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/http.js#L73-L83",
+          "version": "repo-lines-v1:sha256:4d8cfb9b6f91fd3f9815ce36ebb702f5d35ab0279e3bc6d3c9b9cef367d36276:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OWY2Njk1ODI0OWNlMGRjZmU3NjBjOTc2YzA3YzdiZWNmNzczYWYxYjg1MTc1OTZkMDE0MmNhNmU1NGZkMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YjllM2UzYTU0ZWRiYzNkZWRmY2I3YWFlMzA4ODE5NzY1NmZjZTYwMDhkNmU5N2QyNDY3MjZlM2MwNDY5MGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNjc0YmMwNjA2MWQ3ZWQ1ZDQyNGQ1ZTY5YzdkZDk5OGI3NjVkMGQxZmRiOTk3MmQ0ZTRlZGMxMWFiYWMxNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyY2M5NmY1OWM2NTI2NTliZTFiMjcyNjA0Y2U1OGFmZWMwYzhiYzM2OGRlZmFhNGJjODQ3NmE3NzgyZmZlOTQifQ"
+        },
+        {
+          "resource": "repo://server/app.js#L148-L166",
+          "version": "repo-lines-v1:sha256:40864a2d8ffa567f537ef5a200d1d781cf7ec86f89f22bf57de997f03ef5779b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyODRiZmRiMmQzZjFlOTk5OWE3OTFkOWM0NTk2NTFmMGVhM2Y2NjI2Y2QxMTRhMTExNjZkYWZlYjQyMDczNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5M2MxZTMwMmVkYzlhZWFkYzYzOWFmZjQwYWQ2ZmI5MGZhMjI0ZjM1MWNlZjVkMWJmZmVkMzhhYzQ4MzZiMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4OWFlMmI2ZTQyN2ViNzM0ODU5MDliNWFmNGI3YzJkMWFkMjhjY2FhYTI3NTkyYmNhMTk2MTVkNjhiZmE5YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YWNkMDg5NTY1Mzg4NDc5YzdkZjQ4ZTlmYWM4MmYxNmY5MmIxOWU0ODg2ODQ3YWE3MjU3NGNmNjdhZTcwZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e5a41db528e46c4b86d3193a977a0c6",
+      "statement": "The stdio transport exchanges newline-delimited JSON and answers requests in order; a line that is not JSON gets a parse error at once, ahead of requests still running, and does not stop later lines.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/stdio.js#L1-L30",
+          "version": "repo-lines-v1:sha256:801e36c03a3fbc32044c17d4a3dc3cccfe888ea4b7fa7020dcb30a8d43455b03:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c12ac5f2a3404984a44ced81fa68dde5",
+      "statement": "sudo-mcp runs over stdio by default or serves HTTP on 127.0.0.1:3333 with --http, and obtains the key's scope and the person's role from GET /me.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/bin/sudo-mcp.js#L30-L42",
+          "version": "repo-lines-v1:sha256:c741bf363a5b99d464c195bc55ad7b86904561d081309c793c19620c89250784:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlY2VmM2E5ZTI2YWRlNjk4MTVjNWMyYWEzYzhlNmY5OWJlYmQzODJjYWEzMmI4MDhjZGZjYWM4MmYyNjgxODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMWQ2ZGU5OWVhNGU2NGUwYjVjMTBkNDYzOTg0NTQxZDM0YjAwOWFjYmFmM2U2NGE3ZjRlZGE2NGFiZDUwNjcifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/bin/sudo-mcp.js#L62-L102",
+          "version": "repo-lines-v1:sha256:05e9ed7566916f68ee6934b50a2dc601e497e17d97fa58deb683c9f5a5e65238:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMDBkYWNkMjNlMjM5ZmRhOGI4ZGUzYjJlYTViYjYwMmFkZjJiODg3YThhMWQ5ZjYyYWFlNDFlNDY0ZDg2ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOGVhMmI2MzdiYjk4M2U3NzE0YTZlMWNlY2M1NmUyOTU2NTNkZmYxYzBmYTk5ZjgxMTE0MWQwN2VhOTdkNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12c205fca1ed47e286b887b08cd89a45",
+      "statement": "sudo-mcp refuses a plain-http workspace URL on another machine unless --insecure is given or was saved at login for that URL.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/bin/sudo-mcp.js#L53-L58",
+          "version": "repo-lines-v1:sha256:e49dbf220799b68e24858f444eb7ff8914009e9337763fc3236dc58808a1a279:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRlYTBmNGY5YTA0MmFmYTRmZjJiOTIwZTNkNjc1NWVlMWZjNGZiMDQ3MDA2ZmY0M2IwZTQ4YmMxMjgwYzc1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTBjZmQ2YTg0MTA3NmNjYmUwZmIxYmExMzY0OGY1OGJmZGRhODM0NzAyODAzZTA2NGFmNWNlM2UzOTk3MzBhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE4ZWEyYjYzN2JiOTgzZTc3MTRhNmUxY2VjYzU2ZTI5NTY1M2RmZjFjMGZhOTlmODExMTQxZDA3ZWE5N2Q2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2b2607760584695afce3118fb03a711",
+      "statement": "Read-only mode leaves write tools unregistered so calling one is an Unknown tool protocol error, whereas a read key calling a write tool gets an insufficient_scope result and a non-admin calling an admin tool gets forbidden.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L92-L97",
+          "version": "repo-lines-v1:sha256:e35d47ab4398a09a9d8c4a334cefc544c04e16dca48b7c01537551074613ef4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRjZjUzOGUwMzAzZWQ5OGQ3ZDc0ZjE2ZDJhYTBhZmI4YTkwNjA5NmI2ZGRjODQxNjVlYWJiNDNiOTNhOTUxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU2NTVlMmY3OTJhYTE5MmI1ZWI0YjEyMjU5NTY2NTVjYmZiMDdjOTQ5NWFkZjI3MTEwMjdiMWUwZWIzMzkxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgzMzliNDNjMzViZjBkMmM2Yzk0NThjOGI5NTcwOGQ4OWY5MWE3YTFjMzk3MTg3MWZhNGE4MmExNmJkNmI1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM3MjI2OWRhM2IzNjBmODY3YjRiNjYwZmNiYzA0NGViMGIzNzczNjJiYTdiNWQzYzk0Y2JiZGY5Njg1MzExYiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1286-L1311",
+          "version": "repo-lines-v1:sha256:cef9f97f9d470aa4550bcd2930f1965f8356a8ff8648f2b7fa8943a6a311e2b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNzQ2ZWEyODM0MTgzOTIzYjViNGIxY2EwOThmMmM0MWE1NWMyY2NkNGVkZWRiZjMyZWM1OTQ1MWUxYWE5NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYmFjNGExOWQyMzIzOGU2NDU1YzA0MjA5NmFkODU1ZmYxNmNiZTA2ODYxN2JiYWVjZmVlYzFiNDMxZTQ2MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_963d738cbc764d82b42fad76e6351827",
+      "statement": "The assistant's label is derived from clientInfo at initialize and sent to the API as x-sudo-client, which the API uses as the activity via label.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L67-L72",
+          "version": "repo-lines-v1:sha256:f490144f6a81372df92da5b83caaca3306f87fecd642adc417c0dab36135ee65:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JjODllYmQzZjAwODAwZDZlZmRiNGY5NzBiMjViZjMxZTI1MWY5YWM4NjJiZGYwOTA3YTdkMjQ3YWYzYWU5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk1NGJhMGZiOWVhNzBmMjYxMGVkOWQyNTBmNWE5MzM4MGZkZjE2NTY5YzJkYmE1MWI0MDExZjYxOTMxY2FjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTczYjAzNjYwZTZhYzViNDM0ZGEyZDA4ZmZlOTJjMTk1ZWQ3ODhhMTE2MTE3ODE5Y2FmYzlmMmI2ODNhMGMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmFmNGY4NmJmNjhkNzYyNzY0NzY3YjE1MjUyYTRkNTVhMWZiYzZmMTgxOWU4YmQ3ZDE0Mzk1MGFlOGQwZGJiYiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L16-L36",
+          "version": "repo-lines-v1:sha256:a925280c67ce4123d2fb80c93f5e975c305165777b66b5041a3f7c92af2567fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZTQwMjMzNzc5ZTA0YWI0OGIxZTg3NjE2OGUxZDhhMDRjNTMzODk0YzM2NDE1NTU1NDBmNzkxOTVmM2EwYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MTc5NzEyN2VjMTFkZDU5MDAwNGM1OTQ1MTY4NjY1MjBhNWUyYmU3OThiNTlkYzljOWFlMTNiNWUxYTdiZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ODZiM2MwZDY1NWIzNzRjNTYxMjY4NTkzZjEwZWEzODVlMzc5OTBiMmEyMmZjZjljMzY0YzUyYmIyNTBhNjUifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L75-L77",
+          "version": "repo-lines-v1:sha256:ae5f110d3b53a10819386988e04cd5b9e5e203ca51961ca68be68b8b5b9e18d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQzODNlY2UwODUyMzEwZmRkNzYzOGRlMTA5Y2Y4MWEyMWZiNWNkOTA5MTNhMGNjZTE0OTE2NDVkMTJmOTg1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODg1MDZmMjJlNGIxYzI1YjhjNjNhNjFlNGI0M2YzY2EwODVhZjNlOGU2MjEyYmE0ZGFiMzljMjdhNDgyOTRmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM4ZWNhZGQ0ZmIyYWM3NjlhNjZjZGU1ZWFmYTJmMDUzZDA0YTRhZjY5M2I3ZWZhNmM0MjI0Mzc0ZjY4NWQ3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUzM2U5M2JlMDQ0MDNmNjMwZWU0ZTI4MDM1YjNhOTFhOWMyMWZmNDAyMGRhYzEzMGM5ODlhNDJhZjMyMzk4MyJ9"
+        },
+        {
+          "resource": "repo://server/api/middleware.js#L38-L54",
+          "version": "repo-lines-v1:sha256:fbd9521b90981ea853c7926e63dd4b1c67f7ee5ef3235311fdd6e8b9d2b212b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZjBjNmU5OWQzODRlZjM1Yzk4MmY0NGNkMjYyY2FjNDE5MGY5YzY1NTdiYTU2NTJjM2U5MjM1NmE1NWQyNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3M2JjMmZkZTg4NjQzZjJmNDRjZjg3NWQyMjA5MzJkYTNlMzQwOWY1OGQzODk4MjQ5Y2IyNzVjMzc2NjlhOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZjA1ODFiNWRhZTI2NWU4NTJhMzgzNzhmYjRiNjU3Njg4ZmVhNDY2NDYxNGRhZGU2YTUwMzAxNTY1NjQxYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZmE2NjI0NDg0YzRkNzgyYmY4OTE3MTRhZDVjYzRiOGFjYzJiNWQ5M2FmMWRjZDBjMTIwNjI0NzNmMzc4YTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b264721faab4414b2119eba8f213700",
+      "statement": "Tool arguments are checked against inputSchema before the tool runs, and missing, unknown or mistyped arguments return an invalid_arguments error result.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L98-L101",
+          "version": "repo-lines-v1:sha256:e825d337c92c90e0ff7dbafafdbd8eb48928cdca1b194fe9a986506abcc87670:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFiNWNhMjliMzk4ZWM0NWYxZThjZjA0OTlkMzY0MDk0ZDAwZTU1YTdjNDdlZTA1NTA1ZWNiYjMxYzQ4ZjRhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY2ZDk0YzQ5OTI0YjQ5NjVhOGI0MTlhNTE3ODQ5MTg2MDQ2OTRkNWRiMDc5MGQ4YWIwODQ4MWNlZDg1NTJkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQzMTE2NDc4ZTMwNzg3ODNhY2YzNTE0MmYwNGQyYmQ2ZjkwYjNmNjhlOGUwMWZiMjg2YzU3Y2IwYWJmNjZiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThmMWVhYzFmYzgyMGQxOTNmOTJjN2Q1ZmE3NjlmODM3N2YzZjQ4MThiNDkxMjE2MGJmNjQzZmVjZjZlNzM4MSJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1202-L1251",
+          "version": "repo-lines-v1:sha256:3149b872dd5b146cd837a182c02d5c5c2dc7885bc14e25161b127c922da0b418:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiM2UzMmM3ZjdiNDUyODUxNTg3NDAxNjYzMjNkYTlhOWRiNjM1YjE2NWM5NmFiOWQwYjAxMTBkMmI1N2QyZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNDMwODdlNTMyN2VlMDM2Y2UwNDA0YWQ4NDlmNmM2NDc2MjZhMTk2Njk2ODlhYjVmNzY3OGE5ZDBhM2NmMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZGRmZjgyMzdlNGY0NmYwNWQyYjBlZjUxY2VlMzQwMmI2NTllNTcxZmNkYzg1YjRkMGYyZTdiMDM4OGRmMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_118cd105ec2a454f9c27ec5ecbd9d788",
+      "statement": "Tools interpret and display dates on the person's clock, using timeZone from /me/preferences.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L55-L98",
+          "version": "repo-lines-v1:sha256:cfae24da37348ed73131d77bcc1b2d97a9a19e138fa343d26ff2f1c1461026bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MjExZjU2OTZmMTJhNDJjMzJiNDVlMTk1OWY0ZjkyY2Y2NmJiYWY3Y2VhYTA5YjY4N2MxODZjODY5OGMyYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNTI1ZjYzZTUxNGVkYjgwMDRlZjgyMTViNTZjOThkZDQyZWI0NWYzN2E0MDcyN2FhM2Y2N2IzMmM5ZTE1MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNjkwMzJiMzQ1NjM1NzFiOGE4Njg1Njg5MDMzZDljZTMxNWYzYjg1MDY5ZDYwNTU3NTU0NjYzOGM5YmE3ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwODM3ZjZkZDMxMTcxYmU4YWYwNTgzMThjNzFmZTMxZjQ3NzRmODMyZDEwZWE0OGYyOWQ5NDZkNDhhMmYwNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e0b84bd79bb41419164dbc4460a92cb",
+      "statement": "Successful results and API error messages are fenced as untrusted content with every < escaped, so content cannot close the fence; unexpected exceptions become a generic internal error.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L102-L115",
+          "version": "repo-lines-v1:sha256:23a17ef63228c77d6ec0cb70dae5839e51e85fdc280d905fecd2127e8b63f9eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NzhhMDdmNWU3MGFhMjU1NTZlYTAwYWVkZmVhNGRmOWVmOTllZTg2ZDI3NDI3NWUwM2I3ZTk3YjRmY2FkNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzOGRiZjBlMzA4ZGYzYTc1N2ZlZGU0MGI0Y2Q5ZDZlMWVlNDk3ZDI0YTIzNGE5N2E1NTMzMjdkODkzNzlhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ZGMzZjI4YmRkMzQ2OGIwYTUzNWE4NzdkOWZkMzg1NzE1YTY5NDQ0MWM1MTY4MDM2YTk4YjRjYzk4MTNhZjUifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L62-L69",
+          "version": "repo-lines-v1:sha256:fb891949bef2e64b27fae17c923138a5136fb3e93b5853f24f95312bdeec77b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkZjg3YTQ3MzE2YzcwOGM1NTAyMDk4ZTlhZjZjNDQ1MzRlYjgwYmVhZGNmNjA2MzAyOGVmY2E4NTkzN2FiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjYyN2U4ZGQ1NjEwZDQ2YmVhMGYzYzQ1ZGU0Y2RiYzNlNTAzN2U2ZmQ2M2FjNTdhYTZmNGUxODYwNjYyMjM3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNmOWQ3ZDNkMTFhMWU3MmUyZWY2YjI1YTFkOWFlZTFhOTlhYWZjYzZlYzFiMTk2ZDZkYzYxMzVjZGE2ZDM3ZCJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1253-L1263",
+          "version": "repo-lines-v1:sha256:88669d91bfe81b8035a2981614a16148455bf25c8caace26348bd80a56cd4a67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NmViMzliY2I1NWFjMDNhODc2ODYzMWUyNzU1MDFhYTQyZDQ3OTdmNTZjMzkxN2EyNzlhNDAwNzY3N2Q4ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MjFiMzg5NTI4ZGY3ZWVlYzgxMjFmZWYyYWU1ZWM2M2U1YzE4NzFkN2VkMWMzMzM1MWI5MjVhZDE1ZDEyNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzMDU4ZmIxMTljY2FkNjY4YjlkN2Y2Y2U5OGQ4OTgwYTBjMmRhYzE3NzhiZmFkNzBiMDE4MDcxMjJjMTZjOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c895aacf516e49ce9bb3911c249cee5b",
+      "statement": "Tools that make several changes send one request per change in order, stop at the first failure without rolling back, and report done, failed and notTried changes, with mayHaveGoneThrough for dropped connections and server failures.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L149-L225",
+          "version": "repo-lines-v1:sha256:6eb0f830ad79eed82e26240568a47fe4ca086275774146ba3d169539285bcaa6:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MzQ2NTg2ZDU4NmI1ODBjY2U3NzQ3OGIzNjRiYzJhMTZmNTZhMDBiNWQyNzk0ZDVkMmQwZTU3NmVjYzM4NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmOTU5NGY5OTA2MWY1YjgzMjFkNWM3YjE0OTVkZmZmNmRmN2YxOTY4M2M1YWNhOWY1OWFhOTFmOGRiNzYyYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMWUzZGE1YWY5ZDU5NWE4NzQzYzI3ZjNkZWNiZjYyMDRhZjM0MzVlYTEyZmFkZGJlYzkxNmRlZDQ0ODZmZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmM2FjODdjZDA2Nzk2MWEyNGJjNDVmZTMxZDljZDlhOGI2MmM3NGZhYTQ3ZTM3ZDUzMmU1MzljN2MxNDQ1YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e352980f9ae3469da1c737af24f09fca",
+      "statement": "The server defines 38 tools: 14 general reads, 21 writes and 3 admin tools.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/README.md#L186-L189",
+          "version": "repo-lines-v1:sha256:0a11e6fc615c1cce2e432364934f317da52da16d1e31f3b24e0d7bf35f160e02:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU1MjNjMjRkZjI4YjdlODI5ZTY1NjRkODg3ZjI1NzJlNjEwMGYyMGZhODZhYzM1MTBjZjM5NzE3M2Q3MDEzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMwNDU1YTdiYzE4Njc0MDk5NzQyZjQwMWEyZDU0ZDhkMDY1ZmFjZjhmMTc1ZDcwNTYxM2JiYTU0Y2RhNzhlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDY4YzgxMTI4ZGRlODczZGNmYzkzNDMxNmIyNmUxOTQ4NTU1OTZiYzhhZDIyZTlmYjk0OTBjYmExNzY2NDllZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcyNWJjYjhkZDgzMTJjN2RkMmRlYTJkMjcwNTNkZTdhNWQ5ZmM2YTk0NjAzZjBmYjQ1Njg3Zjk1ZDE1YzM4ZiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/README.md#L77-L132",
+          "version": "repo-lines-v1:sha256:b6b6ea7a23b7773833bee3f5b4b0c3f8090a7ae044f6d29b3ad924e3f9de281e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYjFkNDUzMzQxNzNiNmE5M2Q1YmZlOTFmNjg5ZDUzZjg4YmQ1ZmQyNDE0NWVmZWUxYjc0OWZhNjczOTMyMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjhlMjVlOGYzZjdhOTNjZjA2N2M3NGUwNTAwNmRlYWMzNGFiMjJiYmE5NzM0YWI1NTI3NzRmMzA4YzgzZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MzlkNjZmNWIzMzhkMDY1YzRhNWQzYzZhNzcxN2I3YWMxNDIyYmRkOGUxZjZmZDE0MTVkYzIzMTE5ZTJkMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMjFjN2E1NzI3NmNiNThlMDA1OWJiNDlhZGQzYmM2ZTc5YTFmNzg3MzJkYTA4ZTU4NzJhZjIxYzgzZjllYmYifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/test/mcp.test.js#L646-L696",
+          "version": "repo-lines-v1:sha256:0bd7b6993147007aa64856a3aa576c021836db9a8afe042f71cd64ede24ea3bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0Y2IwODY4MDI0MDkwMGE4MTBmMjgxZjQxYWM5NjFiOGIwNjY1M2QwZTkxNTdhMWJhMTdlNTM3MTNkNTBiMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMTA4MDE1YmI3OTUxNmI3ODMxZWMyMzZmYmJjNDk0NDM5Y2ZhMmRhY2QyNzRmMzdmNzY3NDNkNzg3NzFmN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0YzQzN2Q5ODI5N2U0NWRjNWIwOWI4YjhmYjgzMTQxMDU0MDg5OGQ4YTBlMTFkMzk3Nzk4NzkwZWMxZDQ5ZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e1234705b6c44c7815a913147a2addb",
+      "statement": "The general read tools map to GET requests on search, tasks, projects, members, teams, activity, notifications, files, events, views, workspace and me endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L264-L377",
+          "version": "repo-lines-v1:sha256:50e397eef65dd315788177f517a261d483dd190a03f49693ca13e26650778e43:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNjVkNWEwYTE2MzEwNTAxMjU5YWVmM2IzM2U2M2U4M2RkOTE2NjcyMzU1ZWZkNWY1OTA4MGZiNDZkNjc1MzIxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4YWE1YWJkMDJiNjhhY2FlNDk5MGY3ZGI2Y2MxNTNkNGQ4ZDYxMDJkNjM0ZjE5Mjk3YWRiN2M5ZjFhODk1YWQ5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjN2U2NTgzYjk5NDU1Yzk0ZmViZjZjYjExMDI3ZGQ2YTE4MDM3YWFiNWE1YWRkMWM1ODhkNTIzMTg4MGUwM2Q5In0"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L407-L598",
+          "version": "repo-lines-v1:sha256:ebf3ae3637de7a49e4ecc7e3c0481b889fa870d2bca73f323e25bcee1b5e2f47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTkyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyNTVlNDM2NjgyMDI4NjIxYzJhNTFjOTgxZTk4YWUyNTc0ZGUzYTE2MDA3YmEwZDNlOWQ5OTUzMTY0MTg1YTJhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDVjZDJmYjRmM2RmODg0NTE1MjU1YjM5NTIzZjJmOGI1NDcyYmVlYTlmNTY2ZmZjYTIwNGRiODAyNTYxMDQxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjM2MxYzA3MGI4ZWFlZDRlMTVjOGIyYWVmOWNjY2IwODQ5NDlmNGIyNGY3Njg4NDljMzM2N2E2MjE2MzM0ZTcxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NzY5YTUxMGM1M2FkM2UxMGUwY2YyNDRjNDY1YzI5ZjdiY2ZhNDQ2NjI0OTYyNDA1MDk2MDJlODg0MjMwZDZjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e6cba9a4f5c4d568760a35a24ec07a1",
+      "statement": "The task, subtask, comment, delete, undelete and duplicate tools map to the corresponding tasks, comments, projects and files API routes, with archiving, completion, promotion and duplication as POST actions.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L618-L814",
+          "version": "repo-lines-v1:sha256:6fcee1470991ec4eac93ccc6f3bafdbefde55b09db4aad36c12942deb56a7c9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTk3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1MDI0Y2U3ZGI0MjdjZGE1YTUzYzFiMTUxZjU4YWI0YmJkMDUwZWRlYWNkMmIyN2JkM2Q2OWFmZTU3NTYxZmFhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDVjZDJmYjRmM2RmODg0NTE1MjU1YjM5NTIzZjJmOGI1NDcyYmVlYTlmNTY2ZmZjYTIwNGRiODAyNTYxMDQxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNGY4MWExYzFhNTdhMzY3ZmQ3MDMwZGRhN2RiMzczMWEzMDBhNWY5MDAyZTZmZGU0OTIyYzQ4NTc5ZTE2OGQ4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlNTE1NjUxMDkwNmU0YjZjYjJiZjc5OWRkMDY1NmQxZWY4YTEwMDNiMjc1ZDYwZWRmMzU0YjkwYTE1Zjk5ZDU2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_849cff6b54c749658719a99914803598",
+      "statement": "The project, team, member, settings and notification write tools map to projects, teams, members, me, favorite and notifications API routes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L816-L1067",
+          "version": "repo-lines-v1:sha256:391f556d4ece41dece5e01d08ddb5c359f9ab1cc8cd2adf50192bfd32e137693:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxYzI0MjYyMWFmM2NiMDMwODlkODI4ZDRlZDc2NzY2MmE3N2I0ZmE0ZDU1OWZlYzI5YmRiYjc0MTJlODRiNDIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDVjZDJmYjRmM2RmODg0NTE1MjU1YjM5NTIzZjJmOGI1NDcyYmVlYTlmNTY2ZmZjYTIwNGRiODAyNTYxMDQxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNGY4MWExYzFhNTdhMzY3ZmQ3MDMwZGRhN2RiMzczMWEzMDBhNWY5MDAyZTZmZGU0OTIyYzQ4NTc5ZTE2OGQ4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZWMwMTI3ODdjMTAzYWJlYWZkNzUxYWYwM2ZjY2VjYjA0YTVlNGM5NGIxMDY1YTNmMmY2MjVhNjcxNDRiYzkwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb9c53693cc744bd9289acd6386735bb",
+      "statement": "The file, event and view tools map to the files, events and views API routes, and MCP file uploads are limited to 700 KB.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1069-L1142",
+          "version": "repo-lines-v1:sha256:5e59eb4ed7d95d5f710baf361442045d0db2d80491e77d1a9b43123622c24a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZmE5MzhhMTcxYzZhZGNlODFmNGJlNmM2N2U2OWQ2ZWU1NDc0ZjY5NTRiZjMyZmYzMGM5NzgwNGJjOGQ3Y2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZjgxYTFjMWE1N2EzNjdmZDcwMzBkZGE3ZGIzNzMxYTMwMGE1ZjkwMDJlNmZkZTQ5MjJjNDg1NzllMTY4ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzOWQ1YjQ1ZjUwZjVjMWY0OTVjOWNlOTRkYjNkMTk0MTY1MzYxY2I3NTkwMGFhODQwN2ZmMjYwNGM5MWE3YzEifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L51-L51",
+          "version": "repo-lines-v1:sha256:bf9b4ccca03bb2d569894a49b40488247b8b9bbbc5d739e23ab54f8433979f40:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY5YjRjY2NhMDNiYjJkNTY5ODk0YTQ5YjQwNDg4MjQ3YjhiOWJiYmM1ZDczOWUyM2FiNTRmODQzMzk3OWY0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY5YjRjY2NhMDNiYjJkNTY5ODk0YTQ5YjQwNDg4MjQ3YjhiOWJiYmM1ZDczOWUyM2FiNTRmODQzMzk3OWY0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDNhZjk3YTBjNDRlYzgxMDIxNTc2MmQ4NjQ1ZTEyY2MzZDZkNjk5M2QxNDNlNTdhNmQ3NjA5NmNjNTczZDhjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI2OTAzMmIzNDU2MzU3MWI4YTg2ODU2ODkwMzNkOWNlMzE1ZjNiODUwNjlkNjA1NTc1NTQ2NjM4YzliYTdlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fe7f63b41ca4354a183212ab00f5d3b",
+      "statement": "The admin tools list_bots, update_workspace and manage_bot map to the bots and workspace API routes, and list_bots is also offered with an admin's read key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/README.md#L126-L132",
+          "version": "repo-lines-v1:sha256:dce5069b79a13da88db7a82f528c0cab65a3c3f99d33b0ef8ccd89f45551f3f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRjZGE4Y2ZhNDg5ZDdlZmQ2ZGMwMjBlYTdjM2MzYjlhYzBkZWE4OWEzYWRlODAwYmVhMDUwMWQ1ODVkNjM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGUyOGUyNWU4ZjNmN2E5M2NmMDY3Yzc0ZTA1MDA2ZGVhYzM0YWIyMmJiYTk3MzRhYjU1Mjc3NGYzMDhjODNkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjVkOWUzZTUyOTIyOTk2ZGNmMzYwZjZhYTQ3MDQxMGEzOTcwMzczNmFjYzg2NTJkN2I1Mzg5Y2MyNzY1ODc2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWYyMWM3YTU3Mjc2Y2I1OGUwMDU5YmI0OWFkZDNiYzZlNzlhMWY3ODczMmRhMDhlNTg3MmFmMjFjODNmOWViZiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1144-L1191",
+          "version": "repo-lines-v1:sha256:f12bdb6acb1a1adf2db855e9271387cf88295ba76d6cd29a8f76b8b7deba5d7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MDJiNTFmMTA2YTkxNjNmNWQxM2FkMDgwOTEwMTYzNWNlNDM2Y2RjY2I1OGJiMDg0NjY0NjA0YTU0OTJhZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5Y2RlYzY5MTBkYTU1MzkwMTYxMzQwOGM4NGFjMmIzZDdlYzUzYjJjMjY0YWQzYzMyNzgxZWY2NGQ2ZDA0OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZjgxYTFjMWE1N2EzNjdmZDcwMzBkZGE3ZGIzNzMxYTMwMGE1ZjkwMDJlNmZkZTQ5MjJjNDg1NzllMTY4ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyZGM5NGU5NGNmNjM5OTQ2YTFiMTMwMjIwYWMzMjFjMmJkYzQzOWY2M2Q0YjAyYjFiZWQxOWQ3NjEwYTk1MGUifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L599-L616",
+          "version": "repo-lines-v1:sha256:584e32d7d9e1a1b01e506959d81530a2d2e00d75d5af517d67c4521ef304efea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZTNkNzkwMmRiYWMyOWRkMDQxNDhhOGM1NjhkNDc5NTlkZTU2NTM3ODY2NjYxM2JhZDkwNmU3ODlkMjU3ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4OTQzYjkyYTFiMjNkZDFlODMyNTVhNGFhZmRhNzQxYTQ3MTAxM2M1MjU1NGU3Yzg0YTg2ODgxOWQzNzY1NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2MTcxMGI2MzM4YWQ0ZjA5YzA4OTRmZTQ2MDk4MDEyOTgyMDc2OGQ2M2E4MWQ0YmQyMTYxN2Y4ODkxODM0NzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d026fbf1060745ea92ec3b3c7653501d",
+      "statement": "Deleting a project through MCP is permanent, while a deleted task or comment can be restored for 10 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L788-L804",
+          "version": "repo-lines-v1:sha256:2c1247e5710b864963aeacfae1405cf9f52ee63e683e05cfef3273accc3fb3d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZmIzYTM4ZGFhZmFhMDkzNDU4MzYxMTZhOWI1ZWYwZmYxZWI3MmFhMjY0Zjc1ZmMyY2M2MTY1NzcxYWM1NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZmQwYWNhNTE5MjI2MGUxNjkwZTM0ZWQyNDlkYWY1ZDg1MzYwNzU1YWI5OGY4MTM2NzQyYWViOTIxNTdjZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyM2U3ZjA4M2MyNGQwM2E5MTE0MzhkOThjZWM2Y2M0ZDMxYWIzYjM4NWQyMzUzNjMwM2I1MDNiYzY3ZGJkNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29a6362715c74a40aa73591f6ffe72a5",
+      "statement": "Paged tools return bare items on the last page and otherwise add nextCursor and more; summarise_project counts from at most 500 tasks and, for a larger project, uses the server's exact open and done counts and fetches the open tasks due soonest separately.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L232-L239",
+          "version": "repo-lines-v1:sha256:d793ebe8ba524ea9bfe1791b9cbd1e34a812a1943d597b44d504a0df7d760706:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFjZjQzZWEyMWRkZDc3MzkwNzgwZDU1NDQ3ODY3NmI3NGM5ZjY5MTZlYTM3MmFjNzUzNTU3YWYwNzhjZGJiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRmZjU1ZDBkZDM4NmRhZGU2Njg0YjAwMzJmYzQ5ODBlMzZhYmM3ODE4YzdjMGE5MGE5N2U0NjJkYmQwMzk1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg4MTYzODE3NmVjMWIyMTdiOTk3OGVlM2FlOGQxNDgyYWY2ZWUxNjkwNmUwOWEwZDY5ZjlkZjUzOTdlNzA2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkzNTE3NWY4NTAzNTMzNTZhMDQwMWIzNjBlMmU2ZmNkZjJjODI0MjY2NDAzNjRlMTA0NzI2ZmY5ZjQ3YTc3YiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L334-L377",
+          "version": "repo-lines-v1:sha256:2a6a8cdded2390846927dbf6c68cbe956d012808eea0b402651dcceb9eeb6a38:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNjRhODU0ODdiN2I0YTQ2MGRiNzRiNzkzMDc1MmYwMmJkNDcwODU2ODRhNjJmYmU1MWVlOTgyODg0OTI2ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZTY1ODNiOTk0NTVjOTRmZWJmNmNiMTEwMjdkZDZhMTgwMzdhYWI1YTVhZGQxYzU4OGQ1MjMxODgwZTAzZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_afb517e6e069448f830e9b160dbdd708",
+      "statement": "The sudo://my-work and sudo://project/{key} resources return the list_my_work and summarise_project data as fenced text.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L120-L131",
+          "version": "repo-lines-v1:sha256:d32c3126c6b2c518ee89c161ecec4bb583e1b5db30e92e5a0e2f107a275c3743:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYmI4MzFhYmYyOTcwZmM5ODQzMjhjMWE0NjllZDZmOGU2ODMwMGM4MmYxYmJhZjg0MmE2YWY3Y2U5YmJmYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzODBhMDQ5ZTk1Nzg0MGQyZDI4M2I4YmFkNTgwODk2MWM1OTM5MGZjOTY5YTRjOGFiNzBkMDRlOWZhNTczYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MDZlYWFmMWEzYmU4MzU3MDlhN2M3MzVhMTU5MWYxYmFhMDdjOTRlMjUyMGM2M2U3ZGU1MzYyZjc2ZWM4ZjkifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1273-L1285",
+          "version": "repo-lines-v1:sha256:99c8285fc308715d09f099d28e0eb0ab5f56b1dc05ebb5610eb98db49f730c51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3Yjk1NGYwYmY2ODViMWMyMzhmYWUzOGZlZmE4N2MyZTIyODg4Y2YyZDVhZTE0MjZmMTRiYTQ4YjYwMjE5NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMjZlZGVkMTA0NGUzZGZjZjI1MjQ5ZDhmYzNlZjYxODc5NTcyMTVhNDZhZDZjM2ViN2YxMjZiMzg5ZDRhZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMTI2Njg3YzI1ODkzNDgxOTJlNjkwZTMxNWYwN2I2NGRkNzg5YmJhMzJhMzllOWVmNjBiNzUyZWRkNjYxNDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c86d70901c6b4e45aa916b5275b079dc",
+      "statement": "The contract test runs equivalent operations through /api/v1 and hosted MCP on twin workspaces and compares all stored records after every step, normalising generated ids and ignoring timestamps.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/test/contract.test.js#L1-L6",
+          "version": "repo-lines-v1:sha256:7024dec268a620aef35410b3dbd078e6500cea80bb4f31049b182d0dbcdfeacb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjExMjZmN2U3YWM0YjRmYjE0NWY0NjgwYTI5OTRhNGExZjBhZDQ1YjMyNDg0MDQ1NGU1NWU2ZThlYzllOGRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWEwYjU3NWNmYzJlY2MxY2Y0NjEzMDNhODdhMzI1ZDYwYzRkZmM2Mjk4NDg0OTJjMjlkMzBkMTAyNzk3Njk1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE3NzIwZDQwNDk5OWEwYjg3M2RiNzkzM2IwNWU0NzEyZTFkYjA3MzRiYmY2M2Y4ODJlYTljMzRhMTQ3OGE3NyJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/test/contract.test.js#L84-L128",
+          "version": "repo-lines-v1:sha256:9c87e641ddda56fc7808bf03f97e9f3429bd3197465adfbfa22ae4baaaf4ca8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYzA3OGY3ODY3ZTI1NmZlZGQ3ZTY2M2E0OTdhZDdmMzkwNDZhYTc5ZGU2OGQwNjgzZDdlOWU4YzBlN2ZmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YjE5ZTViZGQwMTUxNzVkNGY2Njk5MWM3ZDAzYmY4N2IwYmI3NWJkNWVlNzQyZDA3YWY1NmQ1MGEzYzgyZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4facb4f479fa488892b33691645ddfee",
+      "statement": "The contract test's stored-data cases cover projects, tasks, timed dues, subtasks, comments, teams and members, and its refusal cases require the same code and message except where MCP rejects an argument itself.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/test/contract.test.js#L131-L357",
+          "version": "repo-lines-v1:sha256:7a3fc0e881f84f7abb5730fc09750bb9d84172b7d5dbbde7ed38f7c98a2aebd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxYjNjNTllNWUxZjRmZDA3N2VlYzI2MThkYzBkNGY0ZGIzY2Y2NzBlNDgyMTI3ZWViNzlhOTFjNGNkZDgyYmMzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5YTNhYzA4MmNlZTJmYmEzYjdiN2EyYzY1YTU4YmU5M2NkODliNTY0YzI5YTNkYTU4OGVmYjFmNTgxZDU2YWVjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNWRkZWIwZjQ0NGUyM2IzMzQwZmU1MTM5MDE5MTQ3MzlmNWNiNzg1ZjgyNmY3ODA1MzRlOWE1YThjYWQ0NzU3In0"
+        },
+        {
+          "resource": "repo://packages/mcp/test/contract.test.js#L359-L395",
+          "version": "repo-lines-v1:sha256:9c62089cfad8a7bd11bfa80ca9c64aff75f16cb1b4881f96e2f11c9051609624:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxZmQ4Y2NjNmRlMDYyZmZiZWZiMGU2NmQ2MWZkYWJmMzFkM2YxZTI4YzY5YTk3ZjU1NjU0YTkzYTJmZTllYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e47af363c77f4a9297ae78b681923941",
+      "statement": "values.test.js requires enums at the same path in selected MCP tool schemas and OpenAPI request bodies to match, but skips fields the API side does not share.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/test/values.test.js#L19-L59",
+          "version": "repo-lines-v1:sha256:c42afa03de48d5a2d75fcf8ec1f51d133383b1eaca8f0e7474f480e89925a0ca:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTc4ZTQ2ODNkNGQ1NzYxNDFkZDNhZTA2YTJkMGY2N2EyNzczOTVhNjM1N2ZiYjUxOGE2ZDIxMjQyZjFiOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5MWE0N2E2Y2RhZDIzNjM3MzdmNTQ4YTNmZDEyNzYyM2MyOTZiYThlZmQ5MDY1YzM2ZDY4Y2VhYjFhY2U4YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_469d7d748ad544b9bf23f70ef351ff1b",
+      "statement": "MCP tool schemas are hand-written and repository rules require them to be changed together with the API schema they describe.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L35-L36",
+          "version": "repo-lines-v1:sha256:af06fe1c725057075678c78ee3fc6ccfa1fc53a22d57ecf001d05b892abff0e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2EyNGM5YmFlZDMxNWFlMTQwZWMyMzVhNzk2NmQ0ZDVkYmRmMzljNzQwYTBlMzk2OWQ0NzYwYTgyZjAzNWM1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQxYWQ3ZTMzMTA0MzY5MzZlNDkyMDYzN2I0NTVlYzg2ZDM2MzJkMDYxYzk1NzJiYjMyZjhkZjZjMWVkMDY0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA4Nzc1NzY1NjE4NTI3OTg2OWE5YmEwNGI1MzYyMDdkNTk3ZjFiMTIzZjhjMDg5MzU4ZWY4Nzc4NTk1ZjI2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJmYjY0MjQwMzQ5MTQxMjA0YTRhMTg0OTc2NjRhZGY2OTc5ODE1NzBmYzljY2E4Y2JlNzJjNWFmYWVmMmViZCJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L24-L51",
+          "version": "repo-lines-v1:sha256:62050bf6422e20f551c7a5ecf00d0796de32ffe0a0d3e31f31217824b5d4837b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmOWI0Y2NjYTAzYmIyZDU2OTg5NGE0OWI0MDQ4ODI0N2I4YjliYmJjNWQ3MzllMjNhYjU0Zjg0MzM5NzlmNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZmJlMmIzOTcyNmQ0OTU4OGZlZjliYmI2ZjQ1YTVhMmQ5Yjg3NzIyMDJhMTIwMjRiZTU3MzNmM2I3OGJiZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyNjkwMzJiMzQ1NjM1NzFiOGE4Njg1Njg5MDMzZDljZTMxNWYzYjg1MDY5ZDYwNTU3NTU0NjYzOGM5YmE3ZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_65587c1b94a6450ca8b8ac02fdda807a",
+      "statement": "Tests require expected annotations for every tool and the untrusted-output warning in every read tool description.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/test/mcp.test.js#L646-L706",
+          "version": "repo-lines-v1:sha256:222feef16c8fd8d612b5dd0a365af03aebad5c664ad7d5d9326609ed6fe4c600:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0Y2IwODY4MDI0MDkwMGE4MTBmMjgxZjQxYWM5NjFiOGIwNjY1M2QwZTkxNTdhMWJhMTdlNTM3MTNkNTBiMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YWQ0ZWQ1MmZhNTViYWI0MDQ3N2FmZjE1MWMzOTlmNzk1NWZjMjA4NmNlNjhhOWNkYjExNzExZmQ5YWU3YWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01093a614b2a4459b39bc619385490e1",
+      "statement": "Tests cap tool descriptions at 100 characters and tools/list at 17,700 characters for a write key, 19,100 for an admin and 5,000 for a read key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/test/mcp.test.js#L1286-L1301",
+          "version": "repo-lines-v1:sha256:598a4ba981c810c8297428bd8fbffce69e52f4ecaa9df1e0f24459626989864c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MWEwZGQ2MmU4OGQ2ZDE1MWRhOGI1YzE0MTY3OWQ1YTJiODhkMGI2MWIwODQ4ZmNlMDEyOTQ3NjJkYTMyMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNGUwYTVlNWVhMDQ0MTE1NmY4ZjkxY2ZjZTI1NGNkZDYwZWZkNWZhOGEzMGM1YWU2OTRiMjg1NzY5ODc2N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca5ebf602b994a1f8db5922306949398",
+      "statement": "The hosted MCP route does not check email verification, so where verification is required an unverified person can initialize and list tools, but the /api/v1 requests made by their tool calls are refused as unverified.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L74-L115",
+          "version": "repo-lines-v1:sha256:34ad70eba79d5ca2c229c711f16ede18b0708f6c86556eebb4cdca5063d9bd8f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NzQxYjVhYzVjZmI1YWI4ZmQ1MDVjMWY3MzUwOWY1OWYxOTdiZTViYzc5N2RhYzI0NDc1OTc1NTk4NmQxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjY2VkOTJhMjZmYjNmNmU2MzM5Zjg5OGM4YWU3ZmZhNzcxZjg0OWNjNGMwMTQzYzNiMjEzMTVlYTk3YjZjOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ZGMzZjI4YmRkMzQ2OGIwYTUzNWE4NzdkOWZkMzg1NzE1YTY5NDQ0MWM1MTY4MDM2YTk4YjRjYzk4MTNhZjUifQ"
+        },
+        {
+          "resource": "repo://server/api/keys.js#L67-L78",
+          "version": "repo-lines-v1:sha256:8c08b63d2f172e4691e42d1c14482f573f5b2a8fee52d32db7aad80b3b295d27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZTc2MjJhZmQxMWVlMzk4ODQ0MTM2MWQzMWQ3YjZlN2EzNDUyMTZkOTk2MmU2NDc4ZjQwMTFiYjMyOGM4ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyMGEyZGRjZWE1OWY0MjQxYzZhZDU3ZWEzZDhiMDJmMjE1NTUwYzNiNGE0NWRjNGE5Mjg2MDgwZDUyMWIyOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YzJiMGYyZDJkZDc2ZmJjMzk4OGQ5YWY4ZjFlZGY4MTgyY2JhZDY4MTQ5NGJhNjI3Yzg1MDU3MWVlMGQ0MTMifQ"
+        },
+        {
+          "resource": "repo://server/api/middleware.js#L67-L69",
+          "version": "repo-lines-v1:sha256:a75cdd7d007df721833f2115e841ec6e9339385580009effcad29e1716c00458:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk3ZWU3NDlmMmU0OWE2ZTEwZDFlYjY1OTNlMDIzMWNjMzFhMGUzMGRiZDA2MDJlMWZmNDUxMTg4NWE2ZDRlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY5NWVjYTI5NjBkNDg2ZmUxM2UxZWFhNjM3OTRmMGE5MzZhMGMyMDUwMWI2Y2M0Y2Q0MDRlNGM5YTM1YTE4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ5MDdiYzBlNjY5YjhkMjJjNWNmY2VlOTU2ZDlmNGZmNmFiOWMzZDdiNzhlYjQzOTk5OGY2MTM2YjI2YzFlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDUzZWI3NTIxMzI1MDdlNGE5OWFlNjZkZDY5ZmUzZjJiMWJlZjZmMzM3MzgwZTYwYmU2OGMwZDJhMzU3Y2QyZCJ9"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L17-L58",
+          "version": "repo-lines-v1:sha256:ff85920711180910ac215c4686ee47c73ab52ab5d516286a673f39855db3ad53:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YzljY2YyZGZmYjVlOGFkY2ExOTNmNmE5YTc3OGUyNWI3NzA3Y2I4YTZkZWFhNzE1YmM4YmI3ZjkyNGYzYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNDM4OGYwMDgxZGFhYTU5ZWMzZDY4MWQ5ZmRhY2E3OTRjOTYwNWEwYmEzY2ViMzczMWM3Njg3OWM3MTFiYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZTY1ZTBjZTNjY2IzYWMwYThjNGYwM2JmYWQxNTZkMTJjMmQ5NjhhYTEyMzMwMjZjNGMyZGU1YTgwNTM4ZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b0ff723fbdb4d0dbbc127e3a2ccb32d",
+      "statement": "API requests made by hosted tool calls spend the separate per-person api bucket; both buckets use the API_RATE_LIMIT setting per minute, 120 by default.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/middleware.js#L80-L90",
+          "version": "repo-lines-v1:sha256:92bd0d553e4e924dde098493e7d0444eb96026266ad5d43f07b7d702ec7c6d08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZGE2ZmYwZmFiOGU1YjVmNDhlNGViNTQ3YzQ0YjAzNzdlN2IyYTc4YWRlOWY3YTBiMWM5NjIxOGYyNTk3NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZmJlOWJjYTQ1YmY1OTgwMjIzMWVmMzdkYWUyMjE1M2Q4MTIwOGU5NmZmM2E0ZTU1MjZhYmYxMDAzM2EwNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMTkzMGQ5YmMxNGQwNWIwMjM3NGY3N2FiNmRlNTU2Mjg0YzM3NzkyY2E0OGQ4ODQwOTQyYTU1NzIyNjA1NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MzUwZGJjNzA1MDk3ZjkzNmU0Mzg5Zjc1NDkyZTVhMGMyYWY4NjgwMmYxNTAxYTQzOTQwNGYzNGQ0ZjVhOWEifQ"
+        },
+        {
+          "resource": "repo://server/config.js#L124-L124",
+          "version": "repo-lines-v1:sha256:ed465146b3c258a0b059eaa835b45b793b01ad574be943a552cce0bd548766fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ0NjUxNDZiM2MyNThhMGIwNTllYWE4MzViNDViNzkzYjAxYWQ1NzRiZTk0M2E1NTJjY2UwYmQ1NDg3NjZmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ0NjUxNDZiM2MyNThhMGIwNTllYWE4MzViNDViNzkzYjAxYWQ1NzRiZTk0M2E1NTJjY2UwYmQ1NDg3NjZmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmVhYjBmOWI1YjkwZGQ0OGNlNGQ4NzQxM2M0YmZjMGI3ZGU5Mjg2NmNjZGJjZDZkNzE4YzY0NDc1MzgyZThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJkMDlmOTZjZWJkNTliN2RiYjFiYzE2MmFmZmI1NWQ1OTZjYTA5YWJjY2Y3OWY0Yzk0ZDY2ZjhjMTQ0ZjY3ZCJ9"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L35-L52",
+          "version": "repo-lines-v1:sha256:a20ceac3057d55ea8503d4169f80176950e10d2b2142fda2b8d7dde95f9c74fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYWRmOTUyYmE5YzJhNzRhMTk2MDZiZjI4M2M0NWZjZjAxNTNiMmMwNTc5NDNlZGZhNzdhNjE5MGM4OTk0NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMmIyZTE3MjQ5NGNmZDVmMzU0ZjgwMmI3ZWU0OGNiZGYwMGI0ZGYwY2VhNDM2MzA0ODQyYmE2ZjE2Njc3NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNjI2YmU1ZTM0NTYwODQ2ZDhiZDQ1MDlhNjFlMTE0OTI4YjgzODA3NGM5ZTQzMTgyN2MxZmNhZTM2Y2UwODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3N2MwNjg2YmZhYzE4NjY3MzMxNmNkYTNjY2UzZjVlYTViNjE0OTc5Y2UyYTJjNzI0MGViYTY0MjUwYTAyNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d86429c72c2f4c459379f6aacd9f37b9",
+      "statement": "The MCP server supports protocol versions 2025-06-18, 2025-03-26 and 2024-11-05, answering initialize with the requested version when supported and 2025-06-18 otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L7-L7",
+          "version": "repo-lines-v1:sha256:20e71ab8115c3b27b18e608a040b8d4efdbe524692eb5265b6e9e1df422f6e32:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBlNzFhYjgxMTVjM2IyN2IxOGU2MDhhMDQwYjhkNGVmZGJlNTI0NjkyZWI1MjY1YjZlOWUxZGY0MjJmNmUzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBlNzFhYjgxMTVjM2IyN2IxOGU2MDhhMDQwYjhkNGVmZGJlNTI0NjkyZWI1MjY1YjZlOWUxZGY0MjJmNmUzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTllZGU5MGI0ZTRlOGI0MTBiYzEzMjJhMTRkZTA4Y2E4ZGFmYmU2ZDRjYmM3MWRiNTQyOTI4ZDhlNjM5YTVjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI0MWMwNDUxZjI5NTA2NWFmN2ZlNWVjMDM5ZjBmOTlhNzk4Nzc0Y2RhNTA2NDkwNGJmMzdiZThhMTM0NzFhNSJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L75-L85",
+          "version": "repo-lines-v1:sha256:e2c99c236806b4c1d4a4df39829731d435b53f6ecba1e498e54b74118a49be41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzgzZWNlMDg1MjMxMGZkZDc2MzhkZTEwOWNmODFhMjFmYjVjZDkwOTEzYTBjY2UxNDkxNjQ1ZDEyZjk4NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjOGVjYWRkNGZiMmFjNzY5YTY2Y2RlNWVhZmEyZjA1M2QwNGE0YWY2OTNiN2VmYTZjNDIyNDM3NGY2ODVkN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3OTM2M2E5YTc4ZDRmYjNiMTg0ZWYxMTgzMDVhNzVhMDk3MDUxNjUxNDkwYjUyODhhYjAyM2EyYjA4YTZmZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e35bcd47b7647648b746cebee74f7be",
+      "statement": "The supported MCP methods are initialize, ping, tools/list, tools/call, resources/list, resources/templates/list and resources/read; any other non-notification method returns JSON-RPC error -32601.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L72-L135",
+          "version": "repo-lines-v1:sha256:206ebb21f7cc35bb91c66fb099b4b4e7220ae2fd4800509cacdddc5640d40bc6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZDMzNmEwNmVlMzE4MjJlNDVmYmU5Nzc5NTI0ZWU5MGRiOGQwNzVlNzgwOWVkNjZlYWEzNWRhMjExMTM3NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNzNmMjZkZDU3ODIxZDljMDlkZTM3ZWQxZjNkMjNjOGZlMDY3OWMxZmU2ZDc1YjJlZGM0MWNhYmI4NWJiOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fa7ea25ecb246f794463d373bab692e",
+      "statement": "JSON-RPC errors use -32700 for unparsable JSON, -32600 for invalid requests, refused origins and oversized sudo-mcp HTTP bodies, -32602 for unknown tools, -32002 for resources that are missing or refused by the API, and -32603 for internal and connection API errors.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/http.js#L25-L34",
+          "version": "repo-lines-v1:sha256:bc8e5c6e88d8ec0ac40c747850864f9c384f3a91802a09f4b236a713060156bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYjk1ODQ1NTZjZDk2M2VkYzFiM2I4OTI5MTY4ZTNhMmFlOTRhMDg3NDcyNDI0ZDRhNzk2ZmRmMWVlMWY0ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMDhlYTQ1N2E1ZGY1NmU4NDQ0NDM1MDY5ZjRjMWE0YzczZTlmYmM5NjEyYTZmMzVhMTU1Njk1NzFhZjJkMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzhhYTRlNzVhM2FhNWQ2NTc0YWIzYzhmYjc2M2M5YmEwNGY4N2JiMDVkMmIyNTYxZmRlMDRmMzUzNmYwZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmZjljNDY2NmNiZmZlMjFkNTU4MzhhZWQxNDgxMGQxODNkOGUyMjJmZWUyZDllOWJjNmI4NjM0M2RiODcyNTAifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/http.js#L74-L78",
+          "version": "repo-lines-v1:sha256:663cebe43d8a7b780fdb53d17ad5116cbc31812ba07ea21c7c60512eccd3c435:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI3MTFiM2U3ZGI0YzlkNTlkMDdlOGIyZTJhZGRkZTlhZGQ1YzMyZjM2Y2RjNmU4YjM4Y2EzYjY0YTU5ZjFlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGU0NjUzMTQyZmEwNmVlNzc1ODFiNTdmNzQ5NjYzNDUwMzFkNTU4NjI2ZjM0ZTUxMTJlNjU3NGFkODRkYTU1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JmNzE1OGE3OTE1OTkzOTkzZDQ0MmViNmY5YjQ3YjJlYTJmZjZhNTM4MjdhNjkyYWY3YjNjNThjNjQ4N2FhYyJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L120-L131",
+          "version": "repo-lines-v1:sha256:d32c3126c6b2c518ee89c161ecec4bb583e1b5db30e92e5a0e2f107a275c3743:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYmI4MzFhYmYyOTcwZmM5ODQzMjhjMWE0NjllZDZmOGU2ODMwMGM4MmYxYmJhZjg0MmE2YWY3Y2U5YmJmYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzODBhMDQ5ZTk1Nzg0MGQyZDI4M2I4YmFkNTgwODk2MWM1OTM5MGZjOTY5YTRjOGFiNzBkMDRlOWZhNTczYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MDZlYWFmMWEzYmU4MzU3MDlhN2M3MzVhMTU5MWYxYmFhMDdjOTRlMjUyMGM2M2U3ZGU1MzYyZjc2ZWM4ZjkifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L53-L69",
+          "version": "repo-lines-v1:sha256:0a9ab0115af77d8c6d9d5701c90f28b279732c17471cf145c668ab48a9e8a228:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYWM1Nzk2OWQ0YTdlZWQ2ZDFmYmYzZTcxNGQ3Yjc1MGU3YzE4OWVjOGNiMmYzN2IwZWE4ZjU2ODY0ZWEwNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjZmZiNDNhMjdkYjlmYWU2MWQwMDZjNmM0ZjRmYTU5MjM4Yjk5Y2ZjZmE2OWI4MDk1YjhkMGNlYjY0YjNjOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzZjlkN2QzZDExYTFlNzJlMmVmNmIyNWExZDlhZWUxYTk5YWFmY2M2ZWMxYjE5NmQ2ZGM2MTM1Y2RhNmQzN2QifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L92-L95",
+          "version": "repo-lines-v1:sha256:5075d2241b985c07cc3954eced57d7e0c1523adc793e0075b2c2de0a049190d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRjZjUzOGUwMzAzZWQ5OGQ3ZDc0ZjE2ZDJhYTBhZmI4YTkwNjA5NmI2ZGRjODQxNjVlYWJiNDNiOTNhOTUxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVkYmU3ZWRiMTA2ZTY0YzEwZjRhYTRiNjQ5NGFmNjNmY2Y5ZWMyNzQzMDY2NWViNWIwZWVmNWFhNDNkN2RiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgzMzliNDNjMzViZjBkMmM2Yzk0NThjOGI5NTcwOGQ4OWY5MWE3YTFjMzk3MTg3MWZhNGE4MmExNmJkNmI1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY2ZWEwZTA5YmMwYjEyNTFkODdmNmJhOGMxNmY2MDk2NGZkOGMzMTVjNGUyZjI1MjZiYWI1YWNmYjVkZGQxOSJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/stdio.js#L13-L18",
+          "version": "repo-lines-v1:sha256:2026186bb0478eca5d573f841f24a2583182346640a4de73353002dfdb56daf0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q0MjEwM2IwZjM0NjNkYjEwZDQ1MzNlODUxMjBkOWE1YWQwOTQzZDU0NzY5NTI2ZGYxNmJhMjM4MTI0M2EwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFkODRkOTQxYzE0Mjg4OTQ5ZTc2NzYzODhkZjA5ZTY1MTA3ZDU0M2I4ZTgzZWMyYzkxMWI2Mjk1NDNiN2E4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNjOTgwOThjNjkwMDNmZTU0NGQyOTIzN2JiODEwOGIxYmE3YzE4MzE3N2M5NjdjMzMzOGI2ZGFlMWY3MGFlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2930041a08141a9b07bd67f9a2e08f0",
+      "statement": "Valid messages without an id are never answered, and an HTTP request holding only notifications gets an empty 202 response.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/http.js#L43-L46",
+          "version": "repo-lines-v1:sha256:1ca023f3f2fdc94c979fc01c2fdbf096f9b250d89f31af1a108f9ba32f963b57:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM1MDc3Zjc1ZmM3NDBkMGQ0MjVjNGU0ZjI0ODk0MDEzYjU5ODg4MzNmYzA0NTg2OTQ0MGVlNTI5NWEzMzU2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU2Mzc4N2Q0NDc3OGM4M2RhZTZlNDMxMzAwMTMwZTdjNTljYTY4ODg5ZGM0NWRmOWFjNzNkMTUzYmM0MDM2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM3NjRlZGI5M2JmOGU5M2IwNzZkNjU1ZjYwYmRiZTQ1ZjVkM2YwYzkwMjU0YWNhNzE0MjQ2OGFmN2QxYmRkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L59-L66",
+          "version": "repo-lines-v1:sha256:c346b93509f7d0a8dc0e34971e0d36aab1bb5859548115bc1092bcff78945a77:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ0MDE4NmVhOTlmNDQ3NjgwYmJkNTM3ZmUxMmYyYWU4Yjg5YzU5ZmNkZTcxN2M2YzY4ZjI3ZDQ2MDkyM2IxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzJhNzg1MzM2OWY4ZGY4MjZmMjIxMTcxNzY3YzI2YWE4OTA5OTIwN2IzOTgyYjNiM2IzMDk1OGM1MzgzYjc5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNjNTBmYjYxYjRmODNkMzlmOWNmM2IzNWEzMWEwZWZiOGFlOThjYmZhN2FlMjJmNTVkZDY4ZTZlODYxZWJjNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c5c5e04780d4f23a017ed3ada3877af",
+      "statement": "useTimeZone(api, tz, { zoneNames }), exported from @sudosapient/mcp/tools, overrides the time zone for one API client and sends it to the API as Sudo-Time-Zone; zoneNames adds the zone to timed starts and dues.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L67-L77",
+          "version": "repo-lines-v1:sha256:d71f2d363a0c196363191ce6adc2fd9edfffc244b8093a24fc6aa81576a49608:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiYzg5ZWJkM2YwMDgwMGQ2ZWZkYjRmOTcwYjI1YmYzMWUyNTFmOWFjODYyYmRmMDkwN2E3ZDI0N2FmM2FlOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3M2IwMzY2MGU2YWM1YjQzNGRhMmQwOGZmZTkyYzE5NWVkNzg4YTExNjExNzgxOWNhZmM5ZjJiNjgzYTBjMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNGY1MTEyZThhNzEwNDRmNWY2ZWMyMTYyMDA4NDdlYzg4ZWUxOWNjOGM1YWY2N2FlMWNiNTc2MWU1MDExYTcifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/package.json#L16-L21",
+          "version": "repo-lines-v1:sha256:7c4451e825535d39a320120be81178d1d5ac9a9533ded360065426ef9bb0efc2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MwNWJiOWY0YThiOTg0NTEwZjgxNWE1ZmM0MDc4ZDc3YzVhMjBlOTNmMzM3M2RjNWRkZTRhMzQxZDFiNDBjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTAzZWUxNDlhNmQxNTRiYzQwODZjM2ZjZDkyMTczNmE4YjIyZjRiMjEzMjM2YmFmYWUyOTI1YWRmYjlkYWJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NhYzUzMmY0OTIwNmEyOWNjMWMzNjFiYThiM2M0OWYzOGYwNmVhYWE1MmMzOTZkYmMzNjA4MTMzODIzNmJkMiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L71-L88",
+          "version": "repo-lines-v1:sha256:2534cce2cbd3e2bd098913619f5728b03f88f8800866a151e5923b5d3d87f378:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OWZkM2JhMmI2OTBhMDE3NWQyM2UxZmU4NzYzYzM2M2JjNDM3NDU1NDM5ODA4YjUxMjUyNzI0ODA1OGMyMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMjUxYWRmZDlmN2U5MzFlODM0OWJhNmNiMzQ5ZTg1MTljNjU5YmY0NWJhODM5MDA1NzVhOTI3N2M2NzgzMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNzQ2MjA0YjI2NjJlY2E0Zjc4YjQyNzUzNWEyNjhmZGQyNzM5ZGZkZTljYTUxZDg1ZGViMTBmMjhhZGNlNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ZTQ2MGI3NDRlOTJkMzRiNDUyMjJhZDU5ODQ2MjRhMTAwMWJlZTUyZjM3NjQ1MzYyZTgzMDMxMmEwYjVkOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3894cdbd8e85432e8835eb466fd0981b",
+      "statement": "The delete tool takes kind task or project with ref, undelete takes kind task or comment with id, and duplicate takes kind task, project or file with ref.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L788-L814",
+          "version": "repo-lines-v1:sha256:b464af6ddae44021ad44df9bb07232d3e753161a14217a4ff25206150e486f3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZmIzYTM4ZGFhZmFhMDkzNDU4MzYxMTZhOWI1ZWYwZmYxZWI3MmFhMjY0Zjc1ZmMyY2M2MTY1NzcxYWM1NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZmQwYWNhNTE5MjI2MGUxNjkwZTM0ZWQyNDlkYWY1ZDg1MzYwNzU1YWI5OGY4MTM2NzQyYWViOTIxNTdjZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1MTU2NTEwOTA2ZTRiNmNiMmJmNzk5ZGQwNjU2ZDFlZjhhMTAwM2IyNzVkNjBlZGYzNTRiOTBhMTVmOTlkNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f40d6a95eb84e9282b83103073a7417",
+      "statement": "manage_comment accepts the actions edit, delete, react and unreact; manage_team accepts create, update and delete; and manage_member accepts invite, resend, update and remove.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L770-L785",
+          "version": "repo-lines-v1:sha256:2aa2f3234645b88db7608219778c7855f73ff425b4adb6bb5e6d3a0e6b81408a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYjgxYTZmODVjNWE4ZTBjYzBlMWIzNjA5MjUzZTc4NjNiNTQzMWM2ZTNkZGNhZTYzYjkzYzVjNzA5ZjljNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NWFiZjNmNzAyYTlkNmM5YzRiNTU1YzljZDMxN2RmNGMzZmUzYjAxNGNkMzViMmRiNWUzMjE4NjE0YmRkN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczMGRhYzllNWJiZjgxMWE3NDVjZTM4Y2VkMjhmMmY1NGEwMjQ1ZTRiOTUxNmM5ZmFhYWViMDRmMTFlZjRlNTcifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L951-L1000",
+          "version": "repo-lines-v1:sha256:841a072953b55124c51e448e0b9ef5bea1e7aaa48b7fc1c87b361f947dfb2692:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNGM2MjNhYTg0MzNmYjU3MWQ2ZTEwM2U0MWYzMTgwNDQxMjZlMDE0MzIzNDhhMGMyMjc0OWY4NTI2M2Q4NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NzhmNTNiNDk1MzA0YWFmODE5MTAwNWMxNWUyOTcxM2Q5NzVjN2E4ZDMxZjNhNmEwODg2YzVhMWIwNTlhNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NDA4Mjk4MGU2MzlmYjU0OTM4ZmE5N2IzMmVmY2VkYmIzNTEyYmFiNzFkOTczNWFhMzM4ZDE5ODM2YThmNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8e15d30dc604da2abc35f2cdb1eb97a",
+      "statement": "manage_file accepts the actions upload, rename, attach, detach and delete; manage_event and manage_view accept create, update and delete; and manage_bot accepts create, update, remove and revoke_key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1070-L1142",
+          "version": "repo-lines-v1:sha256:41a3b464c9e8eeb038f4a5253e67b528fb7d04b21afca8f24de24a2503232505:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMGY2MzgxNWVmYmIyNDEwZTE3Y2NmZmU4MWZmYWQ1M2U2MGU1MzJiYmI1MjFiZGIyZTRjZTdlM2JlOTM5MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkYmU4ZWM5NmU1NzUzYTUwMDU0YzBhODcwZWZkNTRlYzBiNDlmZWFhNGNiYzQxYzEyYzVmYjExODdhYWU1NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzOWQ1YjQ1ZjUwZjVjMWY0OTVjOWNlOTRkYjNkMTk0MTY1MzYxY2I3NTkwMGFhODQwN2ZmMjYwNGM5MWE3YzEifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1165-L1190",
+          "version": "repo-lines-v1:sha256:1759c5246e06b850c8b203bab8a5f59a44714181fc8ca5161553afd7ae6ee063:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMTAyODJmMTBmYTliNjk3NzdlNzljMGE5OGVmNDc5N2UxYmRmODdjZTVmMTI1OTQzOWY5YjdiMDBmYjM2OTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NjFkYzk4MTA1NWUyM2IyODFmMjY5ZmQyMzBkNmYyZDcwODU1ZmI2ZjMyOWUxODU4NmNkNWQxNjAzMzE0NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NDk5YTY5ODU1ZGU3ZDIxOTg3ZTFkYjZkMzEzNjQ0MjQ4MjY4N2YyZDljZmRkYTRhZDYwYzc3NjY2ODdmOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e04f5f588a254d759e4bb69e961702ac",
+      "statement": "The manage_* tools require additional arguments depending on the action, and leaving out one the action needs returns an invalid_arguments result.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/protocol.js#L104-L109",
+          "version": "repo-lines-v1:sha256:944cd0ff2a2798040835e0fb85b804d09b9ba6b5b8008da027788270a4f6d7a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RiZDZhZjNkNGZhZWZiNDU0YjVmYTk4ZjUyMWFmMDU5N2EyZWIwMjNlODFmZDcxZGUzMTRhOGMzN2I0YTAwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI3M2UyOGJhZjNhZGQwNjI0MTA2MDMwM2FhYWU0MTJmM2Q2NjMyYTZiYTFmOGMxMzlkMzJiMGZlMjBmOGU0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNlMTFiNGVkMmEzYWFjMDBkZDRlNWM0MjE4MmU2MDY0YWQ5MTFhODBkMGVhNzMzNmNhNTk4OTZlMWYxNjUxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWU0MThmMWIwYmM5YmEwMjZmNGU4MjVkZDZlYmFmYTA0MTBhNGI4Y2U3YWFjYTlhYTZkZjQ5YmJmNTQ4YzEyZiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1086-L1140",
+          "version": "repo-lines-v1:sha256:e9363796793a1cea3c941dacc4ac3b9fa4b26bf9be8ecdb80f22bcc0b6bf5abd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZDk5MjA0ZDY0Y2E0ZTA1YjMxNzJlYWZmYmMyYjg3MTJjMzBjMjIxOTQ5M2NlZmE0YTNmMWIzZWRhNWJlZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYjY0ZjVjYTY0OGQwNWYxODVkOTJlZTk2Y2Q3YWM2NTE2YmYwZDcyN2FiNTYwYjJlYzFmMTNmN2VhNDE1NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NWNhZDUwNmZmOTkyZjFhZWY2NTUxOWM1M2ExOWEwMTM4MWM1YjQ5NWEwMzQ1YzYwNDAxMzc2NDYzNTNjNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZjgxYTFjMWE1N2EzNjdmZDcwMzBkZGE3ZGIzNzMxYTMwMGE1ZjkwMDJlNmZkZTQ5MjJjNDg1NzllMTY4ZDgifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L1180-L1188",
+          "version": "repo-lines-v1:sha256:5e1c5bc1244fe870da4cad8162faae251e70acf55c1af037bf7fb6ea03cd93d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMThkNjU1MWI5MDQzMGE5Y2FhN2YxY2M1Y2U3ZDE4OWQ5OGY1NzM4MDk5MzAyY2MxODQwYzU0MGYzYjJjMzY1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDY1Y2FkNTA2ZmY5OTJmMWFlZjY1NTE5YzUzYTE5YTAxMzgxYzViNDk1YTAzNDVjNjA0MDEzNzY0NjM1M2M0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFiODMyZTM2NjRhMGFkNmM0MzA2NmJiYmE2ZmI3MDQwOTZjMDk3NGU4YzAxZWU4MjE2MzQ5N2ExYTE0MjBkZiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L136-L147",
+          "version": "repo-lines-v1:sha256:ee8f8fdfde9c12c8098fc34191a66f383a4e9b6ae047b4f0aa7dbaf9cb94f00b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmM0MTRiNTRjZjg2ZGZiNGY5MGRmZTdkN2JkYmZhNjY2YjdkZGRkMzJmMTI4NmYyMzBhNWI1MzI0MTgxOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViM2FhYzgyZDEzYTAzNjg1NGVlNDhlZDI4MzJmNjhiZDk2ZTE0YmQ0YzlmOTkyZTE2YzU0ZjYzZTU2YWRkMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNjdhYTY0OGZmMDk0ZTJmZjUyOGU0MmRhNGMzYTBlNWQxMGVjYTExMTdjYTkyYzdmODFmNjBmZGI1NzRlZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4YmE1ODIzZjNjMmNkNGJmMjAyZmRiOTQ0MWQzNjA3ZGNjYmMzYjdjYzk5ZDA3YmE5MzAzMGEzZTRhMmM1ZGUifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L774-L784",
+          "version": "repo-lines-v1:sha256:01ee2c2db503aee9e49e300376552800fb5fcc6db1af60bac0e4169e6b06a632:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZDk5MjA0ZDY0Y2E0ZTA1YjMxNzJlYWZmYmMyYjg3MTJjMzBjMjIxOTQ5M2NlZmE0YTNmMWIzZWRhNWJlZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNTExMmIzMGVmMGFiYzk0ZTdkNjNjOTQ1YTA1ZmFkOGQwOWM5ZDRjYmI4OTczNTY5MzhjNGE0NzNhNzI2ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5ZmQwYWNhNTE5MjI2MGUxNjkwZTM0ZWQyNDlkYWY1ZDg1MzYwNzU1YWI5OGY4MTM2NzQyYWViOTIxNTdjZTQifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L958-L1000",
+          "version": "repo-lines-v1:sha256:82b6633658c76e08a573ed9e43a4952c7a8712bb43318ef36453862cbdca6a31:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYzIxZTYxZGM5MDk5NzZlY2EyZGRiOTZhMzdiODhmYTE4ZTZjMzQzODA0NzRmNTZiZDIzYTRkMzY2ZjM0MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4Y2QwYzc3MGM0ZTBlNDZmNDA3MTEzZGE2NzgxZDNmNjE0NWVhOTQ1MGM2ZDFlMmMzOGFhMGZhMWY0M2RkYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NDA4Mjk4MGU2MzlmYjU0OTM4ZmE5N2IzMmVmY2VkYmIzNTEyYmFiNzFkOTczNWFhMzM4ZDE5ODM2YThmNGQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:18:17.420Z"
+  }
+}

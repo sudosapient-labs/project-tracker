@@ -1,0 +1,19 @@
+# What OpenWiki must not read or describe when it writes openwiki/ (gitignore syntax).
+# Secrets and local data
+.env
+.env.*
+!.env.example
+data/
+backups/
+# Dated snapshots, not the current state of the code
+docs/audit/
+docs/redesign-mocks/
+CHANGELOG.md
+packages/*/CHANGELOG.md
+# Generated or binary
+pnpm-lock.yaml
+dist/
+node_modules/
+assets/
+apps/android/app/src/main/res/
+apps/android/gradle/
