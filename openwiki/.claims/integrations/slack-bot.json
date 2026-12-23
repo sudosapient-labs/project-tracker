@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a8fc674186bc75ab2f75036d975a45ff0dc8eb3fa209250f3c2d29324e68ae92",
+  "claims": [
+    {
+      "id": "claim_1121fdd48e3a48a7aebe8f10b829ae5a",
+      "statement": "Each Slack request uses its own tracker client that sends the asker's member id as Sudo-Acting-For, so the tracker applies that person's access rather than the bot's.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L52-L68",
+          "version": "repo-lines-v1:sha256:b61e72daf96840efb8ebd3f438ca95330f29d8140552793a31585cc9898fef6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZDdiNzI5MDg1MTczMThlNTQyOGQ5ZTAxMTAyNjU4Y2M4YWNkNGYyODdlZDBjOGQxYmY4ODRiY2FmZjEyZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZjY3OGRlZjQzZGQ5MWZmMjVmZGE2OGZiZDU2ZmM4YjdlMGU3MmQ4YzliODM4YWUyMjgyM2FlZTNmZWExOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMWFhNWJkYjhlNDZiZTlmZGU5NDFiOGZjYzNmNjY5MGZkNTM5NDhkODIwNjlkMzcwZDcyMTkxMWM2NTk0YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNWZiN2IyMDVlYmU3MzE1NjhhMGQxNDM1ZGNlYjMyYjM3MTUzZmJhNDE0NjBmNzRkMTNjMjRhMmJhNTk0NmEifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tracker.js#L1-L17",
+          "version": "repo-lines-v1:sha256:5589c6a8e9194473ce7801fa4da0a1f0edd4cd5e3adabff814fae22cb760980d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOGU5NzEyYWY4NmI4NDkwODcxYjhlZDUwYzczZDFjN2JlNjE5ZDUxYzc5ZTM3OGEzMGIwMGI0MTBhMjNlYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8af6a09abc2b4290861923d21aed321d",
+      "statement": "The bot refuses to start with an API key that cannot act for people.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L24-L32",
+          "version": "repo-lines-v1:sha256:40e9327c457f3fafe071dc80f35b9ffedf6983b5f5ae08d811e7e97270322974:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFjYTcxZjA0MDIzNjVlZGYzMTUwNzMyY2RlMGJhZDliMmY3NDA5OWZmYjcxYmMxNmZlMjE5ZTFiYjllZDIyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM5ZTNhMjQ5MDk0MjcyZDU0OWJmNTA5MDcyYWU1YTUyMGExYzdiMjgyMjE3MjEwOTg1MmIyZTU3NTNiZTBlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA0YTAyM2UwYWYyNzUzZGVkY2JjOTNjM2Y0YzFjZjNjNWRiNjdkYzAyYzhhN2YyYjFiNmMxMGFkYjcxYWMzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_24e73cff2766445999ad9d4385d37f29",
+      "statement": "Commands, shortcuts and buttons are acknowledged before their work, while the create-task modal creates the task before acknowledging so errors can be shown in the form.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L62-L83",
+          "version": "repo-lines-v1:sha256:16068ebef73e5337d8027ff715f1238ff935c895ea2bec962aeea40b0fbdaa63:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOTlkMjBiZGMwMDBlYTE2NGZjYTZiY2UzYjMzY2IyNTFhYmE3MTM2YTIwNWM5NmMyYTVlYWY5N2Q5YTQwZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NTk5NTg0YTIxMmZlZmYzY2I4NzlmMjg4YTU1ZTI2N2YzZGY3NmI5ZWZjNDVmMTU1M2Y0ZGQ5NmM0YzZjYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMTNlZDgxYTJkOGFlZmZkYjcyZjlmMGRjNjY5ODZlNDVjODZjZGY3ZDQ4M2VkMzA0NDI2MjI5NmJhYjhiNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ca02877038c4065a7d90ce8dfbd458c",
+      "statement": "Conversations are per person per channel thread, per DM thread, or per day on the person's clock for flat DMs, and redelivered events are handled once.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L743-L773",
+          "version": "repo-lines-v1:sha256:428a642a8c02bc727a7ac3f92eac517f5dfd7d391fc792b3a0b1d4bf79af554d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NWNkMjRiZDRjY2EyZTVlMTliNWY5MGJiNTcwNjE0MTQ0MmFjNDQ1NmFiNTdhNTFlMDhmZmUzZmJlNWFmNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0ZDdlMjEzN2IxZThiZDY5OGY3MzJjNWZmMjkyMzMzMWRiNzg5NmY1MDNiNGE2MmVkMjM4ODk4NTc1MDJjOGQifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/store.js#L256-L262",
+          "version": "repo-lines-v1:sha256:00ae09e543d7a8dc0d16ace4c04869076ae0b80a352f438d850e94e19fb224c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU4MjFjODk0Y2M3OWQyZTljYzY1Y2M4ZWY0YjNiNmFjNTU5MmU2MmRmNGFhYmVhMDNkNzUxNTRlMTdiYzdlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA1MjI3NzZkODYwOWU0NmNiYzFlMTQ4MjU4YjYzNDMzODcwNWMyNjkxODg2ZDk5NWZiY2IwZTlmZjUyMjViMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTIxNjMxZGUwYzU2MGI5MzdmYTkwMGFjZWRhOTIxNDI5NjFhOTMzZDA1NTQyMmFkZWFmZDU4YmExMzRmNDE4YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_440966d2b46c4ff584e2e9679919fc42",
+      "statement": "Runs in one conversation are serialized, and a conversation that is waiting for Confirm or has an unanswered tool call is superseded by a fresh round that rereads the thread.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L140-L149",
+          "version": "repo-lines-v1:sha256:7a1b6ef933560ba2a20123cc8dd5abca1532f5a41a245b5ea8e46bb6a3bfd576:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MjM4ODZiNmY5ZjM3ZTZjZjAxZDRjYTllODcyNzM2YWY5ZTUzZWZjODg2NmIxMGUxMjhjZmVmNWZiMGFlMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwMmIzMGJiZTA4YTFkNTc1YWZjMmJkYzc3MTIyNGU2YWMzNWU3MDkxNmE0NTJjMWVmOTZjZmEyYTM5ZjdhNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZGExMWRiMTBjMzU0YzE5M2U1ZTI4NGQ1ODIwZGZhNTliMmIzNThkZDdiMDdjZWMyNDA5MDEwNmZiNjIzNGQifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L213-L224",
+          "version": "repo-lines-v1:sha256:f28a7b9370e6042edfd3e63f5bd686287d3f8f96021426c50e6fadd45d322d67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NjQ2MzliMmE5ZDM2N2YwZjMwN2YwMjJkMDhlNTc3NmI5ZGNiYWUwMzJkYmUxZDZlZmQ5ZTdmZWE2NTBlOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNzZhZjk3ODdmY2MzMDUzOWFhMDBjY2I2YzQ4ZWM5ZTZjNWQ2NTNmZDUxOGRkMzA3NjYzYmY2ZmZkMzkwOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNWI5ZmJhNjY1NTk3Mjk4ZDRhMzUxZjJkNmQ2MmMxMzc2MzUyZDcyZjU1NDlkNjhjNmNkYTg5ZTkwNzYwZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZTFhMjFlMDk4NDIxODkzOGE0MDBjNGI3MmQxZTRiYmMwZWZmNGI0Y2NmNmJmOTA1YTA1ZWNhNGViYjkzNDUifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L74-L83",
+          "version": "repo-lines-v1:sha256:a249851f6805c69f81e888c475c95b15925537eb8321d09b73c481e7365377c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNzM5NDg4ZjJmNTE2ZTQ2OGJmMzM1ZTZmY2UzYmI5NGZiNzJjY2JmN2I5ZWYwNzM5ZTQwMGUzOWRmYWQ1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YmIzMmZlZTRjYmJlZTdmNjgzM2M4NjhmNzY5N2ZhYjVkOTYwMTY1ZGVmY2IwZjg2NTEwYjliNjgzNjU4NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMDNlYWQzOThlOGJhZTEyN2RlNzljMzVlNDg1OGUzNmM0ZWUzMWIwNDgzMTg1ZmZkOTYxOGU3OWYzMDNjNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36f406febb57405891d36c7a23e4c0cf",
+      "statement": "An agent run is limited to 180 seconds and 25 tool calls, and each attempt at a tracker request to 20 seconds, not counting the client's waits between retries.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L90-L101",
+          "version": "repo-lines-v1:sha256:d981c157f2e6137f473efba14c51a990c05228945e98a12eb5801fb710743003:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlY2Y3MTQ3MDY5MmRjZDZlN2NjMTFiNTQ3NmQ1N2M1ZDU0ZTk0MGUyNzI1YmE4N2M0OWIyYmZjNTViZDQ2MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljODk5MDY2OTlhNjhhZGYxYjUwMDc4ZGQ0ZDlhZjYzMzFmM2YyMWJmZGMxZDVlNmMzY2NlYWY5M2VlYzhjNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlOGU1NmMxNDg2OGNiYTZmYTU4NDE0ZGE3MzE1NDJjMTdlNWFjOGRmZWVkYjc2NDYzMWZkODQ0ZTBiMGYwZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NjgwNmYzNGFlN2IyZDI5ZDUwYjAxOTQzODg3N2Y0NWQ1ZmI5OGQ0MjAyN2MxZmVhNmFjMDMzNWJhNTIyNDAifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L107-L114",
+          "version": "repo-lines-v1:sha256:4dd723361398384dd612c1086d8187f4cbe7062d1826cb1d92d48c102c2e56f4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYwZDg1MjUyODI1MGYxOTdmYjcxMDc4NmIwOWJlZmNiMDAwODg2MzE5ODE1ZjJkODM2N2I3Mjk5ODVkMWRhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJkZjRlODg5Y2UwZGU0ZDVhZTYwNjg5YWZkMzQzODdlZDU5NzU3NDM0MTcyOTIzNWExNjc0NDAyYWQyMmM1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5NjM5MTFmNDFkMzA2ZDRmMTU1ODZjY2Q1YjQ2MDQ1ZWZjYTdhOGVkMWY2NzExMGU4NGI0NDM5YjNmNDVkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWEwZjEyNjhmOTk2MTBmZWE3NTllMTI3Mzg0M2U4OTBkOWRiMjQ0YzkyYTM5YzljNGJlM2ZlZTg0YzAzNjIxMCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L41-L59",
+          "version": "repo-lines-v1:sha256:c069eae7ed8260bc3cd9745659186d2169c597e6e01489ab1eb11dc38ea3ea11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NmU1MTU0ZjFhNmE3Y2E5YzI4MWU3NTE5OWFhZWU1YWM4MDc5MzViM2ZmY2U2Y2ZlMjlkNTJmN2EwOTE0ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYjYyYzMwNmQ0Y2E3NWM1MDJhNGMxOTNkNzUwZTRhNDUzYWIyZGNlNDAzMDA3M2ZjZDQzMjQwYTI4ZjY4ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3M2UxM2UyNDQxZTRiMTQ4YzIyNmMyYzIxZGJmNmUzMGFlMThlMjlmODU5MzU0MGMxM2NiYTdkOTkyZDIyZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e330aa6959d64dcda6d79bfd8a3093cc",
+      "statement": "Task card buttons act directly as the person who clicked, require edit access, and bypass the agent and its confirmations.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L366-L389",
+          "version": "repo-lines-v1:sha256:1ddb08e5463e62a4d3b05d9c8a37cb3dd0bce6a6e1de1e0947eb97530fcbd549:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZTRjNzYzMzFhMGM4NzgxZDA2Y2ZkNDFjMWIxYTQ4N2Q4MTRjMjViYjEwNzM0NTY4NDVmZjY2N2I3OGI1OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhODhjZGM4MjhkYTM1OTA4ZDAxMDMzOTNhZTVmMTVhNDE2MTE4ODAyNjE3ZWEwM2EzNzdkM2UxYTNlZWJkNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNmQ2ZDI5OTViMzI4M2QzZTk3ZDIwYTM4MTNjMWI3NWNiZDczYjlkYjYzN2EyNGFjNjUxODc0YmUxNjMyYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_585a84139cc6434a9110d19fb75e599c",
+      "statement": "Link previews appear only when the person who pasted the link can open the item and it may be shown in that channel.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L692-L714",
+          "version": "repo-lines-v1:sha256:4f255ab2823e7f8f30846217b62abbd16da0325a05bf36c8f6d924b0b43d83ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmY2RmYTBkNjkxNjBiMmI0OWIwOGQyNGUxYjlkOTJhZTg4Zjc5YzIyNzhjNDk4YzAxMmZjMTkyMTc4ZjU3YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjOTgxNWEzOTAwN2YwNTcwODg0MzdlZGYxZGJkYjg3OTEzOTE2YTU1ZWNjNjQxZDYxZjkyNGQyY2I3OTRkMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMzQxYTZmYzVkNDIwZDUyOTlhMTk5OTI5MjA1NTU2NWVkMzM0MjEzZjc0NjU0M2Y2MWVjMjEzMDZjNzdiMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_837b161a667c4465ab02116023ac69b9",
+      "statement": "Slack accounts are matched by email to active non-bot members only for people in the bot's own workspace or Enterprise Grid organisation; others need a manual link.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L59-L59",
+          "version": "repo-lines-v1:sha256:df870492ba7bfd226d616cc414d85866345b0a82e027e95de01faa7c79da64b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY4NzA0OTJiYTdiZmQyMjZkNjE2Y2M0MTRkODU4NjYzNDViMGE4MmUwMjdlOTVkZTAxZmFhN2M3OWRhNjRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY4NzA0OTJiYTdiZmQyMjZkNjE2Y2M0MTRkODU4NjYzNDViMGE4MmUwMjdlOTVkZTAxZmFhN2M3OWRhNjRiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlOTA1MmQyYWRlYjA1MWVhYzk4NjM3MGJkMDdjNTQ0NTkwNzBhM2UzNTRhMzk2OGI0ODQ4MWY0ZDUzZDg2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGFhZGM1ODVjODM0Mzg5NTk5OTYzZDlkMDZkYTYzNjdlNmIxMzJlNDNmN2NmMGZhZmRiNTkzMTE4MDExNTdkNCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L77-L115",
+          "version": "repo-lines-v1:sha256:b059b401181de6c83d48e4fd073f9d95df0813a94f1c81df572c659e42b3b6b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YmRkOGExZmQ4ZGNhNDRhNzk3Nzg4MzJhZTQxYjllNTQ5Yzk4MTgxZjQ3Yzk5MWNkZDAzOTFlMjIwMjcwMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZjAxN2U2MGMxNzBhOTJhNzJlN2Q1MTE1ZjAwZTA5MmJmODc1NTEwNzJiN2RmNmFmNzNiYzI5OTdlOWU2NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyOGY0OTU2YmI0ZTcxNzU0NjlhZGE2ZjQ2MzI0MzhhYTdmNjlkNjIwYzM2NjNhOWI0MGVjOGRmZmIxMjU3MjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f19f1edde5a4c15a8b3cfa9160edc17",
+      "statement": "Manual identity links cannot target Owners or Admins, the linking admin, or a member already matched to another Slack account, and they lapse if the linker loses admin status or the linked member gains it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L116-L129",
+          "version": "repo-lines-v1:sha256:3a3b2212c087ee73c4698961deb9ed2ae1bbf2402b0d41bdd584fe5aa6a540ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZmVlZGIxMGE4YTI2MWQzZmZlNDE5Nzg3OTVlMzE1MGUyOTRiNjk3ZGZjYmYxZjJmNzRhOTI2ODA1OTczNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNjgxZjI0NDM3MDRlMjQyY2Q3ZTUwNGE4YjE4NzY2ZDIxODliMmQ4NzA2Nzk2ODRkZjhmNTVjYzMwMTM0ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNGNjMjJhNGU5NWFhY2EwNDNmZGFhNWY4N2Q5YThiODFjNjc5YWM1ODVjZGEzY2ZkZjc2YzhlN2M1NDNiODQifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L97-L107",
+          "version": "repo-lines-v1:sha256:392d0bf1246f55bbb7e724836e561eb830f3ee07ef6964f9ac62f74a03015a7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxOGExNzdlNDcwMmI1NmU1ZDUwMTlkYmIyMDQzOGVkZDAzYzBiN2E3NTRhOWE3Y2U1ZmM1M2UyM2Q0Y2E5ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0ZTRhYzAxNzhkMjY4MzcwMjI3NmE3OTE0YjNkYzNmZDk2NDNiOWM0NWU3OTFiMWQzMWZiZmIxMjA5MGRiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0OWM0OGJlOTUxMWNkZWE0MWE3YzgwMDE3NWI3ZTg5NGI1NmYzY2FmMDM1NjEwZWZkNTVlNWUyNDM3NTg4NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33483328ef9f4646b19e80de09b0681b",
+      "statement": "Private project work is shown only in a DM or in a private channel linked to that project, and a channel whose Slack lookup fails is treated as public.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L29-L33",
+          "version": "repo-lines-v1:sha256:2ac257399adac8d11721f066d7d8cd39b68597da4c85d8f1750069beb289d3f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgwMmQwNDMwZmRmM2Y1MmI3ODFjYWI0MjZkOWZjM2ZhMzJmZmY4YTM2Y2QwOGYyOWM2ZTUyYTcyMzRjOTlhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhhODMzZjY2ZjE4ZWVjMDA5OGJlZWZmZGQ3ZGJhM2I0MDk5ZDE1NTUzMjljZjI5Y2MyNWYxZWQ3YTY4N2FkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVhMTQwZTIyMzYwNjY5NzE4NDBhNGQ3MWQxMDg5NzZiY2UyODJmZjFiMDI0OTdjZTBiMTFhNGEzNzZkMzM0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdhNThkOTUxZjUxOWZhNjJjOGYwZDZjMjg4ODExMjQ2YjZhYWI3MDJjYTQxMWFmYzZjZWY0NzM4MTczMmFhYSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/context.js#L54-L69",
+          "version": "repo-lines-v1:sha256:fb7cfa1159ba3c651836dfccfd2514303d2b761667d5489c5dfa90cccdd2b183:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZjFjMmMyZjc3ZTc3MmExYmRiOGI4NDkzMmYwMTBmYWEyYTEzNzI4MDhmNDExOGVhZDFhYmZhODkyNTM1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZGFhZDk0YWJlNGViOWM1NzU5MGZlOThkOGZmZjQ3NjQ3Yzk5MjQxOGM0ZDVlOTIyZTlhMDcyMjBkYTJmMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMTNkMzAxZGE4MDAxZjY1MmVmZTk5ZGZjNmU1MWFkMjdlY2YyZTFiNWRlNTI4ZmE5NDU4ZTkzODczNTczZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57c17e2f432147b5a45c71980308b33b",
+      "statement": "Channel links are read from the tracker's project slackChannel first, with the bot's local channels table used only when no tracker link exists.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/links.js#L14-L18",
+          "version": "repo-lines-v1:sha256:59898cf9c970a5d044b2b5183aa4134c9496ee8d382da22edf3bbe40e4185ab3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRjMTY3ZjliMjYyMzI5NWNlMmM2NmIzMTczNTBkM2QzOGY1OTA3NjRkN2U3MTQ1YWVhMWFiYmY0NDFkMWVlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY4ZTA1NmM5NGQ2MGI3OTVjODAxOTNjNDY2ZWVmZTZmMzFmNTkzMzZmYTM2NGVlZDMyM2YyNzlkZTY3NjM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc0YjcwZjI4YmNkNWJiNjUzNjI1NmRkNTQ3OGFhOWMxZmRhNDZiYjJkM2NiMDU2MjBhN2Q4MjNlYTA3OTY2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e158f10828484d048b4d14e38e0b7a4e",
+      "statement": "At startup each old local channel link is offered to the tracker once; a link that cannot be moved is marked kept and continues to work locally, while one superseded by a tracker link is dropped.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L88-L89",
+          "version": "repo-lines-v1:sha256:24a4d762412fc22c68527f4c865a9a4b7b75572d008fd3a81bea7577fc45a0b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdmZGM4NjRhODk3MGMyZWYwMDM4ZjJiZGY0NjI5YWJlNzhkODE5ZGZlNGRkNzQ2ZDRlYmI3MDAwYjNkODQ0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTcwNjlkODA4NTI3NzU1MjJmMzRjYzkwOThiMGIyNDE4YjVhMmEyMzQwM2ExODEyYzEzODhmMzdlZGVmOGFhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBjNjdiMWRmNGM0MTU4MWY0MDlhMjM1YTYwZTFkNDNjZjM4ODA2MzBkMjZhZjU0YWNiYmEzMzVhYjRjMWZjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDk4ZDYxM2NiNWRjYWVkZTk2NTQ0ZmVmMWViNDNhNWJkNjc4YjdhM2Q2NDBiMWViNTc1ZmI1MTkwYzM0YTBhOSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/links.js#L40-L65",
+          "version": "repo-lines-v1:sha256:7444e28d734e7c2c6f638e218b9ea784b9f613877517455a3adeea84774c79cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOWUwOTJlOWVhODYyMDZmZjZiNWJiMzQxOWJkMmNhY2FhZGMzNjUxNDAyMTIwY2I5YmIzYzU0NTViMTJhMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzOWNlZjI3MzRiZmJjM2I2NmE2N2Q5NWVjNGUwMDMyMTVlOTdkY2FkMjZiZGRmODRlNzk0MWViM2QyZTdiMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69a958b782c44355be55aa056f1958e9",
+      "statement": "Linking a channel with /sudo project requires a non-Guest with edit access to the project and to any currently linked project, and links a private project only to a private channel; links made elsewhere are not checked for channel privacy, but the bot does not post a private project's work where it may not be shown.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L97-L97",
+          "version": "repo-lines-v1:sha256:0dfe92294baaffb18b8121ce8db09e28ac186f414d768c52fd0cba0085bee4af:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRmZTkyMjk0YmFhZmZiMThiODEyMWNlOGRiMDllMjhhYzE4NmY0MTRkNzY4YzUyZmQwY2JhMDA4NWJlZTRhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRmZTkyMjk0YmFhZmZiMThiODEyMWNlOGRiMDllMjhhYzE4NmY0MTRkNzY4YzUyZmQwY2JhMDA4NWJlZTRhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRiMzdiODg0YTEwMjZlOTJlM2Y1NThiMzFmOTQxMjMxOWJkMGFjNTYyMDQ4N2M2MTIwOTYwNmMyMDgxYWMxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQwNGIzYjhjZTYyODJiMThmMjZkNzkzNWYyMmQ2Y2YwMzFlMDQxMjgxMGM4OTA4MzI0M2JlOTQ5OGZmZTQ0ZiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L497-L528",
+          "version": "repo-lines-v1:sha256:8deb9cc13297338ea98fb054eb1bde36a500c3dbf391df1388c7a45033f211b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYmMwYTdiNDkxZGUxYWMwMjJmZDY5MGExYjQ3YzEyNzY3NjFjNmFmNWQ2MzE1NzY3OTE3Y2NkYzYwODM1OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjMDU0YmRmYTFmYWIxYmFhOTkxMjFkNzM2MTVhOWU2ZjM1YjI1ZDQ1MWU5MGI2ZmVhOTQyMWFmNDI2MTY4OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MDJmY2JkOTE3YmY5ZDFhMjdlMDRhOTUwNDZlN2FkZTRmYzU3YjlkM2M1NzQ3YjI2ZTc3NmM5NTdmNjZkY2UifQ"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L258-L268",
+          "version": "repo-lines-v1:sha256:768de58d2e32f05d5475baa95d75d43ca9daa6f9800c541ac6544b3c225ef9f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZTBmYTg0M2JkNGQzMmFjYjFiODE3Mzc3OTU4MDJjZDViN2RkZWYzYjQwMjE2MTJkNGUxOGQ0OGYzZTEwMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYmEyZGRkOTQ4NDk5NjM5NjM1ZjM1NjkyNGJmNGVkMTViMjVhZWE3NTg0MGEzZmNkZTU1MWQ0NzE3NzZhN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_739008abad6f4823a495edf5c24451f6",
+      "statement": "If replacing a channel link fails after the old link was released, the bot tries to restore the previous link.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/links.js#L24-L38",
+          "version": "repo-lines-v1:sha256:a3acd48d405d650e1095b0530054a194ad8ff9ea97f6713a809b99f9bcfa8d25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMzk5ZDQ3N2QzNjg1M2Q4ZDVlYzMxZGQ2MWE2ZTVjODgyYTE1YmQ5ZGYwMWQxMGYwNmU4N2Y1ZDEwZTRlZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NWNhYjEwYzExZDQ2NGI2MGViYzcyMzdlZmMzY2QyNmE2MzE5ZjY1MGExMGE4YWU0ZTEyYzRlMDcyZTRjMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3OTVkYmQ0ZWMwODNiNDQxMTc3ZDZiMTljNmM3MzE2ZTgwNDdjNGE2NDIxNjI2NjJiYzJiNDZjZjdlZjVlN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f30c7e05d8184da488756026380b9b40",
+      "statement": "The agent exposes the MCP server's tools, with Slack-specific versions of common tools, plus link_thread and show_card.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L158-L177",
+          "version": "repo-lines-v1:sha256:1f7ed9c8acc73d1b89bdc39df8b07102cfe773a0c88271ddca781134bf468554:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YzdmYmZmNGUwY2NkMzlkYTc2NzFhZGQ3NTBjODkxNGM4YjczZmMyMzc1MzY5NDllZDYyNjA2ZWYwMDNjNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2OTdiNDkwOGIzOGJkMDg3ZGQ2MDI0NGIxMzcwN2E5Njc5YThjZWFjMzBhYWFiZjIxYmVkNTFjODRmZDVhM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkODYzZmZlZTkwOWZlNzFiYjZiYmM3OTJkNGU4MjE4Zjc5MGEwODQ1NzE5OGU2YzdmZTAwNzUzODVmZTRiZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YTI1NTlmMDU3YzJjYjUxYzBlNGExMmUyNWQyMWFiN2MyMDQ5NTQ2OTY1NTU4NDE1OTVjNDk5YzY2YzcyNjIifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L386-L441",
+          "version": "repo-lines-v1:sha256:c32134731d08f70bbd276e630a70e8a276f02c63a66d9c19cb661e4ea7d401d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNmFkYTcyOTFhZWEzZjc2MTVhYmU2MjQwM2NjMWI0OTcxNDdiNWI3MGJjYTRiNWVhMTcwY2M0YjFiNDk3Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYWIxMmNiYzg4OGU4MmZhNWEwMWI0NTM3ZDczNGI5NjI3N2IzNjlhOTMzNDA0MTAyN2ZkMjJmZjRjMzIyMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_20b8fb16530148e98185d9db596c1fe6",
+      "statement": "Task creation adds a Slack requester footer, links the thread, and uses an idempotency key derived from the tool call id.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L155-L156",
+          "version": "repo-lines-v1:sha256:78fc406aa57398cedb2f44d960293060013b41cb6af135a07e921721e22afb83:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQwZTJlZTY0NzE3NjZmMDg5ZjJlYWFhMWFlMWViZmFmMDEzOTA2MGJjZWFiOWI4Y2UyZDMwNDQ1NzJhMTJhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA5NmU0NWZkZWE1OTcyNzQ1NWE4YjAwN2VjYTMxZmM3YzA1YTk5ZTg5MTY5NmIyMjJlYWY1MzZjYzBhMDAxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTJlODI4ZTMxNTRhNDEzY2UxY2YwMjVmMGU5Y2JhN2YyMzg5YjQzZDFkYzVkMzU0MTI1ZjhlYTkwNjlkMzc5NSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L241-L246",
+          "version": "repo-lines-v1:sha256:0af9cb7fa5901a7d5bdb833f7cd64ad0c0d30f82948519ce2f153ba26cb3242b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMyYjFlOTRmYTE3MWI5NjE3MmRiNmEwMTc5MzJmZDRkMDA0YTNjMWNjNTFmNDE3ZDdmZDY4ODU2ZDNjNzcwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI3OWI2ODA1MjBlZDUyNmRjYzRjOGFhMzczNTI3NTkwZTI4MTk1ZTQwZmJlNjEwN2UxZTViNDk1YTQ1NzczNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhhMjgwZDFmMjdkOTM3MDhkYTMzZTBlZThlY2Q1ZThlMDI1YjdhYmMxOGI0NmE0NjQ0ZDIwY2I3NTE0MzIxYiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L343-L351",
+          "version": "repo-lines-v1:sha256:b9560354a74ed45f1daa998f1ec6d918c4927879ec65f35d08812148521deb65:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRhZmVkNGMzMWEzMTNhMTQwYjY3YWVkZTZjNmU4OTNkZWE3MmQ1Njc2MzE3OTQ5NmNhOWY5YjQ2OWIxOGM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlNmZjZGQ0ZDcyNzQ4N2U4YjhkN2E0Mzc3ZjA2MmNkMWJjZTU5NDQ0ZDZkNzNhYTg4Y2E1ODQ4Zjk0YjRlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIxMmJjNGIxZTNlYzg4MzUyYmIwN2UyZDJhYTZlYzIxNDlmMDNkOTdlNzFkMzMzNTk2ZWEwMTc3YjBlZDZiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRiZTEzMjdkNDM4NTliMDJkZDRlYTE3MTkyN2FlNTUxN2Y0ZmY3MjBlNTgxYWEwYTE4Y2Y4ZWU4NDZiODlkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4554d6ebc23844d0834d0cc3ca41491b",
+      "statement": "Admin tools are offered to the model only when the requester is an Owner or Admin.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L100-L106",
+          "version": "repo-lines-v1:sha256:621e0479334cb749843fa38f86f056f1729d4c19e41e3c0a9477d387810f784f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ4YWNiZTFkNzI3YTgyZDE3ZDA0MDRmY2ZjMjFhOWIzY2E0NjZiMTE0ODNjNDcyN2JmN2RiOWI3NmI1NTg3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY3N2QyZjAzMWU5OGI1ZTkxMWM1YWQ0ZmI5YjIxODZhOTMyNTIyZThmNDZlZTQwYmFiZmFlM2RhMDBmYzEyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcwMTg2M2M1MDNhZDNjNWJlNjcxYjZjNzkxYjFkOTg5Mzc4ZjAwMjNmZTY3MDg1NmZjNTY4OTBjZDVjNDFiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBiMmZjNGRlMmYxM2ZhMmJmNTYxZTg1YWU5YzgwMWJiMDk2ODUwODI2MWM4NDZjNzc0ZmQ1MTI4ZWI5ZDY0ZiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L174-L177",
+          "version": "repo-lines-v1:sha256:0c69b2ad6b44429f6844fc5e6f49dbd80c0b01039a79ab6b5791cc4bb9b619c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg5OGQ1ODI0ZmZmMTllMGQzZGM5NDRiMzQyNTIyODc4NjVlNDI2NDkxMDRiNWU0ODNiYjk4Y2Q0MTAwZjE3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY5N2I0OTA4YjM4YmQwODdkZDYwMjQ0YjEzNzA3YTk2NzlhOGNlYWMzMGFhYWJmMjFiZWQ1MWM4NGZkNWEzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJiZjdlZjFiMTE3MmI0ZjU2NTAzZGIzM2E1OWNhODY2ZTI4ZjZiOGQ3NDYyMmNiY2M3YTQxMGRkMzZmNTI3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTdhMjU1OWYwNTdjMmNiNTFjMGU0YTEyZTI1ZDIxYWI3YzIwNDk1NDY5NjU1NTg0MTU5NWM0OTljNjZjNzI2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93d14e88147b494085ba423ee46289d6",
+      "statement": "Cross-project reads are refused in a channel when the requester can open private projects that may not be shown there, unless a project or task is named; list_my_work, list_notifications, get_settings and list_bots accept neither, so for that person they work only in a DM.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L428-L433",
+          "version": "repo-lines-v1:sha256:e95305cacfcc5e0aa4de178c92b8997d5290f0e44fd4441bb81873d56a74b466:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVjYjdkYzgyMzgwZWY3NTczNzUxZjE5ZTA3ZDE3OTA1YzM2NmYzNjkyYmViZmYzY2VmYmIxZjI0MTljNTI3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjg3MjViZGIxNjhhYWEwN2NhMWI3YTE1ZjRjZWI4N2I4MDQ1ODQzYmUwNzFlNDNiNDFiYzg5MWIzYzVlYzljOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjAyMWFjMTRlMTAwYTkxMTNhZDhiNjQ3YWY3YzNiYjdiZDEyNzMzNDIwNWQ3ZDA0MGM0YWJiODVhMjMyYzg2OSJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L520-L523",
+          "version": "repo-lines-v1:sha256:6ddde98201101da79e9f203db5e909506f8c4a968e7d2ba23c3d012cb6229fe9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJmMWEzMGRkNGE0YjM3NGQ5MjVmMGMwY2NiZGIzODlhYWRkZWJhYzUzOTE1OTdhNGMxNGRlN2ZhM2Y2MWU2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQwYjMwMzQ5OTYxYjk1MWQ4NTFlODA4ZTEwOGJjYzMyZmVmZGRkYzAwZTFmZDI4MzFlMDcwNzU5ZDNlMzY3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVjM2Y0M2NlNGEwOGE1MWMwNTAzMzc5ZTJiZmQ1ODQ5YjJmOWFhNmJiM2ZmMjI4NDFjZDM0ZDE4YjE3NjkzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJhNWNlMGM0MDIxMGU0ZTg1ZjRjMWZjYjNlODZkYjM2NjNhMWFjYjE0ZmIzMjlhODJjNGVjZTM0MDc1OThmYiJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L576-L579",
+          "version": "repo-lines-v1:sha256:12cb17118255308b700722b2abeb9973c395ed782830ae2f70d8f26e7a155699:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJjMzZhZTIzZDhjZmM0NWU0YTM2NzI3MDVlZGNhOGQzYjQzZTc0NjQxZDJhZDcxNWVjNGJlNmNmN2M5YzI5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM4YzgyMDYyMmIyZmFlNGMwY2QzMTAwNTg1YjM4NGU0N2RmNWY5NWE5OGE5NWIzOWRmZjFhM2VlNGUzZmI4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE2NjkzYmU0MjUzMWQxZGYzZjYxYmUxY2M2YmI5NGMwNjViY2I0NTU3NmY4MzQ3MGEyMDFiNjFmZjBhYTNjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI3NTY5OWZiODExZDI2NjM1NGMxYTA1MWQ4OWY0YTQ5YzA0NTYyN2Q2NDZjZDdmNGYzMjJhMTRhY2Y4NTA0OSJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L599-L603",
+          "version": "repo-lines-v1:sha256:7ebea04bf5faac261b6370e8af94e78fc84c9acacf5e96cea8b05f5484703165:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVlM2Q3OTAyZGJhYzI5ZGQwNDE0OGE4YzU2OGQ0Nzk1OWRlNTY1Mzc4NjY2NjEzYmFkOTA2ZTc4OWQyNTdmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM4YzgyMDYyMmIyZmFlNGMwY2QzMTAwNTg1YjM4NGU0N2RmNWY5NWE5OGE5NWIzOWRmZjFhM2VlNGUzZmI4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg5NDNiOTJhMWIyM2RkMWU4MzI1NWE0YWFmZGE3NDFhNDcxMDEzYzUyNTU0ZTdjODRhODY4ODE5ZDM3NjU0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTUwY2Q2YmI5N2Q3Yjg2YjlkODliM2QxODMxODhiMTRmMzI4MmQ0YjJhMThmOGUyMzI1MjZlYTM2YmExYmY0NSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L179-L223",
+          "version": "repo-lines-v1:sha256:84ed45001cf546b7382a8ad0260cf7eba8fca1eff78694a856cefd83d6c22e31:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMzg2YjA3Yjc2NGJiMGViYjVjNTdiODM3MmMyNjhkZjNkY2FlMTYxOTRhNDY0MGU5MDE0YzZmMTc3Yjc4ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNGY0MTY1YjY2N2U0YjdhZTFhYjQwYjk2M2UzYjJkNDVkNjJkOTgwZjYxNjRhNGNiMTBhODM4NzEwYzEwMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZjFhYjk2NzQ4MDJhMjVjZmU2ZDUwNmZhOWU0ZjlkMmFkN2Y4NDFlZTk5OWFjNjhjYTgzOWRlMmVjMzBkNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_062712868d794874b352f04a230962dd",
+      "statement": "Agent cards are display-only, with escaped text and links limited to allowed hosts, and fall back to text if Slack refuses their blocks.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/cards.js#L1-L31",
+          "version": "repo-lines-v1:sha256:328514b1d7e453594be913e0335fdb65ad9407f582f33e1c41bc01795ad68b47:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhODU5NDg1ODBlMjZhMmIyZWRkM2MzYjU2M2JhN2FhZDNmZjUyODEyOWQxMDRlYWJkMmRmMjMxYTdmZWM0MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYWU0NzkwZDQyZDdkOTMxOGU0MjUwMGQ5MmI2YWU5NTdlMjdhMWFiYTI4ZWYxMTQxMjA5Njk5YTFiNDk0Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhZjJlNTFiY2FkZThkOTNiMmQ0MmNjMDIyOTQ2MmVjYjU4ZTYwNzExY2NiY2I4YzUzZTI4ZGZiODU4MDI0OTMifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/cards.js#L56-L123",
+          "version": "repo-lines-v1:sha256:20b9e505acfbdea4ade6c8d3a8dc510b366007621f8002d16dffa6879fd429a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxNzllOTk5OGQzMWUwODJjNmRiODg1NWU2YTU4YjZiMzBmNWEyMzkyOGFjZjMyZGVlODk2MTZmZTRkMGE2Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMWYxZTE2YTVkZGJhZGE0M2RmOGIwMTQ0YzA2ODA5ZGE5MGIyZTk4ZGRiMDEzZGExZTMzMDA2ZDZlNjhhMTEifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L160-L174",
+          "version": "repo-lines-v1:sha256:f69a8ff901e1543687dc2542a7f19ff950bc445770027df0814676cda20645a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4Y2FhNDBhNzdkNmM3NjExM2VjYTkwNjAzYjY3MDlmNDI3ZWJhNjBjNjA3NDU5NTk4YTFhZTY3YTZhYmRiZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ODYxMjFjYmJlMDNkNGI5YzgzMGVhZDM3NDJmMzI2Y2IyZjgzNmI0ZGIzNDEwMGY2NzRhNTQ0MWM3NzEwNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3YTIwMmU2MzRmM2IxNTUxMmI1YzBjMDQwZTBiMzg3NjMwYjBhNDQ3MWM1Mjk2N2IwMmQ0ZTkyZDkzOGMwZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyOGQ5MTZhYThiZmFkMDYxZWY4OWZjODlmYTJjYWYwZDI4ZDZjZDY0OWRhYzVmMmVjMmZhY2M5NjljNzgxYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6575e5d0c1be40ad8a067735a46635f7",
+      "statement": "Extra MCP servers load only explicitly listed tools, answer with the server's own access, and are refused to Guests; the bot does not itself verify that a listed tool is read-only.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/mcp.js#L23-L66",
+          "version": "repo-lines-v1:sha256:4a6133fc6d26023b24c47953fff1de41a6ac4a6fe790d42dc986cd922f297afc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNGMwYjI4ZWNkNDIxMDg5MTJmYmM3NzcwYWMzZmVkY2Y2NTEzZmYyOTcwMzBhOTY1MWQwZjlmM2NlZDAwYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNTYxM2NlN2NlM2Q3NTA0NDJhYmEwZTdiYWJiYzg5OTAyMTMxNjM4M2RiYjRmMzQ4ODkyNDM3ZTI4YjU1ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NDljNTgxYTE3NDk2MWZkZGVmOTE5NjMxZTkwOGVjMjYyYzI2NTZhZTE1ZGJmMWE2NDUzYzI2YjdiNWJjMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/mcp.js#L5-L14",
+          "version": "repo-lines-v1:sha256:810b994d152a8bab77e939804677c04ff92131d32487782356bae38a8e2b3d22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZGU2YzkzYTk2OWEzYWUxODIyNDUwYjUyNmY3YjE0ZGI1M2IxOGY4ZWE4ZWRkNjI4N2ZlMDBjMzA5OGZkZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZWU1MmQ2ODQxODFjNWEwYzdiN2VjMjRjYTY1NmYzYmM2ZjBjMGQ1YzE3NWE4NGVkZWJlZWNjN2VmZWM0OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYjczMTY3OWI2ZWNiYjE0YmNkYzQ3MjQxMGRkNzczZGQzZjE0MDJmZTFkNDNmMWY1MTM3ZDE5MWM1ZDliMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwNTFlZDQ1MDkzODMxZDNjM2RiYTIyMmE1NzBhMTVhNjhlZTM1YjU3NmNiOTdiOWZmZWQxNWFjMTZlNGJhZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_baaf5d76b30a44118174634346962955",
+      "statement": "SLACK_BOT_CONFIRM selects an explicit list of tools that wait: edits by default for changes, comments and deletes, all to add creates and other writes, or none.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L77-L96",
+          "version": "repo-lines-v1:sha256:90ee999e53f37d4adb9a608fe8b1df447204c1d3b18af67da3e75fc25f237a98:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZWRiNjA0MjI1YTExMWU0NDdmNmU3ZmExYWUxZWU5ZjhjNzNjNWM3N2M4ZGYzYzU5M2Q0OWYxNjY0YmQ0MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzNkMGVhOWVjZjJmMzljOWE1MDQwNzM5NWVlNDExNzJmZTY4MmM5Yzg4NWEzNTA4Zjc1YmRlZTE1MWVmZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NzAzZWJiODcwMTA5YTk5MGIwOWUxYThjYmJjZGE1NTk3ZjgzNjQwYTk5MjM2Y2MzYzhhMTUxY2FhOTFlYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3MDE4NjNjNTAzYWQzYzViZTY3MWI2Yzc5MWIxZDk4OTM3OGYwMDIzZmU2NzA4NTZmYzU2ODkwY2Q1YzQxYmQifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L13-L46",
+          "version": "repo-lines-v1:sha256:a9dd43be2d5c19bed924b73dba33c3349a0b81aecb9e6e293c1631f3418ccab4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYmNlYzAyZGQ1ZjQzY2QyMTBlNjBiOTExNmEyMmM3ODg2NWNiZTNlMGFmZDk5ZDExNzE3ODc0MDY2MTdlNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2YTQxZjIzZDIwZTVjMmQ5N2QyOWQ2YzllMjlmYTRiMWE3NjA1YzMwODgzMWI5N2E2NjBjODM1NGI4MWQ1OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZWQyMmY1ODc5OTg1Yjg4ZDRmODIyMWM0NmQ4YTc2NDQ5ZTA0NWMxYzZlM2QzZTEwMzhiZjAzNzdkNjNhMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwOWFkN2QzYzE0ZjRhMWIxMTQ4ZWVkZjE0MDhmNzg0ZjE2MjAzODExYTQwMDU3YjBmMDEyNmFlNGFhODMyYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60f74f6ab92e439dada9f3ad43419df9",
+      "statement": "Before pausing for confirmation the bot checks whether the requester may make the change; refusals skip the card, while a failed check still asks.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L89-L96",
+          "version": "repo-lines-v1:sha256:7be6e480320a0397321f3e9f43129f0196624d20bb6fb54ed38813140bd59263:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgzMzdjMzVkMTlmZmVlOGYxMTViZWQwM2M1ZjI1ZTFlOTAyYTk0M2IzODgwMWJiMDc5MTJmNzY4ZDBkM2YwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQzM2QwZWE5ZWNmMmYzOWM5YTUwNDA3Mzk1ZWU0MTE3MmZlNjgyYzljODg1YTM1MDhmNzViZGVlMTUxZWZmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDc3YzVhZGEyMGIwNmRjNTlmYmMzM2U2NmJkMWVkNDU2Mzg1MmJiNzU2YjJmNmRhMTM5MWUxZDAyMDY2ZDFhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDcwMTg2M2M1MDNhZDNjNWJlNjcxYjZjNzkxYjFkOTg5Mzc4ZjAwMjNmZTY3MDg1NmZjNTY4OTBjZDVjNDFiZCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L443-L463",
+          "version": "repo-lines-v1:sha256:f0de9ce3f059adcb995b9921f1babe3e7eede93c81c452969d9215127ac0dbb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NWI3ZDZhOTJkYTBiOTQ2OTNmMTliMWMwMzNkYWVhNmQyN2QwZTcyY2MwODFhNTRhMDBjZGFiNTU4NGZjODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMWNjZTcwYzRjNDM4MmIxYjgxMmY2OWUyZWY1NzgyZTdmZjU0YTIxNjk0NTUxMDEyZjJkOTEzY2IxOGQzZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMjQzMmJhMzM3ZGQ0NzljY2EzOTE2ZTQ4NTQ0YTY3YjlkNGY5MWJlYmY1NDg3Zjg4YWIyMmE2Nzk0NWIwOWIifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/test/delete-guards.test.js#L24-L60",
+          "version": "repo-lines-v1:sha256:0c834056370a1d4d7c60c17959cc243ab2d04b256694b513d49f17810b0f9b74:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0N2NhYWE3YzIwYmQxYWZjYzY4ODY0MTkwNDQ4OWQ3YTc1ZDIyZjg3NGFkMGU1MGM4MDk0NDY1Zjg0ZjI3ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZmQ0NjhlNDJhMmI1ZGZlZmE5NzM4YzFmOTYzM2Q1ZWYxM2QzYmY1YTRjODcyY2JjNGU0MjQyOGVkNWRmMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZDNiZmIyNGEzNTBmZDNhNDY2NjBkYjVkMzY2NDdjMGI4N2M4NGI0Y2RhOThiZWM5MTZkZDQwM2JhOTA5YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmY2QwMmE4ODQ0MWEzZWVkZjk5ZGFmMTBkODlkYjdhZThiNjk0ZDI5M2NlODZhYTdiZGVmMjA4ZTlmYmNlZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7e3fd64124e4d62ab592e46c91634b1",
+      "statement": "Only the asker can decide a confirmation card, it can be taken once, it expires after 24 hours, and it acts only if its exact interrupts are still waiting.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L126-L137",
+          "version": "repo-lines-v1:sha256:baa9b88aba4c95fce24a4ab2ae9d8d3b5014be0b7eaf0cfda7739be4f587be27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDA2N2Q3N2VlNzJmODA2MWI4YmI5MDU1ZDYzNzNiMTkzODNmN2IzYjI1MWIwMzY3NzkxOWQ1YzU3OWRlNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODM2MzM4YzJkNWZmNTAxNDk4MmVjNWViMTNlYWEzZjIyYjA5ZTY1ZmJhOTQwMzNmYmQ3MWUxZWMxMTkwMzgifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L260-L317",
+          "version": "repo-lines-v1:sha256:63b38ee4863ddaa4ab9c789c13d823b2232c60cf9970f3a4f7e4d98726ef3575:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3N2FhNzc2YzY2YTZiMjU3M2YyODAxY2I1NzNmZjhkNmQ4MjE4Y2NhZjdlYzVlNWMwM2NjYjllZDM0N2ExMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMzdlM2MwOTQxZDE1NzdjMDM5OGUzYjY3ODRlZjNiM2YwMTI4OGJjZGVjOWE0YmJhMWFiZmFhNzQwYWI2ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1ODg1NjE5ZDk5OGIwMDQyNWExNzY0NDQ3M2NhNWMwMzdkN2RkZGY3M2ViMGYyZTY3MDg1NmJkZGIyNGQwYTQifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L46-L46",
+          "version": "repo-lines-v1:sha256:91b28591107003da765a6a980a886fbe2f54db0e4a57ed86f82d7088b10e4e6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFiMjg1OTExMDcwMDNkYTc2NWE2YTk4MGE4ODZmYmUyZjU0ZGIwZTRhNTdlZDg2ZjgyZDcwODhiMTBlNGU2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFiMjg1OTExMDcwMDNkYTc2NWE2YTk4MGE4ODZmYmUyZjU0ZGIwZTRhNTdlZDg2ZjgyZDcwODhiMTBlNGU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVjNTVhNWVhYWJkYzkwMDM0M2NkNDM1YzQ1ZDVkYzNjZWNiNmYwYWUwMzEyYWViNTg5YzQ2NmQ4MTA2MGNkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmViMTY4OTE4NmNhYjBmMmYxY2E0ZDAyZGE0M2EwZmQyODJiMzZhMGY0MGNiMmM5MmI1MmZiYjZlYjM5N2Q5ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d014e70909d4633bbc9cbbfb061f4db",
+      "statement": "Top-level and milestone dates in a held change are fixed on the asker's clock when the card is made, and Confirm runs the change with those dates; due dates inside edit_subtasks update entries are not fixed and are read when Confirm runs.",
+      "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L715-L743",
+          "version": "repo-lines-v1:sha256:ebe5afea379122879dac0226efc22ea11dbe4d063123c859c052442b535b9b21:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZGNjYzdmOTNlYWZkZjI0YmM0ODAyMjU3ZDBlNDEzYmNmMTlmOGZjYTIwYzEwYjM2N2JlM2NiNDY0NzAyZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MmFlMWY4NDkxM2Q3ZWRhNzhkMmIxMmExMDVjN2NmYWIzNzFlN2IyYTJkMjA4ZmZjYjE3Mjg5ZjdmNGIwNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMGFjMjkxMTNhNTM5ZTljZjUzNzI2YmMyYjdlYjFlOWQ4ODI4MjkwMjQ4M2FjY2JhYzI0NmNlZTExZDhlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NjI5NjE2NWY4NmVkYTAyMzk2ODM1NTVmOGNiYmJhMjY3YzJkMjQ4MTViNDI0OWZmM2ZkODJmOTRkODExYzMifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L154-L164",
+          "version": "repo-lines-v1:sha256:e2010e5a041b08e91950a3dd5b09a7186fe02669de66dac1043a0a8fd9b2f5a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOGE3OTE2YTlmYmY1OGQ0MWI0NDc2M2FlZmI2NGM3Yjk4ZDdkMjlmYjMxOTY3NWJmOTk2MDdkMjViZDkzNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L63-L73",
+          "version": "repo-lines-v1:sha256:ad76e33b03a0baa7a6d14880addb8cfdd34e740f39c5f1ee19c72aa6e67aa31c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYmE3MDlmYTcwZTBjOGRhNDQ5OWRjOWUwMjFlODYxNmEzODE2NWZlMjc5M2E5NjA3MjEwZjlkOWI2MTQzMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZjE2OWMwNmY2Mjg1NjA5Yjc3MTc1NzZlMDhmOGZhZTM1OTAyYTZjNzBhNTFjYjZiMGNmOGNkZDUyMGViM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NzAzZWJiODcwMTA5YTk5MGIwOWUxYThjYmJjZGE1NTk3ZjgzNjQwYTk5MjM2Y2MzYzhhMTUxY2FhOTFlYzMifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L464-L479",
+          "version": "repo-lines-v1:sha256:b126e582e445cfaaa55465a4effc3b20caa0496e55c7b8a5afa85562d413d1e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1OTZiNGE2M2QwODJiODJmNTNhNmUwMmJiMjMxNmJkY2U2YTljNDcxMTU0YjE0M2I2ZmE4MGRhZGYwYzQ3YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b132568b9b04535a844b10101368583",
+      "statement": "The prompt tells the agent to list items and get a yes in words before deleting more than one thing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/prompt.js#L32-L50",
+          "version": "repo-lines-v1:sha256:410cfe0d7eee3f33801bc88ae01424905e184f6f79a71e2db214632a2dbcde89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYTczMWE2YTc3ZDViYmI2OGZhNmJmNTdkOTIxNmM0OGU5ZjBmYzAwMjYyN2I5NjllYWYyODg2MDNkYWY2ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmYWI3MTBkZGY3ODU5ZTU3NTc2NGE5MTNhMDAyYzc0NTg1ZmZhNzAwMTUxMGNiODgxMWRhODNkMmNmNzRiMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZGUzOTJkNjZhMmM0OWJkOTI1MmRmYTg4YjllNTE3ZmEyNmE5MTZhZjU4MjY2MTIyM2Y1NDZiZWFmZjY4MGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1586259ba6ab4f559ccf14e69c3fdb44",
+      "statement": "Alerts check linked projects every 30 seconds, group changes into one message per task, and read at most five pages of 100 entries per check.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L12-L34",
+          "version": "repo-lines-v1:sha256:9b4ebeccdb53298dcef1921dc35daee3462816682c07b2f935d5fdc37f204569:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiOTAxZDlhMGIyN2Y3NDRiYTBmYWQzNGZlYWUwMzA4YmUwZDhhODdkYmE3MDFiODhhYjFjYTY3NmY3MmVkODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxZTI2YmU5NDUyMmFkMmI0YTc0OTcwOTRjYWU3ZjkwODhhZjUwMDE1NjkxNGY3MmEyZTY1NTMyZGM4NmVhNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MzlmOGIzOGIxNjM1ZmYwZjQ1M2NkMWY2YzZhYjFlYWNjYmY2YzJmMGE2NGI5MzFiNTI5NmI1MDQxYjI2NTYifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L40-L73",
+          "version": "repo-lines-v1:sha256:f6c876c7828740683fb76bf33400d63e2913e847d60b90ddf12cd12fc8232800:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNGNiZjdiN2U5MmQyNDUwZjc4MDU2MjI3MWYwMjhmOThjM2Y3ZGM4YWJiZDg5MDg4M2M5NzFiYjQyYWUyZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZjQ1NzNmNDQ3Y2VkOTNiOWY5YWI3NGE1NjQzNDMzZjUwYTU3MjMwNzM3MmZhYThkZjNiOWI3MTFiZGRkNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1YjMzZjM1OTU2NDQxYWUxYmE3ZTcwNTExZjNkNDI3OTg3YmJhYjVkM2UxMjFmZDUwZTFjYmQ1OTBkZjk0NDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b5e30e221c5411b82f25a0e178323f2",
+      "statement": "Alerts read activity with the bot's own key and post a private project's changes only to its linked private channel.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L1-L7",
+          "version": "repo-lines-v1:sha256:c518321650453a85e2d43921d1348e1af613a9e3cd7b341877ed7b9d06bbf9b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMxMWY5N2Y0ZWYzNzU3ZWFhYmFkMzJhM2Q4ZDA5NDhkN2MyOTYxZDJlMTRjNTUyYjFhM2Q2ZmU1ZTEwMDI5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk3ZDY4Nzk4NzYwNGRlMGQxNjE0YWQ1OTUxY2Y5NzY3ZDNkNDcxMDAxZjE5MDU5Y2U4MmIyMGU2NmE2YjI1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWYxYjA1NDA0OWVlMDM2MzY4YjI0MTJkODIxOTc1ZmY2Y2MzZWJiMTQ0Zjc5NmZjOGIxZjUwMmE3MTRmYmJmYSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L84-L98",
+          "version": "repo-lines-v1:sha256:cfe44798f6d143b82a4b93d492ad81e89978b2f1ca0533c60a8f832bc3b187d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMTgxOWI2M2NiNjcwY2U0Nzg4OWRkMTgyMTBmOTdkZDdlNWJjZTRhZjU2NWE0OWI5ZGNlMmI4NjZiYWJhZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjY2FlNTI0MTdmMGEyNWIzNmIxNmE4NDgxOWUzNWUyN2Q2YmUyYTdkMGQzYTE5NWJmNGJmMjMwNjM0ZDExY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNmRhOWI5MTVhYTFiODBjNGIyYmQ2NjgzYmJkMDFlZGQ3YjVkZDYxZGFmNDIwYTBmN2I0YjMwNzFlMjIwOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZjliODIwNjdkZGUzMTUwYmNjZTVkN2JjODJjOGY2NDM5YWIyOGQ1NTI3YTZjZTdhMWU4MDQ1ZjMxZjU4MjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fa1ec19b3574276aa5472f16759e9d9",
+      "statement": "A channel's alert position is saved only after all its messages post, so a partial failure is retried and can repeat messages.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L75-L110",
+          "version": "repo-lines-v1:sha256:60a84f1a73d0c8fa8a5c461782f8bd298364237c7b61a2e5ad5221d8c834edae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZDU5NzdkMWJmYjc1MDc4NGM2NmE4ZDJhMTQyMWVkMjY4NGU1NjUwZjE5OTk4ODZlN2IxOWIyMDMyYmYzMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZWI4ZmM3OGQxNzcyZGI3NzYxNDI3NTFjM2E0NjYwMTc5NmJhNWJmMGQxZDIzZjY2ODEzZDliYTlhZjlhOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMTNkNjVhODIwNzcxZTg1ZmY4MmQ1ZjVhNWZiYmU4MmZhZDUxNjVhZTRlM2U5YTIwYjExZjU2NDU5ZTllMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_261b9c8090ea428bb59ef2b2dccf2acc",
+      "statement": "On start, before taking new events, the bot reports interrupted work without rerunning it: unfinished replies ask the person to retry, unstarted Confirms get buttons back, started Confirms report an unknown outcome, and Cancels show as cancelled.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L85-L93",
+          "version": "repo-lines-v1:sha256:a03beb81f3b8e4c0b2a6573e29a394ba25d3d7d1852daec123d3b3967f9c59c7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5ZmQ4ODQ0MjJiNmNmODY3YzRmODM0YTAzYjdkNzVlYTAxZDI2YmFmMTU5NTBmMjIyZTYyYjJlZDAxYjVlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDljMThhM2U5ZGZkZWM4Y2Y5ZTg2Yjk0NjQ1MTAyZDJmZTU5N2ZmOGQwNTViYjYxM2Y0NDMwMGMzMjFjMjhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg5ODc0YmFiMzI2ZjIzMGZjZTAxNTJhOGVlN2I2NzNlN2I3MDliNjRkYTc3NWEzMTA0NGZjNTc4Y2M3MjhiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI4NGZmNTQ3ZjQ2OWQzOWYxZDliMDMyMjBmYjg4NmM0ZWU3ZTk0ZWM1OWI3N2FkYTAzM2RiNzI2ZDYzYTM2MiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L328-L364",
+          "version": "repo-lines-v1:sha256:269bbbc6f7384717d1edf3caccf6a763b20990d034050bb9439095d951f1d7a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YTk2ZDcyYjA1MmUxYzM3YTBkZjJmZGQ3MTIxZDNjZTQ2MzI4OGM0ZDY3ZGQ4MDBlY2QxYTg2M2IyZjljODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkODllNWU0ODUzMjJjN2Y0NTVjMTUyOTYyN2ZkZDA5YmUyY2QwMTMzMWIzZGRmZmI3ODIzNjYxM2E4ZWE2ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68f6377615f548e683e098abd09a3c1a",
+      "statement": "Agent conversations are checkpointed in SQLite so an unpressed confirmation can resume after a restart, and shutdown waits up to 10 seconds for active runs.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L5-L7",
+          "version": "repo-lines-v1:sha256:1f4c7b4c205d7f2191f7b18e64e164abe81173e8816878e6ef2c4fcf77943e16:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQwOGE4OWEwZjcwYmYyNzA2YjgxMDE4OWM1OGM3ODE3MTVlNDZjYmVlZDZhNjgxZjU1OWI5ZDcxY2JlMzQ5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTczOWEwYmFjZGJlZDFkNDVlNjc5MmUxMTk3NTA0YjNiZmJjNDAxMWVhNzA4NDFjNzU4MzI5MGU2MzU4NjBmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRlMWExMTVhMjMwODFlNTNjZWNkNTllODQzYmE5MDY5NzIxZmIyMzBjMmNjMjI3OTdlZjQzMzdjNzA3NjgxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ3MjdmMDA1ZjRmZGEyN2MwNTk5MGU2ZjY5MzFiYzJhMjllNmEzNzBlY2U1ZGQxNjRkMzY2MTIzMjliYzM4MCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L81-L81",
+          "version": "repo-lines-v1:sha256:d67ea254180f424a7021f19674027325581b61209d305606681c51ff7f141b93:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY3ZWEyNTQxODBmNDI0YTcwMjFmMTk2NzQwMjczMjU1ODFiNjEyMDlkMzA1NjA2NjgxYzUxZmY3ZjE0MWI5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY3ZWEyNTQxODBmNDI0YTcwMjFmMTk2NzQwMjczMjU1ODFiNjEyMDlkMzA1NjA2NjgxYzUxZmY3ZjE0MWI5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RiYTA0ZmQ4Zjg5ODdlNGUxZmY0NjY1MzA3NTE4ZGY5OTk4MDQ2ZGNkM2Y0ZjBiMGE0NGJjNWI0YzNkMmY3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRhNmQ4OTJmNTJmMjQ4MzIyNTQ4MGU4YWFlOGJlMWUwYmYyYmE1YzFkZTRjZGQ4ZmFkNjBlODJiNTZmOGQ3NCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L105-L114",
+          "version": "repo-lines-v1:sha256:1c1799bd028e7fcda5dcfd87ed814d002f105e5da25a3a9092865b83c483e567:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZTkwMjM1ZTA2MDJlMWRhZDNjODNhZDZmMDU3NzMxYjJlNDVkNjg4M2Y1NjFkZjFhNzExMGQ3YzQ3YmI4NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzMjU4MmI1NDY3ODAzZDQzNzMzMjQyN2E2OTAwYmQxZWFjYThhZjU2ZGNmMDMwMzc3YWRiM2MxMjFiMDk3N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L18-L19",
+          "version": "repo-lines-v1:sha256:3460f0f20045cb07e2ff763ff51b4f656da3b3f0d29078d2f6fc1cfd0bfb339d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJjYmRiZThjODc5NTljYmYzMGNiNDg0MWIxNGM4MTkxMmU4OTBhN2Q2YzE2ZWMwZWZmYTViNTNiZDMxNzAzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNjNTljN2FlOTE3MzhhMjE3YzBmOWI2OTVlNDQxOTMwOTdlMzkxNjkxNjdiZDY4MGZiZGNjMDhiZWU1NGJkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I4ZmVjNjBkZDdhMTgzYmZlMDc4OGQ2NWI4MzIyODRlNDkxZjg4MmEzNzQ0NDZkYTg3YjFiMWRhNzUxZGFmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRmYmY4ZjE3YTI2MmQ3ZjcyMWQ2ZDFiMzc2YzYzODBhMGYzNDI4MTA3ZGYyYTRjZjgwMGY1OGUwYTNkYTI5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d90a89a22836491986ad4bbf7aa75fc5",
+      "statement": "The system prompt combines a stable base with all Markdown skills, then workspace and channel guidance, while request-specific details go in the user message.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/prompt.js#L1-L30",
+          "version": "repo-lines-v1:sha256:e846d7b05fafa6df9eef90aee7bca5209e18062f1fcfb58451155c681e823ab1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Yzk4NTM5YmQyZWRmMGJlNTYzMjk1M2U3MzNmYTNlNjc3MDI4NTY4ZjNhNDM3MmM0NjQ3MTU0MjcxZWJmNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YTQxNzNhOTM2ZTUwYzZmNjRkMzk1N2YzZTI5ZTgwNjRhOGY4YTliMWRkZjAyNjg5ZGRhYWIzNWU1MDk4ZDcifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/prompt.js#L51-L86",
+          "version": "repo-lines-v1:sha256:2678b70deac8bafe0ddea57234ca491678db662da7d640ef232333957dd31e92:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NzQ3OTZhZjc3MTk4OWMwZDM1N2FjZDQzNjIyYWUzZmZkZmUyNzFlZTU2Y2U3Yzg4NmVjZDFmNmU0Y2M2MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MGMzZDhmZmM1NWVhZjZlODhkMmRiMDRhMGY4MTE3ODhiMzIyNGVlYTlkZjczODg3ZWUzYTdlMTg1YWI2YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_785b3660ba0e4b79ba7ca6328fb5e289",
+      "statement": "Only tracker Owners and Admins can change workspace or channel guidance.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L593-L609",
+          "version": "repo-lines-v1:sha256:a9ca1f17e7a6f25fba085c2f627a5e2924ff13de325b3bae109122b9c8110086:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZGE3YTBmZWNiMzQwNTNlMDBlZDI0YWVlNjJlYjc0NjA3NTQyMGE5ZGE2MWMzNTIxZDA1NzY3ZjdhOTQ3YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmZGQyOWE4MjBjZjdkN2ZjNGJiMTFkNDYyZjdjZDEyN2IzYjIwZjk4OTQ4YzA3NmEzNGY3MmZjMGI1NDdjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1MjZhZTU0ODI3MWUzNjExNWVhYjNiYWQxMTM1OGZiNWI4NmUwMDdkOTlmNTZiZmNhMmY4ZTg5MmRlMDUyYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d8793638c4c4d698c4904d06c003aae",
+      "statement": "Thread transcripts are limited to 60 messages of 2,000 characters each and are passed to the model as fenced untrusted data.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/prompt.js#L79-L80",
+          "version": "repo-lines-v1:sha256:a2be09ca4abfc10b7d7ea9e49446f35ab40161ef56093bfd62841db957397949:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGY1ZTE5MzgyYjZkMzVjYWFmNWM4MjY3M2IyYmZiNThmZjdhNzMyNDA3NDFlOTE5OWI3Njk0ZmEzYzIzNGUxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc5ODQyMTllNDUzOGVhYWMxNjgyYjNlMDgzYzBmYzE2YTk2ZDYxZWM3Y2FkODMyYmFkYjM2MDA4NGY0MGY1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI2MmM0ZTI4OTJkZjNlMjYwNTA0MjNkNDMyYzA0N2E4MDkzMmU1NWI3ZDQ2NDcyY2YxZTJmYjgyMTA1MDRkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA2M2MwMDNhZDY3ODgwYjJlNTg3MDdiOWU1MDQ0ZDJlNTE0YzFkNTEwNWFhZDZjZTc1NGM2YzYyN2Q1NTg2YSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/context.js#L5-L6",
+          "version": "repo-lines-v1:sha256:8dea5cb163eb94d58ced1e9a8c9696ef82f855737725c332ccd59af809e8f610:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNmYzhjMmI3OGUzMTZhMjYyZjE2NTRjMTZlY2Y1YmNiOTcxZmNkZTE2Njc2N2UwZmRkMDMwYzU1ZTljMjI1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUwMTViMTQxYmE4Zjk3ZDliODY4Yjc0YjU4NzIwNzkxN2UxYWRiMjk0MjI3MWUxMDNlZDE1MzFjYWZhMGU4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA2NzlkYzg4YmI5ZTNhNjAyMGY2ZmVhZWFmZWIyZDIxMjMzODY5MDdlZWE3NmM3ZWM1MDRjN2NjZjRhYjQ3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVkMjkxZTI3MDMwZmMyMWYxMWQ0MzI2MDBhM2VlZWRmY2VhYzk4YTYwYWY1M2JmYjlkN2Y2ZjEyNTA2ZWQxMCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/context.js#L79-L104",
+          "version": "repo-lines-v1:sha256:7d5199a477ccec052d7549b2bf7b17c613059fd4e611505868031569f4c0df61:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYTJlM2MzODFhN2Q5Y2YxNGNlNmVhZmVmNTk1MTNmYjQwOWUwZmY4M2FhMDI5ZjYyZjQ5YjJjNDA0NTk3YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MWZhOTJjNTJmYzA4Y2UwZDMyM2VhNmI4ODk4YzcyMWJhNzg4ODQ5ZWJiYzg2MjljYTE3M2ViYmU0MTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDQ2MmQwNzIyZmRmYzA2YmE3YmZlNWMyMTA5ZThhM2RlZDY0N2U3MGNjYTY4MTU1NzBhOWU4MzE1ZDBkM2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12843f80e0a44185b58a2bffe92d8cdc",
+      "statement": "A request's clock comes from the tracker's zone for the person, then their Slack profile, then SLACK_BOT_TIMEZONE.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/clock.js#L23-L41",
+          "version": "repo-lines-v1:sha256:a8ca895bb35cfacaede356ef912b13fa959a89312dc86cb5583ea12e626fc264:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMTc2N2I5MWQ4MmVlMGQzMzcwYTk5NDg5NzY2MmVjM2FmZjViMjE3MzU2MDQxNmNhODA3YTZlNjBiYTBhMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkY2QyYjM0YzVjMDFhM2FiZmI4N2M3OTZlY2ZhMGNkMzgwZTlkMzQ3YTQ3ZGQyN2E1MjVhY2U5MjIxYzQ5MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NDMyZDY5ZDNmZGRmZTNkNjI3MGI3OThkNjU1YTQwZjJlMGRkMzk5MGM1NWNhMjU2NTJhYjAxYjEyYTAxYTIifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L131-L133",
+          "version": "repo-lines-v1:sha256:d6e396a7ad210df3f6e63e42cae4d83b9840c9cd602617baf2f943e5ddbac5b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk5NzY0ZTAwZGZmOTkxODc5ZmFiYTgwYWJkZmQyZDBhNjM2MDNhYTdhZjg3MDE5YjBmNGM3NzIzMWVkOTVjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRhNThlNzY0NzA3MTE3NGUyMTc3NzkxYTYwNGYwMTRmODNiYTJiNzA1YjJjMThiNGE3Y2M1ZWYwMmM4MWM1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFjOWYyNjU0MGJlNWE1ZGY0NmY4NzU0MWUxYjI1ZmNlNjIxYTc4OGM0NTZiZGFiMDdjYzA2YWFiYmZlNDFiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tracker.js#L14-L17",
+          "version": "repo-lines-v1:sha256:e5fc38f28b2e2b0aefcb418cf51e3645e1b4a2280b9eb4485239e6170e732853:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxZjZlMzY3YzlmYTk4Yjg4OGZhZWQ2MjA0Y2YyYTdmYzlkOWU3MTM3YThiYWVlNGZkYzBjN2I3ZGU4ZjA4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA1M2I4OWY5OTFmMjcxY2YxNTE0MGU3MzRlZjMzMmI1Mzc3MGRlMjk3YTMzMDBhMTgzZjNkMThlMDY1MWJjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_996e7adc94ba4c20a3c2cbe72ed11ff7",
+      "statement": "Socket Mode is the default and requires an app token, while HTTP mode requires a signing secret; tracker credentials and the Slack bot token are always required for the Slack service.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L58-L75",
+          "version": "repo-lines-v1:sha256:15139f769600303246be4151c85c14b52b5678e2f9bf820ecfef8aae2e648099:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmOTY4ZGQ3ZjM2NWJlY2NjZjAwOTFmNDA4Nzc2ODI0ZTIzNjI2YzZiMDJmYTJiOGYyMjU4NTg0ODFmYjVjMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MGU1NjAyNzc5NDFiZjI1ZDBmMjllODdkZGY1YjkyYjhiNjQ5NDYyOWUwM2Q4ODUzZmY2MjA4M2RmNmE3YjQifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L99-L114",
+          "version": "repo-lines-v1:sha256:d91e01a2feb6330ccd818d131080443723d1b926b642b832e3f3a526deba24c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxZTI0ODZlNTFiMWNiNWNhZGI5M2M1OTU2Y2IyMmE5MjM3MjdjYzY4ZjhiZTRlMThjYjc0ZTI1YzVlZTY2YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4aca8c38565a46338b344512759e6c72",
+      "statement": "In Socket Mode PORT serves only a health check on 0.0.0.0 by default, while HTTP mode serves Slack requests on 127.0.0.1:3000 by default.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L91-L97",
+          "version": "repo-lines-v1:sha256:7d6872e8ca1a08d56c43c9c1fae6224c32928b080d717b685f91153fca428054:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5OTRiNTMwZjdjNzNlZTRjYzEwOWRmOTMyOTYxNjViMTQyODdkMjYwYzc2ZDhjZDA0MDc1NWY3ZGNmNTcyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQyMjVhZmZiMjg5MjgxMTgzOWJjM2NiY2FkZjA3ZDk1NDUwZmVlOWZmYmViYWU3M2M3MTI4YmRlZDQ0MDY4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVmNzA2NDgyZTVhZTA2NmE2YzNjNzg0NTQ0NDZjY2MyZmMyM2MwYjQyMzk3NTJhNzI5MmUyNzhkZTMyNjE3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRiYTcxMjUwYWI4NTk2MTA2YzAyYjgxNzJkMWYxNjgzMzY4NzlmY2U0NDE3ZTVmMThlYzBjMTM4ZTJhOTJlOCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L64-L70",
+          "version": "repo-lines-v1:sha256:5b4c2fffbde293203fcdc4048a1e8001ef8680232bab5bae1e634100475f0362:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk1ZmM4NTIzYjcyZjJlZmRhOGI0ZjI3ZWQ4YWQ1NGUxMDk1Y2FkODM0OTZiYmJiOGRjZDhiNDk2M2QyOTRmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgwN2Y0YjBjNjczNTBiNTM1YTgzZWVjY2E4MTBiZGNlOTRmOTZlMTA5NTI0OGY2NGEyMzFiMTY1OTFmMzdmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTExZjcxMzI4MTJkY2E3ZWI4MDNkNGEzMTY0Y2Q1YTc1OWVlMjc4YzIyZmRjNGFmZTBhZjg0NDEwNmYzY2ViMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg1ZjUwYjk4ZTBjMjBjZWJhYTljZWM2OTZhODg1Yzc1ODM1YTY0ZmQyZTI1ODI5NmQzMTZmNDc4Y2Y1NzZiZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e7360ce1fe542e38c01f8595b0cbcc6",
+      "statement": "The model defaults to anthropic:claude-opus-5-5 with medium effort and 16000 maximum tokens, and SLACK_BOT_LLM settings override the LLM proxy settings.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L76-L86",
+          "version": "repo-lines-v1:sha256:5ec7077c9bfe22bc5c16e1e9942b0c06f1006bef1efc3ff6b33c80fb18ef21f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1OTE4NGQ5YTQzYzYyNTMwYzNmMjlmZWIyYTAxZWNiZGFiODY4ZWZkMjFiNTkxZjYwZmMwODc0NjNmODQyYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5MDNmMzAwNzE1ZGI0ZmFmNTI2MDNlYmZkYWEyZWQzNWY1NGI1N2YzMzJhNTA1MjMyOGY2MzA2ZjdiMDYwYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OGQ1OTc1ZmUxM2UxZTdkZTExMjIxNmZkYmNkNTA5OTc2ZTZiOTkyMWQ1MzBjZGE3Mzg5YzUzZWVhYjE2MTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43b64118bf0e42799ed035ab4b8aad1f",
+      "statement": "The bot must run as one replica because its conversations and confirmations are in local SQLite files and two processes on one Slack app token would split events.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/README.md#L173-L177",
+          "version": "repo-lines-v1:sha256:c28dad657a64c127bb722df5e1d42855819eb2f07369b4ac5a689f18245e97c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk4OTgzZjBmZGY4OGY2ZmFlZmVlMTdhZmI4ZGIyOWI4Yzc4MWM3YTkxMGFmY2ViMjdjZTliZGYxOGY2MzI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDYyM2FlMDM0ZDk3ZTI4ZTBjYTdiZjQxOWI1YzM0ZjFlNTI2M2M1MGE3YjA2OWM1NDM4NmJmMzlhMjBjYTNmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGU5YWU3NTA4MDY1YWYyYjA0ZWYxMDVjN2Y4MjVlY2Y3MWZmM2M5ODgyYzgzMDgxNjFkNjUyNzMyMjYzYTM3YiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L93-L95",
+          "version": "repo-lines-v1:sha256:3150b0321f80c51957ea6cd6f32e07372f5f896ab1535c85c8e5ae2d0c820199:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJlMTI3NGYxOWFhYzNjMTIwYTk0MWY5NmFlYTI4MzBhYjI2MGMxYWU4MThjMmJjODJiYWYxY2E1MGUzZGNhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZkZmM5ZThiNTljNjI2NmU1M2NhOTg4ZWViNWJlNTk0N2I5MzRhZjc0ZjQ0ODE4YjAwY2VhNDc5MzZiZjk3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFhMjk5M2ViZDNhZjZiNDk2ZmE4ZTZjZjdhMWVmZGZmZGJlMjA4OTQ3ODBhZTRiNWY0ODM4MjNlNDJkMWExZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7c1edb63a8948129228bdb3d3043001",
+      "statement": "The Slack app manifest subscribes the bot to app mentions, shared links and direct messages.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/slack-manifest.json#L43-L49",
+          "version": "repo-lines-v1:sha256:42a4d3d1b5443d0552587a376bfafc91e018559bb9df808135af333ffcab415c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ4NDYwM2UzMjg1YzU3MjUxNTM2Y2EyMjkwYjBiZDc3OTc1NTA0YmNiNDZjODEwYzc2YThkNzA1YjNmY2YwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EyZWJmY2QzMTA2ZDU1ZDlmNWVmODY3MGVmOTkxZjk5YTJhOTBhMTJmODdmMTZhOTQwNjFkYjUwNGMzYWY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f66add90742442f890d6bfe52164797f",
+      "statement": "/sudo with no text or with help returns help text, while text that is not a named subcommand opens the create-task modal with that text as the title.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L441-L462",
+          "version": "repo-lines-v1:sha256:b08bcd391e280457658268bfd2b5ebb80498a05a8677b82caf59012c75b988bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYWM3Y2VmZTM3Yzk2ZmZlZDBiYTU3Mjk4ZGQ4NWU5NDExNjM5ZDY0ZmI1NDUzNGY0ZmI2ODMyMzU4ZmNjMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNzQzMTYzYjc1YWJlMmZkOWQ0MGI2MTFmNWY0MmE1YWIzM2Q2ZThiMDdmYjAyYWU2NGM1MzYzNDdkYTUxNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc25278fe863482f99dd1f74b0768c6e",
+      "statement": "Link previews recognise only URLs whose hash starts with #task/ or #project/, at most five per message, so a task opened inside a project view previews the project.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L681-L704",
+          "version": "repo-lines-v1:sha256:0839feeafda4f64b1aee2c7b9142300f565e8e672e167c410df85f5061503d98:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYzlhMmNkNTQ4NTA4MjI1OTMwODllN2FhNDlmMTg1Zjc1MmVlZDNhNmQ2MjEyNDUyODZlY2E2Y2ZhNDhjOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDNjMWM2MGI4YzUyZGFmYzA2ZmM1N2Y2NjJkN2YxOGExNzFkODMwNDgyODYxOTU5OTQ0MTNmYjI2ODI1M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNmJkMGVlOGM5MTQ1NTczY2FjZmQ2MjIyNDRhODIyMzQ3MjlmODU3ZWEyNmE3NGVlMTc2NDU2Nzc4MTMyNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0NTJjNmIwNWI4MTM4MDAwNzE0OTQzMWNhZWFjOGIzNGI5MGVmNWU3N2VlMjZkNzE3MTYzOWI5YmVkNzgwOWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0adfb7aef057484ba921c42cf74bf95a",
+      "statement": "Automatic Slack email matches are rechecked after one hour, the bot's directory of members and projects is cached for one minute, and Slack profile time zones for five minutes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/clock.js#L43-L70",
+          "version": "repo-lines-v1:sha256:ab7377195b283fddd58ae3b25b5a0f48077cb64ac4dcff9df54317ffa1edbc10:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYTljMjBkOWU4YTI3OTk0ZjU5MTA1YWVhNTk3ZTZmZWY0ZDk1ZGQ1ZWVlYTFiYWQ0Mzg3ZDcwZTFkOWIyNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1MTllYWMzMGMzMGUwMzA4ODZkMmZjNTQ5YjQxMjgzM2E4ZGRlZmY3Yzg1NGIzNzcwY2RiNTM1OTI4MjA0YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliODk1ZGEyODZlZjRjNDkzMWMxN2FlYzQxMmQxMDVhNTgzNGQwMjBjZjM4NzIyMmM2YjFkOTQwNjExZGRiMGYifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L35-L48",
+          "version": "repo-lines-v1:sha256:62501e73860abeaf758add74ebc4c230278ce9d3deebbf706d92c77b0f59131c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzODRjOGM5MWRjMDkwMjc0NGRmODM4YTM1ZmRmMTkxOGI3YTQ4MTU5YjliMjdjYjZmNjc3ZWIxOTk3YjdiYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOGJmZjYxOTAxOGQ0ZmQ5OTQxNWU0NWQwYmVhZjRlOWMwMGE4NzVlZjcxMWI5MTlhYWI5OThjMDdhZDU2MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YmY2NDhmZWNiYjg1MjdmMzQ1NTVkNTJhNjAxNGM2YjM4ZTcyZTc0OWZmMDZiOTZkMWUzYzg5MTQ2YjFmOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzMjhiN2NhZGNmODEzYjM3OTBlNDIyODVjMjE1MWFhOGFiMGU0MmQ3M2E3ZmZkZjBjZjAzNjhhZjEyZTQxYWIifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L70-L98",
+          "version": "repo-lines-v1:sha256:a042825ac06c98c66b4e92edac592a4070620adab1dfac77926aef0bc27af02d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YTlhMTEzNTE5Y2RkMTliZDU0ODU5M2RiOGM0YzhmZTI1ZDVlYTdkYjVmM2ZhZGU1NTQ5ZDViZjg3ZTA0ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjMwOGYwNjk4MzNhNGViZDU2YjMyYzA5N2Y1YmQ0OTQzNWY1YjFhNzgxNjdmNjJhMTI3M2JkYjE5ZmI1MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YmRiMmZiYjM0MGE5ZmMzMGVhZmM1MzRhOTZlY2VmZmU0NGZhZjc2OTAyMGFhYWM2M2U1OTUxYTI3N2QyYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73770673db1d4ed0ae7a04a60b218df6",
+      "statement": "Slack channel lookups, including privacy, and people's Slack names are cached for the life of the process; a failed channel lookup is not kept.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/context.js#L1-L27",
+          "version": "repo-lines-v1:sha256:819f30e856eaa3fab3ca8079305973b36d9e21fb5cfbbf506b6e93c2567fa534:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMWZmNmRkZGE0Zjc4ZDdlN2YyN2FmZTEzYzA0MjMzZjI1MjY3ZTBiZjVlNTkwMmViMTlmYmUyMjhiNzcyYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMzc4MDFhMWZiYThkOGQwNmRjNTgyYTQyYjZlOGNhM2U3ODMwYjM2YWRhZTNhNjc2MTAwODg5YzA4NThkYjkifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/context.js#L54-L69",
+          "version": "repo-lines-v1:sha256:fb7cfa1159ba3c651836dfccfd2514303d2b761667d5489c5dfa90cccdd2b183:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZjFjMmMyZjc3ZTc3MmExYmRiOGI4NDkzMmYwMTBmYWEyYTEzNzI4MDhmNDExOGVhZDFhYmZhODkyNTM1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZGFhZDk0YWJlNGViOWM1NzU5MGZlOThkOGZmZjQ3NjQ3Yzk5MjQxOGM0ZDVlOTIyZTlhMDcyMjBkYTJmMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzMTNkMzAxZGE4MDAxZjY1MmVmZTk5ZGZjNmU1MWFkMjdlY2YyZTFiNWRlNTI4ZmE5NDU4ZTkzODczNTczZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f53c6bcfd3be4767a84e2679f7b283dd",
+      "statement": "Eleven MCP tools have Slack versions: search, get_task, list_tasks, list_projects, summarise_project, list_members, create_task, update_task, complete_task, assign and comment; the other MCP tools run the MCP server's code after the bot's place and access checks.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L160-L173",
+          "version": "repo-lines-v1:sha256:0f909103451402c26fc37529601c85e90bc290ad073869edcb2929c24e0d4482:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YjdkZTM0NTI0NDczY2JkNDA3NjcwMjcwZmUwMjJmMjcwNTY5ZGFhODYzODg0MDJhMzdhZmEyNzk1Y2YzYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyZTgyOGUzMTU0YTQxM2NlMWNmMDI1ZjBlOWNiYTdmMjM4OWI0M2QxZGM1ZDM1NDEyNWY4ZWE5MDY5ZDM3OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkODcwNzgzYTUzOTRlN2VlNGE1ZDNjNDJhYmI5OGNlMGUwODc0YjZkMDAyNDdlNTRiZmVmZjFkMWYyMDNlYjEifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L225-L228",
+          "version": "repo-lines-v1:sha256:e156d831b6546f350204fa520bf08b7ba288c2651fd6acdeb8fb9db3b4d75e44:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJlZmJhYmU0M2ViNWY5M2Q3YjZiMDJiYzEwNjAyYWMxNzNjYzIwYTIyYTVjODRlNWNmMjI0Mjg1NzAzYjZjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1MjRmMTQ0YzY1Y2VmNmIzNzhmNDlmNGZiYjBjOTZlNjcyYTBlNDliZWViNzE3NjhmNmE5OTM5NmI2MTYwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI1MTg5MTMzZTFiZWNhM2Q4ZTZmMmFmMjFlMDViZWRjYjE2ZTQzODY0YWY2ZjliNDI5MjE5ZWRlZGY4YTkyZiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L438-L441",
+          "version": "repo-lines-v1:sha256:12786abf629d06fbc068d85b2fc12972dab69128e153c357685d7ef8748b1889:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhiOGVlOWJhNmJlM2RjMzFjMGFjMjZiMjViMTQyMzQ3NDc0MWMzZjFjOGI3YzVmMmJlNjk1ZGNiYzBkNGNlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyZDJjMGQ2ZGM1ZTc0ZDkyZmExNGI5MWRiZWEyNjQwOTBiZWIzNWZkYjkxODhkOWIzNDExODFkY2U5ZjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFlZWM3OTVmMTA4YzIwYjAxZmRlYWI5MDA5ZmY5YzYyMWM0YTQ3NjJiNzljZjA4YTFiZDc3NGNjYjJhZjI4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJhYjEyY2JjODg4ZTgyZmE1YTAxYjQ1MzdkNzM0Yjk2Mjc3YjM2OWE5MzM0MDQxMDI3ZmQyMmZmNGMzMjIwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7775e9bacdb4de58505b95393a124b7",
+      "statement": "Comments the agent makes are signed with the asker's name and via Slack.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L373-L385",
+          "version": "repo-lines-v1:sha256:3812084366c74bce24e23d99a1fe096776af7ced30d610bc5784cbede61a859a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZTZmY2RkNGQ3Mjc0ODdlOGI4ZDdhNDM3N2YwNjJjZDFiY2U1OTQ0NGQ2ZDczYWE4OGNhNTg0OGY5NGI0ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMTk5NWYyYTNlNGEzYTcwZjJlYzZlZWVjZjdiODE2YmQ2OTI3OGQ0ZTNhNjc2YTlmZjQ5MTk0NDBiYWM3MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2NDE5N2RhYmNjOGExZjRlNTZhM2IxYjFlOGY4YWM2NDM2ZGQ1MDkxNmM0ZDVkZjI4ODI3ZjNhNzY1NTIyYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlN2Y3NTFkYTFkZDQ1NjgzZTljMTdiZmRiOGUzYjQzMmUyOGZhN2IyOTUwMmQ4NjYyMWQ4ZWY5Y2U1ZGU2ZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4770aaf7acd64ea6b77195a7e4706a06",
+      "statement": "A card holds at most one table of 100 rows and 20 columns, two charts and 30 Slack blocks, and a card with a time of day that lacks its zone is returned to the model to fix.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/cards.js#L122-L166",
+          "version": "repo-lines-v1:sha256:518fb001dda8b3908341a659900d7f8e564e466d5be4b62b5b1c30bbd3a7dc6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYjZiMWQ3NDRhZjg0MmY4NmY5MmJhNzM5NjVjZmE3YTEzYjNlMjMxNjlmZTJjOWUwZWRlYzlhODU0NGM4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMDgwYzlkNDU1NGQ4NDgyMGNlOGI0MzE1YTQzZjVlZjJmZDU0ZWE4YjBkM2ZlMzRlYTU3YTU4ODQ1YjU4MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYjNmZWU0YTI4NWQ4NmYwODhhODc3ODg5MDg5NDk3NTEzNmIxNzFmNGM0ZTBkODMyZmM5N2EwODIwZTY0MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyOWRjZGEwYTNjNWVkMjAxM2Y1MmZmMTlmOGI1NThiNTJmMWNjZjZmN2ZiOWYyOTE5NTg3ODM2ZDM5ZTE4YTYifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/cards.js#L31-L46",
+          "version": "repo-lines-v1:sha256:294aabc1a4845128e3c399758a12466a66b983083b95caf83a64cc9b9cdc6f69:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYWU0NzkwZDQyZDdkOTMxOGU0MjUwMGQ5MmI2YWU5NTdlMjdhMWFiYTI4ZWYxMTQxMjA5Njk5YTFiNDk0Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2NmU0YzdkNzdhZWQ5Y2UwZjQxMjk5ZmIxMWQwNzNhNmUzNjBmY2Q5YzllOGQ1Nzc1MDBjMDE0OWMyNTY2OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMDBjNzljMzg4ODI2NjMzNWI0NzQ4MGVhMDYyMmNiYzI2NWEzYWFkNmRiMzAzNTVlMzE2ZTQ5NTA3Y2JiNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_df273a3e6e2d47338cf42a2f75f12d9c",
+      "statement": "A confirmation's 24-hour expiry is checked only when a button is pressed, so an expired card looks unchanged until then.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L263-L292",
+          "version": "repo-lines-v1:sha256:3235fa683c9fe0d8ca3e40ed96805111a2cfe674701b71fdab994f2eb59e7c0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMjg0ZjIyMzMwNTgwZGQ1NTdhMDNjY2ExYjg2MWQ3ZjY2M2Y5ZThiYmVkM2E3NjM4N2U4MzBjMDM4ODA1NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMmNiM2M5MjhlNTc2Yjk3YmNmNmJkYTA1MWU5ZDgwZDBkODIyYjVhMDNiYTZlNzQ1OGEzMjgxOWJmMTI4MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4OWYwYTQyMmM5ZDgxZTk5ZjE3YjNjZWRmMTQ2ZDFiMmY4YWQ5YWEyNmM4ZDdlYTYyMWMzMjg0OWNlNzU1ZWYifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L46-L46",
+          "version": "repo-lines-v1:sha256:91b28591107003da765a6a980a886fbe2f54db0e4a57ed86f82d7088b10e4e6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFiMjg1OTExMDcwMDNkYTc2NWE2YTk4MGE4ODZmYmUyZjU0ZGIwZTRhNTdlZDg2ZjgyZDcwODhiMTBlNGU2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFiMjg1OTExMDcwMDNkYTc2NWE2YTk4MGE4ODZmYmUyZjU0ZGIwZTRhNTdlZDg2ZjgyZDcwODhiMTBlNGU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVjNTVhNWVhYWJkYzkwMDM0M2NkNDM1YzQ1ZDVkYzNjZWNiNmYwYWUwMzEyYWViNTg5YzQ2NmQ4MTA2MGNkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmViMTY4OTE4NmNhYjBmMmYxY2E0ZDAyZGE0M2EwZmQyODJiMzZhMGY0MGNiMmM5MmI1MmZiYjZlYjM5N2Q5ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2de81ce90afa4e5e81446b22a74fabe8",
+      "statement": "Linking with /sudo project turns alerts on at once, links made elsewhere start alerts when a check first sees them, and links moved from the bot's old table have alerts off unless the channel already had an alerts row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L112-L116",
+          "version": "repo-lines-v1:sha256:5aa6966f8736b196350ba8a715ea852586eff69bd9c56ee14c996e452a23c7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk0MjBhMjM5ZjNmMWIxOTQ4YzY4N2RmN2MzYTk3OGJhNTYyNGRlM2U3ZDhlNDcyNjI3NDVhNGQxZjM1Y2UzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY1NmE2MjIzM2I2MjlkNDJmYWZjNTcxMjY2NDQxYzI5M2Q1NGU3OGJlYzRkODAwMmM3ZDViMTkyZWQ3YzhmNyJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/links.js#L40-L58",
+          "version": "repo-lines-v1:sha256:9e1289552b343654a15887b556e554116b7463812ee0bcd8a233051bd9c73e28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOWUwOTJlOWVhODYyMDZmZjZiNWJiMzQxOWJkMmNhY2FhZGMzNjUxNDAyMTIwY2I5YmIzYzU0NTViMTJhMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzMjI3NDE1MDFjYzFiOWYyZTBhYjY1ZmNlMzcwOTc3YjgzMGM4MDg1MzE5YThiNDc4ODhiY2IwZjJiMDg5Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzOWNlZjI3MzRiZmJjM2I2NmE2N2Q5NWVjNGUwMDMyMTVlOTdkY2FkMjZiZGRmODRlNzk0MWViM2QyZTdiMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiZTAyZGE1NDE1MWIzM2FiOGYwMDBjMjlhOThhNTZlYjM4YzIyYTM2MzM0YWI4MzE5MjBlMGQwNGM1ZjU0NjYifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/handlers.js#L520-L534",
+          "version": "repo-lines-v1:sha256:ef7e6161178912e52d32054dd8c8fbe1b1e835168a9d0bc183df3d623678c251:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkOWI1NWQyYmE0ZTRkYTllYmFiMTQ3ZDNjZjJjYjg3N2M1OGYzMTBhNzFiMmZlYjdkMTUwNzcyOTVmODkyYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZTJkZjU3ODEyNWU4NmFiMGRjMzNjMDE4MDk0MTk1YzAxOTQ0ODQ3MzY0NDQwZDdjNDc4YmY0YWI3YzM3MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2f351299c304907a0841e34d43d0495",
+      "statement": "The thread transcript comes from a single conversations.replies call with limit 200 and no paging, from which the last 60 new messages are kept.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/slack/context.js#L5-L6",
+          "version": "repo-lines-v1:sha256:8dea5cb163eb94d58ced1e9a8c9696ef82f855737725c332ccd59af809e8f610:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNmYzhjMmI3OGUzMTZhMjYyZjE2NTRjMTZlY2Y1YmNiOTcxZmNkZTE2Njc2N2UwZmRkMDMwYzU1ZTljMjI1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUwMTViMTQxYmE4Zjk3ZDliODY4Yjc0YjU4NzIwNzkxN2UxYWRiMjk0MjI3MWUxMDNlZDE1MzFjYWZhMGU4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA2NzlkYzg4YmI5ZTNhNjAyMGY2ZmVhZWFmZWIyZDIxMjMzODY5MDdlZWE3NmM3ZWM1MDRjN2NjZjRhYjQ3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVkMjkxZTI3MDMwZmMyMWYxMWQ0MzI2MDBhM2VlZWRmY2VhYzk4YTYwYWY1M2JmYjlkN2Y2ZjEyNTA2ZWQxMCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/context.js#L79-L104",
+          "version": "repo-lines-v1:sha256:7d5199a477ccec052d7549b2bf7b17c613059fd4e611505868031569f4c0df61:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYTJlM2MzODFhN2Q5Y2YxNGNlNmVhZmVmNTk1MTNmYjQwOWUwZmY4M2FhMDI5ZjYyZjQ5YjJjNDA0NTk3YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MWZhOTJjNTJmYzA4Y2UwZDMyM2VhNmI4ODk4YzcyMWJhNzg4ODQ5ZWJiYzg2MjljYTE3M2ViYmU0MTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDQ2MmQwNzIyZmRmYzA2YmE3YmZlNWMyMTA5ZThhM2RlZDY0N2U3MGNjYTY4MTU1NzBhOWU4MzE1ZDBkM2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bad09f89f0d54e53890471c8413d95a9",
+      "statement": "Timed dues on task cards, previews, confirmations and new-task alerts are Slack date tokens that each viewer sees on their own clock, while all-day dues are plain dates and due-change alerts use the API's plain-text wording in SLACK_BOT_TIMEZONE.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L49-L56",
+          "version": "repo-lines-v1:sha256:c58de4512fcd767ae60f7cfb40a4976cd1e452ef581aeac085c0b463cb5356c5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNmNDIxOTBiODMyYjgwMzgwMTI3YjJkZjA1NTc3NTA4OWE5ZDBmYjVjYzI1NTM4NGJlZDNlMTM2YmU1OTIwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFiMmM1NzI1YmY1MWZiNDhhZjc4NTY3MjcxYTZiYWFkMWJiZjNjY2ZjZmFmZGVjYmFkZDliODg4NWExYmNmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U0NWY2YzU5ZDlhNWVmN2IyOThhMGI4ZmY0NmViOGY1ZmI0NzM4NDQ5ZDZjNjk4YThiZWFmZDM0MDhiZjExZiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L60-L68",
+          "version": "repo-lines-v1:sha256:8f5719f0724ee5661e1a2d8899bffcfcb78c62954315bc191b88b9e29626e153:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIxYWRmZjMyNjRhYzgzM2NmMzg4MTU3YmU2ZWQ5ZGRjMWE3MGZjMmZhMGFjOWZlZWViYzkyOWE1YzNkNmNmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U0NWY2YzU5ZDlhNWVmN2IyOThhMGI4ZmY0NmViOGY1ZmI0NzM4NDQ5ZDZjNjk4YThiZWFmZDM0MDhiZjExZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJlNDA0MzRlODhiNzdjOGM2YjUxOWJjYTA3OTEzNTVhMjkwZjNiZDRhZDEwOTQxMDNlM2RiZTA2MjVmZjhkMiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L23-L23",
+          "version": "repo-lines-v1:sha256:2a6bf74457c57a585640b92bb861154b882174a04abf6eeede4948340afacb55:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE2YmY3NDQ1N2M1N2E1ODU2NDBiOTJiYjg2MTE1NGI4ODIxNzRhMDRhYmY2ZWVlZGU0OTQ4MzQwYWZhY2I1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE2YmY3NDQ1N2M1N2E1ODU2NDBiOTJiYjg2MTE1NGI4ODIxNzRhMDRhYmY2ZWVlZGU0OTQ4MzQwYWZhY2I1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRmYmY4ZjE3YTI2MmQ3ZjcyMWQ2ZDFiMzc2YzYzODBhMGYzNDI4MTA3ZGYyYTRjZjgwMGY1OGUwYTNkYTI5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBiNmY3Mjk5MmYyMjcwNTUzZTdhNjYyYmFiMzNjYjE5YTg3YjZiNDg4MWUxZWViZDdkYmUyMDUyY2I1OGMxZiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/format.js#L102-L108",
+          "version": "repo-lines-v1:sha256:92f0dbba6ba4bef0085f6a4e60feef2eff56415dbf6adfbe4d82d5581bd79940:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM2YmY0YmYxMGJhNGYwYjQzYTIxYzBiMzJmZjhkM2E1ODQ1MTFlODE0YmVkZWVkZjA3MWE3YTQ0ZTMyNGE0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGMzOGY5NzNiMjcxMTM4ZDJiMzlkYTk3YTVkNmJlMmE1NDMzZjc1MzgwNWE4NmYwZmRmODYyNGQ4MTNhMGJjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTcxOTUxYTMyM2JjNTg2ZGU5YzgxMDAzODY1YzVlZmFiYThlODU4NTc5OTU4MjU5Yjg5NTMxYWJmOWFlOGI4OSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/format.js#L50-L61",
+          "version": "repo-lines-v1:sha256:90fb3489ffd02c39dc96cd7d46cfce40f2eeb4cdb660fcd9cb2cb4497b4b89e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxZDc1MTliOGQ0Yzc2M2IwOGM1YWY3MjViZDc4YTVhY2ZlMmZkOGZmMTkzMzE5YmNlZDJhMDE1NWFjMGQ1NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMzdkNGQ0ZTU4MDI3NzM1ZTIwZTAyNWYwZDk1ZDY0NGMyOTJjMzUzZjlkNWE1ODk0NDUyYjQ3ZTQyMjk5ZGMifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/slack/format.js#L69-L80",
+          "version": "repo-lines-v1:sha256:e18f7860b39cd6521fbb0886712177f297296cc43e443bcb33de9fbefb842536:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZGVmYmY3Mzg0Y2FhMzU4NTcxZjNmOTcxZjM5ZjYxNTMxYWVlM2E3ZWIwOTUzOGZiZTNmZWM1MGRmNDUyODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMDdjMzZlODBmMGIwOTllNTBjNDM2NGI1NWJkYzZhOTRkMWViNTYzYWQ2Y2NiOWYzNzUyNjA1MjU1NmU2MGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MTdhZDE2NDY3NThjYmJiYWEwY2RiNzljZDFiOTZjZTc3YTkwNjdkZWUyNzU2ZTYxNmEyYzYwMTlkZmRkNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkYTYzZmE3N2QwYzJjYzUyODU3M2NhMDE1ZTYwZmYyZGU0OTNhNGRhMWMzZTUzNTVmZWU0NjAyMGIzNWEwNWEifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tracker.js#L1-L17",
+          "version": "repo-lines-v1:sha256:5589c6a8e9194473ce7801fa4da0a1f0edd4cd5e3adabff814fae22cb760980d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOGU5NzEyYWY4NmI4NDkwODcxYjhlZDUwYzczZDFjN2JlNjE5ZDUxYzc5ZTM3OGEzMGIwMGI0MTBhMjNlYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://server/api/v1.js#L145-L148",
+          "version": "repo-lines-v1:sha256:f5f9df10195a996957557b96663fb92ba6b7417aaab34aec30407cd644dfb215:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMwOGMxMzAxYmM3ZmIyNjFlNDZhODgwOTI3NTFjNzExYjZjZDVlNzlkOTQzMjYyZjNkYjRkZmFjNGZjMmVjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MGViNmNjZGIwZmVmY2MzYzlhODgzYzg3OWM5ODY2YmUzMzkzMWNhYWFiZjM2NjJkN2FjNGM0MTNlYzhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhiZTAwNzg5MWRiNjYzNzRiOTYyNTZjNTI0NTkzMDQ2YmU4OTJmOGRmYTMwYjBmNzQzMDIzOTIxOWZjMTQxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE0YTE0NzMwNjc2MGU5ZmIxNTYyYmNlMzY1MzEwZmI0YzcwODU0Y2IyOGRhZjdmNWY4ZThiMTY1ZGRlZThhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c02cfd081374b76bd7a0e1c3d583662",
+      "statement": "With neither the SLACK_BOT_LLM nor the LLM_PROXY variables set, the Anthropic client falls back to its own ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/README.md#L194-L195",
+          "version": "repo-lines-v1:sha256:506aa97288c80ebce788245849c88039e3658682c892b3341228298640fa563f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg2Yzg5ZWMzMzkwMmZjMzA4MGYxZDI0MjFlODFmNmIzYmNhYTVlNmQ2YTI2MjcyZTU2ZTQ2ZjYyMDZlMTg5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY4NWRkZTJiOTFlZGIwNjUyMzg5ZWVlZDI1MmYyMDhhNmE2NTM1YTBjM2U3MWMwNzUzYTNiZTM0ZTY4N2ZiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M3YWYwMGE0OGE5NzU4ZjY3MjhlNTFlOGFiYmQwZDQwY2VlMDQ0MGNiYmM3OTE5OWZhMDMzYTFjOWZiNWRiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU5YjkzMGFjODcxZWRhYjc5MWIxNjY3MTg4ZmYwN2EwNDEzZGY4ZjM5ZDgxZDU5NjI0ZTE4NDMxMjNhNGI4OCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/agent.js#L34-L46",
+          "version": "repo-lines-v1:sha256:92575058e64b21158fc2795cab9cacb66fee759750f691e75ca41c5235d64867:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMDhmZDIzYmNiMTVmZTY2ODMyZTAyYmI2YzJhMzZmZTFjNTMxNzNhMmRmMTIwZmYyY2JiMjJiYWEzNWJiNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMzk0OGM3NDhlNjU1YzhkMDRlZDRkYTY0Y2Q5NzgyZTU2YzI3YjM4ZDgwODA5MzczZmFiNWIwYzRhZGRhYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4YzM1ZmUxNGQxNTA2MGI2ZDE5YzlmNGYwZTViYjU1YjkzY2JlMGRmNzEwNmU4MjkzYmM1NmIzMDU5NWVmNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MjQ5YTBlYjQ1NDMxZDQ4ZjhlNmFhZjBjYTNmNTUyMDZlM2U5ZmFkMWYyOTEwYzhiMmY5YTMwZDI4YjY1YTkifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L81-L86",
+          "version": "repo-lines-v1:sha256:82854bb7c2448e14b9a06045064f68cc7bbf68fd2eef6cc79b141f4873d002d9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODc5ZmE2NDU1OGEyYjdlMjJiYzIyMzdlZjJhOTA5YmZjZjcxYmIzZGM3N2MzOTU4MTRjNGU3NjY1NjQ0Njc0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU5MTVhOGNjODg4MWVmZGM0NjQxNzc5YmExYWMyMTgyYjVjM2MxMDgzN2FlYzQ5OTAzYjY3OTUwMzExMzQ0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc4ZDU5NzVmZTEzZTFlN2RlMTEyMjE2ZmRiY2Q1MDk5NzZlNmI5OTIxZDUzMGNkYTczODljNTNlZWFiMTYxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b402bbd60d514670b7e2eac87c81a17a",
+      "statement": "Production and staging have separate Slack manifests with the same bot scopes and events but different commands, /sudo and /sudo-staging, and different unfurl_domains.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/slack-manifest.json#L13-L44",
+          "version": "repo-lines-v1:sha256:44f8bd395388679b266b399be0eb4261ee793c6971384028937efbbef3bff0f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxY2M0MDM3YTMyM2EyNmZlMTBjYWQyNjU1MDQwZTFmODJkYjAzY2QyY2Q1MjIyN2M4M2Y3ZmJlYjc5ZmJiYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNDA5MDFiMDJkNjUyOWU4MDI2ZGU5NmIxZDFmMTc5MjBmMzIyYmIwZDMyMzM5YzI1ZmIyMTczZjRkZDQ2ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYzYwMGFhZTQ5MzllYWY5MDc2NGU1NThjNWU2MTJlM2RkN2U4ZjcyZjUwNDFhNjc3OGQ1ZGQzMWM1YzVmMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NjBjNjhlMDMyM2RkNWM0NGE3NThmOGU0MTE2ZjkzM2I5MDRhZDg3ZTU3YmMxOTkxMWM1YTUzZDljNTgyZTEifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/slack-manifest.staging.json#L31-L63",
+          "version": "repo-lines-v1:sha256:dc9196d8452ba6f65f7f8293900e6693b4aad7781923e24157ac8e1f4cd1d301:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NWI4YzViZjg2Mzc0MzY3MWRlZjNmNjMwZWIyMzJkNTlhN2E2MzRhMDcwZmM0MzZlZWMzN2E4Njc0ZTZjMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMzJmMGJlMGFkZDg2NGI1NGEyODU3NDQ5YmRjOTAyODA0NTkzODUzMWQwM2ZmZTViZTliNWMyYzQzNzI4NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmOWU2MmVlMGQyODhhODRlMzcwNTEyOTA5NTI1ODUzNWRmMGJlZDZjZDkyZDQzMWVlNjYyYzk0ODViNjc3ZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d43a015de05c49a4990df22b09ef6de2",
+      "statement": "The Socket Mode app token needs connections:write, while HTTP mode takes events, interactivity and the slash command at /slack/events on a public HTTPS address.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/README.md#L124-L125",
+          "version": "repo-lines-v1:sha256:09f40a56b1d3ee7d4642929b72e9343852ab87ae87c331f35c7dadfe97cc3f52:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJmZDExNzA1MjkwMjkzYTc1ZmRkMWUxYjUwNTAyMzY1YzZjNDQyMzcwNzEwMzRlMmNmMjczZmQ1NWI1YTJiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYzNDBmOGE0NzM1Y2MzNjdiYTA2NmUzNmYzM2U0OWI5ZWJlMDU5NGQwOGFlY2Q0MGQyMjNlMmI0OGIxMGUyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE1MmVhZTMzNTM3ZDE3MjVkNjVkODhiYzVhYzNjOTRhMmY3ZDI3MmJlMjJjYjBjOTYzNTJmMjIwNWUwMGEyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEwYWViNzBmMThkYmVlODg1YWI3YTQ2MDU4NDlmNGI5N2ZkNWVhZGI4YjFhNGZmMjZiMGUxYjYzMzg4N2UxZCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/README.md#L143-L146",
+          "version": "repo-lines-v1:sha256:4f12a1acf2572b1810a28554915ea5573a1b7f2dbe61ca3f8455a5fec9148669:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNlM2MyYmE1YTkzMzVkZjNjNTM3NGY4YTU3MmI1NDhmNDBkMDA2NTI1ZTQ2ODNlMDFmYzk2YjJiOTBiNzc4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhjODFkYThhMTUxYjdkNGY5ZDAyNjVjM2E3MjhlNDk2MWNhNWUyNWUwNzcwYWFmNzIyZmUwMjkzZTFmMTI4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjlhYTYxZTQ5ZjZjMDc5ZTJmZjY1M2FkNjRkOWI1NGUxNDYzM2U5ZWFkNjNkYmVkM2RlZjYxNjQxNjdmMWZlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdhYjRhM2NjYzFhYzE5NzNlZGMyMTQ3NTFlODBjMmFiMWY4NTRiNWYyZWFkYjMzOTczNjRhMmI2OWIwNTgzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2365240a1dc461892071f059ff55db9",
+      "statement": "sudo-tracker chat --as runs the same agent, access checks and confirmations in a terminal as the named active member without Slack tokens, treats the terminal as a DM, and keeps its conversation only in memory.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/bin/sudo-tracker.js#L4-L27",
+          "version": "repo-lines-v1:sha256:cb5e451f2d9c43c9583e019f1766e8dcb679419b9a67ab9c9f689f911bce60d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZWFkZGRkYTJjM2IzNWRjMzRkYzkxMzIwNzMzYzcyNjNmYjg2YmVhNTdiNjU2Yzc2MTg2NmIzMmU1ZmU4NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NDQxMzk1ZTllYWQzYTYwYzM2M2RiYmIzNDAzNDI3ZmM3ZThiNDNmODM5ZTNmMTViYWYxNzAwNTIyNzk1ZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmZTA0MmYwZTdjODhmMzFiNDg1YjBhODA5ZWQ2N2ViZThlYTIzY2Q2MjcwZDE1YTA2ZGNjNDAzMTE2NWU3ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZjI0OTgwZmYzMzhjODkyNzk3ZTg0ZjViMDAzYTExNjZkNDI5YWU4Y2ViNzMwYmM5MWYyNjQzNzIxMzdlNTgifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/chat.js#L1-L56",
+          "version": "repo-lines-v1:sha256:57875ec3314399bb17b4108309ec04e4ef93bff08dfed7527997e807c51516d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YmI5ZTY4NjUxZmEyMTZlMGE1Y2Y1MjdmN2ZiNzliNGQ2ZDgyMWQ2Zjg5YzA3NTI2OWQ2NWM4ZTcxZDczMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZTkyOTE1NDlkMmQ2ZTliZWI5ZmQ0NTBhMzMwMzBjYWRmYmM0NGYyNjkwYjQ5M2ZlZjYxZjM5NGM2ZGRiN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYjY5NWM5ODBmNjkyMjAyMTNmNzUzMDgzOTcyZDY2NzhhZGFhODFkNTc2NzBjZWJlNDdiZGRmY2YzMDliZDcifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L99-L107",
+          "version": "repo-lines-v1:sha256:4f10b13b688e286d2aa2a91338805db077e28ef7c224b1d4e405d3ac9b413eda:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFlMjQ4NmU1MWIxY2I1Y2FkYjkzYzU5NTZjYjIyYTkyMzcyN2NjNjhmOGJlNGUxOGNiNzRlMjVjNWVlNjZhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjllN2U5ZTEwODNlNWZkNjIzNDEzYWYyYmEwMjc2Y2Q2NWM0YTEwYzhjMDQ3ZDE4OTA5ZWZjYjQ3OGQwNTFlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fb8dbad5c4f4b6587e691a751b1f5f8",
+      "statement": "In terminal chat, --project sets the linked project, --yes or --no decides held changes without asking, and a trailing message runs one request and exits.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/bin/sudo-tracker.js#L4-L8",
+          "version": "repo-lines-v1:sha256:400160d6cd1f5cb4bd020d733e441b55a3b1892916c8629752ee85793f210f54:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNlYWRkZGRhMmMzYjM1ZGMzNGRjOTEzMjA3MzNjNzI2M2ZiODZiZWE1N2I2NTZjNzYxODY2YjMyZTVmZTg3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgwYjE5NzdiOTI3MjlkYzY3NTdmZDIyM2E4Y2Y3YjRhOWFjNGU1ZjRiYzk0MmQ1NGMyOTM2MjUxYTNkOTJmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZlMDQyZjBlN2M4OGYzMWI0ODViMGE4MDllZDY3ZWJlOGVhMjNjZDYyNzBkMTVhMDZkY2M0MDMxMTY1ZTdkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM4Y2M2MzMzZjE3MjIxYTI0YzRjMGQ2Y2FmN2U3MWNiZGQ5ZDM0YmQ5MGRkZDU0Y2Q0NTU4M2E4MWJhM2I0MSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/chat.js#L78-L109",
+          "version": "repo-lines-v1:sha256:e2bce50c76e083cab1b39d04074a547e0cf2a1409634ecd15a3facd66df5afcf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MDQ5NThiN2Q4Y2MzMGQ2MGM1Y2EzNDE1OTJhMDQ1MmY0MTY2MWQxN2MxMDZkNjFhZTU1YzZkNDgxYjJmMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NzhhMDdmNWU3MGFhMjU1NTZlYTAwYWVkZmVhNGRmOWVmOTllZTg2ZDI3NDI3NWUwM2I3ZTk3YjRmY2FkNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmNzVmOWI1ZTZhOWQxMTE5Mzc1Yjg1NDFlN2VmZTRmZjUzYTdiNzNjNTZkYmVhOWQxOGI4MGQxNjYyYTYyN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjOGUwYjRmNjNjYTdjMjY3ZmViMmQxYmQwMzkwYjgyZGQ2ZTEzYWFiYzE4MWNkMDZlY2IxMzZhODBjMDI3ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb8eadaa13a9427fa415f9c828b80e32",
+      "statement": "seed-staging.js can be rerun to prepare test people, three projects and a bot on a staging tracker, revoking the bot's earlier keys and writing a new one to a file, and refuses URLs containing production.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/scripts/seed-staging.js#L1-L27",
+          "version": "repo-lines-v1:sha256:7f17493a4fc164ca786131035be3701384374d5a47c6e557ac4448f802101f51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YjUzMDAwZDEzNjA0YjFkODU3YzdmNWFhOWI5OTE4YmU5NzNjMGFmYjk3MzAzMmFiMmY5OWVlMDQ4MTk0OTQifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/scripts/seed-staging.js#L85-L126",
+          "version": "repo-lines-v1:sha256:94e01f4d8eaec39fa2b86ed68a65eaba6b2aefbc720dc6378bab962330cddc7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZmU0NmNiZGQ1YjZhZjk3OTdiZTgwMGM0NWE5OGJkMzZiNjgxMWExOGFhYTEyODYzMDQ5MzdmYjE0MWJlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMmI3ZWM5ZGYwMzViZjRjMGJjM2M2NTFkNWM1MDZiOTdlMWYwNzdjOGRmMjJkZjdkZThhZTYyZWZlZjQyMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZTYyY2QxN2Y0NDRjY2M3NTQ3M2M2YWRkNWEwYWIzODIyY2ZhNzJmMGI1YmZmOWYxYjk0ODhiNTBmOWMzNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1MTI4NTdjOGZhNThkODMyMjY5YjVjOTJhNTU4ZTg0MzJjYzBhYmNhNzc5ZjNjYTIxOGRkNjBkMTNiNDhjOWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdf280818c20467984f62b5e5bb536e5",
+      "statement": "The key seed-staging.js makes does not act for people because the script omits actsForPeople, which defaults to false, so the bot refuses to start with it and the tracker refuses requests made for a person.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/scripts/seed-staging.js#L123-L123",
+          "version": "repo-lines-v1:sha256:913a875fe12580772d5c88169ff4e0daee61bc5220c649716e860cbef85a9ac5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEzYTg3NWZlMTI1ODA3NzJkNWM4ODE2OWZmNGUwZGFlZTYxYmM1MjIwYzY0OTcxNmU4NjBjYmVmODVhOWFjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEzYTg3NWZlMTI1ODA3NzJkNWM4ODE2OWZmNGUwZGFlZTYxYmM1MjIwYzY0OTcxNmU4NjBjYmVmODVhOWFjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQwZWNkMTcyNDA5MGQ5MWIwOWZkNWI4NTk3MmZkNTAyZTJjODNhNmEwM2QyNDJlMTJlNDcxYWZhNGNjODk2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2QyZDE3Yjk4YTM4YmEyMTNkMGIxNzBmNmZiZjk3OTA0ZDE4OTY4ZmE0MjhiMTdmNGVmMDFkMDY4MjdjYTAyNyJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L24-L32",
+          "version": "repo-lines-v1:sha256:40e9327c457f3fafe071dc80f35b9ffedf6983b5f5ae08d811e7e97270322974:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFjYTcxZjA0MDIzNjVlZGYzMTUwNzMyY2RlMGJhZDliMmY3NDA5OWZmYjcxYmMxNmZlMjE5ZTFiYjllZDIyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM5ZTNhMjQ5MDk0MjcyZDU0OWJmNTA5MDcyYWU1YTUyMGExYzdiMjgyMjE3MjEwOTg1MmIyZTU3NTNiZTBlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA0YTAyM2UwYWYyNzUzZGVkY2JjOTNjM2Y0YzFjZjNjNWRiNjdkYzAyYzhhN2YyYjFiNmMxMGFkYjcxYWMzNiJ9"
+        },
+        {
+          "resource": "repo://server/api/keys.js#L82-L85",
+          "version": "repo-lines-v1:sha256:249ad61ca64a1a2cd233c71c478b0390a278b78d7069091b01289c6011394b27:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODcxNTY1ZDRiYjFiMDUxZDk2MzE2M2EzNzEyYmE3NjYwZjg2YmU4MjAxNzA5ZjZmNGU4NTA3NzBhNjY1MjM1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODdjMmIwZjJkMmRkNzZmYmMzOTg4ZDlhZjhmMWVkZjgxODJjYmFkNjgxNDk0YmE2MjdjODUwNTcxZWUwZDQxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFmNjBlM2QwYzc0OTU0NWQwNjg4NjhkZWEzODUyMDEyZDkzNjk3YjM3NDUyNzM3NTRiMzQ2YWQ3M2MxNTgzMyJ9"
+        },
+        {
+          "resource": "repo://server/routes/bots.js#L26-L32",
+          "version": "repo-lines-v1:sha256:c393627ffde3b432bac5bd8fedda0389ba71c21419904f1a95ab411e8387af81:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg0ZjM1NWQ0ZGJiZTBjNmJmYzFiYTMxMmEzNjU3M2U0ZDk1YTVhYjM0NGNmNTBhYTYzYmI0YWU0MzU0ZWJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzAwZTU3MzM3NzRiZDk2MWFhZGM3NWU4OGU2YTg4M2FlODFlMGM5ZjVjMThhY2M2NWE0MmQ2MmQwOTYwOTI4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY5NDk4MzRiMTYwNzMwN2E1NjNhY2QyMWRkNDhmNGQ4NDM2NjY0Mzk1NmViYzJhYmFjZWM2NDliYTRjN2ZmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_513d6c250c3440b2af05c4a2a1c56a4c",
+      "statement": "parity.test.js fails if an MCP write tool is missing from the all confirmation policy, but it does not check the edits policy.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/test/parity.test.js#L36-L45",
+          "version": "repo-lines-v1:sha256:e63243646cd7a8e9c875403ab18939e556f4bc0fe41ea5a7cc6dd4b00871c956:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MjAwYjdkMjA1MDkyYzgyMWQ3NmI0M2MyZTA3Njk3MzQ2NDA2Zjc5MGJhZGM2MjdlY2IzMmRmMmJmMWRhMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiZTg4NzI4MjA4Y2YxMDBjNDVkMjc4NWMxYWQ1NWUwY2ZmNjVkNTU4YTU1NjE4ZTc4YzUzMTVmNmY0Y2MzYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMzViOWI2M2U1MzYyN2IwOTZjMDEyYTIyMDVlYjc5NTI1YmVmMmUxMzc3YWJjZWNlZmZlOTJkYjgwZTE3YmQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:51:55.480Z"
+  }
+}

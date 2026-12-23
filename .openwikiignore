@@ -1,0 +1,37 @@
+# What OpenWiki must not read or describe when it writes openwiki/ (gitignore syntax).
+# Secrets and local data. OpenWiki doesn't read .gitignore, so ignored paths that matter are repeated here.
+.env
+.env.*
+!.env.example
+data/
+backups/
+*.log
+.railway/
+apps/android/local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pass
+*.pass.txt
+# Dated snapshots, not the current state of the code
+docs/audit/
+docs/redesign-mocks/
+CHANGELOG.md
+packages/*/CHANGELOG.md
+# Generated or binary
+pnpm-lock.yaml
+dist/
+node_modules/
+test-results/
+playwright-report/
+.gradle/
+apps/android/out/
+apps/android/build/
+apps/android/app/build/
+*.apk
+*.aab
+*.idsig
+assets/
+apps/android/app/src/main/res/
+apps/android/gradle/

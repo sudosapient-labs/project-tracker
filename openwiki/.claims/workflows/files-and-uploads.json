@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d70452fa2d164a4e2b3244276a7b4ffafadf35b7e8d37462a220f4b26a545e3d",
+  "claims": [
+    {
+      "id": "claim_aab9a74d334b40c8a7387ac59c1f97ef",
+      "statement": "The app's /api/files and the public /api/v1/files share one upload and serving implementation, createUploads.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1-more.js#L1055-L1085",
+          "version": "repo-lines-v1:sha256:c75a813225f333e097ed2432cb103d7e7fff6da4743cab0a8dcc43db9d436ddc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4ZGFmZjg4ZjAzMDI3YTQzN2MwOTIxNWJjNGQ1MWI0YjA2ODZlNWQ1MjlmNzkwMTU1ZDc1Njk2NTM5NTkzZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MTA0NDAxNWY3MjU0ZTQ2Mzk4ODYwMGMzMjYxOTE0MzhiZTdjN2FmZmE4YmNkNTE4YWEyOWJmOGM4ZjM5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyODljMDIwMTNhM2FlNDE5MDNkODIzOWM1ZjFiNTNmNGFlZGY1NjlhZDIzOWI2ZWNmMWVkNDk0ZjI2OTIzNWIifQ"
+        },
+        {
+          "resource": "repo://server/app.js#L169-L179",
+          "version": "repo-lines-v1:sha256:ba6807000cf1b7d40041bb5086049f31bed3d36a871b4d856ca200cdeac53d6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzljNGM1Yzk2N2QyNmVkODkwZmRjNzQ2YzRjY2FlZTY5ZTBhYmIzMmU2MGY2YWVjZTFjYWNjMGIzM2ZjYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NjEyMzY5MjExNDc4M2Q4OTczYTdkNzFmMWIyYzJiOGYyNzEyZGExMDU1MjYyOWNmY2IzYmUyMDllYzFmMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyN2JmYzFiMWJjOTdjODU1M2JmYWY0ODY1NzhhZTg4ODNlN2I2OWE1NmQ4OTJkNTIwMDZjYjc0MzE3MGU2NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxY2E3YmI0ZTE3MjU0ODYzOWY0ZDJiMGQ3ODc1YTNiYTE3YzY2YzhmMDA0YjZlNGVlZmU3M2Q1ZWI0NzdjMWYifQ"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L34-L40",
+          "version": "repo-lines-v1:sha256:dc768b7bf731cce0e43a28edda9ae40c2cf67986dfa6a8bd9d4f4a168b1f0844:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk4Yzk2MDk0OTk3OWYwOWUwM2JiZDk1YjViZGQ0YmNjNDE5MDY4NDQwMDEwZDNmN2E4MmJlNzlkMTEzNDkyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzMDJmMGJhNjBjYjNhNTQyMTI0NjNmZjk5OWUwMDg5YmM4ZGE0MjZlYzBkOTEwNDZmYzJhOWJjNjY4YTk5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdjZGQ1MDRhMjRkMWI5YjExMTJlYWRjZjU2ZWRjYTI1NDk4NDBmNTA3M2RkYzQzY2ZlMzY2MjJkYmIwOWUwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FlZGE2ZWUxOWU1NDYzOTBiYTQ5OTU1YTgxMTBmZTk3YWJhNmYyOTc0ZDNkYTVkYmM0MDA0MmIxMDA0NmVkZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_108180d4802e47cb82b413d104bbd472",
+      "statement": "An upload streams to a .part file that is renamed when complete; an interrupted or oversized stream removes the .part file.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L78-L98",
+          "version": "repo-lines-v1:sha256:1d656926c0a76d25f628fc9b27fca2feebfd115c51a1ac6da21e1f2d6f053b82:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1YTg1MDE1ZjRmOTYyNzNkMzcyY2E4YTIyYTdkOTQ1ZGRiZWI4MDA2ZWY3MDEwYzhjOWY3OTVlMDg1ZGE2ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ODZjZmVhOTIxMTY2NmZjMjBhNjYzMTU5YjMwOTNkMDIyNzZkY2M4ODBjMWFkMmM3NzYyNzkwYzA1M2E5NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNjdkZTdmOWExODM1ZTg2ZjE3MGE1MjRkYTk2NGQ0ZjM4MjZiNzU3MDc5MjQzZTM3MjVlOWQ0MzRjYTYzZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca57074126d44a618286cf9f288d0464",
+      "statement": "The transaction that records an upload re-checks the session or API key, project, edit access, quota and task, and if it fails the stored blob is removed and nothing is recorded.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L105-L153",
+          "version": "repo-lines-v1:sha256:ef5d819abc8442db744a9035ec9888d9610c07e14087c2389009c9b641f85704:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMjEyYjc1YjkzNWZhN2U1NmU5ZDk0MzgwZTYxYTFlYTE1N2YxZTRkN2I0NmNmYWY0NzVjZjg0NGFiMjZiMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZTlkZDY5NzhiYzIwNDIwNzE4N2UzMmExZTRlOGNiYzEyMzBiYzNhMzExNzIwNzI5MDRiZjU1ZTJiYjdlZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYWU0NzhiYjFkYjE3ZWYzZGI0NGUxM2ZhMzg4ODYxNjU2MDdlMDQwMmRjY2RlMDRmZjcxZTE3YTYyNGI2YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MmE2ZTQ1NDRlMzAyNWYyZjFlNjllMDQwYzc4YWM5YjRlYjhhOTE2MWQ1N2YyZDRlMWI5ZWNmMjk5NzgwMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_476d4eb107d74792a63c65611d13e6fd",
+      "statement": "An upload attached to a task adds the file to the task's attachments and writes an activity entry in the same transaction, and the changes are published to other clients afterwards.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L124-L155",
+          "version": "repo-lines-v1:sha256:1745d32df64cae44e7310859dad217c15394ffd89e42ddb437eae9dd876c6b4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTY2ZmVmZTk0NDZkZmZlMjIzMjk2Yzk4NWZmZWE0YjNjYmZlNTBlNmQ3MmVlNjY3NGQwOTBiYjJjZmMxNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZDMxODM1NDhlMTYwMjAwZTI3YzY0Y2Y2MDAxMDU0YWM3MGFjYjAzZGExODNmOGU1ODU1OWIwYzc0OTI5YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5YzhjNjM3MjViMjAzMDYyM2Y1Zjk2MTZhOTEzOTk5NGY5OGQ3ZDg4ZjQ4NWNjYzYzYWRhM2QxMWU3ZWY3ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNGE0N2FjYTZmODRkOTcyNTE3OWY2Y2E5NTJjYjhmMDIyNjEzNjFmODFkYWE3M2M1NjdiY2MxMTBhZWQ4OGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce085e6309c04214bdad41c807a85d39",
+      "statement": "The browser client refuses to start uploads while offline and offers a retry when an upload fails.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/actions.js#L975-L1016",
+          "version": "repo-lines-v1:sha256:1f66d9a94bb19972ce1d74737504b4642747fce129c4fe8057b1fe4b58d44e85:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNWU3N2Y3NGZlNDVhZGYxNzBiYjEwYTFiM2U5OTIzMGNjNDk4ZThmZmQxYjVjOWI3OTM3NzljZjc4MzM0YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGViMjMzMjE0MjdlYTQ5MzMwM2VjZThiNTlhNzM0N2QwZmVkOThlYzEzZTFhZDIxYTI3NjJlYjQxZDcwNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkMzU0ZTMxNTlkZjEyMjA4NWZiNjJmYjE2MTA4ZTc2MzRmZTk0OTZmZTc4MTE3ZDk5MTYyZDA0M2U4Y2MzNWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c005e6cd015b411e804629bb29b2f4ed",
+      "statement": "Upload names have slashes, double quotes, line breaks and null characters replaced with underscores and are cut to 255 characters, but POST /api/v1/files refuses a name over 255 characters first.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/schemas.js#L652-L656",
+          "version": "repo-lines-v1:sha256:6bf48a6f14843e25755079dd6042999b0e154b0cd7d40a74dd4b7c3aa3498e89:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMyMTY4ODE5MDA0NGUzMzQyZGQ0MTQ3ZGM0NTA0MjA1NTJhZjRlOGIxZDJkMjg3YWE5MjA3NmZjYTJlZDkxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNmZTVmMDQ0ZjZiZDk5MWJiMmNlN2IxOGIxYzUxYWM3Y2UwMmMzOGMxYjJiNTk0ZjY0NmZiMmEzNDdkNjc5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVlOTEwOTFmZmFkNjFjOGMyZjI1MjAwMGU4Njk1ZTc0NjM2YTMxMTZjYWYwNGYzNWE4MmZlYjMzMjIxZjBjMCJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L15-L18",
+          "version": "repo-lines-v1:sha256:bc37693ca6d10638bbc39f5b1faaacf329355a42cc79d04ab49bb0fdee5a888e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJhNzRjMmM0NjhlNzY1ZTA5ZjAxNmFhZDQ1YTg3ZjFmMTAxMWJiNjVjZDJhOWNlMWNlZmY4Y2ZlMDcyZDIzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUzOGZlMjYyYmQxZTEyZjg5Mjc5NWQyM2I0MGJjYTFlYWU3MmJiOWNkMzIyNmFlZTMwNGNhYzhhNDY3NGZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JmNWY4YTMyNTgzNzcyZTE0ZGVkYmE0NWNiODJlNWZkODM1ODdhZDE5M2U4MTE1YWE0MmU1M2QwNmJhNzc1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI4NmI1Zjc2ZTUzNThiYWUyZWNmMTc0NGI5Y2MxM2Q3NmIxMmE5YmU2ODJmYzdhZTQ3MWQ0OTQ5ZjAzOWIwZiJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L99-L99",
+          "version": "repo-lines-v1:sha256:2adfa40460499d63fde5696bdb9f130485da79836028d36b289fdd3748143983:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFkZmE0MDQ2MDQ5OWQ2M2ZkZTU2OTZiZGI5ZjEzMDQ4NWRhNzk4MzYwMjhkMzZiMjg5ZmRkMzc0ODE0Mzk4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFkZmE0MDQ2MDQ5OWQ2M2ZkZTU2OTZiZGI5ZjEzMDQ4NWRhNzk4MzYwMjhkMzZiMjg5ZmRkMzc0ODE0Mzk4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjBmMzk3M2ExODk0NDgzNWVmNDQ5MDVlNWVmZTM4NjczNGM0NzM2NWRmYmU2ZGRkM2JiOTQxZTJmMWZhZGExOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUwY2YwNjNjMGE0MzQwN2E2NzQ0ZWQzNGQ2N2M2NTUyYzY1Y2NkMmJiNTZlNTVjOTcwZjhkY2UxZTRiZTRhMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8557d063a423422e946634c5ea88e6e8",
+      "statement": "The displayed file type is derived from the file extension, while the stored mime comes from the upload's Content-Type and decides whether the file is served inline.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L175-L176",
+          "version": "repo-lines-v1:sha256:489965bd406f073e091fc3a71bcf332d516cd213f85412b06b097aa8f15a64ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE2ZGU5YmFjYmU5OTUxZWJmY2MzOTIwNjQ3NmEzZTkyOTkxNTA4ZTU3ZWM0ODNiOWE3YmM4MGFlNGY4YjVkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGIzMzIzZDMyNjhiNGFmY2NlYjBhMDgxM2Q3N2RkMTA4ZjBjOTgwODc0NjkyNTFkYzQ4MjU2ZDgzMTcyODFmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVmMmI0NDkyN2M2NGI4MDA4MGE3OWQyY2E3YWUwNmMyYjk2MDdhMzQ3ZDlmZWFiMmU2M2MyNDA3NGE1NzhkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWUwZTc1ZmE0N2IwNDI0ZDQ2ZDRhYjRhNDA0YzZiNzI4ZmUxYWMyMmNjYTlkMDczMzc5MjQ2ZjM0MzUwMDVhMCJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L99-L104",
+          "version": "repo-lines-v1:sha256:9aa97092bf92842cad4f5f23497a678da79d65c00b4a2100f2355324a97239b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFkZmE0MDQ2MDQ5OWQ2M2ZkZTU2OTZiZGI5ZjEzMDQ4NWRhNzk4MzYwMjhkMzZiMjg5ZmRkMzc0ODE0Mzk4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjkxZWU5MTgyOGQzZTI2NWI1ZjRjYjkwZDM5NTI3OWQwNWVhYWI1MTM2Y2Q5MjBiNGI1N2UzNjJlNTVlYmYyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjBmMzk3M2ExODk0NDgzNWVmNDQ5MDVlNWVmZTM4NjczNGM0NzM2NWRmYmU2ZGRkM2JiOTQxZTJmMWZhZGExOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM5ZjgyNmVhNzE1YzlkNzA0YWQzMjQ5YTUyNTNjYzhiOWQzMzU3NmYxNzk0ZDlhM2EyNGRkYWJhZGM3MDBkMCJ9"
+        },
+        {
+          "resource": "repo://src/core/file-types.js#L4-L18",
+          "version": "repo-lines-v1:sha256:f1ab936ef92e328ea1b9642676621b6afe149e9e08e6eba305f05d7ac6cccada:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNmJiYmUwZjNlY2RjMjJiMDgxNmI5Y2FjZWUzYmNhZDM3YjMwYjFhM2M0YTFjY2JhYmIwOWE4YzRhOWI1Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMGEyMTk3NjRkMWVhMjZkYjM4NmM1Y2M3OTcwYmIwN2ZmZTc0MzY3NTdiYjM3M2JkNTJiMjRiZDU1MzE3ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiNTk5YWE4YWEzNzQwNzc4ZDdjMTVhZjM5N2I4ZTZlMzg0ZDFlMzY3ZjhkODAzZmE5NDEyN2QzZTNkZmMwNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4eeb67b89164ead95fdf684005fab4f",
+      "statement": "The per-file limit MAX_UPLOAD_MB defaults to 250 MB and a larger declared upload is answered with 413.",
+      "evidence": [
+        {
+          "resource": "repo://server/config.js#L108-L108",
+          "version": "repo-lines-v1:sha256:1d648bd879b5ae499109d21fc7363c4212575be97b22da4be5276a2271944c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ2NDhiZDg3OWI1YWU0OTkxMDlkMjFmYzczNjNjNDIxMjU3NWJlOTdiMjJkYTRiZTUyNzZhMjI3MTk0NGM1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ2NDhiZDg3OWI1YWU0OTkxMDlkMjFmYzczNjNjNDIxMjU3NWJlOTdiMjJkYTRiZTUyNzZhMjI3MTk0NGM1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGI5ZDQ1NDVhODg1N2M0NDNkZjgwOGZhMTk2ZmQ1YWU3MTNkNGNiMWRhNWE5ODg4MTcyZjQ1ZGNhODhmM2I2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWFlYmE1ODYxNWE0NDI1ZmU4NDkwN2RlNDFmY2UwNmQwZWE4NGRiNGI4OGIzOWYzNzJhNjEwMGFjNmRhNWI0ZCJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L46-L47",
+          "version": "repo-lines-v1:sha256:0c95828095fd06a6a06f929551117df2d170968ec8f3ed86207a72dc945ec8ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRlNGUyNGRjMzlkODg0N2FjODMxNzk0MzM3ODVhYTFkNzUzMDM3ZTVmNzUzOTZmMjYzMjVkMzQzODQyMGRiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ2ZjE1ZWVlZDM5OTYzMDVhMzU2N2Q5ZDgxNTkyNWFiNGVkNjc2ODNlYWYwOWFjMTkwN2Q5MGEzNjliNDMyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNkZTBmYTJlYmIxYTMwN2RmZDMyNjlmNzFlNDBmMmVjM2Y4YjUxNjhjMTliYmI3ZGJhZmU1ZmIwNjcxMGYwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRhNTYxOTMzMDgzMDVhNTY1MDIwNDNlNWRhZTM3N2Q3OWI3NDA5YzE2ZjgyMGViOGFjMjlhMzU1OTRlOTQxMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1eeb789edc2342d398a70b1095e43d84",
+      "statement": "The workspace quota UPLOAD_QUOTA_MB defaults to 5120 MB and MIN_FREE_DISK_MB keeps 1024 MB of disk free by default; uploads exceeding the remaining room get 507.",
+      "evidence": [
+        {
+          "resource": "repo://server/config.js#L109-L112",
+          "version": "repo-lines-v1:sha256:d216a0b4bbeb4e44452b8fc5cc74cd73bbaa29b2a565a4f68cedb5f8bdee0045:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzExOWJiODUyZGRjOTA4OGVhZDhlZGFjN2EyMDA4NTVjNGRlMDVkNGY0ZTgyMmRlYjlhMWI0MWIzY2ZhMWI5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhjNDc5OGIyZTJhODAzZGEwMGU2ZWUwMDUwMTVkMzQwYTE4Mzk3YzVhMGZmNzYwMmRjMTg5MWNkOWJmOTNmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjk0MWQwNzMyNzhjNzAxODcwMWJmOGM4OWUwYmU5ZjFjYjVlYjY0YWUxYmIyMGNlMDI1YzYzMmJkOWY1MmVmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGViZTcyZGQxZjhiZDQ5YTUyMzU0MTBlNWViODNkNmI0MDM1ODk2MWFmOGZjMjUzOTlkNjZhNzRmNzNjOTIwYyJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L58-L64",
+          "version": "repo-lines-v1:sha256:6191a2390481565d552d4b86122e4fad82efd9f36222e8ca857b96495295be6f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAwYTZkYWNhZTM3M2YzZTYwNDJiYjMyODI4Y2RlNTlkNjY3OTFiZDI0N2RiMWNhOTAxN2M1YTc0YmIxZThiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWMxYWI0ZjJiMGY4ZDVkNmVlM2EzYTMwMTE5MzdkMThhYzU1OTRmZDNlMmM5MjVkM2VmNjVjZjcwMzM5NTcxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFmOWRlNzQ1NjhlOTA2ZGFkNmI3ZGRiZGIxMTU3ZWRkNWI1Y2JiMWM1MGNkYjdkNDlmNDlhYzE1NmMyODcyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTBjOTg4NzUzZjAyNDQ2YzIzZDZlNzIyYTNlZTU5MjZhZGZiZTMwNGVjYWJjM2ZmYjJiNzQzNzBjZDRhNzllZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6d0d295135f4850a52a1afdf3d8fe6d",
+      "statement": "Each person may start 60 uploads an hour by default (UPLOADS_PER_HOUR); beyond that the answer is 429 with Retry-After. Counts are in memory and DISABLE_RATE_LIMIT=true turns them off.",
+      "evidence": [
+        {
+          "resource": "repo://server/config.js#L113-L114",
+          "version": "repo-lines-v1:sha256:dc8787f95ffeb7c836ee8b3cee598878d2f87f2769924e21e354d13907b35483:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNmMjY1Nzk4Mzk3YTJkYTRiYTg3YTZhMWUxZTk0ODYzZDY3NDk4Nzg3YzNiZDIwMWIzMzM1NjE1OGUzNDgzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRmMzBmNGZmNjM4Y2QwMzFmOGYyYjNmNGFmOTgxODgwZjJhZjBkMzQwNTZjNjA0NGU5NmE3YzdiZjIxNDQ2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM0OWIzMDRmYzJkMWQyZDQ0NWQzNDBjN2I1ZDg4Mjg0NmU3OTBlMmFkMmM4YTQ4NDYwNjIyNzAyOGJjYjI5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM5YmMxODFmOTAzZWJkMzk1YzE5OWYzMGMyNDNiYzQ2NTY4MWM4YjIyOTJkZjExNjUyMTk4OTE4NzAwZGJiZCJ9"
+        },
+        {
+          "resource": "repo://server/config.js#L122-L122",
+          "version": "repo-lines-v1:sha256:a75c024eeb1a8235120dcbc1dcd0f67a5770125324d6e92b03addac1d6d90ef0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc1YzAyNGVlYjFhODIzNTEyMGRjYmMxZGNkMGY2N2E1NzcwMTI1MzI0ZDZlOTJiMDNhZGRhYzFkNmQ5MGVmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc1YzAyNGVlYjFhODIzNTEyMGRjYmMxZGNkMGY2N2E1NzcwMTI1MzI0ZDZlOTJiMDNhZGRhYzFkNmQ5MGVmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2VkZjRkOWIyNGI5YTc0YjYwYzVmNWY4MTQ0YTVlMjQxN2Q5NTVmY2EwMDdhNmUyZmYxYTdkOGRmZGM3Mzc3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDM1NTY2NmNhNzZlNDMzNjEwMjY0N2E5ZWU4ZjYwNTY3MjNiYjY0ODNkNzU0ZGI4NGQ5Mzg2MDE4NDUyZDVmMiJ9"
+        },
+        {
+          "resource": "repo://server/lib/rate-limit.js#L22-L44",
+          "version": "repo-lines-v1:sha256:87beb5f16747bf94b1dd5db93350d4768070b90c37811697946eb1ae8bec5a2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYmJlMzlhYWM5OTdiOTZjNGQwY2FkZjJhNTQ4NDA1YjdkYmRhN2I3Njk0N2ExNjBhN2M1OTRkNmY1MjE5NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMDM5YWYwNTVkY2RkMTJiOGNmOTU5MTg0ZjNmOTIyMzFmZjUxNjY3M2RhNjJhYzdhMDEwYmRhNzNmNzE2MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNmJhYmI0MjYyMDEzMDlmZmE4ZTc4MjU2ZmI1MzViMjc0NDgyYjZhNzMyNjJhOTEzN2VkNmY0NjEzMTQ1YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZjg5NWU0ZTljZmJiNzY2M2IzMjlmODllOTYwOTE4ZjRhYTYwODI3NjA5NTI0YzEyYTAyYjYxM2VlNzE0M2QifQ"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L54-L57",
+          "version": "repo-lines-v1:sha256:b841b043c0ed58575b85056bce3edcaff46fd4e328079a61d4e1971ea8c74e7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMyNDZlYzQyNmQzYzI5NDNiMDkwZmNkMTcwMWI3MDRhYjUwNGMzZjQ3MGNjMjlmYzBkMWI5ZTc4OWIzN2I3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVjM2RlMDM5MDFkMzVlYmI3YWJiZDgyYzczODA1ZTJhZTBhYmYyMjY5N2U4NDFmNTY2M2Q2ZDdlOWI0Yjc3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBkNmY1N2Y4MDAxMmI5ZjBhMDk4ZDk1M2Q5ODZlYTExYTE1ZTllYzc0NWFlMzY5MDgxZjZjNTc4MzFiMWVlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQ2YmRkYjJjNTVhZjRhM2JlN2I1MGYxMWQyYzE4YmJmMDUzNzU3N2U1MjhmYWIyOTFhMzdiZGMxMjlkZTA2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a192d3b7ca064562b9d3877f76f09bfe",
+      "statement": "The quota counts each distinct stored blob once, so copies use no extra quota.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L21-L22",
+          "version": "repo-lines-v1:sha256:206a84acbaad80e9da21cd954349b12ae5612f597522adfff3ebd5a7bf8a1fc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEzMDY0MjBhOGQzYzRhNWExNmY1ZGE2YjBmNDcwYjMwMWNlNjMwYWZmZmM3OTNkNmQ1MzBjZjBkNDgyOTVmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODM1ODkwYWY1ZDdjODAxNWE4N2QxMzg5OTZiZDMyNDU3YTBlMWIzZGExNTYxNTM3ZDU3Mjg4NDJhMjk3OGI2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA3ZWQ2NDUzNzc0ODNkZjVhNWNlYjQ1NTE4YTA3NDA2ZmZhZGQ4ODA3YTI3NTFlODY4NTE1Y2MxNDNiNDhhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhjYjRmYWM4Mjc2NjQ3MWY3ZmY3ODZkM2VlOTE1ODU4MjJiMWIxZTg0M2VmYzA2ZTNiNWRiMmVmYmY5MmQzOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_67dd6809581c4f33ac4719235e54fe07",
+      "statement": "In-flight uploads reserve their Content-Length, or the most they may take without one, in process memory so parallel uploads cannot count the same room.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L38-L40",
+          "version": "repo-lines-v1:sha256:26a04977b4d357a4922442643c0faa8fc8c6d359c61edd3cdc246db743aaeddf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk0OTcyODBjMGNmY2FiZWU3ZjE3YTZiMTkzZWQ2MGZkYTkxZDAxNWZiMjYwNThmNjg5Y2IzNzUxYmI0NTNhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQzMDJmMGJhNjBjYjNhNTQyMTI0NjNmZjk5OWUwMDg5YmM4ZGE0MjZlYzBkOTEwNDZmYzJhOWJjNjY4YTk5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYwN2MwMzhkM2M3Y2ZiZTMyNDk3ODUzMzg1ODFmNmM4NWJhNDk0NDMzMjY5YTg4NGM1MDY1NDJkYzkwMzc4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FlZGE2ZWUxOWU1NDYzOTBiYTQ5OTU1YTgxMTBmZTk3YWJhNmYyOTc0ZDNkYTVkYmM0MDA0MmIxMDA0NmVkZCJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L58-L71",
+          "version": "repo-lines-v1:sha256:2fd1b967170e38be14cd78a7b75134b3d73997e0deb8e912d7cea75598339631:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMGE2ZGFjYWUzNzNmM2U2MDQyYmIzMjgyOGNkZTU5ZDY2NzkxYmQyNDdkYjFjYTkwMTdjNWE3NGJiMWU4YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZjlkZTc0NTY4ZTkwNmRhZDZiN2RkYmRiMTE1N2VkZDViNWNiYjFjNTBjZGI3ZDQ5ZjQ5YWMxNTZjMjg3MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3YzViYjRhZGU4YmQwNjE2YWVjYTZkZWM1NmNhMTgzYmQ1ZWE3Y2U2Y2Y2NGVmYzIzZjJjOTU4N2U2Yjc2OGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fdce63caf5041b4a52ebfb180de6d89",
+      "statement": "If the disk's free space cannot be read, it is treated as unlimited.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L23-L31",
+          "version": "repo-lines-v1:sha256:326056cb63672c937dc663081d8b1b67b9ce7ad625b457e5c644252e6cb34a80:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY1NDlkN2Q3MDlhNzliODZmNTJiNDZhZTMwYTM1ZTJkNWI4M2E2YTMzNTlhOGVmMzg4N2Q4MGNlNWJjYTZkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY2NjA5Y2RiM2FjM2ViMDNkZDM5MzI0MjA3YzdkNTQ0YThlZjk4MDk4YjIyOTliODRiZDk3ZWQ2YzJjMTQyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTE3OTRkYzlmYmI3OGNkMmZiZDA5YzIwNDBmMjAwNjUxNWYyNDgzYmFlODIyZWQyMTkwM2U2ODRlM2FkMDBiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8fd075aa9e2473d8778c005b93791df",
+      "statement": "A body longer than its Content-Length is refused with 400.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L84-L95",
+          "version": "repo-lines-v1:sha256:c9fe59b8e5bd320fc4f5404a5da5a31cfce6b42180c004be3cd40962e69ab6e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YzcwZTI2M2Q0NjdmYzNiOGJjOTY3NDUyODQ1N2E2YTU5MTM4OGQ2NTIzZmNhYmFkYzZlYjgyMjRmY2JmMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZDM0NmM2MDkzZmNkZjYzMGI4ZDJmNTdkZGYzODQwODk5MDM2M2Q4MmUxOWQwMGM0NDRhZDU2Yjc5YWVjZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYzk2MDUyMmZiNGMzNGZhNjZmMGUyZDU0ZGMwNmZmMDMyYTlmNzE3ZWM0MmNiMGYwZWQxOTVjMzA2NzJjODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwZjM5NzNhMTg5NDQ4MzVlZjQ0OTA1ZTVlZmUzODY3MzRjNDczNjVkZmJlNmRkZDNiYjk0MWUyZjFmYWRhMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f9c72e223854de5892441b8584bf2c7",
+      "statement": "The Files tab's 250 MB upload text is hard-coded and does not follow MAX_UPLOAD_MB.",
+      "evidence": [
+        {
+          "resource": "repo://server/config.js#L108-L108",
+          "version": "repo-lines-v1:sha256:1d648bd879b5ae499109d21fc7363c4212575be97b22da4be5276a2271944c59:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ2NDhiZDg3OWI1YWU0OTkxMDlkMjFmYzczNjNjNDIxMjU3NWJlOTdiMjJkYTRiZTUyNzZhMjI3MTk0NGM1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ2NDhiZDg3OWI1YWU0OTkxMDlkMjFmYzczNjNjNDIxMjU3NWJlOTdiMjJkYTRiZTUyNzZhMjI3MTk0NGM1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGI5ZDQ1NDVhODg1N2M0NDNkZjgwOGZhMTk2ZmQ1YWU3MTNkNGNiMWRhNWE5ODg4MTcyZjQ1ZGNhODhmM2I2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWFlYmE1ODYxNWE0NDI1ZmU4NDkwN2RlNDFmY2UwNmQwZWE4NGRiNGI4OGIzOWYzNzJhNjEwMGFjNmRhNWI0ZCJ9"
+        },
+        {
+          "resource": "repo://src/views/files.js#L41-L41",
+          "version": "repo-lines-v1:sha256:922d4e9e89e909ef2e901e226e53f903d7510dcb8b8f542f2d97cb6ebb64c73e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyZDRlOWU4OWU5MDllZjJlOTAxZTIyNmU1M2Y5MDNkNzUxMGRjYjhiOGY1NDJmMmQ5N2NiNmViYjY0YzczZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyZDRlOWU4OWU5MDllZjJlOTAxZTIyNmU1M2Y5MDNkNzUxMGRjYjhiOGY1NDJmMmQ5N2NiNmViYjY0YzczZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJmMTQxZTY0OTdiZDIzZGJkNzEwZTY5ODYyNDRkYWI0MWRmYThiOTVjMDdmZjkwZmQxYmFhMzIzZDJjNzg4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE5NzIxMTRkYmY3MzllNzAyYTBjZDNmMmQ1ZDFhOGQ2MDY3MGY3NDk4ZDdkYzk1MmMwYjMxMmEyOWY4YzdmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbe5c0497dba4fecba7f80796a529d79",
+      "statement": "Uploading needs edit access to the project. The app's POST /api/files refuses with 403 whenever that is missing, including when the project does not exist or is not visible to the person.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L48-L50",
+          "version": "repo-lines-v1:sha256:bda56193308305a56502043e5dae377d79b7409c16f820eb8ac29a35594e9413:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M5Mzc4NzVkOTM1MDgwNDAxOGNkZDVhZWI0NGJlMTExZmFjMDhhMDVmYTM4ZjRhZGFkZDgyYjFkYTFmOTBmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMyZDlkY2E1NmZlMDEzYjJiOWEyYWJkYjJiYmI2MGIyMDRiOWY0OWU4NjEyMmUwZjhlODI0YzBlZmI3MTUzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M0NjUyZmM3ODUzOTEyMzY4MzZhODZjNzU5YzkxY2I3ZWRjNGQzNzdiZjdjYmVhZDhkMmYzMGQwZmViZWM0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBkNmY1N2Y4MDAxMmI5ZjBhMDk4ZDk1M2Q5ODZlYTExYTE1ZTllYzc0NWFlMzY5MDgxZjZjNTc4MzFiMWVlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cee8691d7c44e7ba057685e6cd71bfa",
+      "statement": "Downloading a file requires being able to see its project; otherwise the answer is the same 404 as for a missing file.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L167-L173",
+          "version": "repo-lines-v1:sha256:9b3cfe367710be3ec807016bb4c50ea7c9ded2ef181494e29d098767d6b86c47:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFjZGFkYjcyZjczNGRkNDE0MjNkZWRhMTBmNjhkMWIxYjczYWI3OThmYTc5MmU2NTBlYzIwYjA3Y2MxNWE4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWExZWJmNjQxYTEyZTQzNzFmM2QwNjhmYWE4M2RmY2E0ZDkzOWQzYjZhOWRhOTAzNjQ3MTMwNzBjNTkyNTY5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGMwMTM4OTdhYzQwYzYyMTVkOTczODk4YjY0MGQxZTkwODdlOGU5OTAwNzFlZWU2NTAwODM2OTQyOTIxYzk0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDMwMWNlM2Q5NjM5N2UxYWVmNDZjMDEzNGRmYTgwNGUwY2JlMTQ1ZDBjYTUxZWI4ZmY3NWUwYmQ2MWFiZGI2MCJ9"
+        },
+        {
+          "resource": "repo://test/server/files.test.js#L111-L126",
+          "version": "repo-lines-v1:sha256:17dbc406e4bca5d4dba72fbe1d70adcd2e02e9c9437b818da9722f1af81824cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNDg3Y2MxYzQxNDlkODdiM2JlMTMwOTZlM2QxNWQ4ZGVmNjhiNzhlNjA4ODE4YmY0YzlmMTVlZDFiNzJjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZmYzZGZkOTA2NGY3M2M4OTZkZTdjNGQzMDQxMGI2YTA5MWRhMDJiYjM2MmMwYWY5OWM5ODAzZDAwNDJmMzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00894bb9efd144048a456c28b5a8940a",
+      "statement": "Creating, renaming, attaching and deleting file records through sync require edit access to the file's project, and a file can only point at a task in its own project.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L51-L60",
+          "version": "repo-lines-v1:sha256:8cc1ba9906aa3a5a0192308e102ad5a0be54a79ea7271b1486031772377f7458:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ODNkNTgyZDcyODMwNzZhMDAxNzk3YWRjMjQ3MmI0ODgzMWYyNzYwZjZlNWJjNjQzNDgxZjc3NjQ3MWU2ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMzFiMWIzZDY3ZWExYjU5ZDdhZDUwMDZiZGQyYjdkM2E2MDgxY2QwMGY2YTA3NjJlMmM3ODA0NmU5ZjRhMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4OTZmMDAzNDJiNTA1OTM1YWZiNjRjZGU4MTQ1NjE0YTQxNGFiYjU0NjZjNTFhMDA4OTg3YzA5MTE0ZjFkNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5Y2MwYzVkNzYyZDVhNTA0NzljNGZiZWMyZmExMmYxMTM1MzA0MWYyMDk1NTk2MDZmYzhiYThkZTQ1ZDhhNzQifQ"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L622-L652",
+          "version": "repo-lines-v1:sha256:13d59ea7bde4e96ab09429641452a459a79171c4b3d5d33cbd2df4281900a6f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZGI1OTQ0ODhjNGNjZTk5NzBmY2NhOTVkZWJkNDJiYWQ1YmNhMmY0YWMzZDVmOTBiNTU5NTNmZjRjMTY5MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZjgxYTFjMWE1N2EzNjdmZDcwMzBkZGE3ZGIzNzMxYTMwMGE1ZjkwMDJlNmZkZTQ5MjJjNDg1NzllMTY4ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExYjIyYWZhYzcxODU5YWU2MGY2NDdiOGU3YzZjMTdlM2QyODU3ZGNlZDVjMmQ5M2Y1NGE0ZDc0NGZiOWJjYWEifQ"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L99-L102",
+          "version": "repo-lines-v1:sha256:edd19b1a9bc8ef8ab79b2cd756528f58b66546edc674b82438cfb1bd1a97fbc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE5YWU1MDk4NDFlNGNlZGZmMWFkYjUyYmRmMzE2ZTM1M2QyODAwN2ZiMGE3MmViMTViZjY4MDQ0MjU5MzNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIyZmRkZGUwOGQ4OTNlZDMwMzNkZGM5NjMyODhkNWZiMzYzYmY4ZGIwZWYxNWMwZmYxYmRhZTg0OTJiNTJmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhkNDNlYjg0ODhkYmQ4NzE4NjVkNGZiMjdkZmQ4MDVmYTMyYmZkODI4MDMxMGY5NWQ2Mjc1ZjI4M2IzMWNlMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8a031219f1c4e1f9db173eadb722b94",
+      "statement": "Only PNG, JPEG, GIF, WebP, PDF and plain text are served inline; other types, or any type with a download parameter, are sent as application/octet-stream attachments.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L14-L14",
+          "version": "repo-lines-v1:sha256:582f58e82370cfc92e7c070e287e95ca640f4590632dc385ea2c2eaf32b0ceef:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgyZjU4ZTgyMzcwY2ZjOTJlN2MwNzBlMjg3ZTk1Y2E2NDBmNDU5MDYzMmRjMzg1ZWEyYzJlYWYzMmIwY2VlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTgyZjU4ZTgyMzcwY2ZjOTJlN2MwNzBlMjg3ZTk1Y2E2NDBmNDU5MDYzMmRjMzg1ZWEyYzJlYWYzMmIwY2VlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ0YzQyZTBjNzljZWNjYzk1MWZmMDUxYjcxYjVhZmQ3OTQ5ZWFhZTIwZGYzN2JhZDc5ZjFkYTEzM2Q3ZTA3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNlMzMzNGY1NTJlN2NjYWJjYmZiMTgxNGIyMTU2ZTM1MGZiOWFjMTUwZWQxZDUxYTZlZGZiNjg5MmI2Y2E2NiJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L174-L178",
+          "version": "repo-lines-v1:sha256:04ebf471494bdf7c0ff449baa02c3a010e4b66d748c1b8b7c696983fa0063271:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZlZjQyOTkwOWQzNTBlMTcwMzE1M2YyYzJjNjQwMTMzYjY0NzQ4MDFiNTI3ZjMxMGY3NDk2ODVjYmQxMzAxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUwOGY5MjkyMDE2NDJhNDY2ZWQ3YTYxZjZlYmM2OWEyNWRiNjFjYThiZTRkN2ZkYjAzMzBkMzJlNGY0NDRkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmVkM2VhNTFkMjIyMDQ3YzNjZWIzMjEyYjM1YjczNzkwYzU3OTRiMWUxMDBjM2QzYjlkZjAzNjYyYmU2MTNlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY2MjkzOTQ5MWIyYzBlMzg5OTY5NTEwMWZmZjM1YTdiYmMwMjliZjVkYTkzMmU3N2QzNGExN2EwNTY3YjBjOSJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L201-L201",
+          "version": "repo-lines-v1:sha256:52b56378a10f02a51efc55eb5c7ae73d4a0e71918f5caae9acf6de5931afdd2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJiNTYzNzhhMTBmMDJhNTFlZmM1NWViNWM3YWU3M2Q0YTBlNzE5MThmNWNhYWU5YWNmNmRlNTkzMWFmZGQyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJiNTYzNzhhMTBmMDJhNTFlZmM1NWViNWM3YWU3M2Q0YTBlNzE5MThmNWNhYWU5YWNmNmRlNTkzMWFmZGQyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZlNTUzODBiOGU3ZWYxY2IxZTM2ZjJlZTk5ZWExOTY2MjgwYjBhMzk5Y2I5OGU2NzM3YmJkOTM0NmM4MGViNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ0MWU4Y2I0MmY0ZjI0NzljNGI3MTQwYjQwNGE0NDU2ODI1NDIwOWI0ZTljZWFiMTVlNDEyN2VkYjk2Mzc2YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_89c4461b60d14c3283a7b6e9312ca1a6",
+      "statement": "Files served from /api/files get a sandbox CSP, except inline PDFs, which get an unsandboxed policy that still blocks scripts because Chromium will not render sandboxed PDFs.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L144-L145",
+          "version": "repo-lines-v1:sha256:13b71446f2d09d8b0e381aa02223090efbfa208a9e1382d27c7419f539e5eebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q4NTI0YTc5ZGY3NGI3MDU3N2U4YzYyYzE1YTE2YTkxMTA2ZWY1MDkxZDY5OGJlYWJjMmM3ZGRlNzQ5ZGQxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQxNTNmYTQwYmQ4ZTA4YjQ3ODViNmM2NTc1MmRiNWNmNmNkMmE1NTUzZWE4NGUwYzQ4ZmJlZmMwYzhlYjBmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDlkZjFjNTUyMTEwNjk3ZmI2YzJiZDg3YWI5ZGM5N2QyYmYxMDdmZjA3MDRkOTg3ZGE3YzkyNGM1ODM1NzJjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTZhMjg0NzAxZjE0MzIzY2IzMDEzOTA4MmVmMmI1OWM4NWE3MTk3YTA5YzllY2IyOGMyM2NhNTU5YTgwNmY3MiJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L179-L187",
+          "version": "repo-lines-v1:sha256:66b3db536e35954e6d8a4e5492c6589d618d0b20521314b96be1e53b0404cc19:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY0MzAxYjM4NmQzNmU3YjkwMTI3N2RkYTBiNWVkYmFhODI4MDIyMzUxM2RjOGQ0YjgwY2QzZGIzOGU3ZDEyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FkNDVkYzhiNGQ1MDBjNTA1MGY0NTliYWVhODZiODdkNzM4Y2EwNzMwNjhhY2Q4NDkwM2ExOGMzZDhkZDAxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ1YmM4MmNlMDZlZjQzM2M0YzM4M2E5ZjU3ZjE3YTExMjdkMWJlOWM4ODQxMTRjMGI4NmQxNDBhYzc2OGFmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM3OTExYjFjODUyODY3ODI3OWEwYmY5ZTdlMDVmNzg4ZmQ3YmM4N2E5Y2QxODQ2ZjczMTBhMzM5OTI3Nzg2NSJ9"
+        },
+        {
+          "resource": "repo://test/server/review.test.js#L685-L696",
+          "version": "repo-lines-v1:sha256:4066d62ed86f0c8c774788a63f246128a2aaa374c843d21d5b80a9eb24197ada:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNTA2MDU1NDNlN2JkMDUyNGVlNDEyNmRiODQyNDUyOTcwODk2MjNlYWEyMTk2ZDc1NDgyMjg5NDUwZTEwMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZjMzODFiZDBmMGI3NWNkMDhiZDhkNmMwOWQzODE1ZjRmNmFlMDgxMjNjMTQxMmZjODE4NGIxODdiZmFjNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6add2b841854febb6f71c9f0ed111d4",
+      "statement": "Files served from /api/files carry Cache-Control: no-store and X-Content-Type-Options: nosniff.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L187-L187",
+          "version": "repo-lines-v1:sha256:7ad45dc8b4d500c5050f459baea86b87d738ca073068acd84903a18c3d8dd013:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FkNDVkYzhiNGQ1MDBjNTA1MGY0NTliYWVhODZiODdkNzM4Y2EwNzMwNjhhY2Q4NDkwM2ExOGMzZDhkZDAxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FkNDVkYzhiNGQ1MDBjNTA1MGY0NTliYWVhODZiODdkNzM4Y2EwNzMwNjhhY2Q4NDkwM2ExOGMzZDhkZDAxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUxMTg4Y2Q4YmMxN2ZiYTc2ODJhMGQ2M2ZmOGFmZWQ0YTY4MjhjYmQ2MmI0ZmE0ODcyNmIyMGFlNTdhMTM4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM3OTExYjFjODUyODY3ODI3OWEwYmY5ZTdlMDVmNzg4ZmQ3YmM4N2E5Y2QxODQ2ZjczMTBhMzM5OTI3Nzg2NSJ9"
+        },
+        {
+          "resource": "repo://test/server/security.test.js#L256-L259",
+          "version": "repo-lines-v1:sha256:b3d572f7b9c621c98e51d9e8894bdfbf92f458fd76490d917fa85edf0fb14d85:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgwMTFiM2NiMzU4NmIxZWExNDc4N2VmNWMyYjEzZmRiZDBhZGNhNjIxMmRlZTA5Y2NlNzFlZDVlMWZjZGFmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNhYjlmN2JhNDYyZmViNWI1NzA5Mjg5NzJmZGE0MDAzYTQ4ZWRkYmI2NWI4ZDY3MjNjNzVhMWJjYWEzODQzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Y1N2E4MjdiOGYwZTY0Y2FmNThkMjk3ODIzN2JiMjIwMGNhMGZiYzk2MGRlOGU1M2FmNWU1ZjhlNmUzYWMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhiMWM2N2ZhZjdiOWFjZDkyOGJhZjgxYTdlNjc1MGNhMDVjMzg1MzMyM2RmYzc5Y2EwMWU5N2RiYmNiZGU3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_660d0fee595543808092e6b5bf1e06a7",
+      "statement": "The app-wide CSP is left off only GET requests under /api/files/, so /api/v1/files/{id}/content goes through the app-wide header middleware; the v1 API accepts only bearer keys, not the session cookie.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/middleware.js#L55-L59",
+          "version": "repo-lines-v1:sha256:0903568b39f27df69eb3088e0880ec0a2b6674acff13a5df0a0bf21cd4e9cd6f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIwOWUxZTFhOGE1N2ZmMjYxYzVhYzRiZmY2NzEwM2RmYmQzMDdhYzM3ZDZhOGI3NGJhNDU5Y2Y2NzczYTk2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMxNDQxZmZkODE0MjVkNzBjOWUxZTkwOTQ2ZGI1YjVjOTU0MWM2ZmQ1ZTJiYjA5YjQyM2ZiZDhiMGQ5ZDQyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTg1ZmYwNTRmNzM1YzMwNDA5ZWZmMTdiM2JmN2QyNjU1YzgyNTYwNzc4YTkwOTU0OTE2N2ZlMDc3NzIyMGNkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQyYmFjYzUxMWMxZGYzNzhiZTJiZGExYThkOTkxZjYxNmU1NGJjYWEyYTA0Y2NmNjJmNzdlZjJmNDgwZGJkOCJ9"
+        },
+        {
+          "resource": "repo://server/app.js#L144-L145",
+          "version": "repo-lines-v1:sha256:13b71446f2d09d8b0e381aa02223090efbfa208a9e1382d27c7419f539e5eebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q4NTI0YTc5ZGY3NGI3MDU3N2U4YzYyYzE1YTE2YTkxMTA2ZWY1MDkxZDY5OGJlYWJjMmM3ZGRlNzQ5ZGQxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQxNTNmYTQwYmQ4ZTA4YjQ3ODViNmM2NTc1MmRiNWNmNmNkMmE1NTUzZWE4NGUwYzQ4ZmJlZmMwYzhlYjBmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDlkZjFjNTUyMTEwNjk3ZmI2YzJiZDg3YWI5ZGM5N2QyYmYxMDdmZjA3MDRkOTg3ZGE3YzkyNGM1ODM1NzJjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTZhMjg0NzAxZjE0MzIzY2IzMDEzOTA4MmVmMmI1OWM4NWE3MTk3YTA5YzllY2IyOGMyM2NhNTU5YTgwNmY3MiJ9"
+        },
+        {
+          "resource": "repo://server/app.js#L165-L168",
+          "version": "repo-lines-v1:sha256:a1a0f0cb2938d0b30c7b04ccddb2217ddd8cb97f61df6f2a81584652d27ab015:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc0ZjUyZGEwM2YzY2Q5ZDYwMWUzOTljZDIzNGM3NmZlNzMwZmZjYzJmYmVmMjZhNmZmODVhNjU1Y2E2MjIyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhjM2U4YzgwNGM2MjNmMGRhZDZhMWM4YTk3NjFhNzFhMmFhNTA3ZjRhMjE2MTkyMTFiMDc4YTE1ZGNhOTFiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI0ZmIxNTZkNWU3ZmQwZTM4NTc4ODQwMDc1YzgwMjI2NWZlOTkyNDRiOTUzMjdiM2Q2OWY4ODI2NTNhMjcxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI5Y2E2MTlhZjE2MjA4ZjZhZjgzNzhjZTVjN2E3MWY4NDAxNWUwYTQzMTE4MTUwZDRhYjVjZDhlZGExY2Q5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ceb33b1ddeee436c9b0dca782db2298a",
+      "statement": "storage_key is a random key's path relative to UPLOAD_DIR, in a subdirectory named from two characters of the key, and is independent of the file's name.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L125-L125",
+          "version": "repo-lines-v1:sha256:43c11df02eb46e813eaf3ecc96a9948a600b1a8955fbcfc1e7a8b026f221667f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNjMTFkZjAyZWI0NmU4MTNlYWYzZWNjOTZhOTk0OGE2MDBiMWE4OTU1ZmJjZmMxZTdhOGIwMjZmMjIxNjY3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNjMTFkZjAyZWI0NmU4MTNlYWYzZWNjOTZhOTk0OGE2MDBiMWE4OTU1ZmJjZmMxZTdhOGIwMjZmMjIxNjY3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI4ODJhZTQ2ZWI4NGU1ODM3YThmZDE1ZTgyNzMwNTdiNzY2MjdkYTRkMzc3NWQ3NmI5NGRlZjAzOWJjZDQ0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJlOTM1OTU2NjhiODhkNzcwOTdjN2U1NWExM2VjOWIxODc0Mjc2ZWI5MDQ0ODY1ZGU5MGZmZDZhN2NiMDFkYyJ9"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L78-L81",
+          "version": "repo-lines-v1:sha256:58fcd76eafb6db2c788e568289bac7f3f414a695a3f08649ad59a38dc1c93148:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVhODUwMTVmNGY5NjI3M2QzNzJjYThhMjJhN2Q5NDVkZGJlYjgwMDZlZjcwMTBjOGM5Zjc5NWUwODVkYTZlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk3YzlhYjM4MjllODJmM2E3ZmNjMDNhYjNkNzBlNjg0NzcyZTJjNWE1N2Y1ZGQ2MDkxYmE2NjFmYjJkMDZmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ4NmNmZWE5MjExNjY2ZmMyMGE2NjMxNTliMzA5M2QwMjI3NmRjYzg4MGMxYWQyYzc3NjI3OTBjMDUzYTk1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQwMThlY2MyNmZhMWI2ZmFhYTA1NTFkMzQyNTRlZjRhMzU1MjVjYmI0OWU3Y2U0NzBiM2I0NmFhMDVmNDE4NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9a19dd8342e43db8967e8de766d666a",
+      "statement": "Stored blobs never change after they are written.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/backup.js#L1-L5",
+          "version": "repo-lines-v1:sha256:bad0ef5cdc895d6e5aaa9b947c8871ec4f367599d410639e83e7d096ff529bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZhNGNlYmE1OGE1Nzg3ZDg1MGFhMzQ3OTgxMGNmZjMxNmNjNTllZTFiNWRhNGQwYzExYmU4ZWJjYTA3NDFmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRkMTk1OGFlZTA2YTExYmJiNmU1NmU3ODEwMjgwNDBhZjBhNWE0ODljYWI1ZTA2OWRkYjI5N2E4NjZlNzhiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM5NDg2NzYwMmYzOTY0ZGM1YTYyOTAwZDlkMWJlODc5ZjFmYTA2NzdkOWJlNzc1ZDliZTk4OThmMDRmOGY2YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5615906382164c5aa1ea4142179d78ef",
+      "statement": "A copy is a new files row sharing its source's storage_key, mime and bytes; the source must have stored bytes and be visible to the person, and the server sets the copy's uploader, URL, type and size.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L624-L639",
+          "version": "repo-lines-v1:sha256:01482d17cbe4d69f1fdc1072f8bcd78c0f3d6f6f0b47e8e47df82dc7e6958fd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZTQxMmQ2ZTNkMjdiMGQ5MTc0M2EzZmNkNmUzODljMzVhNDRlMTY0ZmRlYTI0MTE4ZmEwMjFlNjk0MDMwNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzY1YjU2MjQ5N2FhZmFlMTBkOGM4NDdmMTQ5Njc1Y2EzYmRhZTEyODNjYWE1NDkwY2FhOGE1YjUzZGU1MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmODA1Y2U4NmQ5ZmNiNzY4ZDg0Njk4OTYzNzAyNDc2OTYyYjk2MGYyYzdjYTgxOWY3MDAyZWY0ZTMwNDYwN2QifQ"
+        },
+        {
+          "resource": "repo://test/server/files.test.js#L88-L98",
+          "version": "repo-lines-v1:sha256:cb34415f9f8b63d21e118b4967cbe56294d3e06d9f8e20c12b8476bac172223f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZTZhNzgzZjM2MWU1NDNkM2UyNDRmMzI5MDM4OGM4YWExYTZjNGMzMTUxZDUxM2RmNjJmYTVhYzE5NWMzZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NWUzOGQ2OThmOTdhMGY4N2ZlNGM0ZDBlZWY5ZDFhMGU3M2EzMWQxYjA2MmVhY2ZlNmQzMDEzYzQ1NGEyOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0MTE4NGI1NDJlMDdjZTdkN2RmZGRmOGM1NWUwYjI2ZmY5Yjk3NWFhZmE2MWU0YTI5YTUxNTQ3ZWRkZDNkMWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7689ae3387042d7b8cd9ac4f265ee61",
+      "statement": "Duplicating a project copies its tasks without attachments because files belong to the original.",
+      "evidence": [
+        {
+          "resource": "repo://src/core/duplicate.js#L5-L9",
+          "version": "repo-lines-v1:sha256:e6936b641e87c87cdf5fbb66a4aeb857bc2adf762b66c70c8afa718b2ab7c304:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAyNTRhMjBlMTg5ZDRkY2NkYzA3MTA5MDdlY2E2M2JjYjhkN2Q0YTAxYmQ4MmRlNzY0NWY5MjEyNjU0NzY4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNlMjY3NWEwMDEwZDEzYzRmODdhMTI2YzljZmNkNDdjNjU3ZDU0NWNmYjRhODgyMTEzMzA0NDk2ODU4MjM5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQ3YzRlMmY3M2EzYzcyZjZhMGE2YjI5ZmM2NmU2OWE3OWQwMzM5ZTFkMDI2MWFjMGU1YTllODBlODVmNmQ5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEzZjA2MjdjOWY3MWU3MmIzM2QxYTFlYmQyNDdiNWUzMTg3MDU1OWM0ODdkZTkxY2FhMzBiNTQ2Y2NiYmI5MiJ9"
+        },
+        {
+          "resource": "repo://src/core/duplicate.js#L57-L57",
+          "version": "repo-lines-v1:sha256:8c3f495d1ffce4dcd6c294e5a0f7c7b1c0b1173d7980602084062e9b2ba1252e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzZjQ5NWQxZmZjZTRkY2Q2YzI5NGU1YTBmN2M3YjFjMGIxMTczZDc5ODA2MDIwODQwNjJlOWIyYmExMjUyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzZjQ5NWQxZmZjZTRkY2Q2YzI5NGU1YTBmN2M3YjFjMGIxMTczZDc5ODA2MDIwODQwNjJlOWIyYmExMjUyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjkxZGQ5ZGM1MGJlYmZjMDg5ZGE2ZjRiNTVjYzA3MzA5NzlmMTU4YjJjZjVlNGFiYjk1NTA0YmM3MDc1MjhkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc1Nzc0MzUyYjBkZDNiNDAzZmIwYmIzYTc0Zjc0NDY2YTQyZGJjNTNjNTQ1YmUyZTkxYzY2MWQ0ZTQ4ZGI5MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_950cd7f097ca42ad9b8a1b5dbff7f011",
+      "statement": "Deleting a file queues its storage_key, and after the commit the blob is removed only if no files row still uses that key.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/engine.js#L376-L382",
+          "version": "repo-lines-v1:sha256:bf8872ec86894923ae52811b35efdaa76b51ba237f8e9ab502b827d07e387c73:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM4NDgzNGMwYzdkMGI5YWRjMGIzN2E4NDdiOTcwN2RiYWYwZGUyMWUwYmYwZWVkMWU4YWNkNmJiMDcxODNmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODg1ZTExODNlMTRiN2NhMWI2ZjcwYzM1NzQ1MWJjMTJiYmIyYzRmOGQ2Zjk1ZjE3OGUzM2U4Zjk0ODU5NDEzOSJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L648-L652",
+          "version": "repo-lines-v1:sha256:2189c3d9ae9d54e2cf49ce1d94ac73fb79ea03229e4bccc5c1724a9486fde016:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlhMWVhZjc2YmIyMmI4NTE0OTBiMGYyZjQzOTZlZmRiYWVhYjdhZGRkZDQ4MzcwYzZhMzEzYTcyYzJjYzU1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjMmU1YmJmZDliNmUwN2Q2ZTkzMDM3ZGNkMmIzMzNhNDM1NjdjMmQzNjNiMjhhYWZjZmMwYmI0MDAwMjU3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFiMjJhZmFjNzE4NTlhZTYwZjY0N2I4ZTdjNmMxN2UzZDI4NTdkY2VkNWMyZDkzZjU0YTRkNzQ0ZmI5YmNhYSJ9"
+        },
+        {
+          "resource": "repo://test/server/files.test.js#L100-L108",
+          "version": "repo-lines-v1:sha256:b5cbf131d721b0678bdd41892e536ddce29caf513a359e95479915bad8b32be9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FhYjFmNWNmYTEzZmQzM2EyM2I3MGEyN2NjZGYwM2Q2NTI5OWU2NWZiOGZhNmY2NDI5ZDRjYzg2MGJiYmMwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5YTI4MDY1ODIyNmMxMTI4YWU4MmRkYTlkZjg1ZWY0MjYxNGNiODc0NDRkOTU5ZDFlYzVmMGNkNDdkN2ZjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmIyNzIzZDQ1OWI4YWYzMTQ5ZTJkNzM5MzkzZDFhODhlNjc2ODYyMjJmMDE1NjEyNDNjMGNkNDFiMjExM2U4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4f72b86dbd54c0ba934961138ea00d6",
+      "statement": "Errors from removing a blob after commit are ignored and not retried, so an orphaned blob can remain on disk.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/engine.js#L376-L382",
+          "version": "repo-lines-v1:sha256:bf8872ec86894923ae52811b35efdaa76b51ba237f8e9ab502b827d07e387c73:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM4NDgzNGMwYzdkMGI5YWRjMGIzN2E4NDdiOTcwN2RiYWYwZGUyMWUwYmYwZWVkMWU4YWNkNmJiMDcxODNmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODg1ZTExODNlMTRiN2NhMWI2ZjcwYzM1NzQ1MWJjMTJiYmIyYzRmOGQ2Zjk1ZjE3OGUzM2U4Zjk0ODU5NDEzOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_42ef37ae17d8411f9092ffd6ced038a6",
+      "statement": "Deleting a task keeps its files in the project and clears their task link, moving a task to another project moves its files, and deleting a project deletes its files with the same blob cleanup.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L230-L235",
+          "version": "repo-lines-v1:sha256:949cc4f2d54201bd941e21825975f5d7a605a46149e9e3209a3679adbbb3988d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY2ZDkyYWNhNzM1N2E2YWFhNjE5Mzc3ZjAxOGZmNTMxMTlhNTgxNDUxZDZkODliMDY1Mzg0MjAzOGVlMTMyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE2MmJiMWE0ZTJmMmZlYjczN2JkYWUyZjQ4MDAyYmQ0NGU3NTRlNDQ4NmU5MDBiYzllNjdjNzEwNmJkYjgxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM4YWVkZTcxNGFkODVkNzJlZTM2ZWEyMzIwYjk1YmUyNDZjNzQwOTU3OThlNTA0ZmU1YzAwOGNkMTEyMDBlYSJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L248-L256",
+          "version": "repo-lines-v1:sha256:3037b63bc7a2ef347e6361277ae0406563b9545ce9dfa2e4c723639b0fd16f92:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmEwZDhhZjg0ZGYzMmMyMTMzMjUzYmQyOGQ0MjUzOTkyYTI0YzA2MmNhZmRhMjRlNTBmNzVlNzEwYWExZmIwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhhNjYyYTc2ZDFhY2U4NzE5ZWEwOTQwZGU2OWVhNzJiYjBlOGU2YjE2N2M2MzgyYzE4ZWRkYzA5YmVmMjljZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDAyMmI3YTYyNmI4NDBhNWMwNDY4M2FlMjQyOGZkMzBlNDIxOGViOGE3NjliN2RlZTRmMTE4Nzk5NzM0M2E5MyJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L280-L285",
+          "version": "repo-lines-v1:sha256:3f5ff7f57259f3623cad9387e075f1592c6ce3ef2ae2e1231eb0fa3dca08127c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EyMWJiZDRmNDhhNDYxNDcxYzlmMzZiODlmZDJmZmM5M2EzOTc2MTM3MDdhZDNiYmE0NjY5YTZlNWI5ZDIzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjg5NGI3NjBkYTZhZjk5YTE4OTg0YWQ4ODBmZTEyZmQ2NWIzNGM3NGRkZDQ4YTM3Y2NmZTI1Yjc3MmRiZGE4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZjMzA0NzBkMmEyN2JjODk4MGZkNTQ1NmM1NzJmYmEzNmM2MjNlNDc3YzE5YTE3MTk4NGVjZjcwNGU4ODU3NyJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L442-L442",
+          "version": "repo-lines-v1:sha256:80c0fdac52bf80ecefeadb6c3d7cb6f22b94089eaa71baaa81be36651feb6cbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjMGZkYWM1MmJmODBlY2VmZWFkYjZjM2Q3Y2I2ZjIyYjk0MDg5ZWFhNzFiYWFhODFiZTM2NjUxZmViNmNiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjMGZkYWM1MmJmODBlY2VmZWFkYjZjM2Q3Y2I2ZjIyYjk0MDg5ZWFhNzFiYWFhODFiZTM2NjUxZmViNmNiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODk0ZjQ3MGFlZGUxMTljOTFkMDczZWE2ZjQ2ZjNhMjE5ZWM2MTcxNTE4MGQyNWFjNTliNDM5YmEzMDVhMjA0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQ4YTliZDI1Mzc2ZDFjZDZhM2FiMDQ4M2U1Y2I2OGI0OThmZTVkZjgyMTMyNzMxNzA2Yzk1NWI4OGMxMzVkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c3a7f4bba2149519e11f51e61a52644",
+      "statement": "The app offers no Undo for deleting a file, because the server deletes its contents.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/actions.js#L1995-L2017",
+          "version": "repo-lines-v1:sha256:4d06b50fa2a4d6da7c42f7cc2d1edf04ecd2f065b572d3887755ac395ca13fad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYjUzZGNlYTE5ZWQ0NGM5N2E1Y2QzZjVhZTAzNTBiNWNlOWZmNzJlMmE2ZDljNTBlZTdkMTQwY2RiNzJlODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNDE4ZmQwOTNmOWQxMDIyNTRkNWMxZGZjYmJiZWUyYzhhZThlOGZmNzJiNDJiNjkxMTdhMzRmZjAwYjVjN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NDFlNWE3MWZmOTgzZWY5ZGNmM2JkYjQ0ZTc0OGNlZTIwOWNjZDliYWQ3MDAwY2E0YWY2MzhmMDI4ZWY0MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZDdjZjJjNzBjM2NlMGJiZGEzOGJiNDIyMGZlOTM3OTNlODMyNmQ2NWQyNTlkYWQwMmU4YzI1YWIwYWQyNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29b41e813c3e4b0cb0dee1b2ae263eb3",
+      "statement": "When a task is saved, attachment entries that match a files row in the task's project are rebuilt from it; an entry with no such row keeps the client's name, and its size if it looks like one, but loses its URL.",
+      "evidence": [
+        {
+          "resource": "repo://server/sync/rules.js#L78-L98",
+          "version": "repo-lines-v1:sha256:e8077f2be8feec1fb5d06c6abbf778f7737bb02d194b4d4cbc2a449e0cbba3f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiZThjMzJhMmJiY2M3N2NjZjY0MmNlODUwZjEyOGEyM2YxNmY1ODBkZTRmYzczMGI3MzY4OTVmMjMwMTM2MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMzUzNjMzMmUxYjAzNDUzZThhODE4MjY3YzQ0ODg1YzE4YzkwNmM1NmY1MDJlYjVmMzIwMWIyMTBmOTA2NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2Yzc2Njg1ODAxNDMwZWRmYzVkZDc4YjQ2YWI2ODBlZTYzNzU4ZTMyMTRmNjU4ZTA5NzU2MjUzMmZlZjZmY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_424e5137701f4cedad82d5854359137b",
+      "statement": "Removing an attachment in the app edits only the task and leaves the file in the project.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/actions.js#L958-L966",
+          "version": "repo-lines-v1:sha256:e9487c514c7ccf69256d4e20cd06ee61ea913cc994247fd3ef280c778a5673de:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JiN2QxYjliYTY3YjhhOTRkYThiZGMyNjA1ZTZjOThiYWQ4ZjRhODJjOTBhNGEyZTFkOGM4MTExYzczMzZmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEzZTg0NzM0NWJmNmEzNmIxOTRhY2Q5NjJhYzc3MGRhZWI5OGU2YWJjZWNhOTZmZThiMjI0NDY5YjQ3ZTY3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY5NTIxZGZiM2RmNzM4YzlkODcwNTY4YzdiOGQ1MWY1YTc4NzQ3YjM4NTBhODgwNjg0ODkwMjVmZjQyMDJmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI3OWUyNmNkYWQzMGExMGYzNzNhZWU1MTEzNzY5ODIyMmI1MWM3MWQyOTE4NjEyZTg5ZDQyZGIxOWVhNzVmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_500e85a30335408487764728f5bca347",
+      "statement": "The sync delete rule does not edit the task's attachments, so callers remove the entry: the public API by file id, the app by file name, which also removes same-named attachments on that task.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1-more.js#L1140-L1147",
+          "version": "repo-lines-v1:sha256:cb6b0b4d60234f694857bcb83666510fad258222315c6896d3bcccfd0b871d6a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRkYjJkYTIwYjUyY2I5ZjU2ZmEzOTY0MzI4N2YxYzJlNWUyN2Q3YTM0MDBkMDUwYzFjYzIyOWQxOGE2MDVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNhMTYyOTE5NDcxNDNhODcwZTQ2MWU0YTZmMzkyYzAxYzNkYjRjM2I1NDFmZGZmOTNiZTg1YWNiNWQ2MWQwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2UyYzAwNjhkOTVlZGNjZDA3NmNjZTIwMTQzZWUzYjUwNWU2ZWY1NGNhZTFkYzE1OWEyYjk0MjE3MTBkMGVmZiJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L648-L652",
+          "version": "repo-lines-v1:sha256:2189c3d9ae9d54e2cf49ce1d94ac73fb79ea03229e4bccc5c1724a9486fde016:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlhMWVhZjc2YmIyMmI4NTE0OTBiMGYyZjQzOTZlZmRiYWVhYjdhZGRkZDQ4MzcwYzZhMzEzYTcyYzJjYzU1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjMmU1YmJmZDliNmUwN2Q2ZTkzMDM3ZGNkMmIzMzNhNDM1NjdjMmQzNjNiMjhhYWZjZmMwYmI0MDAwMjU3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFiMjJhZmFjNzE4NTlhZTYwZjY0N2I4ZTdjNmMxN2UzZDI4NTdkY2VkNWMyZDkzZjU0YTRkNzQ0ZmI5YmNhYSJ9"
+        },
+        {
+          "resource": "repo://src/actions/actions.js#L2005-L2012",
+          "version": "repo-lines-v1:sha256:37a0882c370f52147b83a1e80c144f97f131275c6889123c5aab1d05290494cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhkYTdlOTNhNTU3ODQ5YWViOGM0NGM2ZmY5MDU2NGQ5NzFjMTg3MDEwNWRjYTNjMjVkMTRjNDQ0ZmM4MGFiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI1MGQwMDIwNjU3YjlhOTRhMTJkNjM0NGMzZWIzNzJiYTUxZjMzZTE0NWE2NjhiMWQ5N2VhNjRlZGVmMTAzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzczYjBkYmUyMThjNzg1YjhhZjgwM2E4YmVkMGVlZWY1Nzc2ZTE1M2QzYWM5MWUzMWJjOWE5MmY1MmVhMjEwNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6bae7290f6e415b8d8e1e57172e82df",
+      "statement": "Public API uploads take a project or task and refuse an Idempotency-Key.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/middleware.js#L116-L117",
+          "version": "repo-lines-v1:sha256:0e0dc817add705355d7d2439ccb600c17ba8b233877c654bd0b241a486abf7f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk4ZTg1ZWYxM2MwNTFlNzU1NTEyOGI2ZmQwZTM1YTU4OTMwN2RmNjZhZjFkZTViYzIyODc3YjNiNzZhMGFlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwZDgxM2NkYWYwYWVmYjg5ZTQ3NzBjZGI4NzZlNjY1OTAwMzk1ODYzNjMzMzUwYjgwYTFjMmMzNzAzZWU5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTcyMzc1MzBlN2UxZTFmZTU5YWFlMmMxNzNlNzRhMmI1ODM0ODY3NTdjODRmYzlmYzcyNmQzMThhMmIwNjhjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY2Yjc1NDJiNTJlMjJhYThiMjRkOWE2YTA1MmYzNWI5MDRjZWYzYzMwNDUyMDgwNTQwZGQ3ZDM4OGVmZjQ1YyJ9"
+        },
+        {
+          "resource": "repo://server/api/v1-more.js#L1067-L1085",
+          "version": "repo-lines-v1:sha256:31fddfa5ecb98cf8fabb47d17de558f934b5ef23464b22262ebeed248755e37a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOTA2MmEyMTNmNmU1OTI3MGExMDYxZmZmMDUyMTY5ODlhYTIwMGI0YjJjNmFiZTdhMzdkNDZlNDE4OGU5ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjZDBlNzM2MDk2MzQ4MzNkYTI1YmMxZDlkY2IyZWMxMGU4ZWIwNjg2ZDZhYzI0YTI2NDE3ZmQyNmQ0NmU2NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyODljMDIwMTNhM2FlNDE5MDNkODIzOWM1ZjFiNTNmNGFlZGY1NjlhZDIzOWI2ZWNmMWVkNDk0ZjI2OTIzNWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6d2892278164c169594232e4d032169",
+      "statement": "Backups mirror blobs into an uploads folder, copying only those missing or different in size, skipping .part files and never removing any.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/backup.js#L37-L54",
+          "version": "repo-lines-v1:sha256:572d345757eddfc214e43429b7516e1d24c62c8f92577177454e42ecf5d7ba98:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZGMxY2IwMWU2MGVlNjRjMzI2MDM0NTQwODg5YmVkNmNhNmY4YjFhOTJmOGJhYjExMGIwMTFjODI5M2JjYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExM2JjY2E5NDY4OWQ1NTE3NDI5ODBlNDEzYWNkMTAwNGI4MmEwNDU4OTIxNjZkNmM5ZTNlMjYyZTg4MjE5N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNmY4NTVlZDMxOWMyZjViOTNhOTk2MjcwODI3ZWI1MWI3Y2JhODlkMWU5NjQ5NGI1MmM2N2MyOWEzNGVhOTAifQ"
+        },
+        {
+          "resource": "repo://server/lib/backup.js#L4-L6",
+          "version": "repo-lines-v1:sha256:f44368a9511e56f8dd7181e7dd3d536a1a76da80e0d093d6c183d88030af3585:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYyYzg4MGVkNTk3OWIyOWIxZmMxMzcwOTMwYmQ2OGRkZjY1Y2Q1NzU5MmNkMDQ1Y2U5YTI0MWZmNmVkNmNmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFhMzdlZDgwM2ZjMjM1OTE4MjgyOTk1ZjYzMjZjZWYyZjY2NTBkYjc0MmE3N2FkODM5OTNmYTUwOWE3MDFhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkyZjMwNmY5Y2Y0MTA5Zjg4MDY5MzM3OTY2Yjg3MzgxN2M5ODdjNTQyNjJkMWYxNzYwMTExZDI2YWU0N2VhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjBlNWI0MDRlNTBkMDIyMWNmZmQwYTY0M2RhMmI3YzJhYjliZDQ0OWIwNmExZWNlZWFmNWFjZGVjMzU2ZDZkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_73abd4af3fac4b5bbb4eeee474dd6ed6",
+      "statement": "POST /api/v1/files answers 404 when the named project or task does not exist or is not visible to the key's person, because it is looked up among visible projects first, and 403 only when they can see the project but not edit it.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/v1-more.js#L1077-L1083",
+          "version": "repo-lines-v1:sha256:bc73f4eb018cb5de75a57d13b90a08c88600a3ee4c824196d18f2c513a41b08d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFkMjFkMDVhYjExODQ1MDg3NTMyYzNhNzJhNjJjNmQzZTYxYWNjZDFiZTk2N2JhNzJjNDM0ZWMzMjEzYzlmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRjMzY2MTE4NWI1NWM2NTIwZTRiYzRmNzJhYTQzNTg0YmQ5YjFiN2FiNDY3MjE1YWE2YmZhYTU3MjBhMmNiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU5YWU2ZDJkYjJmN2I3MzNiY2VmM2ZmZDA0N2M4NTRjMzBhODE4Mjg2OGFjZjE0NTFjMzc5ZDdmMGNmOTFmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkxMTAxZmM2NjhmMzI3MDMzOWRkYzgzNGZkMjE0YTdlOTI4YTNlOTlmODk5Y2I2NzQ2NTcyZGQ0ZDFiNTY1ZSJ9"
+        },
+        {
+          "resource": "repo://server/api/v1.js#L28-L28",
+          "version": "repo-lines-v1:sha256:5187d40c8f690735c6a62ca8b98dfe1ea246ceb32d14a63992a17b6b70e31ea8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE4N2Q0MGM4ZjY5MDczNWM2YTYyY2E4Yjk4ZGZlMWVhMjQ2Y2ViMzJkMTRhNjM5OTJhMTdiNmI3MGUzMWVhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE4N2Q0MGM4ZjY5MDczNWM2YTYyY2E4Yjk4ZGZlMWVhMjQ2Y2ViMzJkMTRhNjM5OTJhMTdiNmI3MGUzMWVhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjEzNDUyY2YwNjBkNzAxYjAzYWNhZGM1YzYxMWM1MTRhNWY5MzhkMzY4YjI2MWY1ZDZmNTg2Zjg0MjhlZDY0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE3ZDVjZmZjMzMyNmU5OWIwMmQ3NDdhNjU4MmE3N2NmMjkyY2U4NDFjMGIyOWNiMjE1ODVjYzQyNGY2NDYzOSJ9"
+        },
+        {
+          "resource": "repo://server/api/v1.js#L297-L307",
+          "version": "repo-lines-v1:sha256:ff447bb4b2c9f714a0eb46f5498cc75e8db3d2b1f685d0e5d69dc84cbb46d79e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5YzY4NGRmMzVjNDMxYWNiYWI2MTY1MTI4NjQ1ZDY0OTFjOTg0ZjBiM2M0NTRhN2E2NzAwMGU0NWM5MzEyNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MDVkZDViYWQ0ZWVmZDgyNjdiZjllNTg3YzZmMzJhNjEzZmI0OTVkZDE5YTE1OTU4OTc3YjA3ODAyZjZlNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2NDlkOTNiNGYzNWQ4MTVhZDZlNzQ4OTc2MDhhYWZmM2NiNTY4ZjcyYWY4MmJiMDRjYzYxNmVjZmI4MjVlNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ZTQzNjE3NWZhNDdlODY3NWJlNjk3NzY2ZTU4Y2ZmMDJhNTdhYWZlNWUyNWVkYjY4N2I2ZjU4NDhlNWFlMWIifQ"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L48-L50",
+          "version": "repo-lines-v1:sha256:bda56193308305a56502043e5dae377d79b7409c16f820eb8ac29a35594e9413:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M5Mzc4NzVkOTM1MDgwNDAxOGNkZDVhZWI0NGJlMTExZmFjMDhhMDVmYTM4ZjRhZGFkZDgyYjFkYTFmOTBmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTMyZDlkY2E1NmZlMDEzYjJiOWEyYWJkYjJiYmI2MGIyMDRiOWY0OWU4NjEyMmUwZjhlODI0YzBlZmI3MTUzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M0NjUyZmM3ODUzOTEyMzY4MzZhODZjNzU5YzkxY2I3ZWRjNGQzNzdiZjdjYmVhZDhkMmYzMGQwZmViZWM0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBkNmY1N2Y4MDAxMmI5ZjBhMDk4ZDk1M2Q5ODZlYTExYTE1ZTllYzc0NWFlMzY5MDgxZjZjNTc4MzFiMWVlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f9b0c0e88564c27a9c79f2f06513c38",
+      "statement": "A crash or forced exit mid-upload leaves the .part file on disk: it is removed only by the upload's own error handler, and scheduled housekeeping clears only database rows, never the upload directory.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L37-L61",
+          "version": "repo-lines-v1:sha256:e5b4c0636638b833ab1d4fccc4ec9ada24f43cbff4af23d3fbdf63e6372b54ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YjdkNzc1MGNmNDA5NWJkNTRjNTNkODU2OWJjOWNkZDFhNmNlNjE2M2RjODlmYTdkMDA5YzE3MDA0NmRhYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYjc2MDc4Njc0ZTY3ZWQ5N2Y2OWI2MzhjMWJjYTJmZTEwY2YwN2U2Y2Q4NjJmNzVkOTE2ODMwZmUxMmU3ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1YmQxNDI4MjVlYjA0ZTQzMjAzNWU5ZTk3NTBmZDU4ODEzNzM1YjJiNzUzNTM5MGY2NjBjZTIxZTM4NGUxOWMifQ"
+        },
+        {
+          "resource": "repo://server/jobs.js#L87-L101",
+          "version": "repo-lines-v1:sha256:b86c3430d228cd5ff942c2ee96346e425c7b5bc928410310ddb287dba80850a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMjViNGMzNTkxNjZiMDg0ZDAzZTRmNGQ3ODc1NWFjOTFjYjAwMzQwZDk3MmY5Nzk2YWY2YzU5Nzg4ZmIzNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://server/routes/files.js#L89-L97",
+          "version": "repo-lines-v1:sha256:c5274dd3def25992924d5f838242d839d9df840e0f70c675ca162b5ec3ea4fa4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkZjg3YTQ3MzE2YzcwOGM1NTAyMDk4ZTlhZjZjNDQ1MzRlYjgwYmVhZGNmNjA2MzAyOGVmY2E4NTkzN2FiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA1YzAwZTQ0YWUyMGYyNDAyM2VkZTJiMTc3YWFjZTMwZTMxNTQ5Yzk4ZDNmNDFlZDM5YmI4OTVjZjVkN2EyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjU2ZTYyYmM3NDU3N2EwODlmYTkzZDZiNGE2ZDQ1YjYwMjBmZTExYjZkMGM5ZWJkZGFkM2ZlYWUyMTFjNTUxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_93fe66efbef141baaca17b1ffc71d296",
+      "statement": "Leftover files with no files row do not count towards the workspace quota, which is summed from files rows.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/files.js#L21-L22",
+          "version": "repo-lines-v1:sha256:206a84acbaad80e9da21cd954349b12ae5612f597522adfff3ebd5a7bf8a1fc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEzMDY0MjBhOGQzYzRhNWExNmY1ZGE2YjBmNDcwYjMwMWNlNjMwYWZmZmM3OTNkNmQ1MzBjZjBkNDgyOTVmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODM1ODkwYWY1ZDdjODAxNWE4N2QxMzg5OTZiZDMyNDU3YTBlMWIzZGExNTYxNTM3ZDU3Mjg4NDJhMjk3OGI2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA3ZWQ2NDUzNzc0ODNkZjVhNWNlYjQ1NTE4YTA3NDA2ZmZhZGQ4ODA3YTI3NTFlODY4NTE1Y2MxNDNiNDhhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhjYjRmYWM4Mjc2NjQ3MWY3ZmY3ODZkM2VlOTE1ODU4MjJiMWIxZTg0M2VmYzA2ZTNiNWRiMmVmYmY5MmQzOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a88a5b29513b42d7b63e531572c3367b",
+      "statement": "Shutdown forces the process to exit after 3 seconds if open requests have not finished, which can cut off an upload.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L78-L101",
+          "version": "repo-lines-v1:sha256:54d18fa61741c8dab61679366a7a28d14ad98d35c879af5294a5ca376c267540:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTQ3ZjhmMmIxYzU4N2UxMjhjYzlkOGU2YzA5MWQ0MjNhMGIzYWNlNWJlNmRhOWJhNGQ2ZDMyNWU2NjdjNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0MGRjMzEwOGRmYTI1ZDZmZTM0YzgzNDNiYTFkN2E0MzE4ODFhMGZkOGQyY2U3N2FmZjk1YzY1NjkzZTY4ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNzQ5NGZhYzJjZDllNTk0OTRiMTViM2NjOTNjMWJkOGJkYjQ3ODRmM2ZhYjFmMTViM2Q1M2UyM2U5MmMzNGQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:51:55.480Z"
+  }
+}
