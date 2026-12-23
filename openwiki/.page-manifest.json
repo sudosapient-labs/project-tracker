@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/api/app-routes.md": {
-      "pageVersion": "sha256:cff18db4f910587a59847e24aa0ecb0b96becec22cf9628401f7791973019dc1",
+      "pageVersion": "sha256:0df18e0f84cedd3974ab57ca840990c57142b71a291771e1708f58a5ec69bfe8",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "d75f7763-ce12-4c52-a4f4-cd2bd7d0b167",
+      "completedRunId": "6ebd05b1-d032-4d25-bcce-59d098fa9d37",
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:fcb7d7f4f3199d2d2c971086e30341621828c9ca7ba7176f718ec348d25e9ac2"
+      "sourceFingerprint": "sha256:23f51f14bb288e61097d81457afea8331f66eefc5a6ac240c52b46d4c4a43bf0"
     },
     "/openwiki/api/mcp-server.md": {
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",

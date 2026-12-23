@@ -63,6 +63,9 @@ everything about them is in `packages/client/dates.js` (see
   `Asia/Kolkata` (the previous day in UTC).
 - Before you push: `pnpm lint`, `pnpm typecheck`, `pnpm test`.
 
+Where the OpenWiki block below differs from the rules above, the rules above win: run all three checks
+before you push, however narrow the change.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki
