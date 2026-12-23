@@ -5,7 +5,7 @@ description: Every route under /api outside /api/v1, with method, full path, who
 tags: [api, routes, http, authentication, rate-limits]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:35:32.102Z
+    at: 2026-12-23T19:35:56.978Z
 sources:
   - id: openwiki-source-424c11a0927114c7d1aefa13
     resource: repo://packages/client/values.js
