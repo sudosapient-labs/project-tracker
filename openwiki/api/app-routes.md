@@ -5,7 +5,7 @@ description: Every route under /api outside /api/v1, with method, full path, who
 tags: [api, routes, http, authentication, rate-limits]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:41:22.351Z
+    at: 2026-12-23T19:51:55.480Z
 sources:
   - id: openwiki-source-424c11a0927114c7d1aefa13
     resource: repo://packages/client/values.js
@@ -45,7 +45,7 @@ sources:
     resource: repo://server/sync/engine.js
   - id: openwiki-source-8e39bd9d09efe5ea5d37fe9d
     resource: repo://server/sync/rules.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:35:32.102Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:51:55.480Z" }
 ---
 
 # App routes
@@ -84,7 +84,7 @@ Going over a cap gives 413. A body that is not JSON, or fails validation, gives 
 
 ### Rate limits
 
-Limits are fixed windows held in process memory, and `DISABLE_RATE_LIMIT=true` turns them off. Unless a table says "per person", a limit is per client IP (per /64 for IPv6). Going over gives 429 with `Retry-After`.
+Limits are fixed windows held in process memory, and `DISABLE_RATE_LIMIT=true` turns them off. The two-factor lock on an account is kept in the database instead, so it still applies. Unless a table says "per person", a limit is per client IP (per /64 for IPv6). Going over gives 429 with `Retry-After`.
 
 ### Password confirmation
 

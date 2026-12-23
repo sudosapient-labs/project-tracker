@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/api/app-routes.md": {
-      "pageVersion": "sha256:0df18e0f84cedd3974ab57ca840990c57142b71a291771e1708f58a5ec69bfe8",
+      "pageVersion": "sha256:6349d3dbd30fd14c0f5bb588feb385ae76935808cf6d18b4df0faf6932f3a83c",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "6ebd05b1-d032-4d25-bcce-59d098fa9d37",
+      "completedRunId": "3b58c767-0b8b-402b-aea5-08745b4e4eb6",
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:23f51f14bb288e61097d81457afea8331f66eefc5a6ac240c52b46d4c4a43bf0"
+      "sourceFingerprint": "sha256:8be5417497d34f73a0b4eff5f02e145a904e5094e6d018de09cecd7d6dd696a2"
     },
     "/openwiki/api/mcp-server.md": {
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
@@ -107,11 +107,11 @@
       "completedRunId": "98a94a71-9547-43ce-b46b-0af8d51e2c4a"
     },
     "/openwiki/database/slack-bot-store.md": {
-      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:e581958d9c93a7b958f8e81d42e9e89fcf2283fca931e12638ad078484e2e0c1",
-      "pageVersion": "sha256:bc50c1a90fd5f08430a35d143ce3512072497d23543d3b75038eb85cad879e8d",
+      "pageVersion": "sha256:6f469f2b8e00fbe100b5fe8407d8f7dd604334d658f3425c52aca8ebf12c8ef1",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "e50a66cc-cdaf-472b-836c-af6b896c3785"
+      "completedRunId": "3b58c767-0b8b-402b-aea5-08745b4e4eb6",
+      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
+      "sourceFingerprint": "sha256:8be5417497d34f73a0b4eff5f02e145a904e5094e6d018de09cecd7d6dd696a2"
     },
     "/openwiki/database/workspace-tables.md": {
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
@@ -128,11 +128,11 @@
       "completedRunId": "c94e2411-f9c3-4367-87a7-1c17725397bf"
     },
     "/openwiki/integrations/slack-bot.md": {
-      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:e581958d9c93a7b958f8e81d42e9e89fcf2283fca931e12638ad078484e2e0c1",
-      "pageVersion": "sha256:ccaa4fa58ba358c4f7560f84becc15c7c0c6b179920ed67d77f7b22491bf92e4",
+      "pageVersion": "sha256:a8fc674186bc75ab2f75036d975a45ff0dc8eb3fa209250f3c2d29324e68ae92",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "c94e2411-f9c3-4367-87a7-1c17725397bf"
+      "completedRunId": "3b58c767-0b8b-402b-aea5-08745b4e4eb6",
+      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
+      "sourceFingerprint": "sha256:8be5417497d34f73a0b4eff5f02e145a904e5094e6d018de09cecd7d6dd696a2"
     },
     "/openwiki/operations/ci-and-releases.md": {
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
@@ -142,11 +142,11 @@
       "completedRunId": "e50a66cc-cdaf-472b-836c-af6b896c3785"
     },
     "/openwiki/operations/configuration.md": {
-      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:e581958d9c93a7b958f8e81d42e9e89fcf2283fca931e12638ad078484e2e0c1",
-      "pageVersion": "sha256:63447d16c7ceece69047780572524fdd09464ec91751c312a5f818fffe4da18a",
+      "pageVersion": "sha256:53b6baf337bb61ca98c036914d7e711f88d03f7f564a6a627410a7a7281ad70a",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "c94e2411-f9c3-4367-87a7-1c17725397bf"
+      "completedRunId": "3b58c767-0b8b-402b-aea5-08745b4e4eb6",
+      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
+      "sourceFingerprint": "sha256:8be5417497d34f73a0b4eff5f02e145a904e5094e6d018de09cecd7d6dd696a2"
     },
     "/openwiki/operations/deployment-and-backups.md": {
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
@@ -163,25 +163,25 @@
       "completedRunId": "98a94a71-9547-43ce-b46b-0af8d51e2c4a"
     },
     "/openwiki/security/authentication.md": {
-      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:94c0314ba8914292c006d0039053ff84b84296f454d58198a4d9ca046e9ff1c5",
-      "pageVersion": "sha256:306c9d25714a277848ed7e77702d4bd723a51c50b5d83e8c5c8ced63bea16bf4",
+      "pageVersion": "sha256:601464876ec55d995662ee9d5008b7ecf77c77002ac6b93544f7fdef857b7d4c",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "98a94a71-9547-43ce-b46b-0af8d51e2c4a"
+      "completedRunId": "3b58c767-0b8b-402b-aea5-08745b4e4eb6",
+      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
+      "sourceFingerprint": "sha256:8be5417497d34f73a0b4eff5f02e145a904e5094e6d018de09cecd7d6dd696a2"
     },
     "/openwiki/testing/testing.md": {
-      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:e581958d9c93a7b958f8e81d42e9e89fcf2283fca931e12638ad078484e2e0c1",
-      "pageVersion": "sha256:643b36dfd5747998c9a7d8a82885b119b5371bede4216825cce0b4f4942e6b4a",
+      "pageVersion": "sha256:d19d4e352337958dca93804566da630a1cba9f968413208471e8b6ff6c6d9d60",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "c94e2411-f9c3-4367-87a7-1c17725397bf"
+      "completedRunId": "3b58c767-0b8b-402b-aea5-08745b4e4eb6",
+      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
+      "sourceFingerprint": "sha256:8be5417497d34f73a0b4eff5f02e145a904e5094e6d018de09cecd7d6dd696a2"
     },
     "/openwiki/workflows/files-and-uploads.md": {
-      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
-      "sourceFingerprint": "sha256:e581958d9c93a7b958f8e81d42e9e89fcf2283fca931e12638ad078484e2e0c1",
-      "pageVersion": "sha256:08c6cb723a3a62cc341a6426a4a9485c3db8bd0d4bc465292f4c4f40f45fa988",
+      "pageVersion": "sha256:d70452fa2d164a4e2b3244276a7b4ffafadf35b7e8d37462a220f4b26a545e3d",
       "completedBy": "openwiki/0.11.0",
-      "completedRunId": "c94e2411-f9c3-4367-87a7-1c17725397bf"
+      "completedRunId": "3b58c767-0b8b-402b-aea5-08745b4e4eb6",
+      "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",
+      "sourceFingerprint": "sha256:8be5417497d34f73a0b4eff5f02e145a904e5094e6d018de09cecd7d6dd696a2"
     },
     "/openwiki/workflows/notifications-and-jobs.md": {
       "gitHead": "c65e1cf55de00f3e80ce37b69ca87bf0ada8f326",

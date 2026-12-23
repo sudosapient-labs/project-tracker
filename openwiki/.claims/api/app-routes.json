@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0df18e0f84cedd3974ab57ca840990c57142b71a291771e1708f58a5ec69bfe8",
+  "pageVersion": "sha256:6349d3dbd30fd14c0f5bb588feb385ae76935808cf6d18b4df0faf6932f3a83c",
   "claims": [
     {
       "id": "claim_6159f6a56ddf4206a88c413579c1115b",
@@ -70,7 +70,7 @@
     },
     {
       "id": "claim_d35a5b85feb34be990eaf4ba8ff4ae5a",
-      "statement": "Rate limits are fixed windows kept in process memory, keyed by client IP (IPv6 by /64) unless a route supplies its own key, answer 429 with Retry-After, and are turned off by DISABLE_RATE_LIMIT=true.",
+      "statement": "Rate limits are fixed windows kept in process memory, keyed by client IP (IPv6 by /64) unless a route supplies its own key, answer 429 with Retry-After, and are turned off by DISABLE_RATE_LIMIT=true; the per-account two-factor lock is stored in the database and is not affected.",
       "evidence": [
         {
           "resource": "repo://server/config.js#L122-L122",
@@ -83,6 +83,10 @@
         {
           "resource": "repo://server/lib/rate-limit.js#L62-L74",
           "version": "repo-lines-v1:sha256:f6978e42546155207a0bd256cb0719c274680cadd7d346613748b7986837297e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMGRmMDBhNTlkM2M3NGVhMGExNjhhOWJkNjZlYTRlZTEwZmY4Yjk5OWRjODg1MTEyNmViMzMwYzk3ZDVlOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkOWI3YjcxNTU2ODVhNmIwNWM2YTYzZDg5OTE3MTZhZjAyYWI3OTI4M2Y2MzdjMjRiZmRjOGFiNDNiZTY1MTYifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L582-L586",
+          "version": "repo-lines-v1:sha256:4c314ab525879534cd88a2aeedf74bb76b7f6714ced3624df2906653090c27da:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U3YTY0MDNiZjIxNjFiNzJiODk0M2IyMjI5YmRhYzMxOWMwZGNhOTkxNzcwYTEyNDAyOGExMGVhN2YyNGE1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWYyZjczMWZmNDZlNDAwMTIxMTRhZDYyNzEwNjk4NTcyYzlmYmY0NjFhZTZmNjM4MWQ2ODEwZTI3ZjNhN2U2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlhYmQxZWVjMmI0N2MwMDAwNGI3MmM3MDljMjAzNjViMjcwNDBiMTAxYWUxOGFlNmE5NzM3NGEwNjQ1MzU0NyJ9"
         }
       ]
     },
@@ -705,6 +709,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:41:22.351Z"
+    "at": "2026-12-23T19:51:55.480Z"
   }
 }

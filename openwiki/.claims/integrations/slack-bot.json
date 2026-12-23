@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ccaa4fa58ba358c4f7560f84becc15c7c0c6b179920ed67d77f7b22491bf92e4",
+  "pageVersion": "sha256:a8fc674186bc75ab2f75036d975a45ff0dc8eb3fa209250f3c2d29324e68ae92",
   "claims": [
     {
       "id": "claim_1121fdd48e3a48a7aebe8f10b829ae5a",
@@ -70,8 +70,12 @@
     },
     {
       "id": "claim_36f406febb57405891d36c7a23e4c0cf",
-      "statement": "An agent run is limited to 180 seconds and 25 tool calls, and each tracker call to 20 seconds.",
+      "statement": "An agent run is limited to 180 seconds and 25 tool calls, and each attempt at a tracker request to 20 seconds, not counting the client's waits between retries.",
       "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L90-L101",
+          "version": "repo-lines-v1:sha256:d981c157f2e6137f473efba14c51a990c05228945e98a12eb5801fb710743003:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlY2Y3MTQ3MDY5MmRjZDZlN2NjMTFiNTQ3NmQ1N2M1ZDU0ZTk0MGUyNzI1YmE4N2M0OWIyYmZjNTViZDQ2MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljODk5MDY2OTlhNjhhZGYxYjUwMDc4ZGQ0ZDlhZjYzMzFmM2YyMWJmZGMxZDVlNmMzY2NlYWY5M2VlYzhjNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlOGU1NmMxNDg2OGNiYTZmYTU4NDE0ZGE3MzE1NDJjMTdlNWFjOGRmZWVkYjc2NDYzMWZkODQ0ZTBiMGYwZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NjgwNmYzNGFlN2IyZDI5ZDUwYjAxOTQzODg3N2Y0NWQ1ZmI5OGQ0MjAyN2MxZmVhNmFjMDMzNWJhNTIyNDAifQ"
+        },
         {
           "resource": "repo://packages/slack-bot/src/agent.js#L107-L114",
           "version": "repo-lines-v1:sha256:4dd723361398384dd612c1086d8187f4cbe7062d1826cb1d92d48c102c2e56f4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYwZDg1MjUyODI1MGYxOTdmYjcxMDc4NmIwOWJlZmNiMDAwODg2MzE5ODE1ZjJkODM2N2I3Mjk5ODVkMWRhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJkZjRlODg5Y2UwZGU0ZDVhZTYwNjg5YWZkMzQzODdlZDU5NzU3NDM0MTcyOTIzNWExNjc0NDAyYWQyMmM1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5NjM5MTFmNDFkMzA2ZDRmMTU1ODZjY2Q1YjQ2MDQ1ZWZjYTdhOGVkMWY2NzExMGU4NGI0NDM5YjNmNDVkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWEwZjEyNjhmOTk2MTBmZWE3NTllMTI3Mzg0M2U4OTBkOWRiMjQ0YzkyYTM5YzljNGJlM2ZlZTg0YzAzNjIxMCJ9"
@@ -352,8 +356,12 @@
     },
     {
       "id": "claim_4d014e70909d4633bbc9cbbfb061f4db",
-      "statement": "Dates in a held change are fixed on the asker's clock when the card is made, and Confirm runs the change with those dates.",
+      "statement": "Top-level and milestone dates in a held change are fixed on the asker's clock when the card is made, and Confirm runs the change with those dates; due dates inside edit_subtasks update entries are not fixed and are read when Confirm runs.",
       "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L715-L743",
+          "version": "repo-lines-v1:sha256:ebe5afea379122879dac0226efc22ea11dbe4d063123c859c052442b535b9b21:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZGNjYzdmOTNlYWZkZjI0YmM0ODAyMjU3ZDBlNDEzYmNmMTlmOGZjYTIwYzEwYjM2N2JlM2NiNDY0NzAyZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MmFlMWY4NDkxM2Q3ZWRhNzhkMmIxMmExMDVjN2NmYWIzNzFlN2IyYTJkMjA4ZmZjYjE3Mjg5ZjdmNGIwNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMGFjMjkxMTNhNTM5ZTljZjUzNzI2YmMyYjdlYjFlOWQ4ODI4MjkwMjQ4M2FjY2JhYzI0NmNlZTExZDhlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NjI5NjE2NWY4NmVkYTAyMzk2ODM1NTVmOGNiYmJhMjY3YzJkMjQ4MTViNDI0OWZmM2ZkODJmOTRkODExYzMifQ"
+        },
         {
           "resource": "repo://packages/slack-bot/src/agent.js#L154-L164",
           "version": "repo-lines-v1:sha256:e2010e5a041b08e91950a3dd5b09a7186fe02669de66dac1043a0a8fd9b2f5a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOGE3OTE2YTlmYmY1OGQ0MWI0NDc2M2FlZmI2NGM3Yjk4ZDdkMjlmYjMxOTY3NWJmOTk2MDdkMjViZDkzNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
@@ -879,6 +887,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:26:59.156Z"
+    "at": "2026-12-23T19:51:55.480Z"
   }
 }

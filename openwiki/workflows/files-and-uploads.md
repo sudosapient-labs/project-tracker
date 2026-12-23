@@ -5,10 +5,12 @@ description: How files are uploaded, stored under storage keys, limited by quota
 tags: [files, uploads, storage, quotas, security]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:26:59.156Z
+    at: 2026-12-23T19:51:55.480Z
 sources:
   - id: openwiki-source-e78a4304df06eb3dd0fc5c46
     resource: repo://server/api/middleware.js
+  - id: openwiki-source-47cdd385e2855f026a42eed2
+    resource: repo://server/api/schemas.js
   - id: openwiki-source-a0fb952c09cf8a13ce1edd93
     resource: repo://server/api/v1-more.js
   - id: openwiki-source-102c6145fd52ab117f80c05c
@@ -45,7 +47,7 @@ sources:
     resource: repo://test/server/review.test.js
   - id: openwiki-source-e253c75b9f8f2ff7a026227d
     resource: repo://test/server/security.test.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:26:59.156Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:51:55.480Z" }
 ---
 
 # Files and uploads
@@ -89,7 +91,7 @@ The browser client refuses to start an upload while offline and offers a retry w
 
 ### Names and types
 
-- **Name:** slashes, double quotes, line breaks and null characters become `_`, and the name is cut to 255 characters.
+- **Name:** slashes, double quotes, line breaks and null characters become `_`, and the name is cut to 255 characters. `POST /api/v1/files` refuses a longer name with `400` before it gets that far, so API clients must shorten it.
 - **Displayed type** (`img`, `pdf`, `sheet` and so on): derived from the file extension by [src/core/file-types.js](../../src/core/file-types.js). It drives icons and filters only.
 - **`mime`:** the `Content-Type` sent with the upload. This, not the displayed type, decides whether the file is served inline.
 

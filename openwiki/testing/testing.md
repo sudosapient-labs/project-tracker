@@ -5,7 +5,7 @@ description: How the Vitest and Playwright suites are laid out, which helpers th
 tags: [testing, vitest, playwright, slack-bot, development]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:26:59.156Z
+    at: 2026-12-23T19:51:55.480Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -101,7 +101,7 @@ sources:
     resource: repo://test/server/time-zones.test.js
   - id: openwiki-source-1f12f4f91f4aafb3dd101d62
     resource: repo://vitest.config.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:18:17.420Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:51:55.480Z" }
 ---
 
 # Testing
@@ -226,7 +226,7 @@ Both use the real model and spend tokens. Neither posts to Slack.
 Model credentials are `LLM_PROXY_BASE_URL` and `LLM_PROXY_API_KEY`, or the overriding `SLACK_BOT_LLM_BASE_URL` and `SLACK_BOT_LLM_API_KEY`. The provider's own variables are the last resort.
 
 - **Live scenarios** use an in-memory tracker and check what was stored, not the reply's wording. They match `*.live.js` through [vitest.live.config.js](../../packages/slack-bot/vitest.live.config.js), which is why the default suite skips them.
-- **Staging** writes to a deployed tracker and archives its tasks afterwards. It is skipped unless both staging variables are set, so `test:live` without a file runs only the live scenarios by default. The key must belong to a bot named "Sudo Tracker", and the tracker needs the people and projects that [seed-staging.js](../../packages/slack-bot/scripts/seed-staging.js) creates. The key must also be allowed to act for people, because the test sends `Sudo-Acting-For`. That script writes a new bot key to a file, revoking earlier ones, but doesn't ask for `actsForPeople`, so make the key for this test as an Owner with that turned on. If the seeded owner's email is not at `sudosapient.dev`, set `STAGING_EMAIL_DOMAIN` to its domain.
+- **Staging** writes to a deployed tracker and tries to archive its tasks afterwards. A failed archive request is ignored, so check the tracker for leftover test tasks. It is skipped unless both staging variables are set, so `test:live` without a file runs only the live scenarios by default. The key must belong to a bot named "Sudo Tracker", and the tracker needs the people and projects that [seed-staging.js](../../packages/slack-bot/scripts/seed-staging.js) creates. The key must also be allowed to act for people, because the test sends `Sudo-Acting-For`. That script writes a new bot key to a file, revoking earlier ones, but doesn't ask for `actsForPeople`, so make the key for this test as an Owner with that turned on. If the seeded owner's email is not at `sudosapient.dev`, set `STAGING_EMAIL_DOMAIN` to its domain.
 - **The gauntlet** checks replies and stored state in one in-memory workspace. State carries between prompts, so `--only` suits reads and permission cases best. `--probes` runs a separate set of prompts instead, to measure what one Confirm click does. Results go to `packages/slack-bot/evals/gauntlet/out/` unless you pass `--out <dir>`; see its [README](../../packages/slack-bot/evals/gauntlet/README.md).
 
 ## Related pages

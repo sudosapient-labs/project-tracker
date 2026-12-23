@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bc50c1a90fd5f08430a35d143ce3512072497d23543d3b75038eb85cad879e8d",
+  "pageVersion": "sha256:6f469f2b8e00fbe100b5fe8407d8f7dd604334d658f3425c52aca8ebf12c8ef1",
   "claims": [
     {
       "id": "claim_5439732e1a144d538804e3e027c9399f",
@@ -456,8 +456,12 @@
     },
     {
       "id": "claim_b270b5ee6a11467ab87a3341b525680d",
-      "statement": "On Confirm, the arguments saved in confirmations.data.pending, whose dates were pinned when the card was made, replace the paused tool arguments when they differ.",
+      "statement": "On Confirm, the arguments saved in confirmations.data.pending replace the paused tool arguments when they differ; their top-level and milestone dates were pinned when the card was made, but due dates inside edit_subtasks update entries were not.",
       "evidence": [
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L715-L743",
+          "version": "repo-lines-v1:sha256:ebe5afea379122879dac0226efc22ea11dbe4d063123c859c052442b535b9b21:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZGNjYzdmOTNlYWZkZjI0YmM0ODAyMjU3ZDBlNDEzYmNmMTlmOGZjYTIwYzEwYjM2N2JlM2NiNDY0NzAyZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MmFlMWY4NDkxM2Q3ZWRhNzhkMmIxMmExMDVjN2NmYWIzNzFlN2IyYTJkMjA4ZmZjYjE3Mjg5ZjdmNGIwNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMGFjMjkxMTNhNTM5ZTljZjUzNzI2YmMyYjdlYjFlOWQ4ODI4MjkwMjQ4M2FjY2JhYzI0NmNlZTExZDhlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NjI5NjE2NWY4NmVkYTAyMzk2ODM1NTVmOGNiYmJhMjY3YzJkMjQ4MTViNDI0OWZmM2ZkODJmOTRkODExYzMifQ"
+        },
         {
           "resource": "repo://packages/slack-bot/src/agent.js#L127-L137",
           "version": "repo-lines-v1:sha256:97b07dd1495363d498bb6988e2e89ddca6fd8cca768e7cda295b72a8cd9ea7aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNzUxMjE5ZDhkYTc5NmQ3MDU3M2NkYWRmMzUxZGFmNjdiNWU1Nzc5NDhkODIzNDc1MGZjN2I5M2E5NTliNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5N2U4MjAwN2QwYWFiNjkwZDcxMjEwN2IxNGJiZTBhZTViZDVkYTNjMDk4MzA5MzZmMTdhZDE3YjVmMzI2ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODM2MzM4YzJkNWZmNTAxNDk4MmVjNWViMTNlYWEzZjIyYjA5ZTY1ZmJhOTQwMzNmYmQ3MWUxZWMxMTkwMzgifQ"
@@ -479,6 +483,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:18:17.420Z"
+    "at": "2026-12-23T19:51:55.480Z"
   }
 }

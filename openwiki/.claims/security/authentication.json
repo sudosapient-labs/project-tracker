@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:306c9d25714a277848ed7e77702d4bd723a51c50b5d83e8c5c8ced63bea16bf4",
+  "pageVersion": "sha256:601464876ec55d995662ee9d5008b7ecf77c77002ac6b93544f7fdef857b7d4c",
   "claims": [
     {
       "id": "claim_e792c58368dd48e89913cd91cdf2cf8b",
@@ -14,8 +14,12 @@
     },
     {
       "id": "claim_6f883c16c4fb490da234677a8e91d01b",
-      "statement": "requireAuth offers session, account and member levels: account requires two-factor to be complete, and member (the default) also requires a verified email when verification is required; a request without a valid session is refused before its body is read.",
+      "statement": "requireAuth offers session, account and member levels: account requires two-factor to be complete, and member (the default) also requires a verified email when verification is required; requireAuth refuses a request without a valid session before reading its body, but the /api body cap runs first and answers an oversized request with 413.",
       "evidence": [
+        {
+          "resource": "repo://server/app.js#L160-L164",
+          "version": "repo-lines-v1:sha256:5441458da6b4dc1d7d614af47baa1af225693a0f29a7185835956e282316e321:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAxMjM1OTNhNjI1MjgzNDZhYWRhZWVkYTA4NWFhYjkwMjc5MjFmZjg5YjBhN2FlZWY2NzA2YjU2YTJkNTVkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJlMzYwZDc1NmY1OTQyNDJhMmY5MDJmZDA3ZDllYTU1Zjc3ZmFiNDI1OWFlYjE0YTBlYWU1MjdjODliNTcxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFmNmVmODg0ZDgxMTRmMjk5NGExYzdkZDk4NThjOThhZDIzODJlOWEyYTU1ZWU2NjkwNDM4YjQxYjFiOTMxZiJ9"
+        },
         {
           "resource": "repo://server/auth.js#L138-L161",
           "version": "repo-lines-v1:sha256:323f053329be24e7ea49f024778269267d808ad80952bcdff8b878c77cdb7b37:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOGU3MDIwOGJlZDE3N2QwYjZhYTM1YTQ0YzE0NjFkODNjOTVhZDg2MDNmNGJmNmQwYzM3NWEyYjAxMzk5NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkMWRiOWVmYzE5MDRmOTI2MTAyMmJkODJkNjU1MGE2MDQ2OTRmNDIxM2ViZTA5ZGYyYzI2MjE5OWVhOTMxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiODQzZTM5OTI2MDNhNjRhZGFiMGQ5YjA2OTJjZmYzNjgyNzJkZGNkZDA1MThjODY4NThjMzI4ZDFlZTk3Y2MifQ"
@@ -619,6 +623,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:29:42.408Z"
+    "at": "2026-12-23T19:51:55.480Z"
   }
 }

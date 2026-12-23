@@ -5,7 +5,7 @@ description: Environment variables read by the server, web build, CLI, MCP serve
 tags: [configuration, environment-variables, operations, deployment]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:26:59.156Z
+    at: 2026-12-23T19:51:55.480Z
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
     resource: repo://.env.example
@@ -69,7 +69,7 @@ sources:
     resource: repo://server/scripts/seed-demo.js
   - id: openwiki-source-581dc5746c844c4ee0b781c7
     resource: repo://vite.config.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:26:59.156Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:51:55.480Z" }
 ---
 
 # Configuration
@@ -108,7 +108,7 @@ Failures fall into three groups:
 | `MIN_FREE_DISK_MB` | `1024` | Free space reserved on the upload volume; otherwise `507` | Invalid or negative uses the default; `0` removes the reserve |
 | `UPLOADS_PER_HOUR` | `60` | Uploads per person; beyond it gets `429` | Invalid or `0` uses the default; negative becomes 1 |
 | `API_RATE_LIMIT` | `120` | Requests per minute across a person's keys, counted separately for `/api/v1` and `/api/mcp`. A hosted MCP tool call uses both: one MCP request plus each `/api/v1` call the tool makes | Invalid or `0` uses the default; negative becomes 1 |
-| `DISABLE_RATE_LIMIT` | off | `true` disables the rate limiter; for tests only | Setting it in production removes the limits |
+| `DISABLE_RATE_LIMIT` | off | `true` disables the rate limiter; for tests only | Setting it in production removes the in-memory limits; the two-factor lock on an account stays |
 
 ### Accounts and encryption
 

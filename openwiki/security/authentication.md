@@ -5,7 +5,7 @@ description: How people sign in with a password or Clerk, how sessions, two-fact
 tags: [security, authentication, sessions, two-factor, clerk, csrf, rate-limiting, csp]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:29:42.408Z
+    at: 2026-12-23T19:51:55.480Z
 sources:
   - id: openwiki-source-7501e61db97f4591cd581692
     resource: repo://docs/security.md
@@ -37,7 +37,7 @@ sources:
     resource: repo://server/sync/rules.js
   - id: openwiki-source-7c35868707646d63c5f60e4b
     resource: repo://src/actions/clerk.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:29:42.408Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:51:55.480Z" }
 ---
 
 # Authentication and security
@@ -58,7 +58,7 @@ A session is a random token in the `ss_sid` cookie, which is `HttpOnly` and `Sam
 | `account` | Two-factor complete |
 | `member` (default) | Also a verified email, when verification is required |
 
-A request with no valid session is refused before its body is read. For non-streaming writes, the session is read again once the body has arrived. Writes can also call `currentAuth` inside their transaction to re-read the credential, user and role, so access removed mid-request does not survive ([server/auth.js](../../server/auth.js#L99-L135)).
+`requireAuth` refuses a request with no valid session before reading its body. The body cap runs earlier, though: it answers an oversized request with 413 first, and reads a body sent without a `Content-Length` up to the cap. For non-streaming writes, the session is read again once the body has arrived. Writes can also call `currentAuth` inside their transaction to re-read the credential, user and role, so access removed mid-request does not survive ([server/auth.js](../../server/auth.js#L99-L135)).
 
 ## Creating accounts
 

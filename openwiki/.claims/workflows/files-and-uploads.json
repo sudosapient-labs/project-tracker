@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:08c6cb723a3a62cc341a6426a4a9485c3db8bd0d4bc465292f4c4f40f45fa988",
+  "pageVersion": "sha256:d70452fa2d164a4e2b3244276a7b4ffafadf35b7e8d37462a220f4b26a545e3d",
   "claims": [
     {
       "id": "claim_aab9a74d334b40c8a7387ac59c1f97ef",
@@ -62,8 +62,12 @@
     },
     {
       "id": "claim_c005e6cd015b411e804629bb29b2f4ed",
-      "statement": "Upload names have slashes, double quotes, line breaks and null characters replaced with underscores and are cut to 255 characters.",
+      "statement": "Upload names have slashes, double quotes, line breaks and null characters replaced with underscores and are cut to 255 characters, but POST /api/v1/files refuses a name over 255 characters first.",
       "evidence": [
+        {
+          "resource": "repo://server/api/schemas.js#L652-L656",
+          "version": "repo-lines-v1:sha256:6bf48a6f14843e25755079dd6042999b0e154b0cd7d40a74dd4b7c3aa3498e89:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMyMTY4ODE5MDA0NGUzMzQyZGQ0MTQ3ZGM0NTA0MjA1NTJhZjRlOGIxZDJkMjg3YWE5MjA3NmZjYTJlZDkxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNmZTVmMDQ0ZjZiZDk5MWJiMmNlN2IxOGIxYzUxYWM3Y2UwMmMzOGMxYjJiNTk0ZjY0NmZiMmEzNDdkNjc5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVlOTEwOTFmZmFkNjFjOGMyZjI1MjAwMGU4Njk1ZTc0NjM2YTMxMTZjYWYwNGYzNWE4MmZlYjMzMjIxZjBjMCJ9"
+        },
         {
           "resource": "repo://server/routes/files.js#L15-L18",
           "version": "repo-lines-v1:sha256:bc37693ca6d10638bbc39f5b1faaacf329355a42cc79d04ab49bb0fdee5a888e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJhNzRjMmM0NjhlNzY1ZTA5ZjAxNmFhZDQ1YTg3ZjFmMTAxMWJiNjVjZDJhOWNlMWNlZmY4Y2ZlMDcyZDIzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUzOGZlMjYyYmQxZTEyZjg5Mjc5NWQyM2I0MGJjYTFlYWU3MmJiOWNkMzIyNmFlZTMwNGNhYzhhNDY3NGZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JmNWY4YTMyNTgzNzcyZTE0ZGVkYmE0NWNiODJlNWZkODM1ODdhZDE5M2U4MTE1YWE0MmU1M2QwNmJhNzc1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI4NmI1Zjc2ZTUzNThiYWUyZWNmMTc0NGI5Y2MxM2Q3NmIxMmE5YmU2ODJmYzdhZTQ3MWQ0OTQ5ZjAzOWIwZiJ9"
@@ -551,6 +555,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:26:59.156Z"
+    "at": "2026-12-23T19:51:55.480Z"
   }
 }

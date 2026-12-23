@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:643b36dfd5747998c9a7d8a82885b119b5371bede4216825cce0b4f4942e6b4a",
+  "pageVersion": "sha256:d19d4e352337958dca93804566da630a1cba9f968413208471e8b6ff6c6d9d60",
   "claims": [
     {
       "id": "claim_8cace327d7ab4313a22e3c394bff7cd7",
@@ -322,7 +322,7 @@
     },
     {
       "id": "claim_6b4f55d8238349588d7d10d26c207ba1",
-      "statement": "The staging live test drives the bot against a deployed tracker without Slack, archives the tasks it creates, and is skipped unless `SUDO_STAGING_URL` and `SUDO_STAGING_KEY` are both set.",
+      "statement": "The staging live test drives the bot against a deployed tracker without Slack, tries to archive the tasks it creates while ignoring failed archive requests, and is skipped unless `SUDO_STAGING_URL` and `SUDO_STAGING_KEY` are both set.",
       "evidence": [
         {
           "resource": "repo://packages/slack-bot/test/live/staging.live.js#L1-L9",
@@ -517,6 +517,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-23T19:26:59.156Z"
+    "at": "2026-12-23T19:51:55.480Z"
   }
 }

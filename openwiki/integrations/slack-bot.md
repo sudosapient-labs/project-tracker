@@ -5,8 +5,10 @@ description: How the Slack bot turns mentions, DMs, commands and buttons into tr
 tags: [slack, integration, agent, confirmations, alerts, configuration]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:26:59.156Z
+    at: 2026-12-23T19:51:55.480Z
 sources:
+  - id: openwiki-source-03c721bee50d8f5449267f35
+    resource: repo://packages/client/index.js
   - id: openwiki-source-5cce180d9e73766916e07fa0
     resource: repo://packages/mcp/src/tools.js
   - id: openwiki-source-9fb132fe043b3cbe9d46611b
@@ -65,7 +67,7 @@ sources:
     resource: repo://server/routes/bots.js
   - id: openwiki-source-8e39bd9d09efe5ea5d37fe9d
     resource: repo://server/sync/rules.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:26:59.156Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:51:55.480Z" }
 ---
 
 # Slack bot
@@ -120,7 +122,7 @@ Conversations are kept apart by person:
 | DM thread | One per thread |
 | Flat DM | One per day, on the person's clock |
 
-Runs in one conversation are serialized. A follow-up adds only Slack messages newer than the last run. If the conversation is still waiting for Confirm, or a run broke off with an unanswered tool call, the bot cancels the old card and starts a fresh round that rereads the thread. A run is limited to 3 minutes and 25 tool calls, and each tracker call to 20 seconds.
+Runs in one conversation are serialized. A follow-up adds only Slack messages newer than the last run. If the conversation is still waiting for Confirm, or a run broke off with an unanswered tool call, the bot cancels the old card and starts a fresh round that rereads the thread. A run is limited to 3 minutes and 25 tool calls, and each attempt at a tracker request to 20 seconds. Waits between retries of a rate-limited request are not part of the 20 seconds.
 
 ### Other ways in
 
@@ -216,7 +218,7 @@ Each held call pauses separately, so creates in the same turn can proceed. The c
 - It expires after 24 hours. Its age is checked only when a button is pressed, so an old card looks unchanged until then.
 - It acts only if its changes are exactly those still waiting. Otherwise it reports that it is out of date.
 - A newer message in the same conversation cancels it.
-- Dates are fixed when the card is made. "Tomorrow" keeps its original meaning even if Confirm is pressed later.
+- Dates are fixed when the card is made. "Tomorrow" keeps its original meaning even if Confirm is pressed later. The exception is a subtask due changed through `edit_subtasks`, which is read only when Confirm runs, so "tomorrow" there means the day after Confirm.
 
 For bulk deletes, the prompt also tells the agent to list the items and wait for a yes in words before calling `delete`. That is an instruction to the model; the Confirm card is the enforced step under `edits` and `all`.
 

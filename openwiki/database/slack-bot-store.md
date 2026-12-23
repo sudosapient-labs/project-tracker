@@ -5,8 +5,10 @@ description: Every table, column and index in the Slack bot's own SQLite file, s
 tags: [database, sqlite, slack-bot, schema, checkpoints]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-23T19:18:17.420Z
+    at: 2026-12-23T19:51:55.480Z
 sources:
+  - id: openwiki-source-5cce180d9e73766916e07fa0
+    resource: repo://packages/mcp/src/tools.js
   - id: openwiki-source-838775db970f8e98c97bcd00
     resource: repo://packages/slack-bot/package.json
   - id: openwiki-source-6d1de7c8546bf55672c6241f
@@ -39,7 +41,7 @@ sources:
     resource: repo://server/sync/rules.js
   - id: openwiki-source-ba636b8c727b03c75687f01a
     resource: repo://test/server/api.test.js
-generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:18:17.420Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-23T19:51:55.480Z" }
 ---
 
 # Slack bot store
@@ -199,7 +201,7 @@ stateDiagram-v2
 
 Taking a card is a single `UPDATE … WHERE taken_at IS NULL RETURNING *`, so two clicks cannot both act. After a restart, a Confirm with no `resumed_at` gets its buttons back. One with `resumed_at` is reported as uncertain and is not run again.
 
-On Confirm, the arguments saved in `data.pending` replace the paused ones when they differ. Their dates were pinned when the card was made, so "tomorrow" still means the day after the request ([agent.js](../../packages/slack-bot/src/agent.js#L151-L164)).
+On Confirm, the arguments saved in `data.pending` replace the paused ones when they differ. Their dates were pinned when the card was made, so "tomorrow" still means the day after the request, except in a subtask due changed through `edit_subtasks`, which is read only when Confirm runs ([agent.js](../../packages/slack-bot/src/agent.js#L151-L164)).
 
 The 24-hour expiry is checked only when a button is pressed. A card nobody presses keeps its row until a newer message in the same conversation supersedes it. Unthreaded direct messages start a new conversation each day, so an old card's row can stay indefinitely.
 
