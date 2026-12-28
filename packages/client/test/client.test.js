@@ -1,5 +1,7 @@
 /* @sudosapient/client: rate-limited requests are waited out (Retry-After), within limits, and only
    429s are retried. */
+import http from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { ApiError, RETRY, createClient, retryAfterMs } from '../index.js';
 
@@ -261,5 +263,32 @@ describe('query strings', () => {
     const { api, calls } = client([ok({ data: [] })]);
     await api.get('/tasks', { project: 'WEB', limit: 20, archived: false, mine: true, status: '', assignee: null, label: undefined });
     expect(calls[0].url).toBe('https://sudo.test/api/v1/tasks?project=WEB&limit=20&archived=false&mine=true');
+  });
+});
+
+describe('compression', () => {
+  /* A server that, like Railway's edge, doesn't compress for a client that lists brotli first. */
+  it('asks for gzip, and reads JSON and downloads sent that way', async () => {
+    const asked = [];
+    // Node lists brotli only over https, so a plain http test server needs that default put back.
+    const overHttps = (url, init) => fetch(url, { ...init, headers: { 'accept-encoding': 'br, gzip, deflate', ...init.headers } });
+    const server = http.createServer((req, res) => {
+      const accepts = String(req.headers['accept-encoding']);
+      asked.push(accepts);
+      const file = req.url.endsWith('/content');
+      const body = Buffer.from(file ? 'the file' : JSON.stringify({ title: 'नमस्ते '.repeat(200) }));
+      const zip = !accepts.startsWith('br');
+      res.writeHead(200, { 'content-type': file ? 'text/plain' : 'application/json', ...(zip ? { 'content-encoding': 'gzip' } : {}) });
+      res.end(zip ? gzipSync(body) : body);
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    try {
+      const api = createClient({ url: `http://127.0.0.1:${server.address().port}`, key: 'ssk_x', fetch: overHttps });
+      expect(await api.get('/tasks/WEB-1')).toEqual({ title: 'नमस्ते '.repeat(200) });
+      expect(new TextDecoder().decode((await api.download('/files/f1/content')).bytes)).toBe('the file');
+      expect(asked).toEqual(['gzip, deflate', 'gzip, deflate']);
+    } finally {
+      server.close();
+    }
   });
 });
