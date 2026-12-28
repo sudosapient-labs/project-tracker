@@ -27,7 +27,7 @@ export function pageProjects() {
   const st = u.projStatus || 'all';
   const sort = u.projSort || 'recent';
   let ps = visibleProjects().filter(p => (st === 'all' || p.status === st) && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-  const sorter = { recent: p => p.last, name: p => p.name, progress: p => -progressOf(p.id) }[sort];
+  const sorter = { recent: p => p.last, name: p => p.name.toLowerCase(), progress: p => -progressOf(p.id) }[sort];
   // Dues as moments on the reader's clock, not as text: a day and a time on it don't sort as strings.
   ps.sort(sort === 'due' ? (a, b) => compareDue(a.due, b.due) : (a, b) => (sorter(a) > sorter(b) ? 1 : -1));
   const view = u.projView;

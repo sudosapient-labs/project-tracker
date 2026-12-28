@@ -1,13 +1,13 @@
 /* ---------------- POPOVERS ---------------- */
-import { $, MONL, WD, addD, dOff, dayKey, diffD, esc, fmtDate, fmtHM, fmtTime, hasTime, instant, iso, parse, timeOf, today } from '../core/utils.js';
+import { $, MONL, WD, addD, dOff, dayKey, diffD, esc, fmtDate, fmtHM, fmtTime, hasTime, iso, parse, timeOf, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { LABELS, PRIOS, PSTAT, REACTIONS, RECUR, STATUSES } from '../core/constants.js';
-import { D, S, allTasks, canEdit, me, mem, pColor, people, proj, task, visibleProjects } from '../core/store.js';
+import { D, S, canEdit, me, mem, pColor, people, proj, task, visibleProjects } from '../core/store.js';
 import { av, avStack, prIcon, seg, stIcon } from '../ui/helpers.js';
 import { focusKey, render } from '../shell/render.js';
 import { FIELDS, viewOf } from '../shell/view-engine.js';
 import { TCOLS } from '../views/table.js';
-import { startOfWeek } from '../views/calendar.js';
+import { dayItems, startOfWeek } from '../views/calendar.js';
 import { ctxMenu } from './context-menu.js';
 import { morePop } from '../shell/sidebar.js';
 
@@ -353,12 +353,9 @@ export function popHtml(p) {
     }
     case 'daylist': {
       const ds = p.date;
-      const evs = D()
-        .events.filter(e => dayKey(e.when) === ds)
-        .sort((a, b) => instant(a.when) - instant(b.when));
-      const ts = allTasks()
-        .filter(x => dayKey(x.due) === ds)
-        .sort((a, b) => instant(a.due) - instant(b.due));
+      const items = dayItems(ds);
+      const evs = items.flatMap(it => it.ev || []);
+      const ts = items.flatMap(it => it.t || []);
       inner =
         `<div class="mh">${fmtDate(ds, true)}</div>` +
         evs

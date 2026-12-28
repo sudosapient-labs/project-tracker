@@ -1,5 +1,5 @@
 /* ---------- filter engine ---------- */
-import { DAY, diffD, esc, instant, parse, today } from '../core/utils.js';
+import { DAY, dOff, diffD, esc, estimateMinutes, instant, parse, today } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { LABELS, PR, PRIOS, STATUSES } from '../core/constants.js';
 import { D, S, canSee, isOver, mem, pColor, proj, visibleProjects } from '../core/store.js';
@@ -73,6 +73,15 @@ export function viewOf(key) {
     };
   return S.views[key];
 }
+/* The one due-date group a task is listed under. Unlike the filter's ranges below, which overlap on
+   purpose (Next 7 days includes today), these never do, and every task has one: `earlier` is for
+   done tasks whose due day has passed, which aren't overdue. */
+function dueGroup(t) {
+  if (!t.due) return 'nodate';
+  if (isOver(t)) return 'overdue';
+  const n = diffD(parse(t.due), today());
+  return n < 0 ? 'earlier' : n === 0 ? 'today' : n <= 7 ? 'week' : 'later';
+}
 export function matchF(t, f) {
   if (!f.v || !f.v.length) return true;
   let hit;
@@ -114,7 +123,7 @@ export function sortTasks(ts, s) {
       assignee: t => mem(t.assignee)?.name || 'zzz',
       created: t => -t.created,
       updated: t => -t.updated,
-      estimate: t => t.estimate || 'zzz',
+      estimate: t => estimateMinutes(t.estimate),
       project: t => proj(t.project)?.name,
     }[s.f] || (t => t.order);
   return a.sort((x, y) => {
@@ -140,15 +149,16 @@ export function groupTasks(ts, g) {
   else if (g === 'due')
     groups = [
       { key: 'overdue', name: 'Overdue' },
-      { key: 'today', name: 'Today' },
+      { key: 'today', name: 'Today', set: { due: dOff(0) } },
       { key: 'week', name: 'Next 7 days' },
       { key: 'later', name: 'Later' },
       { key: 'nodate', name: 'No due date' },
+      { key: 'earlier', name: 'Earlier' },
     ].map(x => ({ ...x, html: ic('calendar', 14) }));
   groups.forEach(G => {
     G.tasks = ts.filter(t => {
       if (g === 'assignee') return (t.assignee || 'none') === G.key;
-      if (g === 'due') return matchF(t, { f: 'due', op: 'is', v: [G.key] });
+      if (g === 'due') return dueGroup(t) === G.key;
       return t[g] === G.key;
     });
   });
