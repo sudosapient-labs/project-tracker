@@ -852,6 +852,11 @@ describe('every noun', () => {
     expect(w).toMatchObject({ code: 1, err: expect.stringContaining('Only owners and admins can do this') });
     expect((await ada('workspace', 'edit', '--name', 'Renamed', '--brand', 'on')).out).toBe('Updated the workspace: Renamed\n');
     expect((await bob('workspace')).out).toMatch(/^Renamed · #\w+ · logo in the sidebar/);
+    // Neither on nor off: refused, and the logo stays.
+    expect(await ada('workspace', 'edit', '--brand', 'enabled')).toMatchObject({ code: 2, err: 'sudo-cli: --brand is on or off.\n' });
+    expect(J(await ada('workspace', '--json')).brand).toBe(true);
+    expect((await ada('workspace', 'edit', '--brand', 'off')).code).toBe(0);
+    expect(J(await ada('workspace', '--json')).brand).toBe(false);
     expect((await ada('workspace', 'invite-link')).out).toMatch(/#join\//);
     expect((await bob('people', 'role', 'Ada Owner', 'Member')).code).toBe(1);
     expect((await ada('people', 'role', 'Bob Lee', 'Admin')).out).toBe('Bob Lee is now Admin\n');

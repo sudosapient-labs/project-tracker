@@ -1049,7 +1049,8 @@ export const NOUNS = {
           const b = {};
           if (x.o.name != null) b.name = x.o.name;
           if (x.o.color != null) b.color = x.o.color;
-          if (x.o.brand != null) b.brand = onOff('', x.o.brand) === true;
+          if (x.o.brand != null) b.brand = onOff('', x.o.brand);
+          if (b.brand != null && typeof b.brand !== 'boolean') x.usage('--brand is on or off.');
           // An IANA zone (Asia/Dubai): the clock of people who haven't set their own.
           if (x.o.tz != null) b.timeZone = /^none$/i.test(x.o.tz) ? null : x.o.tz;
           const w = await x.api().patch('/workspace', nonEmpty(x, b, 'Pass --name, --color, --brand or --tz.'));
