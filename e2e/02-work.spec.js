@@ -351,3 +351,24 @@ test('clicking outside a window leaves it open with what was typed; X still disc
   await page.locator('[data-a="cancelComposer"]').click();
   expect(await errors()).toEqual([]);
 });
+
+test('a subtask converted to a task keeps the lines of its note', async ({ page }) => {
+  const errors = watchErrors(page);
+  await signIn(page, OWNER);
+  await openProject(page, 'Analytical Engine');
+  await page.locator('[data-a="startComposer"]').first().click();
+  await page.fill('#composer-in', 'Buy supplies');
+  await page.press('#composer-in', 'Enter');
+  await page.press('#composer-in', 'Escape');
+  await row(page, 'Buy supplies').locator('[data-a="openTask"]').first().click();
+  await page.fill('#d-sub', 'Order the card stock');
+  await page.press('#d-sub', 'Enter');
+  await drawer(page).locator('.subt .s', { hasText: 'Order the card stock' }).click();
+  await page.fill('#s-note', 'Ask Jacquard\nthen Babbage\n\nBefore Friday');
+  await page.locator('[data-a="promoteSub"]').click();
+  await toastWith(page, 'Converted to AE-');
+  await synced(page);
+  const { data } = await (await page.request.get('/api/bootstrap')).json();
+  expect(data.tasks.find(t => t.title === 'Order the card stock').desc).toBe('<p>Ask Jacquard<br>then Babbage</p><p>Before Friday</p>');
+  expect(await errors()).toEqual([]);
+});

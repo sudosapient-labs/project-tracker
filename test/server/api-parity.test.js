@@ -326,6 +326,11 @@ describe('tasks', () => {
     expect(promoted.body).toMatchObject({ title: 'Test', due: '2026-11-18' });
     expect(acts(t).at(-1)).toMatchObject({ verb: 'converted a subtask of', extra: `into ${promoted.body.key}` });
 
+    // Its note becomes the description as text typed there would: blank lines part paragraphs.
+    const noted = await api.post(`/tasks/${a.key}/subtasks`, { title: 'Brief', note: 'one\ntwo <b>\n\nthree' });
+    const brief = await api.post(`/tasks/${a.key}/subtasks/${noted.body.subtasks.at(-1).id}/promote`);
+    expect(brief.body.descriptionHtml).toBe('<p>one<br>two &lt;b&gt;</p><p>three</p>');
+
     const dup = await api.post(`/tasks/${a.key}/duplicate`);
     expect(dup.body).toMatchObject({ title: 'Design (copy)', project: 'pweb' });
     expect(dup.body.key).not.toBe(a.key);

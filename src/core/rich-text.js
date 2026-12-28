@@ -10,7 +10,8 @@ export const RICH_SCHEMES = ['http', 'https', 'mailto'];
 const escHtml = s => String(s).replace(/[&<>"']/g, ch => `&${{ '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot', "'": '#39' }[ch]};`);
 
 /* Plain text becomes paragraphs: a blank line starts a new one, a single newline is a <br>. Used by
-   the task modal and the REST API, so a description typed in either is stored the same way. */
+   the task modal, the REST API and turning a subtask (its note) into a task in either, so a
+   description is stored the same way wherever it was typed. */
 export const textToHtml = (/** @type {string} */ s) =>
   String(s || '')
     .split(/\n{2,}/)

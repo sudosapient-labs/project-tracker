@@ -22,6 +22,7 @@ import { revokeKey } from './keys.js';
 import * as S from './schemas.js';
 import { dayOf, fromWallClock, instant, isCanonical } from '../../packages/client/dates.js';
 import { projectKey } from '../../src/core/project-key.js';
+import { textToHtml } from '../../src/core/rich-text.js';
 import { starterTasks, templateIcon } from '../../packages/client/templates.js';
 
 export function registerMore(h) {
@@ -540,7 +541,7 @@ export function registerMore(h) {
         priority: t.priority,
         due: s.due || null,
         labels: [...(t.labels || [])],
-        desc: s.note ? `<p>${s.note.replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`)}</p>` : '',
+        desc: textToHtml(s.note),
       });
       // The key the server will give it (the next number), so the parent's activity can name it.
       n.key = h.nextKey(x, p);
