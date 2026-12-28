@@ -190,9 +190,9 @@ test('an edit is sent as soon as the page is hidden, not after the save delay', 
   await expect.poll(async () => (await serverTask(page, 'tuns4'))?.desc).toContain('Sent when hidden');
 });
 
-test('changes missed while the live stream was down arrive, even when the first reload fails', async ({ page }) => {
-  // Keep hold of the live stream, so the test can drop it as the network would.
-  await page.addInitScript(() => {
+/* Keep hold of the live stream, so a test can drop it as the network would. */
+const holdStream = page =>
+  page.addInitScript(() => {
     const ES = window.EventSource;
     window.__streams = [];
     window.EventSource = class extends ES {
@@ -202,6 +202,43 @@ test('changes missed while the live stream was down arrive, even when the first 
       }
     };
   });
+const state = async page => (await page.request.get('/api/bootstrap')).json();
+
+for (const dropped of [true, false])
+  test(`a setting and a sort changed offline are sent once back, ${dropped ? 'over the reload' : 'with the live stream still up'}`, async ({ page }) => {
+    await holdStream(page);
+    await signIn(page, OWNER);
+    await expect(page.locator('.side')).toBeVisible();
+    const put = data => page.request.put('/api/me/state', { headers, data });
+    const sort = (f, dir) => ({ filters: [], sort: { f, dir }, group: 'status', q: '', hidden: [], colW: {}, showDone: true });
+    await put({ prefs: { theme: 'light', density: 'comfortable' }, views: { 'p:punsaved': sort('manual', 1), mytasks: sort('manual', 1) } });
+    await page.goto('/#project/uns/list');
+    await page.reload();
+    await expect(page.locator('.proj-h')).toBeVisible();
+    await synced(page);
+
+    await page.route('**/api/**', route => route.abort('internetdisconnected'));
+    if (dropped) await page.evaluate(() => window.__streams.at(-1).dispatchEvent(new Event('error')));
+    await page.keyboard.press('ControlOrMeta+Shift+L');
+    await page.locator('[data-a="pop"][data-pop="sort"]').first().click();
+    await page.locator('.pop [data-a="setSort"][data-v="title"]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-sync', 'offline');
+    // Meanwhile another device changes another setting and another view.
+    await put({ prefs: { density: 'compact' }, views: { mytasks: sort('due', -1) } });
+
+    await page.unroute('**/api/**');
+    await expect.poll(async () => (await state(page)).prefs.theme, { timeout: 20_000 }).toBe('dark');
+    await synced(page);
+    const s = await state(page);
+    expect(s.views['p:punsaved'].sort.f).toBe('title');
+    expect(s.prefs.density).toBe('compact');
+    expect(s.views.mytasks.sort).toEqual({ f: 'due', dir: -1 });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await put({ prefs: { theme: 'light', density: 'comfortable' } });
+  });
+
+test('changes missed while the live stream was down arrive, even when the first reload fails', async ({ page }) => {
+  await holdStream(page);
   await signIn(page, OWNER);
   await expect(page.locator('.side')).toBeVisible();
   await sync(page, [task('tuns5', 'punsaved', 'UNS-5', 'Before the deploy')]);

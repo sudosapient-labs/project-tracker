@@ -282,6 +282,13 @@ describe('per-person documents', () => {
     expect(o.prefs).toMatchObject({ theme: 'dark', name: 'Ada Owner' });
     expect(o.views).toEqual({ tasks: { q: 'x' } });
     expect(o.collapsed).toBe(true);
+    // View by view, so a tab saving one doesn't put back another changed elsewhere meanwhile.
+    await owner.put('/api/me/state', { views: { mytasks: { q: 'y' } } });
+    expect((await owner.get('/api/bootstrap')).body.views).toEqual({ tasks: { q: 'x' }, mytasks: { q: 'y' } });
+    // A tab left showing someone else since signed out can't save its settings as this person.
+    const stale = await owner.put('/api/me/state', { prefs: { theme: 'light' } }, { 'x-sudo-user': 'someone-else' });
+    expect(stale.status).toBe(409);
+    expect((await owner.get('/api/bootstrap')).body.prefs.theme).toBe('dark');
     const b = (await bob.get('/api/bootstrap')).body;
     expect(b.data.projOrder).toEqual(['p2', 'p1']);
     expect(b.data.recentSearches).toEqual([]);

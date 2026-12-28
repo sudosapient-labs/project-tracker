@@ -59,8 +59,11 @@ proxies `/api` to the API on :8787.
   bootstrap that fails is retried with backoff (the tab shows offline meanwhile).
 - **Per-person data** (preferences, view settings, favourites, project order, notification
   preferences) is stored per account (`PUT /api/me/state`), not in the browser. Preferences are
-  merged key by key, and the app sends only the ones changed in that tab, so a tab left open never
-  puts back one changed elsewhere (a time zone set with the CLI).
+  merged key by key and view settings (sort, filters, columns) view by view, and the app sends only
+  the ones changed in that tab, so a tab left open never puts back one changed elsewhere (a time zone
+  set with the CLI). Ones changed while offline are sent on reconnecting, only for the same person;
+  a bootstrap loading meanwhile doesn't replace them. They wait in the tab's memory, not in IndexedDB
+  as edits do.
 - **Files** stream to `POST /api/files` as the raw request body, are written under `UPLOAD_DIR` with a
   random storage key, and are served (`GET /api/files/<id>/<name>`) only to people who can see the
   project.
