@@ -277,6 +277,31 @@ test('the Design system and System states pages work in a workspace with no demo
   expect(sent).toEqual([]);
 });
 
+test('the Inbox names someone who left, and an expired bot key says so', async () => {
+  await visitWith(ada, '#inbox', d =>
+    d.notifs.unshift({ id: 'nswb', type: 'assign', by: 'm-left', task: 'tswm', text: 'assigned you', snippet: '', at: Date.now(), read: false }),
+  );
+  await expect(ada.locator('.inbox-list [data-a="selNotif"][data-id="nswb"]')).toContainText('Former member assigned you');
+
+  const key = (id, name, expiresAt) => ({ id, name, prefix: 'ssk_x', scope: 'write', createdAt: 1, createdBy: adaId, lastUsedAt: null, expiresAt });
+  await visitWith(ada, '#settings/api', d =>
+    d.bots.push({
+      id: 'mswbot',
+      name: 'Lanai Bot',
+      role: 'Member',
+      projects: [],
+      createdAt: 1,
+      keys: [key('k1', 'Old key', 1000), key('k2', 'New key', Date.now() + 9e9)],
+    }),
+  );
+  await ada.locator('.srow', { hasText: 'Lanai Bot' }).locator('[data-a="openBot"]').click();
+  const old = ada.locator('.srow', { hasText: 'Old key' });
+  await expect(old.locator('.badge.red')).toHaveText('Expired');
+  await expect(old).not.toContainText('Expires');
+  await expect(ada.locator('.srow', { hasText: 'New key' })).toContainText('Expires');
+  await expect(ada.locator('.srow', { hasText: 'New key' })).not.toContainText('Expired');
+});
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);

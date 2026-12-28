@@ -625,10 +625,11 @@ function botsSection() {
     if (!m) return head;
     const keys = b.keys.length
       ? b.keys
-          .map(k =>
-            srow(
-              `<span class="row" style="gap:8px">${ic('key-round', 14)}${esc(k.name)}<span class="badge">${k.scope === 'write' ? 'Read and write' : 'Read only'}</span>${k.actsForPeople ? '<span class="badge accent">Acts for people</span>' : ''}</span>`,
-              `<span class="mono">${esc(k.prefix)}…</span> · Created by ${who(k.createdBy)} ${when(k.createdAt)} · ${k.lastUsedAt ? `Last used ${ago(k.lastUsedAt)}` : 'Never used'}${k.expiresAt ? ` · Expires ${when(k.expiresAt)}` : ''}`,
+          .map(k => {
+            const expired = k.expiresAt && k.expiresAt < Date.now();
+            return srow(
+              `<span class="row" style="gap:8px">${ic('key-round', 14)}${esc(k.name)}<span class="badge">${k.scope === 'write' ? 'Read and write' : 'Read only'}</span>${k.actsForPeople ? '<span class="badge accent">Acts for people</span>' : ''}${expired ? '<span class="badge red">Expired</span>' : ''}</span>`,
+              `<span class="mono">${esc(k.prefix)}…</span> · Created by ${who(k.createdBy)} ${when(k.createdAt)} · ${k.lastUsedAt ? `Last used ${ago(k.lastUsedAt)}` : 'Never used'}${k.expiresAt && !expired ? ` · Expires ${when(k.expiresAt)}` : ''}`,
               `<button class="btn btn-danger-ghost btn-sm" data-a="revokeBotKey" data-id="${esc(b.id)}" data-key="${esc(k.id)}">Revoke</button>`,
             );
           })
