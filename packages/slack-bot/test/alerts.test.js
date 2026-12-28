@@ -83,8 +83,10 @@ describe('project alerts', () => {
     };
     for (let i = 0; i < 25; i++) await w.api.post('/tasks', { project: 'OPS', title: `Burst ${i};` });
     await alerts.tick();
-    // More than the short first page holds: the rest is read too, each posted once, oldest first.
-    expect(posts().map(p => /Burst \d+;/.exec(p.text)[0])).toEqual(Array.from({ length: 25 }, (_, i) => `Burst ${i};`));
+    // More than the short first page holds: the rest is read too, each posted once. (Not checked in
+    // order: tasks made in the same millisecond come in any order. The tests below fix the times.)
+    const burst = posts().map(p => Number(/Burst (\d+);/.exec(p.text)[1]));
+    expect(burst.sort((x, y) => x - y)).toEqual(Array.from({ length: 25 }, (_, i) => i));
     expect(reads).toEqual([10, 100]);
 
     reads.length = 0;
