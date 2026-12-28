@@ -39,12 +39,15 @@ test('the first person signs up, verifies their email and sets up the workspace'
   await page.fill('#o-proj', 'Difference Engine');
   await page.click('#onb-next');
   await page.getByRole('button', { name: 'Skip for now' }).click();
+  // The welcome shows before setup is saved as done; a reload sooner than that starts setup again.
+  const setupSaved = page.waitForResponse(r => r.url().endsWith('/api/workspace/onboarded') && r.ok());
   await page.locator('[data-a="onbFinish"]').click();
 
   await toastWith(page, 'Welcome to Analytical Engines');
   await expect(page.locator('.proj-h')).toContainText('Difference Engine');
   // Starter tasks from the template were saved on the server.
   await expect(page.locator('[data-drag-card], [data-task-row]').first()).toBeVisible();
+  await setupSaved;
   await page.reload();
   await expect(page.locator('.side')).toContainText('Analytical Engines');
   await expectProjectListed(page, 'Difference Engine');

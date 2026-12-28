@@ -44,25 +44,40 @@ git branch -m main prod && git fetch origin && git branch -u origin/prod prod
 Every pull request, and every push to `dev` or `prod`, runs `.github/workflows/ci.yml`:
 
 ```
-lint ─────────┐
-typecheck ────┤
-test ─────────┼──► ci-ok
-build ─► e2e ─┤
-pr-title ─────┘
+lint, typecheck, test, pr-title ─────────────────────────┐
+changes ─► build, e2e (5 parts), docker-app, docker-slack-bot ─┴─► ci-ok
 ```
 
-| Job         | Runs                                                                                    |
-| ----------- | --------------------------------------------------------------------------------------- |
-| `lint`      | `pnpm lint` (ESLint) and `pnpm format:check` (Prettier)                                 |
-| `typecheck` | `pnpm typecheck` (see below)                                                            |
-| `test`      | `pnpm test` (Vitest API tests)                                                          |
-| `build`     | `pnpm build`; the `dist/` it makes is handed to `e2e`                                   |
-| `e2e`       | `pnpm test:e2e:run`: the Playwright journeys, then the phone checks, against that build |
-| `pr-title`  | the PR title is a Conventional Commit (pull requests only)                              |
-| `ci-ok`     | passes when all of the above passed; this is the one check to require                   |
+| Job                | Runs                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| `changes`          | whether a pull request touches code; if not, `build`, `e2e` and the docker jobs are skipped |
+| `lint`             | `pnpm lint` (ESLint) and `pnpm format:check` (Prettier)                                     |
+| `typecheck`        | `pnpm typecheck` (see below)                                                                |
+| `test`             | `pnpm test` (Vitest API tests)                                                              |
+| `build`            | `pnpm build`                                                                                |
+| `e2e (<part>)`     | the Playwright journeys and phone checks, in parts side by side (see below)                 |
+| `docker-app`       | builds the app's image, starts it and waits for `/api/health`                               |
+| `docker-slack-bot` | builds the Slack bot's image and loads its code                                             |
+| `pr-title`         | the PR title is a Conventional Commit (pull requests only)                                  |
+| `ci-ok`            | passes when no job above failed or was cancelled; this is the one check to require          |
 
-The jobs run in parallel apart from `e2e`, which waits for `build`. Branch protection should require
-only `ci-ok`.
+Branch protection should require only `ci-ok`. A pull request counts as code unless every file in it
+is under `docs/` or `apps/android/`, Markdown at the root, or a package's `README.md` or `CHANGELOG.md`
+(other Markdown can be code: the Slack bot loads `.md` files from its `src/`). Pushes to `dev` and
+`prod` always run everything.
+
+### The e2e parts
+
+The journeys share one workspace, so they can't run in parallel against one server. CI runs them in
+the parts listed in `e2e/shards.js`, each on its own machine with its own server and database. A part
+starts with the journeys its specs build on (`01-auth`, and `02-work` or `05-settings` where needed).
+A new spec runs in `rest` unless you name it in another part; name it there if it needs something other
+journeys leave behind, or if `rest` becomes the slowest.
+
+```bash
+pnpm build && E2E_SHARD=audit pnpm test:e2e:run   # one part
+pnpm test:e2e                                     # everything, in order
+```
 
 ### Type checking
 

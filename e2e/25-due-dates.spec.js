@@ -11,6 +11,8 @@ const headers = { 'x-requested-with': 'sudo-sapient' };
 const PROJECT = 'Marketing Campaign Launch';
 const TITLE = 'Print the launch posters';
 const EARLY = 'Book the print shop';
+// Always over a year away: a due within a week shows as a weekday, and one this year without its year.
+const YEAR = new Date().getFullYear() + 2;
 
 /* A member of their own with India's zone saved, so nothing the other journeys leave on the owner
    (password, zone, saved views) matters, and 01:30 there is the day before in UTC. */
@@ -35,10 +37,10 @@ test.beforeAll(async ({ browser }) => {
   ).json();
   const rest = (method, url, data) => rq.fetch('/api/v1' + url, { method, headers: { authorization: `Bearer ${token}` }, ...(data ? { data } : {}) });
   if (!(await rest('GET', '/projects/MCL')).ok()) expect((await rest('POST', '/projects', { name: PROJECT, key: 'MCL' })).status()).toBe(201);
-  // The longest due there is ("Sep 30, 2027, 12:30 PM"), and one at 01:30 in India (Dec 31 in UTC).
+  // The longest due there is ("Sep 30, <year>, 12:30 PM"), and one at 01:30 in India (Dec 31 in UTC).
   for (const [title, due] of [
-    [TITLE, fromWallClock('2027-09-30', '12:30', IST)],
-    [EARLY, fromWallClock('2027-01-01', '01:30', IST)],
+    [TITLE, fromWallClock(`${YEAR}-09-30`, '12:30', IST)],
+    [EARLY, fromWallClock(`${YEAR}-01-01`, '01:30', IST)],
   ])
     expect((await rest('POST', '/tasks', { project: 'MCL', title, due })).status()).toBe(201);
   await rq.post('/api/auth/logout', { headers, data: {} });
@@ -81,8 +83,8 @@ test('a task’s due reads the same in the List and the Table, under one header'
 
   await page.goto('/#project/mcl/list');
   const list = await listDues(page);
-  expect(list[TITLE]).toBe('Sep 30, 2027, 12:30 PM');
-  expect(list[EARLY]).toBe('Jan 1, 2027, 1:30 AM');
+  expect(list[TITLE]).toBe(`Sep 30, ${YEAR}, 12:30 PM`);
+  expect(list[EARLY]).toBe(`Jan 1, ${YEAR}, 1:30 AM`);
   await expect(page.locator('.tlist .thead')).toContainText('Due');
   await expect(page.locator('.tlist .thead')).not.toContainText('Due date');
 

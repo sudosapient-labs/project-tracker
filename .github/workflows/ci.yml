@@ -16,6 +16,33 @@ permissions:
   contents: read
 
 jobs:
+  # A pull request that only touches docs/, the Android project, Markdown at the root or a package's
+  # README or changelog can't change the build, the browser journeys or the images, so those jobs are
+  # skipped. (Not all Markdown: the Slack bot loads .md files from its src/.) Pushes to prod and dev
+  # always run everything. If this job fails, ci-ok fails.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          code=true
+          if [ -n "$PR" ]; then
+            # A renamed file counts under both names.
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
+            echo "$files"
+            if [ -n "$files" ] && ! grep -qvE '^(docs|apps/android)/|^[^/]+\.md$|^packages/[^/]+/(README|CHANGELOG)\.md$' <<<"$files"; then code=false; fi
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -42,48 +69,53 @@ jobs:
       - run: pnpm test
 
   build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
       - run: pnpm build
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: dist
-          path: dist/
-          retention-days: 1
-          if-no-files-found: error
 
-  # The Playwright journeys run against the build above, so they prove the artifact that was built.
+  # The Playwright journeys, in parts that each have their own server and workspace (e2e/shards.js; a
+  # test keeps this list the same as that one). Each part makes its own build of this commit, which
+  # takes seconds, instead of waiting for the build job.
   e2e:
-    needs: build
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    name: e2e (${{ matrix.shard }})
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [journeys, offline, audit, phone, rest]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    env:
+      E2E_SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: dist
-          path: dist/
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      # The tests run headless, which needs only Chromium's headless shell.
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
       - run: pnpm test:e2e:run
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
-          name: playwright-traces
+          name: playwright-traces-${{ matrix.shard }}
           path: test-results/
 
   # The images Railway builds after a merge, built here first: the app's starts and answers
   # /api/health; the Slack bot's must load its code from the production-only install.
-  docker:
+  docker-app:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: docker build -t sudo-sapient:ci .
-      - run: docker build -f packages/slack-bot/Dockerfile -t sudo-tracker:ci .
       - name: The app image starts and is healthy
         run: |
           docker run -d --name app -p 127.0.0.1:8787:8787 -e APP_URL=http://127.0.0.1:8787 sudo-sapient:ci
@@ -93,6 +125,15 @@ jobs:
           done
           docker logs app
           exit 1
+
+  docker-slack-bot:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: docker build -f packages/slack-bot/Dockerfile -t sudo-tracker:ci .
       - name: The Slack bot image loads its code
         run: docker run --rm sudo-tracker:ci node -e "await import('./src/app.js'); await import('./src/chat.js')"
 
@@ -108,11 +149,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # The one check to require: it passes only when every job above passed (pr-title is skipped on pushes).
+  # The one check to require: it passes only when every job above passed or was skipped on purpose
+  # (pr-title on pushes; build, e2e and docker when `changes` finds no code).
   ci-ok:
     if: always()
-    needs: [lint, typecheck, test, build, e2e, docker, pr-title]
+    needs: [changes, lint, typecheck, test, build, e2e, docker-app, docker-slack-bot, pr-title]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Every job passed or was skipped
         env:
