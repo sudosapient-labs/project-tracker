@@ -5,6 +5,7 @@
 import { PR, ST } from '../../src/core/constants.js';
 import { COMMENT, EDIT, PERMS, VIEW, canManageProject, canSeeProject, isAdminRole, projectLevel } from '../../src/core/access.js';
 import { fileType, fsize } from '../../src/core/file-types.js';
+import { keyNumbers } from '../repo.js';
 import { Reject } from '../lib/http.js';
 import { cleanCheckedRich, richTextProblem } from '../lib/rich-text.js';
 import { RICH_MS_PER_REQUEST } from './budget.js';
@@ -198,14 +199,12 @@ function settleKey(ctx, t, p) {
   const n = +t.key?.slice(prefix.length);
   if (t.key?.startsWith(prefix) && Number.isInteger(n) && n > 0 && n <= Math.min((p.seq || 200) + 1, MAX_KEY_NUM) && !keyTaken(ctx, t.key, t.id))
     return bumpSeq(ctx, p, n);
-  const nums = "SELECT CAST(substr(json_extract(data, '$.key'), ?) AS INTEGER) n FROM tasks WHERE json_extract(data, '$.key') LIKE ? AND id != ?";
-  const args = [prefix.length + 1, prefix + '%', t.id];
-  const top = ctx.db.get(`SELECT MAX(n) n FROM (${nums})`, ...args)?.n || 0;
-  const next = Math.max(p.seq || 200, top) + 1;
+  const next = Math.max(p.seq || 200, ctx.repo.topKeyNumber(prefix, t.id)) + 1;
   if (next <= MAX_KEY_NUM) {
     t.key = prefix + next;
     return bumpSeq(ctx, p, next);
   }
+  const { sql: nums, args } = keyNumbers(prefix, t.id);
   const free = ctx.db.get(
     `SELECT MIN(n + 1) n FROM (SELECT n FROM (${nums}) UNION SELECT 200) WHERE n + 1 <= ? AND n + 1 NOT IN (SELECT n FROM (${nums}))`,
     ...args,
@@ -235,7 +234,9 @@ function deleteTasksCascade(ctx, tasks) {
     }
     ctx.db.run("DELETE FROM favorites WHERE kind = 'tasks' AND entity_id = ?", t.id);
   }
-  const deps = "WHERE EXISTS (SELECT 1 FROM json_each(data, '$.deps') d WHERE d.value IN (SELECT value FROM json_each(?)))";
+  // The first condition is the index's own (tasks_deps, migration 024): only tasks that wait on others are read.
+  const deps =
+    "WHERE json_extract(data, '$.deps') != '[]' AND EXISTS (SELECT 1 FROM json_each(json_extract(data, '$.deps')) d WHERE d.value IN (SELECT value FROM json_each(?)))";
   for (const o of ctx.repo.all('tasks', deps, JSON.stringify([...gone]))) {
     if (gone.has(o.id)) continue;
     o.deps = o.deps.filter(d => !gone.has(d));

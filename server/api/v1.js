@@ -392,15 +392,9 @@ export function v1Routes({ limit, uploads }) {
      rules.js settleKey). */
   const nextKey = (x, p) => {
     const prefix = p.key + '-';
-    const top =
-      x.db.get(
-        "SELECT MAX(CAST(substr(json_extract(data, '$.key'), ?) AS INTEGER)) n FROM tasks WHERE json_extract(data, '$.key') LIKE ?",
-        prefix.length + 1,
-        prefix + '%',
-      )?.n || 0;
-    return prefix + (Math.max(p.seq || 200, top) + 1);
+    return prefix + (Math.max(p.seq || 200, x.repo.topKeyNumber(prefix)) + 1);
   };
-  const nextOrder = x => (x.db.get("SELECT MAX(json_extract(data, '$.order')) n FROM tasks")?.n || 0) + 1;
+  const nextOrder = x => x.repo.topOrder() + 1;
   /* The description as sent. The sync rules check and sanitise it, once (rules.js richDesc), like
      any description from the app. */
   const descOf = b => (b.descriptionHtml != null ? b.descriptionHtml : b.description != null ? textToHtml(b.description) : undefined);

@@ -95,7 +95,7 @@ function scheduleNext(ctx, t, create) {
   // Someone who can no longer open the project isn't given the new one (it would be refused).
   const keep = m => (m != null && canSeeProject(p, ctx.repo.get('members', m)) ? m : null);
   const due = shiftDays(t.due, RECUR_DAYS[t.recur] || 7, clockOf(ctx.repo, ctx.uid).tz);
-  const order = (ctx.db.get("SELECT MAX(json_extract(data, '$.order')) n FROM tasks")?.n || 0) + 1;
+  const order = ctx.repo.topOrder() + 1;
   const n = create(ctx, {
     id: newId('t'),
     project: t.project,
