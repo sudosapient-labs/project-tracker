@@ -14,12 +14,12 @@ const tzOf = (repo, uid) => clockOf(repo, uid).tz;
 
 /* "Due tomorrow" (Push → Due date reminders) and "overdue" (Assignments → overdue) for assignees,
    once per task, due date and assignee (someone it's reassigned to is reminded too), judged by the
-   assignee's own time zone. */
+   assignee's own time zone. Nothing for archived tasks, or tasks in archived projects. */
 export function runReminders({ db, repo, engine, mailer, config }, now = Date.now()) {
   const ctx = { repo, uid: null, now, changes: [], mailer, config };
   const tasks = repo.all(
     'tasks',
-    "WHERE json_extract(data, '$.status') != 'done' AND json_extract(data, '$.assignee') IS NOT NULL AND json_extract(data, '$.due') IS NOT NULL AND COALESCE(json_extract(data, '$.archived'), 0) = 0",
+    "WHERE json_extract(data, '$.status') != 'done' AND json_extract(data, '$.assignee') IS NOT NULL AND json_extract(data, '$.due') IS NOT NULL AND COALESCE(json_extract(data, '$.archived'), 0) = 0 AND NOT EXISTS (SELECT 1 FROM projects p WHERE p.id = tasks.project_id AND json_extract(p.data, '$.archived'))",
   );
   const tzs = new Map();
   db.tx(() => {
