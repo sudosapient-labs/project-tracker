@@ -15,13 +15,15 @@ concurrency:
 permissions:
   contents: read
 
+# Every job runs on Depot (https://depot.dev/docs/github-actions/runner-types): 2 CPUs, or 4 (`-4`) for
+# the tests and the browser journeys. The pnpm store that setup-node caches goes to Depot's cache there.
 jobs:
   # A pull request that only touches docs/, the Android project, Markdown at the root or a package's
   # README or changelog can't change the build, the browser journeys or the images, so those jobs are
   # skipped. (Not all Markdown: the Slack bot loads .md files from its src/.) Pushes to prod and dev
   # always run everything. If this job fails, ci-ok fails.
   changes:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 5
     permissions:
       pull-requests: read
@@ -44,7 +46,7 @@ jobs:
           echo "code=$code" | tee -a "$GITHUB_OUTPUT"
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -53,7 +55,7 @@ jobs:
       - run: pnpm format:check
 
   typecheck:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -61,7 +63,7 @@ jobs:
       - run: pnpm typecheck
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04-4
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -71,7 +73,7 @@ jobs:
   build:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -89,7 +91,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [journeys, offline, audit, phone, rest]
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04-4
     timeout-minutes: 15
     env:
       E2E_SHARD: ${{ matrix.shard }}
@@ -111,7 +113,7 @@ jobs:
   docker-app:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -129,7 +131,7 @@ jobs:
   docker-slack-bot:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -140,7 +142,7 @@ jobs:
   # Conventional Commits: the PR title becomes the squash-merge commit, which release-please reads.
   pr-title:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 5
     permissions:
       pull-requests: read
@@ -154,7 +156,7 @@ jobs:
   ci-ok:
     if: always()
     needs: [changes, lint, typecheck, test, build, e2e, docker-app, docker-slack-bot, pr-title]
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Every job passed or was skipped

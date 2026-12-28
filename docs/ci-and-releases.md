@@ -66,6 +66,15 @@ is under `docs/` or `apps/android/`, Markdown at the root, or a package's `READM
 (other Markdown can be code: the Slack bot loads `.md` files from its `src/`). Pushes to `dev` and
 `prod` always run everything.
 
+### Runners
+
+Every job runs on [Depot](https://depot.dev/docs/github-actions/overview) (`runs-on: depot-ubuntu-24.04`,
+or `-4` for 4 CPUs) except `publish-npm`, which stays on `ubuntu-latest`: npm trusted publishing works only
+from GitHub-hosted runners. An org owner sets Depot up once: install the Depot GitHub App on
+`sudosapient-labs` from the Depot dashboard (**GitHub Actions → Connect to GitHub**), then, because this
+repository is public, turn on **Allow public repositories** for the Default runner group (org Settings →
+Actions → Runner groups). Without both, jobs stay queued and `ci-ok` never reports.
+
 ### The e2e parts
 
 The journeys share one workspace, so they can't run in parallel against one server. CI runs them in
