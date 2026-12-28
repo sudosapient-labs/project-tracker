@@ -43,6 +43,12 @@ describe('arguments', () => {
     expect((await c('--help')).out).toMatch(/on your clock: the time zone the workspace has\s+for you/);
     expect((await c()).code).toBe(2);
     expect(await c('frobnicate')).toMatchObject({ code: 2, err: expect.stringContaining('Unknown command “frobnicate”') });
+    for (const words of [
+      ['tasks', 'delete', 'WEB-1'],
+      ['projects', 'delete', 'WEB'],
+      ['teams', 'delete', 'Platform'],
+    ])
+      expect(await c(...words)).toMatchObject({ code: 2, out: '', err: `sudo-cli: Unknown command “${words[0]} delete”. Run sudo-cli help ${words[0]}.\n` });
     expect(await c('tasks', '--bogus')).toMatchObject({ code: 2, err: expect.stringContaining("Unknown option '--bogus'") });
     expect(await c('new', 'Title', '-p', 'WEB')).toMatchObject({ code: 2, err: expect.stringContaining('Not logged in') });
     const logged = cli(null, { SUDO_URL: 'http://x.test', SUDO_API_KEY: 'ssk_x' });
@@ -51,6 +57,8 @@ describe('arguments', () => {
     expect((await logged('new', 'x', '-p', 'WEB', '--priority', 'meh')).err).toContain('Priority is one of');
     expect((await logged('new', 'x', '-p', 'WEB', '--due', 'someday')).err).toContain("Can't read the date “someday”");
     expect((await logged('assign', 'WEB-1')).code).toBe(2);
+    for (const [verb, ...rest] of [['done'], ['undo'], ['edit', 'WEB-1', '--title', 'x']])
+      expect(await logged('subtask', verb, ...rest)).toMatchObject({ code: 2, err: expect.stringContaining(`sudo-cli subtask ${verb} WEB-12 <subtask id>`) });
     expect((await c('--version')).out.trim()).toMatch(/^\d+\.\d+\.\d+$/);
   });
 

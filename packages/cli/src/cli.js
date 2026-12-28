@@ -178,23 +178,26 @@ export async function run(argv, io = {}) {
   let table = null;
   const verbOf = (n, v) => (NOUNS[n].verbs[v]?.run ? NOUNS[n].verbs[v] : null);
   const n0 = noun(cmd);
+  const unknown = () => {
+    err.write(`sudo-cli: Unknown command “${[cmd, args[0]].filter(Boolean).join(' ')}”. Run sudo-cli help ${n0}.\n`);
+    return 2;
+  };
   if (n0 === 'tasks') {
     const sub = args[0];
     if (verbOf('tasks', sub)) table = { noun: 'tasks', verb: sub, args: args.slice(1) };
-    else [cmd, ...args] = ['new', 'done', 'assign', 'show', 'list'].includes(sub) ? [sub === 'list' ? 'ls' : sub, ...args.slice(1)] : ['ls', ...args];
+    else if (args.length && !['new', 'done', 'assign', 'show', 'list'].includes(sub)) return unknown();
+    else [cmd, args] = [!sub || sub === 'list' ? 'ls' : sub, args.slice(1)];
   } else if (n0 === 'projects') {
     if (verbOf('projects', args[0])) table = { noun: 'projects', verb: args[0], args: args.slice(1) };
-    else [cmd, args] = ['projects', args[0] === 'list' ? args.slice(1) : args];
+    else if (args.length && args[0] !== 'list') return unknown();
+    else [cmd, args] = ['projects', args.slice(1)];
   } else if (n0 === 'comment') {
     if (verbOf('comment', args[0])) table = { noun: 'comment', verb: args[0], args: args.slice(1) };
     else cmd = 'comment';
   } else if (n0 === 'me' && !args.length) cmd = 'whoami';
   else if (n0) {
     const v = verbOf(n0, args[0]) ? args[0] : !args.length || args[0].startsWith('-') ? NOUNS[n0].default : null;
-    if (!v || !verbOf(n0, v)) {
-      err.write(`sudo-cli: Unknown command “${[cmd, args[0]].filter(Boolean).join(' ')}”. Run sudo-cli help ${n0}.\n`);
-      return 2;
-    }
+    if (!v || !verbOf(n0, v)) return unknown();
     table = { noun: n0, verb: v, args: v === args[0] ? args.slice(1) : args };
   }
 

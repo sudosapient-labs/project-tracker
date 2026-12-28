@@ -292,8 +292,8 @@ export const NOUNS = {
           x.emit(t, () => x.print(`Added “${s.title}” to ${x.bold(t.key)} ${x.dim(`(${s.id})`)}`));
         },
       },
-      done: { usage: 'subtask done <KEY> <id>', run: x => subPatch(x, { done: true }, 'Done') },
-      undo: { usage: 'subtask undo <KEY> <id>             mark not done', run: x => subPatch(x, { done: false }, 'Reopened') },
+      done: { usage: 'subtask done <KEY> <id>', run: x => subPatch(x, 'done', { done: true }, 'Done') },
+      undo: { usage: 'subtask undo <KEY> <id>             mark not done', run: x => subPatch(x, 'undo', { done: false }, 'Reopened') },
       edit: {
         usage: 'subtask edit <KEY> <id> [--title <t>] [-a <who|none>] [--due <date|none>] [--note <text|none>]',
         run: x => {
@@ -302,7 +302,7 @@ export const NOUNS = {
           if (x.o.assignee != null) b.assignee = orNone(x.o.assignee);
           if (x.o.due != null) b.due = x.date(x.o.due);
           if (x.o.note != null) b.note = orNone(x.o.note) ?? '';
-          return subPatch(x, nonEmpty(x, b, 'Pass --title, -a, --due or --note.'), 'Updated');
+          return subPatch(x, 'edit', nonEmpty(x, b, 'Pass --title, -a, --due or --note.'), 'Updated');
         },
       },
       rm: {
@@ -1228,12 +1228,13 @@ async function one(x, call, line) {
   const r = await call(x.need(x.args[0], 'Which one? Give a key, e.g. WEB.'));
   x.emit(r, () => x.print(line(r)));
 }
-async function subPatch(x, body, verb) {
+/* `line`: how the change reads once made ("Reopened …"). */
+async function subPatch(x, verb, body, line) {
   const [k, id] = x.args;
-  x.need(k && id, `sudo-cli subtask ${verb.toLowerCase()} WEB-12 <subtask id>  (ids are in sudo-cli show WEB-12)`);
+  x.need(k && id, `sudo-cli subtask ${verb} WEB-12 <subtask id>  (ids are in sudo-cli show WEB-12)`);
   const t = await x.api().patch(`/tasks/${seg(k)}/subtasks/${seg(id)}`, body);
   const s = t.subtasks.find(s => s.id === id);
-  x.emit(t, () => x.print(`${verb} “${s?.title ?? id}” on ${x.bold(t.key)}`));
+  x.emit(t, () => x.print(`${line} “${s?.title ?? id}” on ${x.bold(t.key)}`));
 }
 function teamBody(x) {
   const b = {};
