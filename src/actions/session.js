@@ -12,7 +12,7 @@ import { toast } from '../ui/toast.js';
 import { go, hashFor, layers, pageEntry, render, renderErrors, routeFromHash } from '../shell/render.js';
 import { keepAll } from './drafts.js';
 import { settle } from './back.js';
-import { parseHash } from '../core/links.js';
+import { TOKEN_ROUTES, isTokenHash, parseHash } from '../core/links.js';
 import {
   OFFLINE_MSG,
   changeCount,
@@ -351,7 +351,7 @@ export async function boot() {
         }
       }
     }
-    await route(s, ['verify', 'reset', 'invite', 'join', 'setup', 'email'].includes(kind) ? '' : hash);
+    await route(s, TOKEN_ROUTES.includes(kind) ? '' : hash);
     if (flash) toast(flash, { kind: 'info', ms: 6000 });
   } catch (e) {
     S.ui.auth = 'boot-error';
@@ -720,7 +720,7 @@ addEventListener('hashchange', () => {
     if (AUTH_SCREENS.includes(h)) show(h);
     return;
   }
-  if (/^#(verify|reset|invite|join|setup|email)\//.test(location.hash)) boot();
+  if (isTokenHash(location.hash)) boot();
   else if (!history.state) openLink(location.hash.slice(1));
 });
 

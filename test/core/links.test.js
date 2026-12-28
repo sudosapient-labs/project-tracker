@@ -1,6 +1,6 @@
 /* What the URL hash says to open: a page, the task open over it, or a copied link. */
 import { describe, expect, it } from 'vitest';
-import { parseHash, withTask } from '../../src/core/links.js';
+import { TOKEN_ROUTES, hideLinkTokens, isTokenHash, parseHash, tokenHash, withTask } from '../../src/core/links.js';
 
 describe('parseHash', () => {
   it('reads a page', () => {
@@ -27,5 +27,31 @@ describe('parseHash', () => {
     ])
       expect(parseHash('#' + withTask(page, key))).toEqual({ page, task: key, file: null });
     expect(withTask('home', null)).toBe('home');
+  });
+});
+
+describe('links with a one-time token', () => {
+  it('have the token hidden and the route kept', () => {
+    for (const route of TOKEN_ROUTES) {
+      const hash = tokenHash(route, 'S3cret_tok-en');
+      expect(isTokenHash(hash)).toBe(true);
+      expect(hideLinkTokens(`https://app.test/${hash}`)).toBe(`https://app.test/#${route}/hidden`);
+      expect(hideLinkTokens(`at https://app.test/${encodeURIComponent(hash)} (x)`)).toBe(`at https://app.test/%23${route}%2Fhidden (x)`);
+      expect(hideLinkTokens(`/api/auth/${route}/S3cret_tok-en`)).toBe(`/api/auth/${route}/hidden`);
+    }
+  });
+  it('are the only ones changed', () => {
+    for (const url of [
+      'https://app.test/#project/web/list?task=WEB-12',
+      'https://app.test/#settings/password',
+      'https://app.test/#inbox',
+      '/api/auth/session',
+    ]) {
+      expect(hideLinkTokens(url)).toBe(url);
+      expect(isTokenHash(url.slice(url.indexOf('#')))).toBe(false);
+    }
+  });
+  it('cannot be made for a route that is not listed, which analytics would send', () => {
+    expect(() => tokenHash('magic', 'x')).toThrow('Not a token route');
   });
 });

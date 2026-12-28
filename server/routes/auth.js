@@ -33,6 +33,7 @@ import { parseBody } from '../lib/http.js';
 import { listKeys } from '../api/keys.js';
 import { listBots } from '../api/bots.js';
 import { isAdminRole } from '../../src/core/access.js';
+import { tokenHash } from '../../src/core/links.js';
 import { APP_NAME } from '../../packages/client/values.js';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
@@ -47,7 +48,6 @@ export const avatarColor = seed => AVATAR_COLORS[[...seed].reduce((a, ch) => a +
 
 const MIN = 60_000;
 const TTL = { verify: 48 * 60 * MIN, reset: 30 * MIN, invite: 14 * 24 * 60 * MIN, join: 30 * 24 * 60 * MIN, email: 24 * 60 * MIN };
-const LINK = { verify: 'verify', reset: 'reset', invite: 'invite', join: 'join', email: 'email' };
 // Failed sign-ins per email (whatever the IP) or, from a browser that signed in to the account
 // before, per device; wrong codes per session waiting for two-factor, and per account.
 const LOGIN_FAILS = 10;
@@ -75,7 +75,7 @@ export function issueToken(db, config, kind, emailAddr, userId = null) {
     now,
     now + TTL[kind],
   );
-  return `${config.appUrl}/#${LINK[kind]}/${raw}`;
+  return `${config.appUrl}/${tokenHash(kind, raw)}`;
 }
 function findToken(db, kind, raw) {
   if (!raw || typeof raw !== 'string') return null;

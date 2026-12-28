@@ -202,7 +202,8 @@ open` only opens (or prints) a link on the workspace's own origin.
   `form-action 'self'`, `object-src 'none'`, `frame-ancestors 'none'` (styles and fonts also allow
   Google Fonts), and `X-Frame-Options: DENY` to match. Requests from the page (`connect-src`) go only
   to the app and PostHog's US endpoints: product analytics, on the live site only
-  (`src/core/analytics.js`), with every text and input masked and people kept anonymous.
+  (`src/core/analytics.js`), with every text and input masked and people kept anonymous. The one-time
+  tokens in links (`TOKEN_ROUTES` in `src/core/links.js`) are hidden in everything sent.
 - Every `/api` response, file downloads included, carries `Cache-Control: no-store`, so no data
   is kept in the browser's cache or a shared one; signing out also sends
   `Clear-Site-Data: "cache"`.

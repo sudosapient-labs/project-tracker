@@ -12,6 +12,7 @@ import { createMailer } from './lib/mailer.js';
 import { createPusher } from './lib/push.js';
 import { CLERK_WEBHOOK, createClerk } from './lib/clerk.js';
 import { clerkFrontendApi } from '../src/core/clerk.js';
+import { tokenHash } from '../src/core/links.js';
 import { rateLimiter } from './lib/rate-limit.js';
 import { csrfGuard } from './auth.js';
 import { createEngine } from './sync/engine.js';
@@ -76,7 +77,7 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
   const setup = { token: config.setupToken };
   if (config.prod && !setup.token && !repo.workspace()) {
     setup.token = token(24);
-    log.info?.(`[setup] No workspace yet. Create the owner account at ${config.appUrl}/#setup/${setup.token}`);
+    log.info?.(`[setup] No workspace yet. Create the owner account at ${config.appUrl}/${tokenHash('setup', setup.token)}`);
   }
 
   // TOTP secrets at rest: with SECRET_KEY, seal any still stored in plaintext (see lib/crypto.js).
