@@ -68,7 +68,7 @@ export function createBot(db, repo, { name, role, projects = [] }, now = Date.no
   repo.put('members', member);
   db.run("INSERT INTO users (id, email, password_hash, email_verified_at, created_at, kind) VALUES (?, ?, NULL, NULL, ?, 'bot')", id, email, now);
   const changed = setProjects(repo, id, projects);
-  return { member, changes: [{ c: 'members', id, v: member }, ...changed.map(p => ({ c: 'projects', id: p.id, v: p }))] };
+  return { member, changes: [{ c: 'members', id, v: member, created: true }, ...changed.map(p => ({ c: 'projects', id: p.id, v: p }))] };
 }
 
 /* Rename, change role or projects. Call inside a transaction; returns the changes to publish. */

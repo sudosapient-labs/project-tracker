@@ -36,7 +36,7 @@ More (sudo-cli help <command> lists each one's subcommands)
   subtask     add, done, undo, edit, rm, promote
   comment     edit, rm, undelete;  react / unreact <comment id> <emoji>
   projects    show, new, edit, archive, restore, dup, rm, share, unshare, request-access, fav, unfav, order
-  teams, people, bots, files, events, views, inbox, activity, workspace, me, prefs, notify-prefs, favorites
+  teams, people, bots, webhooks, files, events, views, inbox, activity, workspace, me, prefs, notify-prefs, favorites
   api <METHOD> <path> [--data <json>] [-f key=value]... [-F key=value]...   any endpoint, JSON out
 
 Shortcuts: new, done, assign, show (= tasks …). Dates: today, tomorrow, friday, +3d, +2w, 2026-11-20, each

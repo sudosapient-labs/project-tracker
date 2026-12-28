@@ -12,5 +12,7 @@ Object.assign(process.env, {
   DATABASE_PATH: `${dir}/db.sqlite`,
   UPLOAD_DIR: `${dir}/uploads`,
   DISABLE_RATE_LIMIT: 'true',
+  // The webhook journey's receiver is on this machine.
+  WEBHOOKS_ALLOW_PRIVATE: 'true',
 });
 await import('../server/index.js');

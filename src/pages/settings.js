@@ -10,6 +10,7 @@ import { D, S, canManage, keysRevokedByPasswordChange, me } from '../core/store.
 import { av, emptyLine, errAttrs, fieldErr, pIcon, seg } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
 import { page404 } from './errors.js';
+import { webhooksSection } from './settings-webhooks.js';
 import { SHORTCUTS } from '../overlays/modals.js';
 import { pushHere, pushPermission, pushSupport, wantsPush } from '../actions/push.js';
 
@@ -456,7 +457,7 @@ export function settingsBody(sec, title) {
       return (
         H('Personal API keys let scripts, the CLI and AI assistants (MCP) act as you, with your projects and permissions.') +
         apiSection() +
-        (['Owner', 'Admin'].includes(me().role) ? botsSection() : '')
+        (['Owner', 'Admin'].includes(me().role) ? botsSection() + webhooksSection({ srow, pwField }) : '')
       );
     case 'password': {
       const e = S.ui.errors;

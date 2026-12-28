@@ -39,9 +39,9 @@ The [README](README.md) describes what it does today:
 
 - **Synced threads.** For a task linked to a thread, new Slack replies become task comments, and
   tracker comments and status changes post back into the thread. Thread links are already
-  stored (`threads` table). The tracker has no webhooks yet (#6), so the first version polls
-  `GET /tasks?updatedSince=` and each linked task's comments every minute. Webhooks replace polling
-  when they ship.
+  stored (`threads` table). The tracker has webhooks (docs/api.md), but the bot runs without a public address, so the first version polls
+  `GET /tasks?updatedSince=` and each linked task's comments every minute. Webhooks can replace polling
+  once the bot has an address to receive them.
 - **Personal notifications as DMs.** Assignments, mentions and due-date reminders go to the
   person's Slack, following their notification preferences, as a "Slack" channel next to Email and
   Push. This needs a notifications feed or webhooks from the tracker (#6).

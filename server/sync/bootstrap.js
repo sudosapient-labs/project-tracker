@@ -11,7 +11,7 @@ import { isAdminRole } from '../../src/core/access.js';
 const ACTIVITY_LIMIT = 1000;
 const NOTIF_LIMIT = 500;
 
-export function bootstrap({ db, repo }, auth) {
+export function bootstrap({ db, repo, webhooks }, auth) {
   const uid = auth.member.id;
   const favs = repo.favorites(uid);
   const now = Date.now();
@@ -71,8 +71,9 @@ export function bootstrap({ db, repo }, auth) {
       recentSearches: state.recentSearches,
       sessions: listSessions({ db, repo }, uid, auth.session.id),
       apiKeys: listKeys(db, uid),
-      // Settings → API → Bots, for the Owner and Admins who manage them.
+      // Settings → API → Bots and Webhooks, for the Owner and Admins who manage them.
       bots: isAdminRole(auth.member) ? listBots(db, repo) : [],
+      webhooks: isAdminRole(auth.member) ? webhooks.list(auth.member) : [],
       tfa: !!user.totp_enabled,
       notifPrefs: { ...DEFAULT_NOTIF_PREFS, ...state.notifPrefs },
     },

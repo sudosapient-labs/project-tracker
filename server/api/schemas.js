@@ -5,7 +5,7 @@
 import { z } from 'zod';
 import { PCOLORS, PICONS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
 import { PERMS } from '../../src/core/access.js';
-import { FILTER_FIELDS, FILTER_OPS, LABELS, VIEW_TYPES, ids, slackChannelOf } from '../../packages/client/values.js';
+import { FILTER_FIELDS, FILTER_OPS, LABELS, VIEW_TYPES, WEBHOOK_EVENTS, ids, slackChannelOf } from '../../packages/client/values.js';
 import { TEMPLATES, TEMPLATE_IDS } from '../../packages/client/templates.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { DEFAULT_NOTIF_PREFS } from '../notify.js';
@@ -510,6 +510,23 @@ export const Bot = named(
   'A bot member and its keys (metadata only; key secrets are shown once, in Settings).',
 );
 export const BotList = named('BotList', z.object({ data: z.array(Bot) }), 'Every bot.');
+export const Webhook = named(
+  'Webhook',
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    url: z.string(),
+    events: z.array(z.enum(WEBHOOK_EVENTS)),
+    project: z.string().nullable().describe('Only this project’s events; null for every project its maker can open'),
+    status: z
+      .enum(['active', 'failing', 'paused', 'disabled', 'no_access'])
+      .describe('failing: the last tries failed; disabled: turned off after failing for days; no_access: its maker is no longer an Owner or Admin'),
+    createdBy: z.string(),
+    createdAt: ms,
+  }),
+  'An outgoing webhook (its signing secret is shown once, in Settings).',
+);
+export const WebhookList = named('WebhookList', z.object({ data: z.array(Webhook) }), 'Every webhook.');
 export const MarkedRead = named('MarkedRead', z.object({ updated: z.number().int().describe('How many were unread') }), 'Notifications marked read.');
 export const InviteLink = named('InviteLink', z.object({ link: z.string() }), 'A reusable link to join as a Member; making one turns the previous one off.');
 

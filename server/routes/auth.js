@@ -146,6 +146,9 @@ export const disableTwoFactor = (db, userId) =>
    api/bots.js) are never returned: they have no password and can't sign in or recover one. */
 const personByEmail = (db, em) => db.get("SELECT * FROM users WHERE email = ? AND kind = 'person'", em);
 
+/* Whether `em` already has a member record, from an invite. */
+const isInvited = (repo, em) => repo.all('members', "WHERE lower(json_extract(data, '$.email')) = ?", em).length > 0;
+
 /* The member record for someone joining as `em`, saved; call inside the transaction that makes their
    account. The first account creates the workspace and is its Owner. An invited address (and the role
    it was invited with) is claimed only by someone who proved they own it (`ownsInvite`: its invite
@@ -325,6 +328,7 @@ export function authRoutes({ limit }) {
     try {
       out = db.tx(() => {
         const now = Date.now();
+        const invited = isInvited(repo, em);
         const member = admitMember(c.var, { name, em, ownsInvite: !!inviteOk, joinOk });
         db.run(
           'INSERT INTO users (id, email, password_hash, email_verified_at, created_at) VALUES (?, ?, ?, ?, ?)',
@@ -345,7 +349,7 @@ export function authRoutes({ limit }) {
             link,
             outro: 'The link expires in 48 hours. If you didn’t create an account, you can ignore this email.',
           });
-        return { member, link };
+        return { member, link, invited };
       });
     } catch (e) {
       if (e.code === 'invite_required')
@@ -354,7 +358,7 @@ export function authRoutes({ limit }) {
       throw e;
     }
     mailer.drain();
-    engine.publish([{ c: 'members', id: out.member.id, v: out.member }]);
+    engine.publish([{ c: 'members', id: out.member.id, v: out.member, created: !out.invited }]);
     createSession(c, db, out.member.id, { remember: true });
     return c.json({ ...sessionState(c), ...(out.link ? devLink(c, out.link) : {}) }, 201);
   });
@@ -494,6 +498,7 @@ export function authRoutes({ limit }) {
     }
     const joinOk = !!findJoinToken(db, repo, b.data.join);
     let joined = null;
+    let wasInvited = false;
     let dropped = [];
     try {
       db.tx(() => {
@@ -516,6 +521,7 @@ export function authRoutes({ limit }) {
         else {
           // Linked a moment ago and removed since, or an address only a bot has: nothing to join as.
           if (!who || db.get('SELECT 1 FROM users WHERE email = ?', who.email)) throw Object.assign(new Error('invite-only'), { status: 403 });
+          wasInvited = isInvited(repo, who.email);
           joined = admitMember(c.var, { name: who.name, em: who.email, ownsInvite: true, joinOk });
           db.run(
             'INSERT INTO users (id, email, password_hash, email_verified_at, created_at, clerk_user_id) VALUES (?, ?, NULL, ?, ?, ?)',
@@ -536,7 +542,7 @@ export function authRoutes({ limit }) {
       throw e;
     }
     dropped.forEach(id => engine.disconnectSession(id));
-    if (joined) engine.publish([{ c: 'members', id: joined.id, v: joined }]);
+    if (joined) engine.publish([{ c: 'members', id: joined.id, v: joined, created: !wasInvited }]);
     return c.json(sessionState(c), joined ? 201 : 200);
   });
 

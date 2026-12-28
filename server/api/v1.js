@@ -62,7 +62,7 @@ const whenFields = (x, verb, v) => whenAct(verb, v, w => shortDate(x, w));
 const LEVEL = ['none', 'view', 'comment', 'edit', 'full'];
 /* `clock`: a member's clock (server/lib/clock.js), for the effective time zone on Member. `reader`:
    the caller's (clockOf above), for activity and events, which read on the reader's clock. */
-const views = (config, me, favs, keyOf, clock, reader) => ({
+export const views = (config, me, favs, keyOf, clock, reader) => ({
   task: t => ({
     id: t.id,
     key: t.key,
