@@ -536,6 +536,26 @@ describe('private projects in channels', () => {
     await h.handlers.onLinkShared({ event: { user: 'UADA', channel: 'G1', message_ts: '470.4', links: [{ url: secret.url }] } });
     expect(h.slack.of('chat.unfurl')).toHaveLength(1);
   });
+
+  it('stops showing a private project’s work in its channel once that channel is made public', async () => {
+    const w = await tracker();
+    const secret = await w.api.post('/tasks', { project: 'SEC', title: 'Rotate root keys' });
+    const channels = { G1: { is_private: true } };
+    const h = await harness(w, { slack: fakeSlack({ channels }) });
+    h.store.setChannelProject('G1', 'SEC', 'x');
+    const paste = ts => h.handlers.onLinkShared({ event: { user: 'UADA', channel: 'G1', message_ts: ts, links: [{ url: secret.url }] } });
+    vi.useFakeTimers({ now: Date.now(), toFake: ['Date'] });
+    try {
+      await paste('480.1');
+      expect(h.slack.of('chat.unfurl')).toHaveLength(1);
+      channels.G1.is_private = false;
+      vi.setSystemTime(Date.now() + 5 * 60_000);
+      await paste('480.2');
+      expect(h.slack.of('chat.unfurl')).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('task cards', () => {

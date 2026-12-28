@@ -1,9 +1,10 @@
 /* What the agent reads from Slack: the thread (or DM) so far as a plain transcript with people's
-   names, the channel, and a permalink to cite in tasks. Lookups of names and channels are cached
-   for the life of the process. */
+   names, the channel, and a permalink to cite in tasks. Lookups of names are cached for the life of
+   the process, of channels for CHANNEL_TTL: a private one can be made public. */
 
 const MAX_MESSAGES = 60;
 const MAX_CHARS = 2000;
+const CHANNEL_TTL = 60_000;
 // Slack sends a thread oldest first, so its latest messages are on the last page. 200 a page is what
 // Slack recommends at most; past this many pages the rest is left out, and the transcript says so.
 const PAGE = 200;
@@ -60,17 +61,17 @@ export function slackContext(slack, { botUserId, botName, memberOf = null }) {
     plain,
 
     async channel(id) {
-      if (!channels.has(id)) {
+      if (!(Date.now() - channels.get(id)?.at < CHANNEL_TTL)) {
         const lookup = slack.conversations
           .info({ channel: id })
           .then(r => ({ id, name: r.channel?.name || '', private: !!r.channel?.is_private, dm: !!r.channel?.is_im }));
-        channels.set(id, lookup);
+        channels.set(id, { at: Date.now(), lookup });
         // A failed lookup isn't remembered: treat the channel as public this time (the cautious
         // answer: a private project's work is only shown in a private channel, shownHere), and ask
         // again next time.
         lookup.catch(() => channels.delete(id));
       }
-      return channels.get(id).catch(() => ({ id, name: '', private: false, dm: /^D/.test(id) }));
+      return channels.get(id).lookup.catch(() => ({ id, name: '', private: false, dm: /^D/.test(id) }));
     },
 
     async permalink(channel, ts) {
