@@ -5,8 +5,8 @@
 
    Needs LLM_PROXY_BASE_URL and LLM_PROXY_API_KEY (or SLACK_BOT_LLM_*, or the provider's own
    variables), like the live tests. Nothing goes to Slack (a fake Web API records the calls) and the
-   tracker is in-process on an in-memory database (seed.js). Writes results.json and table.md to
-   --out (default: evals/gauntlet/out). Costs model tokens: a few dollars a run at the default model. */
+   tracker is in-process on an in-memory database (seed.js). Writes results-<time>.json and
+   table-<time>.md to --out (default: evals/gauntlet/out). Costs model tokens: a few dollars a run at the default model. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -93,7 +93,8 @@ for (const s of process.argv.includes('--probes') ? PROBES : SCENARIOS) {
     channel: s.channel.startsWith('D') ? 'DM' : `#${s.channel}`,
     tools: r.tools.map(t => t.name),
     toolCalls: r.tools,
-    toolResults: r.results,
+    // The checks saw all of each result; the saved copy is cut.
+    toolResults: r.results.map(x => ({ ...x, content: x.content.slice(0, 600) })),
     confirmations: r.confirmations,
     turns: r.turns,
     ms: r.ms,

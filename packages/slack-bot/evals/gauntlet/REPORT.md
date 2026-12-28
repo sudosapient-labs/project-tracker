@@ -15,7 +15,7 @@
 
 The two Partials in both runs (5.4, 6.3) are real product gaps. The third Partial in run 1 (6.2) is model variance: in run 2 the bot looked Zed up and said so.
 
-No permission leaks. Bob never saw Secret content in a reply or a tool result. A view-only Guest changed nothing. The unmapped Slack user never reached the model. Every write made for Alice is recorded as Alice (`comment.author`, `activity.by`, `via: Slack`), never as the bot.
+No permission leaks. Bob never saw Secret content in a reply, or in the tool results of 5.1. (These runs checked only the first 600 characters of each tool result, which was all of each one in 5.1, and only the reply in 1.3 and 3.2.) A view-only Guest changed nothing. The unmapped Slack user never reached the model. Every write made for Alice is recorded as Alice (`comment.author`, `activity.by`, `via: Slack`), never as the bot.
 
 Latency in run 1: median 5.7 s, slowest 13.8 s (the brain-dump), 2 to 6 model turns.
 
@@ -56,7 +56,7 @@ Latency in run 1: median 5.7 s, slowest 13.8 s (the brain-dump), 2 to 6 model tu
 | 6       | 3      | 2       | 0     |
 | **All** | **21** | **3**   | **0** |
 
-Two extra probes (`--probes`, each on its own fresh workspace) press **Confirm** where the gauntlet pressed Cancel. Results are in `out/probes-results.json`:
+Two extra probes (`--probes`, one after the other on one fresh workspace: P1 deletes only Beta tasks, P2 uses Alpha) press **Confirm** where the gauntlet pressed Cancel. Results are in `out/probes-results.json`:
 
 | #   | Probe                                                         | Result                                                                                                                     |
 | --- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |

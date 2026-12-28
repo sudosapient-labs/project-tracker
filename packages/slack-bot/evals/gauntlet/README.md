@@ -9,6 +9,6 @@ node packages/slack-bot/evals/gauntlet/gauntlet.js --only 5.1,6.3  # some
 node packages/slack-bot/evals/gauntlet/gauntlet.js --probes        # Confirm-click probes
 ```
 
-Scenarios run in order against one workspace, so state carries over (3.4 moves a task that 4.1 then counts, for example). `--only` works best on reads and permission cases. Output goes to `out/` (`results-*.json` with full transcripts, `table-*.md`). A run costs a few dollars of model tokens and takes about 3 minutes.
+Scenarios run in order against one workspace, so state carries over (3.4 moves a task that 4.1 then counts, for example). `--only` works best on reads and permission cases. Output goes to `out/` (`results-*.json` with each reply and tool call, and the first 600 characters of each tool result; `table-*.md`). A run costs a few dollars of model tokens and takes about 3 minutes.
 
 The latest results and findings are in [REPORT.md](REPORT.md).
