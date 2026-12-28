@@ -1541,7 +1541,7 @@ export function createProject(f, tmplId) {
     members: [...new Set([D().me, f.lead])],
     desc: f.desc || 'No description yet.',
     milestones: [],
-    last: 0,
+    last: Date.now(),
   };
   D().projects.push(p);
   D().projOrder.unshift(p.id);
@@ -1612,7 +1612,7 @@ A.dupProject = el => {
       newTaskId: () => uid('t'),
       memberOf: mem,
     });
-    n = copy.project;
+    n = { ...copy.project, last: Date.now() };
     D().projects.push(n);
     D().projOrder.unshift(n.id);
     D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: n.id, at: Date.now(), extra: '' });

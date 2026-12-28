@@ -236,6 +236,29 @@ test('Settings shows a Member no control the server would refuse, and names the 
   await expect(ada.locator('.mini', { hasText: 'Lanai Bot' }).locator('[data-pop="role"]')).toHaveCount(0);
 });
 
+test('when someone was last active grows in an open tab, and editing them doesn’t make them online', async ({ browser }) => {
+  const ctx = await browser.newContext({ storageState: await ada.context().storageState() });
+  const page = await ctx.newPage();
+  await page.clock.install();
+  await visit(page, '#members');
+  const row = page.locator('tr', { hasText: BEA.name });
+  await expect(row).toContainText('Online');
+  await page.clock.fastForward('03:00:00');
+  await page.locator('.side [data-r="projects"]').click();
+  await expect(page.locator('.pcard', { hasText: 'Lanai' })).toContainText('3h ago');
+  await visitMembers(page);
+  await expect(row).toContainText('3h ago');
+  // The reader is there, reading.
+  await expect(page.locator('tr', { hasText: '(you)' })).toContainText('Online');
+  await sync(ada, [{ c: 'members', id: beaId, k: 'patch', v: { role: 'Admin' } }]);
+  await expect(row).toContainText('Admin');
+  await expect(row).toContainText('3h ago');
+  await sync(ada, [{ c: 'members', id: beaId, k: 'patch', v: { role: 'Member' } }]);
+  await ctx.close();
+});
+/* The Members page without a reload. */
+const visitMembers = page => page.evaluate(() => void (location.hash = '#members'));
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);

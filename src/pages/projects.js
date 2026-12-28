@@ -1,5 +1,5 @@
 /* ---------- PROJECTS ---------- */
-import { ago, compareDue, esc, fmtDate, minsAgo } from '../core/utils.js';
+import { ago, compareDue, esc, fmtDate } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PSTAT } from '../core/constants.js';
 import { S, TM, canManage, canSee, mem, progressOf, tasksOf, visibleProjects } from '../core/store.js';
@@ -17,7 +17,7 @@ export function projectCard(p) {
     <div class="row">${pIcon(p)}<div class="grow" style="min-width:0"><div class="row" style="gap:6px"><button class="popen trunc" data-a="go" data-r="project" data-id="${p.id}" role="link">${esc(p.name)}</button>${p.fav ? `<span style="color:var(--amber)">${ic('star', 12)}</span>` : ''}${p.private ? `<span class="faint" data-tip="Private project">${ic('lock', 12)}</span>` : ''}</div></div>${pStatus(p.status)}</div>
     <div class="desc">${esc(p.desc)}</div>
     ${locked ? `<div class="row faint" style="font-size:12px">${ic('lock', 12)}Restricted — request access to see tasks${canManage(p) ? `<span class="sp"></span><button class="btn btn-secondary btn-sm" data-a="share" data-id="${p.id}">Manage access</button>` : ''}</div>` : `<div class="row" style="gap:10px">${progBar(pr, p.status === 'complete' ? 'green' : p.status === 'risk' ? 'red' : '')}<span class="num" style="font-size:12px;font-weight:500">${pr}%</span></div>`}
-    <div class="foot"><span class="row" style="gap:4px">${ic('circle-check', 12)}${locked ? '—' : `${ts.length - open}/${ts.length}`}</span><span class="row" style="gap:4px">${ic('calendar', 12)}${fmtDate(p.due)}</span><span class="row hide-m" style="gap:4px">${ic('clock', 12)}${p.last == null ? '—' : ago(minsAgo(p.last))}</span><span class="sp"></span>${avStack(p.members, 3)}</div>
+    <div class="foot"><span class="row" style="gap:4px">${ic('circle-check', 12)}${locked ? '—' : `${ts.length - open}/${ts.length}`}</span><span class="row" style="gap:4px">${ic('calendar', 12)}${fmtDate(p.due)}</span><span class="row hide-m" style="gap:4px">${ic('clock', 12)}${p.last == null ? '—' : ago(p.last)}</span><span class="sp"></span>${avStack(p.members, 3)}</div>
     <button class="ibtn ibtn-sm more" data-a="ctxBtn" data-ctx="project" data-id="${p.id}" aria-label="Project options" style="background:var(--surface);box-shadow:0 0 0 1px var(--border)">${ic('ellipsis', 14)}</button>
   </div>`;
 }
@@ -27,7 +27,7 @@ export function pageProjects() {
   const st = u.projStatus || 'all';
   const sort = u.projSort || 'recent';
   let ps = visibleProjects().filter(p => (st === 'all' || p.status === st) && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-  const sorter = { recent: p => p.last, name: p => p.name.toLowerCase(), progress: p => -progressOf(p.id) }[sort];
+  const sorter = { recent: p => -p.last, name: p => p.name.toLowerCase(), progress: p => -progressOf(p.id) }[sort];
   // Dues as moments on the reader's clock, not as text: a day and a time on it don't sort as strings.
   ps.sort(sort === 'due' ? (a, b) => compareDue(a.due, b.due) : (a, b) => (sorter(a) > sorter(b) ? 1 : -1));
   const view = u.projView;
@@ -50,7 +50,7 @@ export function pageProjects() {
       .map(p => {
         const ts = tasksOf(p.id);
         const pr = progressOf(p.id);
-        return `<tr data-a="go" data-r="project" data-id="${p.id}" data-ctx="project"><td><span class="row">${pIcon(p, '', 14)}<span style="font-weight:500">${esc(p.name)}</span></span></td><td>${pStatus(p.status)}</td><td><span class="row">${av(p.lead, 'sm')}${esc(mem(p.lead)?.name)}</span></td><td class="muted">${esc(TM[p.team]?.name)}</td><td><span class="row">${progBar(pr)}<span class="num faint" style="font-size:11.5px">${pr}%</span></span></td><td class="num ctr">${ts.length}</td><td class="num muted">${fmtDate(p.start)}</td><td class="num muted">${fmtDate(p.due)}</td><td class="muted">${p.last == null ? '—' : ago(minsAgo(p.last))}</td><td><button class="ibtn ibtn-sm" data-a="ctxBtn" data-ctx="project" data-id="${p.id}" aria-label="Options">${ic('ellipsis', 14)}</button></td></tr>`;
+        return `<tr data-a="go" data-r="project" data-id="${p.id}" data-ctx="project"><td><span class="row">${pIcon(p, '', 14)}<span style="font-weight:500">${esc(p.name)}</span></span></td><td>${pStatus(p.status)}</td><td><span class="row">${av(p.lead, 'sm')}${esc(mem(p.lead)?.name)}</span></td><td class="muted">${esc(TM[p.team]?.name)}</td><td><span class="row">${progBar(pr)}<span class="num faint" style="font-size:11.5px">${pr}%</span></span></td><td class="num ctr">${ts.length}</td><td class="num muted">${fmtDate(p.start)}</td><td class="num muted">${fmtDate(p.due)}</td><td class="muted">${p.last == null ? '—' : ago(p.last)}</td><td><button class="ibtn ibtn-sm" data-a="ctxBtn" data-ctx="project" data-id="${p.id}" aria-label="Options">${ic('ellipsis', 14)}</button></td></tr>`;
       })
       .join('')}
     </tbody></table></div>`;
