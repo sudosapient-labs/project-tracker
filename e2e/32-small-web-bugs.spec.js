@@ -128,3 +128,25 @@ test('picking a person puts the mention where it was typed, not only at the end'
   await ada.keyboard.type('please ');
   await expect(box).toHaveValue('hello @Bea Arthur please and more');
 });
+
+test('deleting a file detaches only that one from its task, not another of the same name', async () => {
+  for (const text of ['first', 'second']) {
+    const r = await ada.request.post('/api/files?project=pswb&name=notes.txt&task=tswf', {
+      headers: { ...headers, 'content-type': 'application/octet-stream' },
+      data: Buffer.from(text),
+    });
+    expect(r.ok()).toBe(true);
+  }
+  await visit(ada, '#project/swb/files');
+  const cards = ada.locator('.fcard', { hasText: 'notes.txt' });
+  await expect(cards).toHaveCount(2);
+  const gone = await cards.first().getAttribute('data-id');
+  await cards.first().click({ button: 'right' });
+  await ada.locator('.pop [data-a="delFile"]').click();
+  await ada.locator('.modal [data-a="confirmOk"]').click();
+  await toastWith(ada, 'Deleted notes.txt');
+  await synced(ada);
+  const { attachments } = await serverTask(ada, 'tswf');
+  expect(attachments).toHaveLength(1);
+  expect(attachments[0].id).not.toBe(gone);
+});
