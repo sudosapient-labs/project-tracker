@@ -528,6 +528,27 @@ describe('a client acting for someone on another clock (useTimeZone)', () => {
     expect(await dueLine('UTC')).toMatch(/to Nov 10, 1:00 PM$/);
     expect((await asking('Asia/Dubai')('list_events', {}))[0]).toMatchObject({ date: '2026-11-20', time: '08:30' });
   });
+
+  it('stays on that clock after a settings change, as what the server words does', async () => {
+    const { t, ada } = await workspace();
+    await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
+    // A tracker that names the key's person's zone, whatever the client sends.
+    const fetch = (url, init) => {
+      const headers = new Headers(init.headers);
+      if (String(url).endsWith('/me/preferences')) headers.delete('sudo-time-zone');
+      return t.app.request(url, { ...init, headers });
+    };
+    const api = useTimeZone(createClient({ url: '', key: await apiKey(ada), client: 'Team', fetch }), 'Asia/Dubai');
+    const mcp = createMcp({ connect: () => ({ api, scope: 'write' }) });
+    const run = async (name, args) =>
+      unfence((await mcp.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, {})).result.content[0].text);
+    const { key } = await run('create_task', { project: 'WEB', title: 'Ship it' });
+    await run('update_settings', { notifications: { email_comment: true } });
+    await run('update_task', { key, due: '2026-11-10 02:00' });
+    const task = await run('get_task', { key });
+    expect(task.due).toBe('2026-11-10 02:00');
+    expect(task.activity.find(l => l.includes('changed due date of'))).toMatch(/to Nov 10, 2:00 AM$/);
+  });
 });
 
 describe('MCP over HTTP without the SDK', () => {

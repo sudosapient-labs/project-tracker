@@ -89,6 +89,11 @@ export function useTimeZone(api, tz, { zoneNames = false } = {}) {
   else named.delete(api);
   return api;
 }
+/* The person's zone may have changed: ask again next time. A zone set with useTimeZone stays, since
+   the client still sends it. */
+const forgetClock = api => {
+  if (!api.timeZone) clocks.delete(api);
+};
 /* A moment (Unix ms) or a start/due on the person's clock: '2026-11-20 17:00', '2026-11-20'. */
 const when = (ms, tz) => (ms ? label(new Date(ms).toISOString(), tz) : null);
 const day = (v, tz, api) => (v ? label(v, tz, { zone: named.has(api) }) : v);
@@ -1044,7 +1049,7 @@ export const TOOLS = {
                 run: async () => {
                   await api.patch('/me/preferences', compact({ preferences, notifications }));
                   // A new time zone applies from the next call.
-                  clocks.delete(api);
+                  forgetClock(api);
                 },
               },
             ]
@@ -1155,7 +1160,7 @@ export const TOOLS = {
     async run(api, { inviteLink, ...a }) {
       if (a.timeZone === '') a.timeZone = null;
       // It may be the person's clock too: read it again next time.
-      if ('timeZone' in a) clocks.delete(api);
+      if ('timeZone' in a) forgetClock(api);
       let ws;
       let link = null;
       const r = await steps([
