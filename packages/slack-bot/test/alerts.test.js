@@ -71,6 +71,70 @@ describe('project alerts', () => {
     expect(posts()).toHaveLength(2);
   });
 
+  it('read little when nothing is new, and everything when a lot is', async () => {
+    const { w, h, alerts, posts } = await setup();
+    await run(h, 'project ops');
+    await run(h, 'alerts on');
+    const reads = [];
+    const get = w.api.get;
+    w.api.get = (path, query) => {
+      if (path === '/activity') reads.push(query.limit);
+      return get(path, query);
+    };
+    for (let i = 0; i < 25; i++) await w.api.post('/tasks', { project: 'OPS', title: `Burst ${i};` });
+    await alerts.tick();
+    // More than the short first page holds: the rest is read too, each posted once. (Not checked in
+    // order: tasks made in the same millisecond come in any order. The tests below fix the times.)
+    const burst = posts().map(p => Number(/Burst (\d+);/.exec(p.text)[1]));
+    expect(burst.sort((x, y) => x - y)).toEqual(Array.from({ length: 25 }, (_, i) => i));
+    expect(reads).toEqual([10, 100]);
+
+    reads.length = 0;
+    await alerts.tick();
+    expect(posts()).toHaveLength(25);
+    expect(reads).toEqual([10]);
+  });
+
+  /* Activity saved straight to the tracker's database, oldest first: `at` is the author's clock,
+     `saved` when the tracker got it (what the list is ordered by). */
+  async function withActivity(rows) {
+    const s = await setup();
+    await run(s.h, 'project ops');
+    const { since } = s.h.store.alertsOf('C1');
+    s.w.t.db.tx(() =>
+      rows.forEach(({ at, saved }, i) => {
+        const id = `ax${String(i).padStart(4, '0')}`;
+        s.w.t.repo.put('activity', { id, by: s.w.adaId, verb: `did thing ${i};`, task: null, project: 'pops', at: since + at, extra: '' }, 'pops');
+        s.w.t.db.run('UPDATE activity SET created_at = ? WHERE id = ?', since + saved, id);
+      }),
+    );
+    await s.alerts.tick();
+    await s.alerts.tick();
+    const text = s
+      .posts()
+      .map(p => p.text)
+      .join('\n');
+    return { text, things: [...text.matchAll(/did thing (\d+);/g)].map(m => +m[1]) };
+  }
+  const upTo = (n, from = 0) => Array.from({ length: n - from }, (_, i) => from + i);
+
+  it('miss nothing when the newest entry is from a clock running behind', async () => {
+    const rows = upTo(14).map(i => ({ at: 1000 + i, saved: 1000 + i }));
+    // Saved last, but its author's clock is two minutes slow, so it looks older than the last check.
+    const { things } = await withActivity([...rows, { at: -120_000, saved: 2000 }]);
+    expect(things).toEqual(upTo(14));
+  });
+
+  it('post each entry once when many share a millisecond, and one more than the short page', async () => {
+    expect((await withActivity(upTo(11).map(() => ({ at: 1000, saved: 1000 })))).things).toEqual(upTo(11));
+  });
+
+  it('say so when there is more than one check reads, keeping the latest', async () => {
+    const { text, things } = await withActivity(upTo(600).map(i => ({ at: 1000 + i, saved: 1000 + i })));
+    expect(text).toContain('these are the latest 510 changes');
+    expect(things).toEqual(upTo(600, 90));
+  });
+
   it('pick up where they left off after a restart, without repeating', async () => {
     const { w, h, slack, posts } = await setup();
     await run(h, 'project ops');
