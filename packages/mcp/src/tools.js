@@ -54,22 +54,27 @@ const MAX_UPLOAD = 700 * 1024;
 const compact = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && v !== false && !(Array.isArray(v) && !v.length)));
 /* The person's time zone, read once per client: the one the server reads their dates in (their own,
    else the workspace's, else UTC: `timeZone` on /me/preferences). This computer's only when the
-   server is too old to say. */
+   server is too old to say. A failed request isn't an answer: it rejects, and the next call asks
+   again. */
 const clocks = new WeakMap();
 const localTz = () => modernZone(Intl.DateTimeFormat().resolvedOptions().timeZone) || 'UTC';
-export function tzOf(api) {
-  if (!clocks.has(api))
-    clocks.set(
-      api,
-      Promise.resolve()
-        .then(() => api.get('/me/preferences'))
-        .then(
-          r => validZone(r?.timeZone) || validZone(r?.preferences?.tz) || localTz(),
-          () => localTz(),
-        ),
-    );
+function clockOf(api) {
+  if (!clocks.has(api)) {
+    const asked = Promise.resolve()
+      .then(() => api.get('/me/preferences'))
+      .then(r => validZone(r?.timeZone) || validZone(r?.preferences?.tz) || localTz())
+      .catch(e => {
+        if (e.status === 404) return localTz();
+        if (clocks.get(api) === asked) clocks.delete(api);
+        throw e;
+      });
+    clocks.set(api, asked);
+  }
   return clocks.get(api);
 }
+/* The clock to show times on. When it can't be asked for now, this computer's, for this result only,
+   so a change that was made is still reported. A date to save or list by needs clockOf. */
+export const tzOf = api => clockOf(api).catch(() => localTz());
 /* Read and write `api`'s dates on this time zone instead of the one the server has for the key's
    person: a client acting for someone else (the Slack bot, one key for a whole team, makes one per
    asker). The tools read on it, and the client sends it as Sudo-Time-Zone, so what the server words
@@ -91,7 +96,7 @@ const day = (v, tz, api) => (v ? label(v, tz, { zone: named.has(api) }) : v);
    on the clock it names when it's one this tool wrote ('2026-11-20 17:00 GMT+4', see useTimeZone). */
 async function dateArg(api, v) {
   if (v === '' || v === null) return null;
-  const out = parseZoned(v, await tzOf(api));
+  const out = parseZoned(v, await clockOf(api));
   if (!out) throw bad(`Can’t read the date “${v}”. Use YYYY-MM-DD, or YYYY-MM-DD HH:MM for a time.`);
   return out;
 }
@@ -99,7 +104,7 @@ async function dateArg(api, v) {
    day and the time the API takes ('' for none); a `time` given on its own wins. */
 async function eventArgs(api, a) {
   if (!a.date) return a;
-  const tz = await tzOf(api);
+  const tz = await clockOf(api);
   const v = parseZoned(a.date, tz);
   if (!v) throw bad(`Can’t read the date “${a.date}”. Use YYYY-MM-DD, or YYYY-MM-DD HH:MM for a time.`);
   return { ...a, date: dayOf(v, tz), ...(a.time === undefined && timeOf(v, tz) ? { time: timeOf(v, tz) } : {}) };
@@ -107,7 +112,7 @@ async function eventArgs(api, a) {
 /* A day to list from or to ('today', 'fri'), on the person's clock. */
 async function dayArg(api, v) {
   if (!v) return v;
-  const tz = await tzOf(api);
+  const tz = await clockOf(api);
   const out = parseZoned(v, tz);
   if (!out) throw bad(`Can’t read the date “${v}”. Use YYYY-MM-DD.`);
   return dayOf(out, tz);

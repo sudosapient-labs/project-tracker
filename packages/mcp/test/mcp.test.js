@@ -395,6 +395,34 @@ describe('dates and times on the person’s clock', () => {
     }
   });
 
+  it('after a failed request for the zone, saves nothing on this machine’s clock and asks again', async () => {
+    const machineTz = process.env.TZ;
+    process.env.TZ = 'America/Los_Angeles';
+    try {
+      const { t, ada } = await workspace();
+      await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
+      let down = true;
+      const fetch = (url, init) =>
+        down && String(url).endsWith('/me/preferences') ? Promise.resolve(new Response('', { status: 503 })) : t.app.request(url, init);
+      const api = createClient({ url: '', key: await apiKey(ada), client: 'Claude', fetch });
+      // One client for the whole session, as in sudo-mcp over stdio.
+      const mcp = createMcp({ connect: () => ({ api, scope: 'write' }) });
+      const run = async (name, args) => (await mcp.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, {})).result;
+      const night = { project: 'WEB', title: 'Night deploy', due: '2026-11-10 02:00' };
+      expect((await run('create_task', night)).content[0].text).toMatch(/^http_503:/);
+      expect(t.db.get('SELECT COUNT(*) n FROM tasks').n).toBe(0);
+      // Results are still shown meanwhile.
+      expect((await run('list_tasks', { project: 'WEB' })).isError).toBeFalsy();
+      down = false;
+      const { key } = unfence((await run('create_task', night)).content[0].text);
+      expect(JSON.parse(t.db.get("SELECT data FROM tasks WHERE json_extract(data, '$.key') = ?", key).data).due).toBe('2026-11-09T20:30:00.000Z');
+      expect(unfence((await run('get_task', { key })).content[0].text).due).toBe('2026-11-10 02:00');
+    } finally {
+      if (machineTz === undefined) delete process.env.TZ;
+      else process.env.TZ = machineTz;
+    }
+  });
+
   it('counts a task overdue on the person’s clock in a project summary', async () => {
     const { t, ada } = await workspace();
     await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
