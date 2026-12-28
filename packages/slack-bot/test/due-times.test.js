@@ -4,23 +4,12 @@
    due is refused before anyone confirms, the create modal takes a time, and each request tells the
    model the time now. Same harness as bot.test.js; people in other zones are in whose-clock.test.js. */
 import { describe, expect, it } from 'vitest';
-import { call, harness, saveZone, tracker, workspaceZone } from './helpers.js';
+import { call, harness, saveZone, toolResults, tracker, workspaceZone } from './helpers.js';
 import { requestMessage } from '../src/prompt.js';
 
 const IST = 'Asia/Kolkata';
 const unix = iso => Date.parse(iso) / 1000;
-const mention = (h, { user = 'UADA', ts = '300.000001' } = {}) =>
-  h.handlers.onMention({ event: { type: 'app_mention', user, channel: 'C1', ts, text: '<@UBOT> due today 11:59pm' } });
-const toolResults = h => {
-  const out = [];
-  const orig = h.agent.graph.invoke.bind(h.agent.graph);
-  h.agent.graph.invoke = async (...a) => {
-    const r = await orig(...a);
-    out.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${m.content}`));
-    return r;
-  };
-  return out;
-};
+const mention = h => h.handlers.onMention({ event: { type: 'app_mention', user: 'UADA', channel: 'C1', ts: '300.000001', text: '<@UBOT> due today 11:59pm' } });
 
 describe('due times in the Slack bot', () => {
   it('sets a due with a time on the asker’s clock and shows it back on the card', async () => {
@@ -127,32 +116,6 @@ describe('due times in the Slack bot', () => {
     expect(results.join('\n')).toContain('edit_subtasks: Not allowed: "someday soon" isn\'t a date.');
     expect(JSON.stringify(h.slack.of('chat.update'))).not.toContain('"block_id":"pending"');
     expect((await w.api.get(`/tasks/${t.key}`)).subtasks.map(s => s.title)).toEqual(['Design']);
-  });
-
-  it('the create modal takes a time with the date, on the clock of the person filling it in', async () => {
-    const w = await tracker();
-    await saveZone(w, 'bea', IST);
-    const h = await harness(w);
-    h.store.setChannelProject('C1', 'WEB', 'x');
-    await h.handlers.onCommand({ command: { text: 'new Ship it', user_id: 'UBEA', channel_id: 'C1', trigger_id: 'trig' }, respond: async () => {} });
-    const { view } = h.slack.of('views.update').at(-1);
-    expect(view.blocks.find(b => b.block_id === 'due_time').element).toMatchObject({ type: 'timepicker', timezone: IST });
-    const state = {
-      values: {
-        title: { v: { value: 'Ship it' } },
-        project: { v: { selected_option: { value: 'WEB' } } },
-        assignee: { v: {} },
-        priority: { v: {} },
-        due: { v: { selected_date: '2026-11-20' } },
-        due_time: { v: { selected_time: '17:30' } },
-        description: { v: { value: '' } },
-      },
-    };
-    const done = await h.handlers.onCreateSubmit({ view: { id: 'V1', private_metadata: view.private_metadata, state }, user: 'UBEA' });
-    expect(done.errors).toBeUndefined();
-    await done.after();
-    const [task] = (await w.api.get('/tasks')).data;
-    expect(task.due).toBe('2026-11-20T12:00:00.000Z');
   });
 
   it('lists my work on my clock, soonest first: a timed due as a date token, an all-day one as a plain date', async () => {

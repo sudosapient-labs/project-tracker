@@ -3,23 +3,7 @@
    Only an Owner can make such a key, it stops acting for people when that Owner stops being one, and
    it can only name an active person. */
 import { describe, expect, it } from 'vitest';
-import { PW, account, apiKey, bot, keyClient, setup } from './helpers.js';
-
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const project = (id, key, extra = {}) => ({
-  id,
-  key,
-  name: 'Project ' + key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
+import { PW, account, apiKey, bot, joinAs, keyClient, project, put, setup } from './helpers.js';
 
 /* Ada (Owner), Ann (Admin), Bob (Member), Gus (Guest), Vic (Member, Can view on OPS). WEB is open to
    the workspace; SEC is private (Ada and the bot); OPS lists Gus (Can comment) and Vic (Can view).
@@ -27,10 +11,7 @@ const project = (id, key, extra = {}) => ({
 async function workspace(env) {
   const t = setup(env);
   const ada = await account(t);
-  const join = async (id, name, email, role) => {
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    return (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
-  };
+  const join = (...who) => joinAs(t, ada.c, ...who);
   const ann = await join('mann', 'Ann Admin', 'ann@example.com', 'Admin');
   await join('mbob', 'Bob Lee', 'bob@example.com', 'Member');
   await join('mgus', 'Gus Guest', 'gus@example.com', 'Guest');
@@ -179,7 +160,7 @@ describe('who can make a key that acts for people', () => {
   it('stops acting for people when the Owner who made it is no longer an Owner', async () => {
     const w = await workspace();
     expect((await w.as('mbob').get('/me')).status).toBe(200);
-    // Ann (Admin) promotes Bob to Owner, then Bob makes Ada an Admin.
+    // Ada (Owner) makes Bob an Owner, then Bob makes Ada an Admin.
     await w.as(w.adaId).patch('/members/mbob', { role: 'Owner' });
     expect((await w.as('mbob').patch(`/members/${w.adaId}`, { role: 'Admin' })).status).toBe(200);
     const r = await w.as('mbob').get('/me');

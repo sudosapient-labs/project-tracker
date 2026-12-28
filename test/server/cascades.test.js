@@ -1,40 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { account, setup } from './helpers.js';
+import { account, del, project as baseProject, put, setup, task as baseTask } from './helpers.js';
 
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const del = (c, id) => ({ c, id, k: 'del' });
-const project = (id, key) => ({
-  id,
-  key,
-  name: key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  start: null,
-  due: null,
-  desc: '',
-  members: [],
-  milestones: [],
-});
-const task = (id, p, n, deps = []) => ({
-  id,
-  key: `${p.key}-${n}`,
-  project: p.id,
-  title: 'Task ' + n,
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps,
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: n,
-});
+const project = (id, key) => baseProject(id, key, { name: key });
+const task = (id, p, n, deps = []) => baseTask(id, p.id, { key: `${p.key}-${n}`, title: 'Task ' + n, deps, order: n });
 const WEB = project('pweb', 'WEB');
 const OPS = project('pops', 'OPS');
 

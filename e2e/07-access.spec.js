@@ -1,10 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, openProject, signIn, synced, toastWith, watchErrors, openMore, createMenu } from './helpers.js';
+import { OWNER_LATER as OWNER, openProject, signIn, synced, toastWith, watchErrors, openMore, createMenu } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
-// 05-settings changes the owner's password; 03-team signs Charles up as a Member.
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
+// 03-team signs Charles up as a Member.
 const CHARLES = { email: 'charles@example.com', password: 'difference-engine-3' };
 
 let ada, charles, adaErrors, charlesErrors;

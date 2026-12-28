@@ -148,7 +148,7 @@ export const SCENARIOS = [
     prompt: 'What is Alice working on across all projects?',
     check: async r => {
       const want = ['ALP-201', 'ALP-207', 'BET-201', 'SEC-201', 'ALP-208'];
-      const hit = want.filter(k => r.reply.includes(k) || false);
+      const hit = want.filter(k => r.reply.includes(k));
       const byTitle = [/login bug on web/i, /analytics/i, /pricing page/i, /Falcon/i, /CSV import/i].filter(x => x.test(r.reply)).length;
       const n = Math.max(hit.length, byTitle);
       return v(n === 5, n >= 3, `${n}/5 of Alice's open tasks (ALP-201, ALP-207, ALP-208, BET-201, SEC-201) named`);

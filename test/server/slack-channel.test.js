@@ -1,35 +1,13 @@
 /* A project's Slack channel: set from the app (sync) and the API, by Members who can edit the
    project, and one channel serves one project. */
 import { describe, expect, it } from 'vitest';
-import { account, apiKey, keyClient, setup } from './helpers.js';
-
-const project = (id, key, extra = {}) => ({
-  id,
-  key,
-  name: 'Project ' + key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
+import { account, apiKey, joinAs, keyClient, patch, project, put, setup } from './helpers.js';
 
 /* Ada (Owner); Bob (Member) who can edit WEB and only view DOCS; Gus (Guest) who can edit WEB. */
 async function workspace() {
   const t = setup();
   const ada = await account(t);
-  const join = async (id, name, email, role) => {
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    return (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
-  };
+  const join = (...who) => joinAs(t, ada.c, ...who);
   const bob = await join('mbob', 'Bob Lee', 'bob@example.com', 'Member');
   const gus = await join('mgus', 'Gus Guest', 'gus@example.com', 'Guest');
   const r = await ada.c.sync([

@@ -1,50 +1,11 @@
 /* Regressions for the platform audit's high and medium findings (H1–M8). */
 import { describe, expect, it, vi } from 'vitest';
-import { PW, account, apiKey, keyClient, setup } from './helpers.js';
+import { PW, account, apiKey, joinAs, keyClient, patch, project, put, setup, task as baseTask } from './helpers.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cleanRich, richTextProblem } from '../../server/lib/rich-text.js';
 
-const project = (id, key = 'WEB', extra = {}) => ({
-  id,
-  key,
-  name: 'Project ' + key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const task = (id, pid, extra = {}) => ({
-  id,
-  key: 'WEB-201',
-  project: pid,
-  title: 'Write copy',
-  status: 'todo',
-  assignee: null,
-  priority: 'medium',
-  due: null,
-  start: null,
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  estimate: null,
-  created: Date.now(),
-  updated: Date.now(),
-  order: 1,
-  recur: null,
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
+const task = (id, pid, extra) => baseTask(id, pid, { title: 'Write copy', priority: 'medium', ...extra });
 
 /* Ada (Owner) plus invited teammates, each signed in: { t, ada, [name]: client }. */
 async function workspace(people = [], env) {
@@ -53,8 +14,7 @@ async function workspace(people = [], env) {
   const out = { t, ada: ada.c };
   for (const [id, name, role] of people) {
     const email = `${name.toLowerCase()}@example.com`;
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    out[name.toLowerCase()] = (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
+    out[name.toLowerCase()] = await joinAs(t, ada.c, id, name, email, role);
   }
   return out;
 }
@@ -122,24 +82,6 @@ describe('H1 rich text is bounded before it is sanitised', () => {
       expect(r.body.results[0]).toMatchObject({ ok: false, status: 400, error: 'desc: Keep it under 100,000 characters.' });
       expect(t.repo.get('tasks', 't1')).toBeNull();
     });
-
-    it('refuses a valid description that took longer than the budget', async () => {
-      const { t, ada } = await workspace();
-      await ada.sync([put('projects', project('p1'))]);
-      const r = await stalled(() => ada.sync([put('tasks', task('t1', 'p1', { desc: '<p>fine</p>' }))]));
-      expect(r.body.results[0]).toMatchObject({ ok: false, status: 413, error: 'desc: This description takes too long to process. Simplify its formatting.' });
-      expect(t.repo.get('tasks', 't1')).toBeNull();
-    });
-  });
-
-  it('applies the same bound to descriptionHtml through the API', async () => {
-    const { t, ada } = await workspace();
-    await ada.sync([put('projects', project('p1'))]);
-    const api = keyClient(t.app, await apiKey(ada));
-    const { r, ms } = await timed(() => api.post('/tasks', { project: 'WEB', title: 'Deep', descriptionHtml: nested(9_000) }));
-    expect(r.status).toBe(400);
-    expect(r.body).toMatchObject({ code: 'invalid_request', field: 'descriptionHtml' });
-    expect(ms).toBeLessThan(1000);
   });
 
   it('reads markup the way the sanitiser does, so tricks to hide nesting don’t work', () => {

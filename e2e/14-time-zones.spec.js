@@ -1,33 +1,23 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, toastWith, watchErrors } from './helpers.js';
+import { OWNER_LATER as OWNER, signIn, toastWith, watchErrors, inviteToken, joinMember, ownerIn } from './helpers.js';
 
 /* The app saves the browser's time zone for someone who has none saved, once, and never replaces one
    they chose. The browser here is in Dubai. Runs after the other journeys (05-settings leaves the
    owner's password as below) or on its own, on a fresh database. */
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 const KATHERINE = { name: 'Katherine Johnson', email: 'katherine@example.com', password: 'orbital-mechanics-62' };
 const DOROTHY = { name: 'Dorothy Vaughan', email: 'dorothy@example.com', password: 'fortran-west-area-43' };
 const headers = { 'x-requested-with': 'sudo-sapient' };
-const tokenOf = link => link.split('#')[1].split('/')[1];
 test.describe.configure({ mode: 'serial' });
 test.use({ timezoneId: 'Asia/Dubai' });
 
 test.beforeAll(async ({ browser }) => {
   const ctx = await browser.newContext();
   const rq = ctx.request;
-  const s = await (await rq.get('/api/auth/session')).json();
-  if (!s.workspace) {
-    const r = await (await rq.post('/api/auth/signup', { headers, data: { name: OWNER.name, email: OWNER.email, password: OWNER.password } })).json();
-    expect((await rq.post('/api/auth/verify', { headers, data: { token: tokenOf(r.devLink) } })).ok()).toBe(true);
-    expect((await rq.post('/api/workspace/onboarded', { headers, data: {} })).ok()).toBe(true);
-  } else expect((await rq.post('/api/auth/login', { headers, data: { email: OWNER.email, password: OWNER.password } })).ok()).toBe(true);
-  const { link } = await (await rq.post('/api/workspace/invite-link', { headers, data: {} })).json();
-  await rq.post('/api/auth/logout', { headers, data: {} });
+  await ownerIn(rq, OWNER);
+  const join = await inviteToken(rq);
   for (const p of [KATHERINE, DOROTHY]) {
-    const r = await (await rq.post('/api/auth/signup', { headers, data: { ...p, join: tokenOf(link) } })).json();
-    expect((await rq.post('/api/auth/verify', { headers, data: { token: tokenOf(r.devLink) } })).ok()).toBe(true);
     // Dorothy chose India in Settings (on another computer).
-    if (p === DOROTHY) expect((await rq.put('/api/me/state', { headers, data: { prefs: { tz: 'Asia/Kolkata' } } })).ok()).toBe(true);
+    await joinMember(rq, p, join, p === DOROTHY && 'Asia/Kolkata');
     await rq.post('/api/auth/logout', { headers, data: {} });
   }
   await ctx.close();

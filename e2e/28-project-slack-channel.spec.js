@@ -3,7 +3,6 @@ import { openProject, ownerNow, signIn, synced, toastWith, watchErrors } from '.
 
 /* A project's Slack channel, set in Project settings from the channel's link. Runs after the other
    journeys (the owner's password is whatever they left), or after 01-auth and 02-work alone. */
-test.describe.configure({ mode: 'serial' });
 
 test('Project settings link the project to a Slack channel from its link', async ({ page, request }) => {
   const errors = watchErrors(page);
@@ -28,6 +27,5 @@ test('Project settings link the project to a Slack channel from its link', async
   await openProject(page, 'Analytical Engine');
   await page.locator('[data-tip="Project settings"]').first().click();
   await expect(page.getByLabel('Slack channel')).toHaveValue('C0123ABCD');
-  if (process.env.SHOT) await page.locator('.modal').screenshot({ path: process.env.SHOT });
   expect(await errors()).toEqual([]);
 });

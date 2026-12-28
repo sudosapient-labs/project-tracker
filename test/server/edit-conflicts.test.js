@@ -1,52 +1,19 @@
 /* Two people editing a task's description at once: a description is only written over the one its
    writer started from, so neither person's text is silently replaced. */
 import { describe, expect, it } from 'vitest';
-import { account, setup } from './helpers.js';
+import { account, joinAs, project as baseProject, put, setup, task as baseTask } from './helpers.js';
 
-const project = id => ({
-  id,
-  key: 'WEB',
-  name: 'Website',
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  members: [],
-  desc: '',
-  milestones: [],
-});
-const task = (id, pid, extra = {}) => ({
-  id,
-  key: 'WEB-201',
-  project: pid,
-  title: 'Write copy',
-  status: 'todo',
-  assignee: null,
-  priority: 'medium',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
+const project = id => baseProject(id, 'WEB', { name: 'Website' });
+const task = (id, pid, extra) => baseTask(id, pid, { title: 'Write copy', priority: 'medium', ...extra });
 /* A description edit as the app sends it: with the description it started from. */
 const descEdit = (id, desc, from, extra = {}) => ({ c: 'tasks', id, k: 'patch', v: { desc, updated: Date.now(), ...extra }, base: { desc: from } });
 
 async function pair() {
   const t = setup();
   const ada = await account(t);
-  await ada.c.sync([
-    put('members', { id: 'mbob', name: 'Bob', email: 'bob@example.com', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' }),
-  ]);
-  const bob = await account(t, { name: 'Bob', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
+  const bob = await joinAs(t, ada.c, 'mbob', 'Bob', 'bob@example.com');
   await ada.c.sync([put('projects', project('p1')), put('tasks', task('t1', 'p1', { desc: '<p>First draft</p>' }))]);
-  return { t, ada: ada.c, bob: bob.c };
+  return { t, ada: ada.c, bob };
 }
 
 describe('task descriptions written from a description that has since changed', () => {

@@ -2,6 +2,7 @@
 import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { loadConfig } from '../../server/config.js';
 import { openDb } from '../../server/db.js';
 import { createApp } from '../../server/app.js';
@@ -138,4 +139,105 @@ export function keyClient(app, token, { client } = {}) {
     /* Raw bytes as the body (an upload). */
     upload: (u, bytes, type = 'application/octet-stream') => req('POST', u, bytes, { 'content-type': type }),
   };
+}
+
+/* A project, a task and the sync ops that save them. `extra` overrides any field. */
+export const project = (id, key = 'WEB', extra = {}) => ({
+  id,
+  key,
+  name: 'Project ' + key,
+  icon: 'globe',
+  color: 'indigo',
+  status: 'active',
+  team: '',
+  lead: null,
+  due: null,
+  start: null,
+  members: [],
+  desc: '',
+  milestones: [],
+  ...extra,
+});
+export const task = (id, pid, extra = {}) => ({
+  id,
+  key: 'WEB-201',
+  project: pid,
+  title: 'Task ' + id,
+  status: 'todo',
+  assignee: null,
+  priority: 'none',
+  due: null,
+  start: null,
+  labels: [],
+  subtasks: [],
+  attachments: [],
+  deps: [],
+  desc: '',
+  created: 1,
+  updated: 1,
+  order: 1,
+  ...extra,
+});
+export const put = (c, v, extra = {}) => ({ c, id: v.id, k: 'put', v, ...extra });
+export const patch = (c, id, v, extra = {}) => ({ c, id, k: 'patch', v, ...extra });
+export const del = (c, id) => ({ c, id, k: 'del' });
+export const oks = r => r.body.results.map(x => x.ok);
+export const boot = async c => (await c.get('/api/bootstrap')).body.data;
+export const tokenOf = (link, kind) => link.split(`#${kind}/`)[1];
+export const invite = (id, name, email, role = 'Member') =>
+  put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' });
+/* Invite someone as `owner` and sign them up from the emailed link, returning their client. */
+export async function joinAs(t, owner, id, name, email, role) {
+  await owner.sync([invite(id, name, email, role)]);
+  return (await account(t, { name, email, invite: tokenOf(t.lastLink(email), 'invite') })).c;
+}
+
+/* Ada (Owner), Bob (Member) and Gus (Guest); an open project WEB, a private SEC (Ada only), and OPS
+   listing Gus with Can comment. */
+export async function teamWorkspace(env) {
+  const t = setup(env);
+  const { c: ada, user } = await account(t);
+  const bob = await joinAs(t, ada, 'mbob', 'Bob Lee', 'bob@example.com', 'Member');
+  const gus = await joinAs(t, ada, 'mgus', 'Gus Guest', 'gus@example.com', 'Guest');
+  const r = await ada.sync([
+    put('projects', project('pweb', 'WEB')),
+    put('projects', project('psec', 'SEC', { private: true })),
+    put('projects', project('pops', 'OPS', { members: ['mgus'], perms: { mgus: 'Can comment' } })),
+  ]);
+  if (!oks(r).every(Boolean)) throw new Error('workspace setup failed');
+  return { t, ada, adaId: user.id, bob, gus };
+}
+
+/* Send raw bytes to /api/files, as the app's upload does. */
+export async function upload(t, c, q, body = 'bytes', type = 'text/plain') {
+  const r = await t.app.request(`/api/files?${new URLSearchParams(q)}`, {
+    method: 'POST',
+    headers: { 'x-requested-with': 'sudo-sapient', 'content-type': type, cookie: c.cookie },
+    body,
+    ...(body instanceof ReadableStream ? { duplex: 'half' } : {}),
+  });
+  return { status: r.status, body: await r.json() };
+}
+/* Live-update listeners for the given member ids. */
+export function listen(t, ...uids) {
+  const seen = Object.fromEntries(uids.map(u => [u, []]));
+  for (const uid of uids)
+    t.engine.connect(
+      { uid, sessionId: 's-' + uid, clientId: 'tab-' + uid },
+      (e, d) => e === 'changes' && seen[uid].push(...d),
+      () => {},
+    );
+  return seen;
+}
+/* A database file with the migrations before `upto` applied, ready for rows written the old way. */
+export function oldDb(upto) {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ss-mig-')), 'db.sqlite');
+  const migs = path.resolve('server/migrations');
+  const raw = new DatabaseSync(file);
+  raw.exec('CREATE TABLE schema_migrations (name TEXT PRIMARY KEY, applied_at INTEGER NOT NULL)');
+  for (const f of fs.readdirSync(migs).filter(f => f < upto)) {
+    raw.exec(fs.readFileSync(path.join(migs, f), 'utf8'));
+    raw.prepare('INSERT INTO schema_migrations VALUES (?, 0)').run(f);
+  }
+  return { file, raw };
 }

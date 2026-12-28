@@ -3,7 +3,6 @@ import { openMore, ownerNow, signIn, watchErrors } from './helpers.js';
 
 /* The sidebar keeps to the places people go all day and never lists projects (shell/sidebar.js).
    Runs after the other journeys, or after 01-auth and 02-work alone. */
-test.describe.configure({ mode: 'serial' });
 
 test('the sidebar lists no projects: Jump to… opens one with ⌘K, and other pages are under More', async ({ page, request }) => {
   const errors = watchErrors(page);

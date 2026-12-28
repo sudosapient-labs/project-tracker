@@ -5,8 +5,9 @@ import { loadConfig } from '../../server/config.js';
 import { openDb } from '../../server/db.js';
 import { createPusher } from '../../server/lib/push.js';
 import { runReminders } from '../../server/jobs.js';
-import { account, setup } from './helpers.js';
+import { account, joinAs, project, put, setup, task } from './helpers.js';
 
+const secret = lead => project('p2', 'SEC', { name: 'Security', icon: 'lock', color: 'rose', lead, private: true });
 /* A browser's push subscription, with real keys so web-push can encrypt to it. */
 const browserKeys = new Map();
 const sub = n => {
@@ -32,47 +33,10 @@ async function pair(statuses = [], deps = {}) {
   };
   const t = setup({}, { pushSend, ...deps });
   const ada = await account(t);
-  await ada.c.sync([
-    {
-      c: 'members',
-      id: 'mbob',
-      k: 'put',
-      v: { id: 'mbob', name: 'Bob Lee', email: 'bob@example.com', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' },
-    },
-    {
-      c: 'projects',
-      id: 'p1',
-      k: 'put',
-      v: { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] },
-    },
-  ]);
-  const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
-  const assign = id =>
-    ada.c.sync([
-      {
-        c: 'tasks',
-        id,
-        k: 'put',
-        v: {
-          id,
-          key: 'WEB-201',
-          project: 'p1',
-          title: 'Hero',
-          status: 'todo',
-          assignee: 'mbob',
-          priority: 'high',
-          labels: [],
-          subtasks: [],
-          attachments: [],
-          deps: [],
-          desc: '',
-          created: 1,
-          updated: 1,
-          order: 1,
-        },
-      },
-    ]);
-  return { t, ada: ada.c, adaId: ada.user.id, bob: bob.c, sent, assign, flush: () => new Promise(r => setTimeout(r, 20)) };
+  await ada.c.sync([put('projects', project('p1', 'WEB', { name: 'Web' }))]);
+  const bob = await joinAs(t, ada.c, 'mbob', 'Bob Lee', 'bob@example.com');
+  const assign = id => ada.c.sync([put('tasks', task(id, 'p1', { title: 'Hero', assignee: 'mbob', priority: 'high' }))]);
+  return { t, ada: ada.c, adaId: ada.user.id, bob, sent, assign, flush: () => new Promise(r => setTimeout(r, 20)) };
 }
 
 describe('web push', () => {
@@ -165,27 +129,7 @@ describe('web push', () => {
     await ada.sync([{ c: 'tasks', id: 't1', k: 'patch', v: { due: '2026-11-05' } }]);
     runReminders(t, Date.parse('2026-11-04T12:00:00Z'));
     runReminders(t, Date.parse('2026-11-06T12:00:00Z'));
-    const made = await ada.sync([
-      {
-        c: 'projects',
-        id: 'p2',
-        k: 'put',
-        v: {
-          id: 'p2',
-          key: 'SEC',
-          name: 'Security',
-          icon: 'lock',
-          color: 'rose',
-          status: 'active',
-          team: '',
-          lead: adaId,
-          members: [],
-          desc: '',
-          milestones: [],
-          private: true,
-        },
-      },
-    ]);
+    const made = await ada.sync([put('projects', secret(adaId))]);
     expect(made.body.results[0].ok).toBe(true);
     expect((await bob.post('/api/projects/p2/request-access')).status).toBe(200);
     await flush();
@@ -205,21 +149,7 @@ describe('web push', () => {
     const { ada, adaId, bob, sent, flush, t } = await pair();
     await ada.post('/api/push/subscriptions', sub(2));
     await ada.sync([{ c: 'notifPrefs', k: 'patch', v: { push_mention: false, push_assign: false, push_comment: false, push_due: false } }]);
-    const p2 = {
-      id: 'p2',
-      key: 'SEC',
-      name: 'Security',
-      icon: 'lock',
-      color: 'rose',
-      status: 'active',
-      team: '',
-      lead: adaId,
-      members: [],
-      desc: '',
-      milestones: [],
-      private: true,
-    };
-    expect((await ada.sync([{ c: 'projects', id: 'p2', k: 'put', v: p2 }])).body.results[0].ok).toBe(true);
+    expect((await ada.sync([put('projects', secret(adaId))])).body.results[0].ok).toBe(true);
     expect((await bob.post('/api/projects/p2/request-access')).status).toBe(200);
     await flush();
     expect(sent).toEqual([]);

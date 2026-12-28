@@ -67,9 +67,6 @@ test('work done by one person appears live for the other, with notifications', a
 
   // Grace replies from her inbox, mentioning Ada; Ada gets the mention.
   await grace.locator('[data-a="selNotif"]', { hasText: 'assigned you' }).click();
-  await row(grace, 'Build the printer')
-    .waitFor({ state: 'detached' })
-    .catch(() => {});
   await grace.locator('.side [data-r="mytasks"]').click();
   await row(grace, 'Build the printer').locator('[data-a="openTask"]').first().click();
   await grace.fill('#d-cmt', 'On it, @Ada Lovelace. Needs a stereotype mould.');

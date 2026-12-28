@@ -1,11 +1,8 @@
-import { DatabaseSync } from 'node:sqlite';
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, synced, watchErrors, createMenu } from './helpers.js';
+import { OWNER_LATER as OWNER, signIn, synced, watchErrors, createMenu, withDb } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
-// 05-settings changes the owner's password.
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 const P1 = '<img src=x onerror=window.__xss=1>';
 const P2 = '"><svg onload=window.__xss=2>';
 const P3 = '<meta http-equiv=refresh content="0;url=about:blank">';
@@ -35,20 +32,14 @@ const today = new Date().toISOString().slice(0, 10);
 /* Write straight to the database: values the server now refuses on write, as older versions (or a
    bug elsewhere) may have stored them. The client must still render them inertly. */
 function stored(table, id, fix) {
-  const db = new DatabaseSync('test-results/e2e-data/db.sqlite');
-  try {
-    db.exec('PRAGMA busy_timeout = 5000');
+  withDb(db => {
     const v = JSON.parse(db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(id).data);
     fix(v);
     db.prepare(`UPDATE ${table} SET data = ? WHERE id = ?`).run(JSON.stringify(v), id);
-  } finally {
-    db.close();
-  }
+  });
 }
 function insert(table, v, scope = null) {
-  const db = new DatabaseSync('test-results/e2e-data/db.sqlite');
-  try {
-    db.exec('PRAGMA busy_timeout = 5000');
+  withDb(db => {
     db.prepare(`INSERT INTO ${table} (id, project_id, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?)`).run(
       v.id,
       scope,
@@ -56,9 +47,7 @@ function insert(table, v, scope = null) {
       Date.now(),
       Date.now(),
     );
-  } finally {
-    db.close();
-  }
+  });
 }
 
 /* Nothing ran, nothing was injected, and the page didn't navigate away. */

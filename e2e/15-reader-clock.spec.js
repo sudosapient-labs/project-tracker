@@ -1,15 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, synced, watchErrors } from './helpers.js';
+import { OWNER_LATER as OWNER, signIn, synced, watchErrors, inviteToken, joinMember, makeKey, ownerIn } from './helpers.js';
 
 /* History and calendar events on the reader's clock: Ravi, in India, moves a due to 6:30 PM and
    adds a 10:00 standup; Layla, in Dubai, sees the standup at 8:30 and the history line at 5:00 PM.
    Each has their zone saved and a browser in it. Runs after the other journeys (05-settings leaves
    the owner's password as below) or on its own, on a fresh database. */
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 const RAVI = { name: 'Ravi Menon', email: 'ravi@example.com', password: 'monsoon-ledger-58', tz: 'Asia/Kolkata' };
 const LAYLA = { name: 'Layla Haddad', email: 'layla@example.com', password: 'dune-compass-31', tz: 'Asia/Dubai' };
 const headers = { 'x-requested-with': 'sudo-sapient' };
-const tokenOf = link => link.split('#')[1].split('/')[1];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // The 15th of this month (in Dubai, where the calendar is read): in view on the month calendar.
 const [Y, M] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(Date.now()).split('-');
@@ -20,24 +18,14 @@ test.describe.configure({ mode: 'serial' });
 test.beforeAll(async ({ browser }) => {
   const ctx = await browser.newContext();
   const rq = ctx.request;
-  const s = await (await rq.get('/api/auth/session')).json();
-  if (!s.workspace) {
-    const r = await (await rq.post('/api/auth/signup', { headers, data: { name: OWNER.name, email: OWNER.email, password: OWNER.password } })).json();
-    expect((await rq.post('/api/auth/verify', { headers, data: { token: tokenOf(r.devLink) } })).ok()).toBe(true);
-    expect((await rq.post('/api/workspace/onboarded', { headers, data: {} })).ok()).toBe(true);
-  } else expect((await rq.post('/api/auth/login', { headers, data: { email: OWNER.email, password: OWNER.password } })).ok()).toBe(true);
-  const { link } = await (await rq.post('/api/workspace/invite-link', { headers, data: {} })).json();
-  await rq.post('/api/auth/logout', { headers, data: {} });
+  await ownerIn(rq, OWNER);
+  const join = await inviteToken(rq);
   for (const p of [RAVI, LAYLA]) {
-    const r = await (await rq.post('/api/auth/signup', { headers, data: { name: p.name, email: p.email, password: p.password, join: tokenOf(link) } })).json();
-    expect((await rq.post('/api/auth/verify', { headers, data: { token: tokenOf(r.devLink) } })).ok()).toBe(true);
-    expect((await rq.put('/api/me/state', { headers, data: { prefs: { tz: p.tz } } })).ok()).toBe(true);
+    await joinMember(rq, p, join, p.tz);
     if (p === RAVI) {
       // Ravi's project and task, and the standup he adds at 10:00 his time (the app shows events;
       // they're added through the API, the CLI, MCP or the Slack bot).
-      const { token } = await (
-        await rq.post('/api/keys', { headers, data: { name: 'e2e', scope: 'write', expiresInDays: null, password: p.password } })
-      ).json();
+      const token = await makeKey(rq, p.password);
       const api = (url, data) => rq.post('/api/v1' + url, { headers: { authorization: `Bearer ${token}` }, data });
       expect((await api('/projects', { name: 'Release train', key: 'RTR', members: [] })).status()).toBe(201);
       expect((await api('/tasks', { project: 'RTR', title: 'Cut the release' })).status()).toBe(201);

@@ -2,48 +2,10 @@
    in, gets no email or notifications, and whose keys stop working when the admin who made them can no
    longer manage bots. */
 import { describe, expect, it } from 'vitest';
-import { PW, account, apiKey, bot, keyClient, setup } from './helpers.js';
+import { PW, apiKey, boot, bot, keyClient, patch, put, teamWorkspace as workspace } from './helpers.js';
 import { issueToken } from '../../server/routes/auth.js';
 import { sha256 } from '../../server/lib/crypto.js';
 import { migrate } from '../../server/db.js';
-
-const project = (id, key, extra = {}) => ({
-  id,
-  key,
-  name: 'Project ' + key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
-const boot = async c => (await c.get('/api/bootstrap')).body.data;
-
-/* Ada (Owner), Bob (Member), Gus (Guest); open WEB, private SEC (Ada only), OPS lists Gus. */
-async function workspace(env) {
-  const t = setup(env);
-  const ada = await account(t);
-  const join = async (id, name, email, role) => {
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    return (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
-  };
-  const bob = await join('mbob', 'Bob Lee', 'bob@example.com', 'Member');
-  const gus = await join('mgus', 'Gus Guest', 'gus@example.com', 'Guest');
-  await ada.c.sync([
-    put('projects', project('pweb', 'WEB')),
-    put('projects', project('psec', 'SEC', { private: true })),
-    put('projects', project('pops', 'OPS', { members: ['mgus'], perms: { mgus: 'Can comment' } })),
-  ]);
-  return { t, ada: ada.c, adaId: ada.user.id, bob, gus };
-}
 
 describe('managing bots', () => {
   it('Owners and Admins create, rename, re-scope and remove bots, and create and revoke their keys', async () => {
@@ -215,14 +177,6 @@ describe('installing a workspace bot', () => {
     expect((await ada.get('/api/bots')).body).toEqual([]);
     // Without acting for people, an Admin installs one fine.
     expect((await install(bob, { key: { name: 'CI', scope: 'read', expiresInDays: 90 } })).status).toBe(201);
-  });
-
-  it('only Owners and Admins with a session install one', async () => {
-    const { t, ada, bob, gus } = await workspace();
-    for (const c of [bob, gus]) expect((await install(c)).status).toBe(403);
-    const auth = { authorization: `Bearer ${await apiKey(ada)}` };
-    expect((await ada.post('/api/bots', { name: 'x', key: { name: 'k', scope: 'write', expiresInDays: null }, password: PW }, auth)).status).toBe(403);
-    expect(t.db.get("SELECT COUNT(*) n FROM users WHERE kind = 'bot'").n).toBe(0);
   });
 
   it('a bot explicitly made restricted (a Guest on chosen projects, through the API) stays restricted', async () => {

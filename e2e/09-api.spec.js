@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, watchErrors } from './helpers.js';
-
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
+import { OWNER_LATER as OWNER, signIn, watchErrors } from './helpers.js';
 
 test('a key from Settings → API drives the workspace, and the open app shows each step live', async ({ page, request }) => {
   const errors = watchErrors(page);

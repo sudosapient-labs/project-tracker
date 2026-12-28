@@ -4,7 +4,6 @@ import { openProject, ownerNow, signIn, watchErrors } from './helpers.js';
 /* Empty lists say so one way: a card from empty() where the list is the page's main content, and one
    line (emptyLine) of the same size and padding inside a panel, a settings block or the task drawer.
    Runs after the other journeys, or after 01-auth and 02-work alone. */
-test.describe.configure({ mode: 'serial' });
 
 /** The computed type and spacing of an element, the parts an empty line must share with the others. */
 const look = el =>

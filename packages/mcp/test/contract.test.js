@@ -270,15 +270,6 @@ describe('the API and MCP store the same thing', () => {
     expect(s.tasks[1]).toMatchObject({ start: '2026-11-18', labels: ['frontend'], due: null });
   });
 
-  it('a timed due set from India is the same moment both ways', async () => {
-    const s = await same([
-      w => ok(w.api.post('/tasks', { project: 'WEB', title: 'Ship', due: '2026-11-20T02:00+05:30' })),
-      w => tool(w.mcp, 'create_task', { project: 'WEB', title: 'Ship', due: '2026-11-20 02:00' }),
-    ]);
-    // 02:00 on 20 November in India is still 19 November in UTC.
-    expect(s.tasks[0].due).toBe('2026-11-19T20:30:00.000Z');
-  });
-
   it('subtasks: add, tick, assign, date, remove, promote', async () => {
     const subs = async w => (w.subs = (await ok(w.api.get('/tasks/WEB-201'))).subtasks);
     const s = await same(

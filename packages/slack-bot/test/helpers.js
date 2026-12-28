@@ -14,8 +14,8 @@ import { openStore } from '../src/store.js';
 import { slackContext } from '../src/slack/context.js';
 import { createHandlers } from '../src/slack/handlers.js';
 
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const project = (id, key, extra = {}) => ({
+export const put = (c, v) => ({ c, id: v.id, k: 'put', v });
+export const project = (id, key, extra = {}) => ({
   id,
   key,
   name: 'Project ' + key,
@@ -71,7 +71,7 @@ export const SLACK_USERS = {
   UFOR: { team_id: 'T2', real_name: 'Bea Impostor', profile: { email: 'bea@example.com' } },
   UBOT: { team_id: 'T1', real_name: 'Sudo Tracker', is_bot: true, profile: {} },
 };
-export const HOME = { team: 'T1' };
+const HOME = { team: 'T1' };
 
 /* The Web API methods the bot calls, recording each one. `thread` messages per "channel:ts". */
 export function fakeSlack({ threads = {}, channels = {}, users = SLACK_USERS } = {}) {
@@ -158,10 +158,21 @@ export async function harness(
     reader: slackContext(slack, { botUserId: 'UBOT', botName: config.name, memberOf: async u => (await who.resolve(u)).member || null }),
     fetch: w.fetch,
   });
-  return { config, store, checkpointer, agent, handlers, slack, model };
+  return { config, store, checkpointer, agent, handlers, slack };
 }
 
 export const call = (name, args, id = `call_${name}_${Math.random().toString(36).slice(2, 8)}`) => ({ name, args, id });
+
+/* Someone @mentions the bot; resolves once it has answered. */
+export const mention = (h, { user = 'UADA', channel = 'C1', ts = '100.000001', thread_ts, text = '<@UBOT> do it' } = {}) =>
+  h.handlers.onMention({ event: { type: 'app_mention', user, channel, ts, thread_ts, text } }).then(() => h.handlers.idle());
+/* The confirmation card's id (its buttons' value) in a message's blocks. */
+export const cardId = blocks => blocks?.find(b => b.block_id === 'pending')?.elements[0].value;
+/* `user` presses Confirm on card `id`. */
+export const confirm = (h, id, user) =>
+  h.handlers
+    .onAction({ action: { action_id: 'pending_confirm', value: id }, body: { user: { id: user }, channel: { id: 'C1' } }, respond: async () => {} })
+    .then(() => h.handlers.idle());
 
 /* A scripted model that answers each person on their own, whatever order runs reach it in (runs at
    the same time): `script(name)` gives the tool calls for the first turn of a request from the person
@@ -193,4 +204,16 @@ export class PerPerson extends BaseChatModel {
     const message = new AIMessage({ content: answered ? 'Done.' : '', tool_calls: calls.map(c => ({ ...c, type: 'tool_call' })) });
     return { generations: [{ text: String(message.content), message }] };
   }
+}
+
+/* Every tool result of `h`'s runs from here on, as "name: content". */
+export function toolResults(h) {
+  const out = [];
+  const orig = h.agent.graph.invoke.bind(h.agent.graph);
+  h.agent.graph.invoke = async (...a) => {
+    const r = await orig(...a);
+    out.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${m.content}`));
+    return r;
+  };
+  return out;
 }

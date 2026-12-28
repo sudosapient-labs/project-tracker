@@ -1,10 +1,7 @@
-import { DatabaseSync } from 'node:sqlite';
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, signOut, synced, toastWith, watchErrors } from './helpers.js';
+import { OWNER_LATER as OWNER, signIn, signOut, synced, toastWith, watchErrors, withDb } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
-// 05-settings changes the owner's password.
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 
 test('installable: manifest, icons, named Sudo Tracker under the Sudo Sapient brand', async ({ page, request }) => {
   const m = await request.get('/manifest.webmanifest');
@@ -49,35 +46,12 @@ test('the service worker takes over, and the app still opens without a connectio
 
 test('turning on push subscribes this browser on the server; signing out removes it', async ({ page }) => {
   const errors = watchErrors(page);
-  // Headless Chromium has no push service, so the browser's side is stood in for here: permission
-  // is granted and PushManager returns a subscription. Everything after that (fetching the VAPID
-  // key, registering with the server, removal on sign-out) is the app's real code. The endpoint is on
-  // a real push service's host because the server only accepts those.
-  await page.addInitScript(() => {
-    let sub = null;
-    Object.defineProperty(Notification, 'permission', { get: () => 'granted' });
-    Notification.requestPermission = async () => 'granted';
-    PushManager.prototype.getSubscription = async () => sub;
-    PushManager.prototype.subscribe = async opts => {
-      window.__pushKeyBytes = opts.applicationServerKey.length;
-      sub = {
-        endpoint: 'https://fcm.googleapis.com/fcm/send/e2e-subscription',
-        toJSON: () => ({ endpoint: 'https://fcm.googleapis.com/fcm/send/e2e-subscription', keys: { p256dh: 'BTestKey', auth: 'testauth' } }),
-        unsubscribe: async () => !(sub = null),
-      };
-      return sub;
-    };
-  });
+  await fakePush(page);
   await signIn(page, OWNER);
   await expect(page.locator('.side')).toBeVisible();
   await page.goto('/#settings/notif-push');
   const count = () => {
-    const db = new DatabaseSync('test-results/e2e-data/db.sqlite', { readOnly: true });
-    try {
-      return db.prepare('SELECT COUNT(*) n FROM push_subscriptions').get().n;
-    } finally {
-      db.close();
-    }
+    return withDb(db => db.prepare('SELECT COUNT(*) n FROM push_subscriptions').get().n);
   };
   const toggle = page.locator('input[data-k="push_mention"]');
   await toggle.uncheck();
@@ -87,9 +61,7 @@ test('turning on push subscribes this browser on the server; signing out removes
   // The server's VAPID public key (an uncompressed P-256 point) was handed to the browser.
   expect(await page.evaluate(() => window.__pushKeyBytes)).toBe(65);
 
-  await page.getByRole('button', { name: 'Account menu' }).click();
-  await page.locator('.pop [data-a="signOut"]').click();
-  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+  await signOut(page);
   await expect.poll(count).toBe(0);
   expect(await errors()).toEqual([]);
 });
@@ -137,6 +109,7 @@ function fakePush(page, { permission = 'granted', failFirst = false, worker = 'o
           fail = false;
           throw new DOMException('push service unavailable', 'AbortError');
         }
+        window.__pushKeyBytes = opts.applicationServerKey.length;
         window.__subscribes = (window.__subscribes || 0) + 1;
         const key = new Uint8Array(opts.applicationServerKey);
         sessionStorage.setItem('fakeSub', JSON.stringify([endpoint, [...key]]));
@@ -177,14 +150,8 @@ const postedSubs = page => {
   return seen;
 };
 const subsHere = (endpoint = ENDPOINT) => {
-  const db = new DatabaseSync('test-results/e2e-data/db.sqlite');
-  try {
-    return db.prepare('SELECT COUNT(*) n FROM push_subscriptions WHERE endpoint = ?').get(endpoint)?.n ?? 0;
-  } finally {
-    db.close();
-  }
+  return withDb(db => db.prepare('SELECT COUNT(*) n FROM push_subscriptions WHERE endpoint = ?').get(endpoint)?.n ?? 0);
 };
-const shot = name => ({ path: `${process.env.PUSH_SHOTS || 'test-results/push-shots'}/${name}.png` });
 
 test('with notifications allowed but nothing subscribed, Push says so and one tap turns it on', async ({ page }) => {
   const errors = watchErrors(page);
@@ -199,12 +166,10 @@ test('with notifications allowed but nothing subscribed, Push says so and one ta
   // The account's choices are unchanged.
   await expect(page.locator('input[data-k="push_mention"]')).toBeChecked();
   expect(subsHere()).toBe(0);
-  await page.screenshot(shot('granted-not-subscribed'));
   // The same at phone width, from a fresh load (each load's silent subscribe fails again).
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   await expect(state).toHaveAttribute('data-push-here', 'warn');
-  await page.screenshot(shot('phone-granted-not-subscribed'));
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.reload();
   await expect(state).toHaveAttribute('data-push-here', 'warn');
@@ -217,7 +182,6 @@ test('with notifications allowed but nothing subscribed, Push says so and one ta
   await expect(state).toContainText('Push is on for this device.');
   await expect(page.getByRole('button', { name: 'Turn on push on this device' })).toHaveCount(0);
   expect(subsHere()).toBe(1);
-  await page.screenshot(shot('subscribed'));
   await signOut(page);
   expect(await errors()).toEqual([]);
 });
@@ -230,10 +194,8 @@ test('a browser that was never asked: Settings and the Inbox offer push, and the
   await page.goto('/#inbox');
   const nudge = page.locator('[data-push-nudge]');
   await expect(nudge).toContainText('Get notifications on this device');
-  await page.screenshot(shot('inbox-offer'));
   await page.goto('/#settings/notif-push');
   await expect(page.locator('[data-push-here]')).toContainText('You’ll be asked to allow notifications.');
-  await page.screenshot(shot('never-asked'));
   expect(await page.evaluate(() => window.__prompts)).toBe(0); // nothing is asked without a tap
 
   await page.goto('/#inbox');
@@ -267,9 +229,7 @@ test('allowed and wanted: after the server drops this browser’s subscription, 
   await expect.poll(() => subsHere()).toBe(1);
 
   // Gone server-side, as when the push service reports it expired.
-  const db = new DatabaseSync('test-results/e2e-data/db.sqlite');
-  db.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?').run(ENDPOINT);
-  db.close();
+  withDb(db => db.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?').run(ENDPOINT));
   expect(subsHere()).toBe(0);
 
   const posted = page.waitForResponse(r => r.url().endsWith('/api/push/subscriptions') && r.request().method() === 'POST');
@@ -296,7 +256,6 @@ test('notifications blocked: Push explains how to allow them instead of offering
   await expect(state).toContainText('set Notifications to Allow');
   await expect(page.getByRole('button', { name: 'Turn on push on this device' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Check again' })).toBeVisible();
-  await page.screenshot(shot('blocked'));
   await page.goto('/#inbox');
   await expect(page.locator('.inbox-list')).toBeVisible();
   await expect(page.locator('[data-push-nudge]')).toHaveCount(0);
@@ -353,7 +312,6 @@ test('never asked, and the service worker failed to register at load: one tap as
 });
 
 test('a worker that never gets ready: Push stops checking and offers the button, which then works', async ({ page }) => {
-  test.setTimeout(60_000);
   await fakePush(page, { readyHangsOnce: true });
   await signIn(page, OWNER);
   await expect(page.locator('.side')).toBeVisible();
@@ -368,7 +326,6 @@ test('a worker that never gets ready: Push stops checking and offers the button,
 });
 
 test('registering the worker stalls: Push stops checking after 10 seconds, and the button registers again', async ({ page }) => {
-  test.setTimeout(60_000);
   await fakePush(page, { worker: 'hangsOnce' });
   await signIn(page, OWNER);
   await expect(page.locator('.side')).toBeVisible();
@@ -384,7 +341,6 @@ test('registering the worker stalls: Push stops checking after 10 seconds, and t
 });
 
 test('the push check finishing while Profile is being edited leaves what was typed there', async ({ page }) => {
-  test.setTimeout(60_000);
   // The silent subscribe after sign-in renders when it gives up on the worker, 10 seconds in.
   await fakePush(page, { readyHangsOnce: true });
   await signIn(page, OWNER);

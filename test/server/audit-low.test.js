@@ -4,7 +4,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
-import { PW, account, apiKey, keyClient, setup } from './helpers.js';
+import {
+  PW,
+  account,
+  apiKey,
+  del,
+  invite as baseInvite,
+  joinAs,
+  keyClient,
+  oks,
+  patch,
+  project as baseProject,
+  put,
+  setup,
+  task as baseTask,
+  tokenOf,
+} from './helpers.js';
 import { loadConfig } from '../../server/config.js';
 import { migrate, openDb } from '../../server/db.js';
 import { createApp } from '../../server/app.js';
@@ -14,62 +29,15 @@ import { RESTORE_MS } from '../../server/sync/engine.js';
 import { HREF_MAX, cleanRich } from '../../server/lib/rich-text.js';
 import { SYNCS_PER_MINUTE } from '../../server/routes/data.js';
 
-const invite = (id, email, role = 'Member') => ({
-  c: 'members',
-  id,
-  k: 'put',
-  v: { id, name: id, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' },
-});
-const tokenOf = (link, kind) => link.split(`#${kind}/`)[1];
-const project = (id, extra = {}) => ({
-  id,
-  key: 'WEB',
-  name: 'Website',
-  icon: 'globe',
-  color: 'indigo',
-  status: 'planning',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const task = (id, pid, extra = {}) => ({
-  id,
-  key: 'WEB-201',
-  project: pid,
-  title: 'Write copy',
-  status: 'todo',
-  assignee: null,
-  priority: 'medium',
-  due: null,
-  start: null,
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  estimate: null,
-  created: Date.now(),
-  updated: Date.now(),
-  order: 1,
-  recur: null,
-  ...extra,
-});
-const put = (c, v, extra = {}) => ({ c, id: v.id, k: 'put', v, ...extra });
-const patch = (c, id, v, extra = {}) => ({ c, id, k: 'patch', v, ...extra });
-const del = (c, id) => ({ c, id, k: 'del' });
-const oks = r => r.body.results.map(x => x.ok);
+const invite = (id, email, role) => baseInvite(id, id, email, role);
+const project = (id, extra) => baseProject(id, 'WEB', { name: 'Website', status: 'planning', ...extra });
+const task = (id, pid, extra) => baseTask(id, pid, { title: 'Write copy', priority: 'medium', ...extra });
 
 /* The Owner (ada) and a signed-up Member (bob). */
 async function team() {
   const t = setup();
   const { c: ada, user } = await account(t);
-  await ada.sync([invite('mbob', 'bob@example.com')]);
-  const { c: bob } = await account(t, { name: 'Bob', email: 'bob@example.com', invite: tokenOf(t.lastLink('bob@example.com'), 'invite') });
+  const bob = await joinAs(t, ada, 'mbob', 'Bob', 'bob@example.com');
   return { t, ada, adaId: user.id, bob };
 }
 

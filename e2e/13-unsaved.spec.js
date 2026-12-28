@@ -1,48 +1,28 @@
 import { expect, test } from '@playwright/test';
-import { DatabaseSync } from 'node:sqlite';
-import { OWNER_AFTER_RESET, signIn, signOut, synced, toastWith } from './helpers.js';
+import {
+  OWNER_LATER as OWNER,
+  signIn,
+  signOut,
+  synced,
+  toastWith,
+  project as baseProject,
+  serverTask,
+  sync,
+  task,
+  inviteToken,
+  joinMember,
+  ownerIn,
+  withDb,
+} from './helpers.js';
 
 /* Edits waiting to be saved are never lost: not when the session ends, not when the page goes away,
    and changes missed while the live stream was down always arrive. Runs after the other journeys
    (05-settings changes the owner's password to this) or on its own, on a fresh database. */
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 const MAE = { name: 'Mae Jemison', email: 'mae@example.com', password: 'endeavour-orbit-92' };
 const headers = { 'x-requested-with': 'sudo-sapient' };
 test.describe.configure({ mode: 'serial' });
 
-const project = (id, key) => ({
-  c: 'projects',
-  id,
-  k: 'put',
-  v: { id, key, name: `Unsaved ${key}`, icon: 'code', color: 'teal', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] },
-});
-const task = (id, pid, key, title) => {
-  const now = Date.now();
-  return {
-    c: 'tasks',
-    id,
-    k: 'put',
-    v: {
-      id,
-      key,
-      project: pid,
-      title,
-      status: 'todo',
-      assignee: null,
-      priority: 'none',
-      labels: [],
-      subtasks: [],
-      attachments: [],
-      deps: [],
-      desc: '',
-      created: now,
-      updated: now,
-      order: 1,
-    },
-  };
-};
-const sync = async (page, ops) => expect((await page.request.post('/api/sync', { headers, data: { ops } })).ok()).toBe(true);
-const serverTask = async (page, id) => (await (await page.request.get('/api/bootstrap')).json()).data.tasks.find(t => t.id === id);
+const project = (id, key) => baseProject(id, key, { name: `Unsaved ${key}` });
 const openTask = async (page, title) => {
   await page.locator('[data-a="openTask"]', { hasText: title }).first().click();
   await expect(page.locator('#d-title')).toHaveValue(title);
@@ -53,33 +33,19 @@ const rename = async (page, title) => {
 };
 /* The session ends on the server (it expired, or was revoked) without the tab being told. */
 function expireSessions(email) {
-  const db = new DatabaseSync('test-results/e2e-data/db.sqlite');
-  try {
+  withDb(db => {
     db.prepare('UPDATE sessions SET expires_at = 0 WHERE user_id = (SELECT id FROM users WHERE email = ?)').run(email);
-  } finally {
-    db.close();
-  }
+  });
 }
-const tokenOf = link => link.split('#')[1].split('/')[1];
 
 test.beforeAll(async ({ browser }) => {
   const ctx = await browser.newContext();
   const rq = ctx.request;
-  const s = await (await rq.get('/api/auth/session')).json();
-  if (!s.workspace) {
-    // On its own: the first account makes the workspace.
-    const r = await (await rq.post('/api/auth/signup', { headers, data: { name: OWNER.name, email: OWNER.email, password: OWNER.password } })).json();
-    expect((await rq.post('/api/auth/verify', { headers, data: { token: tokenOf(r.devLink) } })).ok()).toBe(true);
-    expect((await rq.post('/api/workspace/onboarded', { headers, data: {} })).ok()).toBe(true);
-  } else expect((await rq.post('/api/auth/login', { headers, data: { email: OWNER.email, password: OWNER.password } })).ok()).toBe(true);
+  await ownerIn(rq, OWNER);
   await rq.post('/api/sync', { headers, data: { ops: [project('punsaved', 'UNS')] } });
   // Mae joins with the workspace's invite link, so a second person can sign in on this browser.
-  const { link } = await (await rq.post('/api/workspace/invite-link', { headers, data: {} })).json();
-  await rq.post('/api/auth/logout', { headers, data: {} });
-  const r = await (
-    await rq.post('/api/auth/signup', { headers, data: { name: MAE.name, email: MAE.email, password: MAE.password, join: tokenOf(link) } })
-  ).json();
-  expect((await rq.post('/api/auth/verify', { headers, data: { token: tokenOf(r.devLink) } })).ok()).toBe(true);
+  const join = await inviteToken(rq);
+  await joinMember(rq, MAE, join);
   await ctx.close();
 });
 

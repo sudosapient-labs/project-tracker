@@ -78,19 +78,11 @@ export async function seed() {
   ok(await admin.patch('/workspace', { timeZone: ZONE }), 'workspace zone');
 
   // The bot, installed in one step as Settings → API → Bots does it since PR #161 (workspace-wide
-  // Member, no project list). A tracker from before that takes the bot, then its key.
+  // Member, no project list).
   const keyFields = { name: 'Slack', scope: 'write', expiresInDays: null, actsForPeople: true };
-  let install = await owner.c.post('/api/bots', { name: 'Sudo Tracker', key: keyFields, password: PW });
-  let botToken;
-  let botId;
-  if (install.status === 201 && install.body.token) {
-    botToken = install.body.token;
-    botId = install.body.bot?.id;
-  } else {
-    install = ok(install.status === 201 ? install : await owner.c.post('/api/bots', { name: 'Sudo Tracker', role: 'Member', projects: [] }), 'bot');
-    botId = install.body?.id || install.id;
-    botToken = ok(await owner.c.post(`/api/bots/${botId}/keys`, { ...keyFields, password: PW }), 'bot key').token;
-  }
+  const install = ok(await owner.c.post('/api/bots', { name: 'Sudo Tracker', key: keyFields, password: PW }), 'bot');
+  const botToken = install.token;
+  const botId = install.bot.id;
 
   const today = dayOf(Date.now(), ZONE);
   const d = n => addDaysToDay(today, n);
@@ -141,5 +133,5 @@ export async function seed() {
 
   const fetch = (url, init) => t.app.request(String(url), init);
   const botApi = createClient({ url: 'http://app.test', key: botToken, client: 'Slack', fetch });
-  return { t, ids, keys, today, admin, botToken, botId, botApi, fetch, owner, alice, bob, gina };
+  return { ids, keys, today, admin, botToken, botId, botApi, fetch };
 }

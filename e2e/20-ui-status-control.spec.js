@@ -3,7 +3,6 @@ import { openProject, ownerNow, signIn, synced, toastWith, watchErrors } from '.
 
 /* UI behaviour from the UI/UX audit (docs/audit/FINDINGS-ui-ux.md). Runs after the other journeys
    (the owner's password is whatever they left), or after 01-auth and 02-work alone. */
-test.describe.configure({ mode: 'serial' });
 
 test('a compact task row has one status control, which completes and reopens the task', async ({ page, request }) => {
   const errors = watchErrors(page);

@@ -1,9 +1,8 @@
 /* Back and forward on a desktop browser follow the pages visited, as they always have: an open task
    drawer is not a history entry here (on a phone it is: see e2e/phone/). */
 import { expect, test } from '@playwright/test';
-import { openProject, ownerNow, signIn, synced, toastWith, watchErrors } from './helpers.js';
+import { openProject, ownerNow, signIn, synced, toastWith, watchErrors, hash } from './helpers.js';
 
-const hash = page => page.evaluate(() => location.hash);
 /* Every pushState, with whether the page had a user activation and whether it ran inside a
    popstate: Chrome lets Back skip an entry that had another pushed over it with no click since. */
 const watchPushes = page =>

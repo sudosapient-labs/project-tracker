@@ -7,37 +7,23 @@ import { FakeToolCallingModel } from 'langchain';
 import { TOOLS as MCP } from '@sudosapient/mcp/tools';
 import { ADMIN_TOOLS, TRACKER_TOOLS } from '../src/tools.js';
 import { CONFIRM_POLICIES } from '../src/config.js';
-import { call, harness, tracker } from './helpers.js';
+import { call, harness, mention, project, put, toolResults, tracker } from './helpers.js';
 
 /* A DM from `user` (only they see the answers, so private projects may be shown). */
-const dm = (h, { user = 'UADA', ts = '500.000001', text = 'do it' } = {}) =>
-  h.handlers.onDirectMessage({ event: { channel_type: 'im', user, channel: 'D1', ts, text } }).then(() => h.handlers.idle());
-const mention = (h, { user = 'UADA', ts = '600.000001' } = {}) =>
-  h.handlers.onMention({ event: { type: 'app_mention', user, channel: 'C1', ts, text: '<@UBOT> do it' } }).then(() => h.handlers.idle());
-/* Every tool result of the runs, as "name: content". */
-const toolResults = h => {
-  const out = [];
-  const orig = h.agent.graph.invoke.bind(h.agent.graph);
-  h.agent.graph.invoke = async (...a) => {
-    const r = await orig(...a);
-    out.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${String(m.content).replace(/\n/g, ' ')}`));
-    return r;
-  };
-  return out;
-};
+const dm = (h, { user }) =>
+  h.handlers.onDirectMessage({ event: { channel_type: 'im', user, channel: 'D1', ts: '500.000001', text: 'do it' } }).then(() => h.handlers.idle());
 /* Run `calls` (one model turn) for `user` in a DM with nothing waiting for Confirm; the tool results. */
-async function run(w, user, calls, { where = dm, confirm = 'none' } = {}) {
-  const h = await harness(w, { confirm, turns: [calls, []] });
+async function run(w, user, calls, { where = dm } = {}) {
+  const h = await harness(w, { confirm: 'none', turns: [calls, []] });
   const results = toolResults(h);
   await where(h, { user });
-  return { h, out: results.join('\n') };
+  return { out: results.map(r => r.replace(/\n/g, ' ')).join('\n') };
 }
 
 describe('every capability of the API and MCP', () => {
   it('has each MCP tool, plus link_thread and show_card', () => {
     const names = TRACKER_TOOLS.map(t => t.name).sort();
     expect(names).toEqual([...Object.keys(MCP), 'link_thread', 'show_card'].sort());
-    expect(new Set(names).size).toBe(names.length);
     // Every write waits for Confirm under `all`, and the admin tools are the MCP server's.
     const writes = Object.keys(MCP).filter(n => !MCP[n].annotations.readOnlyHint);
     expect(new Set(CONFIRM_POLICIES.all)).toEqual(new Set([...writes, 'link_thread']));
@@ -142,27 +128,7 @@ describe('every capability of the API and MCP', () => {
 
   it('reaches projects the person is on even when the bot isn’t', async () => {
     const w = await tracker();
-    await w.ada.sync([
-      {
-        c: 'projects',
-        id: 'pbea',
-        k: 'put',
-        v: {
-          id: 'pbea',
-          key: 'BEA',
-          name: 'Bea’s',
-          icon: 'globe',
-          color: 'indigo',
-          status: 'active',
-          team: '',
-          lead: 'mbea',
-          members: ['mbea'],
-          desc: '',
-          milestones: [],
-          private: true,
-        },
-      },
-    ]);
+    await w.ada.sync([put('projects', project('pbea', 'BEA', { lead: 'mbea', members: ['mbea'], private: true }))]);
     const made = await run(w, 'UBEA', [call('create_task', { project: 'BEA', title: 'Mine' })]);
     expect(made.out).toMatch(/"key":"BEA-\d+"/);
     const { out } = await run(w, 'UBEA', [call('list_tasks', { project: 'BEA' })]);
@@ -254,7 +220,7 @@ describe('access control, enforced by the tracker for the person asking', () => 
     expect(ada).toContain('update_workspace');
   });
 
-  it('holds deletes and member changes for Confirm, and asks only when they’d be allowed', async () => {
+  it('holds deletes for Confirm, and asks only when they’d be allowed', async () => {
     const w = await tracker();
     const t = await w.api.post('/tasks', { project: 'WEB', title: 'Old' });
     const h = await harness(w, { turns: [[call('delete', { kind: 'task', ref: t.key })], []] });

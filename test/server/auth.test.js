@@ -62,7 +62,7 @@ describe('sign up, verify, sign in, sign out', () => {
     expect((await c.get('/api/bootstrap')).status).toBe(200);
 
     await c.post('/api/auth/logout');
-    // The session cookie goes; the device cookie stays (see M2 device cookies in security.test.js).
+    // The session cookie goes; the device cookie stays (see M2 device cookies in review.test.js).
     expect(c.session).toBe('');
     expect((await c.get('/api/auth/session')).body.user).toBeNull();
   });

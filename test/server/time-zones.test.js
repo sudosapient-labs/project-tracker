@@ -2,7 +2,7 @@
    machine's (server/lib/clock.js). The suite runs with the machine on Pacific time to prove it. */
 import { DatabaseSync } from 'node:sqlite';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { account, apiKey, bot, keyClient, setup } from './helpers.js';
+import { account, apiKey, bot, joinAs, keyClient, project, setup, task } from './helpers.js';
 import { clockOf, workspaceClock } from '../../server/lib/clock.js';
 import { runReminders } from '../../server/jobs.js';
 import migrate from '../../server/migrations/014_workspace_time_zone.js';
@@ -16,49 +16,25 @@ afterAll(() => {
   else process.env.TZ = machineTz;
 });
 
-const P = { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] };
-const T = (id, extra = {}) => ({
-  id,
-  key: 'WEB-' + (200 + Number(id.slice(1))),
-  project: 'p1',
-  title: 'Task ' + id,
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-  ...extra,
-});
-const invite = (id, name, email, role) => ({
-  c: 'members',
-  id,
-  k: 'put',
-  v: { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' },
-});
+const P = project('p1', 'WEB', { name: 'Web' });
+const T = (id, extra) => task(id, 'p1', { key: 'WEB-' + (200 + Number(id.slice(1))), ...extra });
 
 /* Ada (Owner), Bob (Member) and Gus (Guest), none with a time zone saved; project WEB. */
 async function workspace() {
   const t = setup();
   const ada = await account(t);
-  await ada.c.sync([invite('mbob', 'Bob Lee', 'bob@example.com', 'Member'), invite('mgus', 'Gus Guest', 'gus@example.com', 'Guest')]);
-  const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
-  const gus = await account(t, { name: 'Gus Guest', email: 'gus@example.com', invite: t.lastLink('gus@example.com').split('#invite/')[1] });
+  const bob = await joinAs(t, ada.c, 'mbob', 'Bob Lee', 'bob@example.com');
+  const gus = await joinAs(t, ada.c, 'mgus', 'Gus Guest', 'gus@example.com', 'Guest');
   await ada.c.sync([{ c: 'projects', id: 'p1', k: 'put', v: P }]);
   return {
     t,
     adaId: ada.user.id,
     ada: ada.c,
-    bob: bob.c,
-    gus: gus.c,
+    bob,
+    gus,
     api: keyClient(t.app, await apiKey(ada.c)),
-    bobApi: keyClient(t.app, await apiKey(bob.c)),
-    gusApi: keyClient(t.app, await apiKey(gus.c)),
+    bobApi: keyClient(t.app, await apiKey(bob)),
+    gusApi: keyClient(t.app, await apiKey(gus)),
   };
 }
 
@@ -232,7 +208,7 @@ describe('updatedSince on the caller’s clock', () => {
     await at('2026-11-09T19:00:00Z', 'Early Tuesday');
     const titles = async (since, h) => {
       const r = await api.get(`/tasks?updatedSince=${encodeURIComponent(since)}`, h);
-      return r.status === 200 ? r.body.data.map(t => t.title).filter(t => t !== 'Task t1') : r;
+      return r.status === 200 ? r.body.data.map(t => t.title) : r;
     };
     expect(await titles('2026-11-10')).toEqual(['Early Tuesday']);
     expect(await titles('2026-11-09')).toEqual(['Early Tuesday', 'Late Monday']);

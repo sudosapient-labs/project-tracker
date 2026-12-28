@@ -3,7 +3,6 @@ import { ownerNow, signIn, watchErrors } from './helpers.js';
 
 /* UI behaviour from the UI/UX audit (docs/audit/FINDINGS-ui-ux.md). Runs after the other journeys
    (the owner's password is whatever they left), or after 01-auth alone. */
-test.describe.configure({ mode: 'serial' });
 
 test('a refused password change shows the server’s message as text, never as markup', async ({ page, request }) => {
   const errors = watchErrors(page);

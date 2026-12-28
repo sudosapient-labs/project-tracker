@@ -49,7 +49,7 @@ const scan = (dirs, rules, ok = new Set()) => {
         fs.readFileSync(path.join(ROOT, f), 'utf8')
           .split('\n')
           .forEach((line, i) => {
-            for (const r of rules) if (r.re.test(line)) hits.push(`${f}:${i + 1}: ${r.what}`);
+            for (const r of rules) if ((!r.only || f.startsWith(r.only)) && r.re.test(line)) hits.push(`${f}:${i + 1}: ${r.what}`);
           });
   return hits;
 };
@@ -87,15 +87,7 @@ describe('one definition of a valid zone', () => {
 
 describe('dates go through packages/client/dates.js', () => {
   it('nothing reads a start or due by cutting or comparing strings', () => {
-    const hits = [];
-    for (const dir of DIRS)
-      for (const f of files(dir))
-        fs.readFileSync(path.join(ROOT, f), 'utf8')
-          .split('\n')
-          .forEach((line, i) => {
-            for (const r of RULES) if ((!r.only || f.startsWith(r.only)) && r.re.test(line)) hits.push(`${f}:${i + 1}: ${r.what}`);
-          });
-    expect(hits).toEqual([]);
+    expect(scan(DIRS, RULES)).toEqual([]);
   });
 });
 

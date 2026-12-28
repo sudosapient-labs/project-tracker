@@ -1,18 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { PW, account, code, setup } from './helpers.js';
+import { PW, account, code, invite, project, put, setup, task, tokenOf } from './helpers.js';
 import { loadConfig } from '../../server/config.js';
 import { openDb } from '../../server/db.js';
 import { clientIp, createApp } from '../../server/app.js';
 import { createMailer } from '../../server/lib/mailer.js';
 import { housekeep } from '../../server/jobs.js';
 
-const member = (id, email, role = 'Member') => ({
-  c: 'members',
-  id,
-  k: 'put',
-  v: { id, name: id, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' },
-});
-const tokenOf = (link, kind) => link.split(`#${kind}/`)[1];
+const member = (id, email, role) => invite(id, id, email, role);
 const DAY = 86_400_000;
 
 describe('B7 invited addresses need the invite link', () => {
@@ -221,14 +215,7 @@ describe('C14 request body limits', () => {
       (await t.app.request('/api/auth/login', { method: 'POST', headers: { 'x-requested-with': 'sudo-sapient' }, body: stream, duplex: 'half' })).status,
     ).toBe(413);
 
-    await c.sync([
-      {
-        c: 'projects',
-        id: 'p1',
-        k: 'put',
-        v: { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] },
-      },
-    ]);
+    await c.sync([put('projects', project('p1'))]);
     const up = await t.app.request('/api/files?project=p1&name=big.bin', {
       method: 'POST',
       headers: { 'x-requested-with': 'sudo-sapient', 'content-type': 'application/octet-stream', cookie: c.cookie },
@@ -242,14 +229,7 @@ describe('C15 served files keep their own CSP', () => {
   it('sends the sandbox policy on files and the app policy elsewhere', async () => {
     const t = setup();
     const { c } = await account(t);
-    await c.sync([
-      {
-        c: 'projects',
-        id: 'p1',
-        k: 'put',
-        v: { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] },
-      },
-    ]);
+    await c.sync([put('projects', project('p1'))]);
     const up = await t.app.request('/api/files?project=p1&name=a.txt', {
       method: 'POST',
       headers: { 'x-requested-with': 'sudo-sapient', 'content-type': 'text/plain', cookie: c.cookie },
@@ -294,33 +274,7 @@ describe('C16 outbox and housekeeping', () => {
       now,
     );
     t.db.run("INSERT INTO outbox (to_addr, subject, body_text, body_html, created_at, attempts) VALUES ('c', 'failed', '', '', ?, 5)", now - 40 * DAY);
-    const T = (id, status) => ({
-      id,
-      key: 'WEB-' + id.slice(1),
-      project: 'p1',
-      title: id,
-      status,
-      assignee: null,
-      priority: 'none',
-      labels: [],
-      subtasks: [],
-      attachments: [],
-      deps: [],
-      desc: '',
-      created: 1,
-      updated: 1,
-      order: 1,
-    });
-    await c.sync([
-      {
-        c: 'projects',
-        id: 'p1',
-        k: 'put',
-        v: { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] },
-      },
-      { c: 'tasks', id: 't201', k: 'put', v: T('t201', 'todo') },
-      { c: 'tasks', id: 't202', k: 'put', v: T('t202', 'done') },
-    ]);
+    await c.sync([put('projects', project('p1')), put('tasks', task('t201', 'p1')), put('tasks', task('t202', 'p1', { key: 'WEB-202', status: 'done' }))]);
     for (const id of ['t201', 't202', 'tgone'])
       t.db.run("INSERT INTO reminders (task_id, kind, due, assignee, sent_at) VALUES (?, 'overdue', '2026-01-01', '', 1)", id);
     housekeep(t, now);
