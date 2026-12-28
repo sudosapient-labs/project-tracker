@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { htmlToText } from '../src/core/rich-text.js';
 
 const MIGRATIONS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'migrations');
 // JS migrations (for data changes SQL can't express) load synchronously, like the .sql ones.
@@ -16,6 +17,12 @@ export function openDb(file) {
   const db = new DatabaseSync(file);
   db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
   if (file !== ':memory:') db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;');
+  // For searching text people typed: SQLite's own lower() only knows A to Z. Not named `lower`, which
+  // an index is built on. `html_has` looks for lowercase text in what a description says, not in its
+  // markup; one call, as passing long text in and out of SQLite costs more than the search.
+  const fold = (/** @type {unknown} */ s) => String(s ?? '').toLowerCase();
+  db.function('fold', { deterministic: true }, fold);
+  db.function('html_has', { deterministic: true }, (html, q) => (fold(htmlToText(/** @type {string | null} */ (html))).includes(String(q)) ? 1 : 0));
   migrate(db);
   return wrap(db);
 }

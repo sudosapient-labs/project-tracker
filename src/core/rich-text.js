@@ -19,6 +19,18 @@ export const textToHtml = (/** @type {string} */ s) =>
     .map(p => `<p>${escHtml(p).replace(/\n/g, '<br>')}</p>`)
     .join('');
 
+/* A description as plain text: what the REST API gives as `description`, and what search looks in. */
+const ENT = /** @type {Record<string, string>} */ ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' });
+export const htmlToText = (/** @type {string | null | undefined} */ html) =>
+  String(html || '')
+    .replace(/<li[^>]*>/gi, '- ')
+    .replace(/<\/(p|h\d)>/gi, '\n\n')
+    .replace(/<\/li>|<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ENT[e])
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
 /* The text a description holds, decoded, if it's plain: nothing, bare text, or paragraphs of only
    text and line breaks (what textToHtml writes). Anything else (lists, links, bold, …) returns null,
    because a textarea can't show it without losing the formatting. `parse` turns HTML into a body
