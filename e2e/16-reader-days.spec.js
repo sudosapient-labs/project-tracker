@@ -55,8 +55,10 @@ test.beforeAll(async ({ browser }) => {
 
 test('API keys show the day they were made and expire on the reader’s clock', async ({ page }) => {
   const errors = watchErrors(page);
-  // Made at 01:30 on Oct 5 and expiring at 01:30 on Feb 8 in India: Oct 4 and Feb 7 in UTC.
-  const dated = k => (k.name === 'e2e' ? { ...k, createdAt: Date.parse('2026-10-04T20:00:00Z'), expiresAt: Date.parse('2027-02-07T20:00:00Z') } : k);
+  // Made at 01:30 on Oct 5 and expiring at 01:30 on Feb 8 in India: Oct 4 and Feb 7 in UTC. It expires
+  // the year after next, so it's never past, and always shown with its year.
+  const year = new Date().getUTCFullYear() + 2;
+  const dated = k => (k.name === 'e2e' ? { ...k, createdAt: Date.parse('2026-10-04T20:00:00Z'), expiresAt: Date.parse(`${year}-02-07T20:00:00Z`) } : k);
   await page.route('**/api/keys', async route => {
     const res = await route.fetch();
     await route.fulfill({ response: res, json: (await res.json()).map(dated) });
@@ -72,7 +74,7 @@ test('API keys show the day they were made and expire on the reader’s clock', 
   await page.goto('/#settings/api');
   const row = page.locator('.srow', { hasText: 'e2e' });
   await expect(row).toContainText(/Created Oct 5(, 2026)? ·/);
-  await expect(row).toContainText('Expires Feb 8, 2027');
+  await expect(row).toContainText(`Expires Feb 8, ${year}`);
   expect(await errors()).toEqual([]);
 });
 

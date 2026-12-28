@@ -193,6 +193,10 @@ describe('H1 rich text is bounded before it is sanitised', () => {
       if (!richTextProblem(html)) cleanRich(html);
       expect(performance.now() - t1).toBeLessThan(limit);
     }
+    // Tags after a CDATA opening count, closed or not: the sanitiser opens them.
+    for (const html of ['<![CDATA[x>' + fill('<b>'), '<![CDATA[<noscript><math>' + fill('<b>'), '<![CDATA[>' + '<b>'.repeat(65) + ']]>'])
+      expect(richTextProblem(html), html.slice(0, 30)).toBe('Its formatting is nested too deeply.');
+    expect(richTextProblem('<p>a <![CDATA[ b ]]> c</p>')).toBeNull();
     expect(cleanRich('<p>a</p><iframe><b>hidden</b></iframe><p>b</p>')).toBe('<p>a</p><p>b</p>');
   });
 
