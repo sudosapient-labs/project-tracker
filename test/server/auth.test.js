@@ -29,6 +29,17 @@ describe('sign up, verify, sign in, sign out', () => {
     expect(b.body.prefs.name).toBe('Ada Owner');
   });
 
+  it('a resent verify email is the first one with a fresh link', async () => {
+    const t = setup();
+    const c = t.client();
+    await c.post('/api/auth/signup', { name: 'Ada Owner', email: 'ada@example.com', password: PW });
+    expect((await c.post('/api/auth/verify/resend', {})).status).toBe(200);
+    const [first, again] = t.db.all('SELECT subject, body_text, link FROM outbox ORDER BY id');
+    expect(again.link).not.toBe(first.link);
+    expect(again.body_text).toContain('If you didn’t create an account, you can ignore this email.');
+    expect(again.body_text.replace(again.link, '')).toBe(first.body_text.replace(first.link, ''));
+  });
+
   it('rejects weak passwords, duplicate emails and bad credentials', async () => {
     const t = setup();
     const c = t.client();
