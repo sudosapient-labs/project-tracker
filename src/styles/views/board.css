@@ -85,18 +85,12 @@
   flex-direction: column;
   gap: 8px;
   position: relative;
-  transition:
-    box-shadow var(--dur),
-    transform var(--dur);
 }
 .kcard:hover {
   box-shadow: 0 0 0 1px var(--border-strong);
 }
 .kcard.dragging {
   opacity: 0.35;
-}
-.kcard.ghost {
-  box-shadow: var(--shadow-drag);
 }
 .kcard .top {
   display: flex;
