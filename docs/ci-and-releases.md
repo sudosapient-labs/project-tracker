@@ -130,13 +130,13 @@ They stay `UNLICENSED` with no license file: visible, but all rights reserved.
 
 - `packages/slack-bot` is a fourth release-please component (`slack-bot-vX.Y.Z`, its own
   `CHANGELOG.md`), but it's private: it runs from its own Docker image and is never published to npm.
-  A release that carries only the bot still starts the npm jobs below, and `pack-npm` then fails with
-  nothing to pack.
+  A release that carries only the bot, or the bot and the app, skips the npm jobs below.
 - release-please treats each one as a component with its own version, `CHANGELOG.md` and tag
   (`client-vX.Y.Z`, `cli-vX.Y.Z`, `mcp-vX.Y.Z`). A commit counts for a package when it touches files in
   that package's folder; the app (`.`) ignores commits that only touch `packages/`. The same release PR
   carries every component that has something to release.
-- Merging the release PR runs three jobs in `release-please.yml`, only when a package was released:
+- Merging the release PR runs three jobs in `release-please.yml`, only when one of the three npm
+  packages was released:
 
   ```
                  ┌─► check-npm ─┐

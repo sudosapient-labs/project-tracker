@@ -24,6 +24,12 @@ jobs:
       pull-requests: write
     outputs:
       paths_released: ${{ steps.release.outputs.paths_released }}
+      # 'true' when a package that goes to npm was released, so a release of only packages/slack-bot
+      # (never on npm) skips the npm jobs. Keep the list the same as the loop in pack-npm.
+      npm_released: >-
+        ${{ contains(steps.release.outputs.paths_released, '"packages/client"')
+        || contains(steps.release.outputs.paths_released, '"packages/cli"')
+        || contains(steps.release.outputs.paths_released, '"packages/mcp"') }}
     steps:
       - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
         id: release
@@ -40,7 +46,7 @@ jobs:
   # it gets no id-token and makes nothing that is published.
   check-npm:
     needs: release-please
-    if: contains(needs.release-please.outputs.paths_released, 'packages/')
+    if: needs.release-please.outputs.npm_released == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -65,7 +71,7 @@ jobs:
   # job whose output is published.
   pack-npm:
     needs: release-please
-    if: contains(needs.release-please.outputs.paths_released, 'packages/')
+    if: needs.release-please.outputs.npm_released == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -128,7 +134,7 @@ jobs:
   # tarballs pack-npm made and hands them to the npm CLI that ships with Node, once check-npm passed.
   publish-npm:
     needs: [release-please, check-npm, pack-npm]
-    if: contains(needs.release-please.outputs.paths_released, 'packages/')
+    if: needs.release-please.outputs.npm_released == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The npm environment deploys only from prod. It has no required reviewers on purpose: a pending
