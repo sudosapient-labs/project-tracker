@@ -107,9 +107,10 @@ answers `403 reverify` and the app has Clerk ask the person to confirm it's them
 
 ## Public API
 
-| Variable         | Default | Meaning                                                                                                                                                                                     |
-| ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `API_RATE_LIMIT` | `120`   | Requests a minute each person's API keys may make together to `/api/v1`, and separately to `/api/mcp` (MCP tool calls count as the API requests they make). Counted in memory, per process. |
+| Variable                 | Default | Meaning                                                                                                                                                                                      |
+| ------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `API_RATE_LIMIT`         | `120`   | Requests a minute each person's API keys may make together to `/api/v1`, and separately to `/api/mcp` (MCP tool calls count as the API requests they make). Counted in memory, per process.  |
+| `WEBHOOKS_ALLOW_PRIVATE` | `false` | `true` lets webhooks go to `http://` and private network addresses. Leave it off in production unless a receiver needs it: an admin could then make the server call anything on its network. |
 
 ## Android app
 

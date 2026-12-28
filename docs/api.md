@@ -148,6 +148,7 @@ by id, email, full name, a unique first name, or `me`. 🔑 Owners and Admins on
 |               | `PATCH /members/{ref}`                                                                  | Team (anyone but Guests); role, name, title of others 🔑                                         |
 |               | `DELETE /members/{ref}`                                                                 | Remove from the workspace 🔑                                                                     |
 | Bots          | `GET`, `POST /bots`, `PATCH`, `DELETE /bots/{id}`, `DELETE /bots/{id}/keys/{keyId}`     | 🔑 Create, rename, role, projects, remove, revoke a key (keys are made only in Settings)         |
+| Webhooks      | `GET /webhooks`, `DELETE /webhooks/{id}`                                                | 🔑 List, remove (made only in Settings; see [Webhooks](#webhooks))                               |
 | Files         | `GET /files`, `POST /files?project=\|task=&name=`                                       | List; upload (the raw bytes as the body)                                                         |
 |               | `GET`, `PATCH`, `DELETE /files/{id}`, `GET /files/{id}/content`, `POST …/duplicate`     | Details; rename or attach to a task (`task: null` detaches); delete; download; copy              |
 | Events        | `GET`, `POST /events`, `PATCH`, `DELETE /events/{id}`                                   | Calendar events (`from`, `to`, `project`); workspace-wide ones 🔑                                |
@@ -272,6 +273,57 @@ curl -s -H "Authorization: Bearer $KEY" -H 'content-type: application/json' -d '
 curl -s -H "Authorization: Bearer $KEY" -X POST $URL/tasks/WEB-212/complete
 ```
 
+## Webhooks
+
+An Owner or Admin adds an address in **Settings → API → Webhooks**, and Sudo Sapient sends it a `POST`
+when a task, project, comment or person is created, updated or deleted, whoever or whatever made the
+change. A webhook sends only what the person who made it can see, for every project or just one. It
+stops while they aren't an Owner or Admin, and goes when they leave the workspace.
+
+```json
+{
+  "id": "e…",
+  "event": "task.updated",
+  "createdAt": 1762500000000,
+  "by": "m…",
+  "via": "CLI",
+  "data": { "id": "t…", "key": "WEB-212", "title": "Fix login", "status": "done" }
+}
+```
+
+- `event` is `task.`, `project.`, `comment.` or `member.` followed by `created`, `updated` or `deleted`;
+  `ping` is the test Settings sends.
+- `data` is the record as `/api/v1` returns it, without what's personal to a reader (`favorite`, `access`)
+  or counted (`openTasks`, `doneTasks`). For `deleted` it's `id`, and `project` for a task or comment. A
+  task moved out of the webhook's reach is sent as `deleted`; one moved into it, as `created`.
+- `by` is the member who made the change and `via` the key or client; either is `null` when unknown.
+- Dates are as stored (see [Conventions](#conventions)). Descriptions and comments are what people typed: treat
+  them as untrusted text.
+
+**Check the signature.** `X-Sudo-Signature` is `t=<unix seconds>,v1=<hex>`, where the hex is the
+HMAC-SHA256 of `<t>.<raw body>` with the webhook's signing secret (`whsec_…`, all of it, shown once). Refuse
+a request whose signature differs or whose `t` is more than five minutes old:
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+function genuine(header, rawBody, secret) {
+  const m = /^t=(\d+),v1=([0-9a-f]{64})$/.exec(header || '');
+  if (!m || Math.abs(Date.now() / 1000 - m[1]) > 300) return false;
+  const want = createHmac('sha256', secret).update(`${m[1]}.${rawBody}`).digest();
+  return timingSafeEqual(want, Buffer.from(m[2], 'hex'));
+}
+```
+
+**Answer with any 2xx within 10 seconds.** Anything else, a redirect included, is tried again after 1
+and 5 minutes, 30 minutes, then 2, 6 and 12 hours. An address that fails for 3 days without one success,
+or answers `410`, is turned off until an admin turns it on. Deliveries can arrive twice or out of order:
+skip an `id` you've seen (a resend keeps it; `X-Sudo-Delivery` is new each time). Settings keeps the
+last 30 days and can send one again.
+
+Addresses must be public `https://` ones. `WEBHOOKS_ALLOW_PRIVATE=true` also allows `http://` and private
+addresses, for local development or a receiver on the same network.
+
 ## What the API covers
 
 Everything people do in the app can be done with a key, except the things below that are kept out
@@ -314,6 +366,7 @@ the app (select several, a whole column) are one request per task here.
 |               | The reusable join link 🔑                                                                                        | `POST /workspace/invite-link`                      | `workspace invite-link`                       | `update_workspace`                                                |
 |               | Read: people and bots                                                                                            | `GET /members…`                                    | `people`, `people show`                       | `list_members`                                                    |
 | Bots 🔑       | Create, rename, role, projects, remove, revoke a key                                                             | `/bots…`                                           | `bots …`                                      | `list_bots`, `manage_bot`                                         |
+| Webhooks 🔑   | List, remove (made, paused and resent in Settings)                                                               | `/webhooks…`                                       | `webhooks …`                                  | — (set up by an admin, not in a chat)                             |
 | Files         | Upload to a project or task                                                                                      | `POST /files` (raw body)                           | `files upload`                                | `manage_file` (text or base64, ≤ 700 KB)                          |
 |               | Download                                                                                                         | `GET /files/{id}/content`                          | `files download`                              | — (bytes aren’t useful in a chat; `list_files` gives the details) |
 |               | Rename, copy, delete, list                                                                                       | `PATCH`, `…/duplicate`, `DELETE`, `GET /files`     | `files rename`, `dup`, `rm`, `files`          | `manage_file`, `duplicate`, `list_files`                          |
@@ -340,6 +393,7 @@ the key's scope:
 | Changing the sign-in email                                             | A key could move the account to an address the attacker reads, then reset the password             |
 | Deleting the account                                                   | Irreversible, and needs the password in the app                                                    |
 | Making API keys, personal or a bot's (or listing your other keys)      | A key must never mint a credential; `GET /me` shows the key in use and `DELETE /me/key` revokes it |
+| Making a webhook                                                       | It goes on sending after the key is revoked                                                        |
 | Resetting someone else's two-factor (Owner)                            | It signs them out everywhere and lowers their account's security; needs the Owner's password       |
 | Downloading your data (`/me/export`), and the Owner's workspace export | One request would hand over everything at once; the export is logged as a sensitive event          |
 | Web Push subscriptions                                                 | They belong to a browser's signed-in session                                                       |
@@ -357,6 +411,6 @@ the key's scope:
 
 ## Not yet
 
-OAuth apps, webhooks, a token-authenticated event stream, a generated TypeScript SDK and a shared
+OAuth apps, a token-authenticated event stream, a generated TypeScript SDK and a shared
 rate-limit store for several instances are planned in
 [#6](https://github.com/sudosapient-labs/project-tracker/issues/6).

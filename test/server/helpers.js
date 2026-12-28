@@ -16,7 +16,14 @@ export function setup(env = {}, deps = {}) {
   const quiet = { info() {}, error() {} };
   // `clerkUser`: stands in for Clerk's user lookup (the only call to Clerk; tokens are checked for real).
   const clerk = deps.clerkUser ? createClerk(config.clerk, { getUser: deps.clerkUser }) : undefined;
-  const ctx = createApp({ db, config, log: deps.log || quiet, pushSend: deps.pushSend || (async () => {}), ...(clerk ? { clerk } : {}) });
+  const ctx = createApp({
+    db,
+    config,
+    log: deps.log || quiet,
+    pushSend: deps.pushSend || (async () => {}),
+    ...(deps.webhookPost ? { webhookPost: deps.webhookPost } : {}),
+    ...(clerk ? { clerk } : {}),
+  });
   return {
     ...ctx,
     db,

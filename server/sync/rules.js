@@ -189,7 +189,7 @@ function bumpSeq(ctx, p, n) {
   if ((p.seq || 0) >= n) return;
   p.seq = n;
   ctx.repo.put('projects', p);
-  ctx.emit('projects', p);
+  ctx.emit('projects', p, null, { internal: true });
 }
 /* Keep the client's optimistic key when it is free and no higher than the project's next number;
    otherwise take the next number, or once those run out, the lowest free one. */

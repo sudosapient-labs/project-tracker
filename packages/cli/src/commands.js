@@ -742,6 +742,32 @@ export const NOUNS = {
     },
   },
 
+  webhooks: {
+    about: 'Webhooks (Owners and Admins; made in Settings → API → Webhooks)',
+    default: 'list',
+    verbs: {
+      list: {
+        usage: 'webhooks [list]',
+        async run(x) {
+          const r = await x.api().get('/webhooks');
+          x.emit(r.data, () => {
+            if (!r.data.length) x.print(x.dim('No webhooks.'));
+            for (const w of r.data) x.print(`${x.dim(x.pad(w.id, 16))} ${x.pad(w.status, 9)} ${w.name ? `${x.bold(w.name)} ` : ''}${w.url}`);
+          });
+        },
+      },
+      rm: {
+        usage: 'webhooks rm <id> [--yes]             nothing more is sent to it (asks first)',
+        async run(x) {
+          const id = x.need(x.args[0], 'Which webhook id? See sudo-cli webhooks.');
+          if (!(await x.confirm(`Remove the webhook ${id}?`))) return x.cancelled();
+          const d = await x.api().del(`/webhooks/${seg(id)}`);
+          x.emit(d, () => x.print(`Removed webhook ${d.id}`));
+        },
+      },
+    },
+  },
+
   files: {
     about: 'Files: upload, download, attach, rename, copy, delete',
     default: 'list',

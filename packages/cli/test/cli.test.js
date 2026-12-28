@@ -799,6 +799,9 @@ describe('every noun', () => {
     expect((await ada('bots')).out).toMatch(/^Release Bot\s+Guest\s+1 projects · 0 keys/);
     expect((await ada('bots', 'rm', 'Release Bot')).code).toBe(2);
     expect((await ada('bots', 'rm', 'Release Bot', '--yes')).out).toBe('Removed bot Release Bot\n');
+    expect((await bob('webhooks')).err).toContain('Only owners and admins');
+    expect((await ada('webhooks')).out).toBe('No webhooks.\n');
+    expect((await ada('webhooks', 'rm', 'wnone', '--yes')).err).toContain('No webhook with that id');
 
     expect((await ada('people', 'rm', 'bob@example.com')).code).toBe(2);
     expect((await ada('people', 'rm', 'bob@example.com', '--yes')).out).toBe('Removed Bob Lee\n');

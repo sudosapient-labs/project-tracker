@@ -182,6 +182,10 @@ open` only opens (or prints) a link on the workspace's own origin.
   Requests carrying a bearer key are refused (`403`), even alongside a session. Bots can only be
   Members or Guests, and `kind` is server-owned: sync can't rename or promote a bot, or turn a
   person into one.
+- Webhooks are made by an Owner or Admin with their password (`/api/webhooks`), never with an API key. Each
+  carries only what its maker can see, checked for every event. Requests go only to public addresses:
+  every address the name resolves to is checked and the connection uses the one checked; redirects aren't
+  followed and replies aren't read. Signing secrets are sealed with `SECRET_KEY` when it's set.
 - Settings adds a bot and its first key in one transaction (`POST /api/bots` with `key`), after the
   same password (or Clerk re-verification) and Owner-only check for acting for people as any bot
   key: if the key can't be made, the bot is rolled back. Such a bot is a Member (workspace-wide:

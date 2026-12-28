@@ -96,6 +96,7 @@ sudo-cli api GET /tasks -f project=WEB      # any endpoint; -f sends strings, -F
   `tasks rm` and `comment rm` print how to undo them, which works for 10 minutes.
 - **Downloads** go to the file's own name in the current directory (reduced to a plain file name), or
   `-o <path>`, or `-o -` for stdout. An existing file is never overwritten without `--force`.
+- Webhooks are made in Settings → API → Webhooks only; `webhooks` lists and removes them.
 - Bot keys are made in Settings → API → Bots only; `bots` can list, change, remove and revoke them.
 - `none` clears a field: `--due none`, `--team none`, `--repeat none`, `--label none`.
 - `--label` takes the app's labels (`design`, `frontend`, `backend`, `research`, `content`, `bug`,

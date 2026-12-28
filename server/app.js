@@ -12,6 +12,8 @@ import { createMailer } from './lib/mailer.js';
 import { createPusher } from './lib/push.js';
 import { CLERK_WEBHOOK, createClerk } from './lib/clerk.js';
 import { clerkFrontendApi } from '../src/core/clerk.js';
+import { createWebhooks } from './lib/webhooks.js';
+import { clockOf } from './lib/clock.js';
 import { rateLimiter } from './lib/rate-limit.js';
 import { csrfGuard } from './auth.js';
 import { createEngine } from './sync/engine.js';
@@ -22,7 +24,8 @@ import { workspaceRoutes } from './routes/workspace.js';
 import { keyRoutes } from './routes/keys.js';
 import { botRoutes } from './routes/bots.js';
 import { docsRoutes } from './routes/docs.js';
-import { v1Routes } from './api/v1.js';
+import { webhookRoutes } from './routes/webhooks.js';
+import { v1Routes, views } from './api/v1.js';
 import { openapi } from './api/openapi.js';
 import { mcpRoutes } from './routes/mcp.js';
 
@@ -63,12 +66,26 @@ export function clerkSources(clerk) {
   };
 }
 
-export function createApp({ db, config, log = console, pushSend, clerk = createClerk(config.clerk) }) {
+export function createApp({ db, config, log = console, pushSend, webhookPost, clerk = createClerk(config.clerk) }) {
   const repo = createRepo(db);
   const mailer = createMailer(db, config, log);
   const pusher = createPusher(db, config, log, pushSend);
   const limit = rateLimiter({ enabled: config.rateLimit });
-  const engine = createEngine({ db, repo, config, mailer, pusher, log, limit: limit.hit });
+  // Webhooks say what the public API would show the person who made them (favourites are left out).
+  const viewsFor = m => {
+    const none = { tasks: new Set(), projects: new Set() };
+    const clock = id => clockOf(repo, id);
+    return views(
+      config,
+      m,
+      () => none,
+      () => null,
+      clock,
+      () => clock(m.id),
+    );
+  };
+  const webhooks = createWebhooks({ db, repo, config, viewsFor, log, ...(webhookPost ? { post: webhookPost } : {}) });
+  const engine = createEngine({ db, repo, config, mailer, pusher, log, limit: limit.hit, onChanges: webhooks.changed });
   const app = new Hono();
 
   // In production the first account needs the setup token, so whoever reaches a fresh deployment
@@ -106,7 +123,7 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
       );
     }
     c.set('ip', clientIp(c, config.trustProxy));
-    Object.entries({ db, repo, config, mailer, engine, pusher, setup, log, clerk }).forEach(([k, v]) => c.set(k, v));
+    Object.entries({ db, repo, config, mailer, engine, pusher, setup, log, clerk, webhooks }).forEach(([k, v]) => c.set(k, v));
     return next();
   });
   if (config.prod)
@@ -174,6 +191,7 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
   api.route('/mcp', mcpRoutes({ limit, request: (url, init) => app.request(url, init) }));
   api.route('/keys', keyRoutes({ limit }));
   api.route('/bots', botRoutes({ limit }));
+  api.route('/webhooks', webhookRoutes({ limit }));
   api.route('/auth', authRoutes({ limit }));
   api.route('/files', fileRoutes({ uploads }));
   api.route('/', dataRoutes({ limit }));
@@ -235,5 +253,5 @@ export function createApp({ db, config, log = console, pushSend, clerk = createC
     app.get('*', c => c.html(fs.readFileSync(index, 'utf8')));
   }
 
-  return { app, repo, mailer, engine, pusher };
+  return { app, repo, mailer, engine, pusher, webhooks };
 }

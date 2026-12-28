@@ -81,6 +81,8 @@ export const PERMS = ['Can view', 'Can comment', 'Can edit', 'Full access'];
 /* Workspace roles; a bot is only ever a Member or a Guest. */
 export const ROLES = ['Owner', 'Admin', 'Member', 'Guest'];
 export const BOT_ROLES = ['Member', 'Guest'];
+/* What a webhook can be told about (server/lib/webhooks.js). */
+export const WEBHOOK_EVENTS = ['task', 'project', 'comment', 'member'].flatMap(k => [`${k}.created`, `${k}.updated`, `${k}.deleted`]);
 /* Saved views: how they show their tasks, and what a filter can test. */
 export const VIEW_TYPES = ['list', 'board', 'table'];
 export const FILTER_FIELDS = ['status', 'assignee', 'priority', 'due', 'project', 'labels', 'created', 'updated'];

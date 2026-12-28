@@ -45,7 +45,7 @@ function descMoved(cur, from, mine) {
   return ![from, mine].some(x => x === cur || (typeof x === 'string' && typeof cur === 'string' && stored(x) === cur));
 }
 
-export function createEngine({ db, repo, config, mailer, pusher = null, log = console, limit = () => true }) {
+export function createEngine({ db, repo, config, mailer, pusher = null, log = console, limit = () => true, onChanges = null }) {
   const conns = new Set();
 
   /* Add the reader's own favourite flag to projects and tasks. */
@@ -76,9 +76,10 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
       afterPut: [],
       // Check-and-count against a rate limit (see lib/rate-limit.js); false once it's used up.
       limit,
-      /* `from`: the project a record just moved out of, so people who could only see that one drop it. */
-      emit(c, v, from) {
-        ctx.changes.push({ c, id: v.id, v, pid: scopeOf(c, v), ...(from ? { from } : {}) });
+      /* `from`: the project a record just moved out of, so people who could only see that one drop it.
+         `more`, for webhooks: `created` (a new record), `internal` (bookkeeping nobody is told of). */
+      emit(c, v, from, more = {}) {
+        ctx.changes.push({ c, id: v.id, v, pid: scopeOf(c, v), ...(from ? { from } : {}), ...more });
       },
       /* The project as it was when the record went, so a delete only reaches people who could see it
          (even when the project itself is being deleted in the same batch). */
@@ -222,7 +223,7 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
       repo.put(c, after, c === 'notifs' ? ctx.uid : scopeOf(c, after));
       ctx.afterPut.splice(0).forEach(f => f());
       if (c === 'notifs') ctx.changes.push({ c, id, v: after, uid: ctx.uid });
-      else ctx.emit(c, after, before && scopeOf(c, before) !== scopeOf(c, after) ? scopeOf(c, before) : null);
+      else ctx.emit(c, after, before && scopeOf(c, before) !== scopeOf(c, after) ? scopeOf(c, before) : null, before ? {} : { created: true });
     }
     // A patch that changes nothing (the app re-reads a record this way) answers like a missing record
     // for one this person can't see, so it can't be used to learn that a hidden record exists.
@@ -367,7 +368,7 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
   function afterCommit(ctx, clientId) {
     const steps = [
       () => mailer.drain(),
-      () => publish(ctx.changes, { exceptClient: clientId }),
+      () => publish(ctx.changes, { exceptClient: clientId, by: ctx.uid, via: ctx.via }),
       () => {
         for (const uid of ctx.removedUsers) for (const k of conns) if (k.uid === uid) k.close();
       },
@@ -390,7 +391,13 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
   }
 
   /* ---------- fan-out ---------- */
-  function publish(changes, { exceptClient } = {}) {
+  function publish(changes, { exceptClient, by, via } = {}) {
+    try {
+      onChanges?.(changes, { by, via });
+    } catch (e) {
+      // Webhooks failing to queue mustn't keep the change from open apps.
+      log.error?.('[sync] queueing webhooks failed', e);
+    }
     // Web Push goes to every subscribed browser, whether or not the app is open.
     if (pusher) for (const ch of changes) if (ch.push && ch.uid) pusher.notify(ch.uid, ch.push);
     if (!changes.length || !conns.size) return;

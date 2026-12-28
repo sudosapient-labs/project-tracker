@@ -121,6 +121,9 @@ export function loadConfig(env = process.env) {
     secretKey,
     rateLimit: env.DISABLE_RATE_LIMIT !== 'true',
     // Requests per minute for each person's API keys together (/api/v1 and /api/mcp), counted in this process.
+    // Webhooks only go to public https addresses. true also allows http and private ones: for local
+    // development, or a self-hosted receiver on the same network.
+    webhooksAllowPrivate: env.WEBHOOKS_ALLOW_PRIVATE === 'true',
     apiRateLimit: Math.max(1, Math.floor(Number(env.API_RATE_LIMIT) || 120)),
     // CLERK_SECRET_KEY, CLERK_PUBLISHABLE_KEY, CLERK_JWT_KEY, CLERK_AUTHORIZED_PARTIES; null when Clerk is off.
     clerk: clerkConfig(env, env.APP_URL || 'http://localhost:5173', prod),

@@ -1022,6 +1022,32 @@ export function registerMore(h) {
     },
   });
 
+  /* ---------- webhooks (Owners and Admins) ---------- */
+  route('get', '/webhooks', {
+    id: 'listWebhooks',
+    tag: 'Webhooks',
+    summary: 'Every outgoing webhook',
+    description: 'They’re made in Settings → API → Webhooks, never with an API key.',
+    admin: true,
+    ok: ok(S.WebhookList),
+    run: x => ({ data: x.c.var.webhooks.list(x.me) }),
+  });
+  route('delete', '/webhooks/{id}', {
+    id: 'removeWebhook',
+    tag: 'Webhooks',
+    summary: 'Remove a webhook; nothing more is sent to it',
+    admin: true,
+    params: S.IdParam,
+    ok: ok(S.Deleted),
+    run: (x, { params }) => {
+      const { webhooks } = x.c.var;
+      if (!webhooks.mayManage(params.id, x.me)) throw new ApiFail(404, 'No webhook with that id.', 'not_found', 'id');
+      webhooks.remove(params.id);
+      x.c.set('committed', true);
+      return { deleted: true, id: params.id };
+    },
+  });
+
   /* ---------- files ---------- */
   const findFile = (x, id) => {
     const f = x.repo.get('files', id);

@@ -120,7 +120,7 @@ function scheduleNext(ctx, t, create) {
   const r = SCHEMAS.tasks.safeParse(n);
   if (!r.success) throw new Reject(`The next “${t.title}” couldn’t be scheduled: ${r.error.issues[0].message}`, 400);
   ctx.repo.put('tasks', n, n.project);
-  ctx.emit('tasks', n);
+  ctx.emit('tasks', n, null, { created: true });
   const a = { id: newId('a'), by: ctx.uid, verb: 'created', task: n.id, project: n.project, at: ctx.now, extra: '', ...(ctx.via ? { via: ctx.via } : {}) };
   ctx.repo.put('activity', a, n.project);
   ctx.emit('activity', a);

@@ -17,7 +17,7 @@ process.on('uncaughtException', e => {
 const config = loadConfig();
 const db = openDb(config.dbPath);
 const deps = createApp({ db, config });
-const { app, mailer } = deps;
+const { app, mailer, webhooks } = deps;
 
 const { engine } = deps;
 const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host }, info => {
@@ -38,6 +38,7 @@ const server = serve({ fetch: app.fetch, port: config.port, hostname: config.hos
 function housekeeping() {
   try {
     housekeep({ db });
+    webhooks.housekeep();
   } catch (e) {
     console.error('[housekeeping] failed', e);
   }
@@ -46,6 +47,7 @@ housekeeping();
 const housekeepingT = setInterval(() => {
   housekeeping();
   mailer.drain();
+  void webhooks.drain();
 }, 60_000);
 housekeepingT.unref();
 

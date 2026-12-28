@@ -45,6 +45,7 @@ export const emptyData = () => ({
   sessions: [],
   apiKeys: [],
   bots: [],
+  webhooks: [],
   tfa: false,
   notifPrefs: {},
 });
