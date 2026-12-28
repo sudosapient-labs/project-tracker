@@ -7,6 +7,7 @@ import { parseBody } from '../lib/http.js';
 import { tzCity, validTz } from '../../src/core/constants.js';
 import { bootstrap } from '../sync/bootstrap.js';
 import { canSee, projectFor } from '../sync/rules.js';
+import { NOTIF_VISIBLE } from '../notify.js';
 import { newId } from '../lib/crypto.js';
 import { pushEndpointAllowed } from '../lib/push.js';
 import { clockOf } from '../lib/clock.js';
@@ -100,7 +101,9 @@ export function dataRoutes({ limit }) {
       exportedAt: new Date().toISOString(),
       profile: { ...member, email: user.email, createdAt: user.created_at, twoFactor: !!user.totp_enabled },
       preferences: { prefs, views, projOrder, recentSearches, notifPrefs },
-      notifications: db.all('SELECT data FROM notifications WHERE user_id = ? ORDER BY created_at', member.id).map(r => JSON.parse(r.data)),
+      notifications: db
+        .all(`SELECT data FROM notifications WHERE user_id = ? AND (${NOTIF_VISIBLE}) ORDER BY created_at`, member.id, JSON.stringify([...vis]))
+        .map(r => JSON.parse(r.data)),
       tasks: mine('tasks', 'assignee'),
       comments: mine('comments', 'by'),
     };

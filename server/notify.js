@@ -69,7 +69,8 @@ export function notifLine(who, text, t = null, about = !!t) {
    array of project ids bound to `?` (the projects they can see now). The project is the
    notification's own, else its task's. Someone taken off a private project stops seeing what its
    notifications say. Access requests (`access: true`) stay: the Owner gets those for private
-   projects they can't open. Shared by the app's bootstrap and /api/v1/notifications. */
+   projects they can't open. Shared by the app's bootstrap, the data export and
+   /api/v1/notifications. */
 export const NOTIF_VISIBLE = `json_extract(notifications.data, '$.access') = 1 OR COALESCE(
     json_extract(notifications.data, '$.project'),
     (SELECT project_id FROM tasks WHERE tasks.id = json_extract(notifications.data, '$.task')),

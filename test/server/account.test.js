@@ -108,7 +108,8 @@ describe('E26 data export', () => {
     expect(r.body.profile).toMatchObject({ id: 'mbob', email: 'bob@example.com', twoFactor: false });
     expect(r.body.tasks.map(t => t.id)).toEqual(['t1']);
     expect(r.body.comments).toEqual([]);
-    expect(r.body.notifications.length).toBeGreaterThan(0);
+    // The one about t2 is hidden, as in the inbox.
+    expect(r.body.notifications.map(n => n.task)).toEqual(['t1']);
     expect(r.body.workspace).toBeUndefined();
 
     const o = (await ada.get('/api/me/export')).body;
