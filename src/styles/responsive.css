@@ -187,6 +187,9 @@
   .tlist .trow > div {
     padding: 0;
   }
+  .tlist .rest {
+    height: calc(var(--n) * 44px);
+  }
   .tlist .trow .handle,
   .tlist .trow .c-meta,
   .tlist .trow .c-lbl {

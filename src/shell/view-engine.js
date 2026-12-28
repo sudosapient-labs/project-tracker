@@ -117,9 +117,11 @@ export function sortTasks(ts, s) {
       estimate: t => t.estimate || 'zzz',
       project: t => proj(t.project)?.name,
     }[s.f] || (t => t.order);
+  // Each task's key once: a due's is read on the reader's clock, too slow to do at every comparison.
+  const keys = new Map(a.map(t => [t, key(t)]));
   return a.sort((x, y) => {
-    const p = key(x),
-      q = key(y);
+    const p = keys.get(x),
+      q = keys.get(y);
     return (p > q ? 1 : p < q ? -1 : 0) * d;
   });
 }

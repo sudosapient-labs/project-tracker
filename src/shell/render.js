@@ -8,6 +8,7 @@ import { applyPrefs } from '../core/theme.js';
 import { enhanceSelects, selectMenu } from '../ui/select.js';
 import { focusFirstError } from '../ui/helpers.js';
 import { renderShell } from './layout.js';
+import { fillRest, startRows } from './rows.js';
 import { PTABS } from '../pages/project.js';
 import { tlAfter } from '../views/timeline.js';
 import { renderLayer } from '../overlays/drawer.js';
@@ -143,6 +144,7 @@ export function go(route, params = {}, opt = {}) {
   S.ui.route = route;
   S.ui.params = params;
   S.ui.mnav = false;
+  if (!same) S.ui.rows = {};
   S.ui.sel.clear();
   S.ui.pop = null;
   S.ui.composer = null;
@@ -240,6 +242,7 @@ export function render() {
   // typed in it stays through a render, unless what it shows changed meanwhile (it was saved, or
   // changed elsewhere).
   const held = $$('[data-hold]').map(el => [el.id, /** @type {HTMLInputElement} */ (el).value, /** @type {HTMLInputElement} */ (el).defaultValue]);
+  startRows();
   $('#app').innerHTML = S.ui.auth ? renderAuth() : renderShell();
   $('#layer').innerHTML = renderLayer();
   makeFocusable();
@@ -296,7 +299,12 @@ export function renderErrors() {
   render();
   focusFirstError();
 }
+/* Draw the rows of long lists that have come near the screen (rows.js): after a render and on scroll. */
+export const moreRows = () => {
+  if (fillRest()) makeFocusable();
+};
 export function afterRender() {
+  moreRows();
   placeClerk();
   selectMenu.close();
   enhanceSelects();

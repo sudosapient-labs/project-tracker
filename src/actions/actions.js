@@ -36,7 +36,7 @@ import { applyRemote, commit, onSync, restoreSnapshot, retryNow, takeSnapshot } 
 import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
 import { viewOf } from '../shell/view-engine.js';
-import { rowPlace } from '../components/task-list.js';
+import { listedIds, rowPlace } from '../components/task-list.js';
 import { closeModal, openModal, popModal } from '../overlays/modals.js';
 import { TEMPLATES, starterTasks, templateIcon, templateOf } from '../../packages/client/templates.js';
 import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
@@ -1187,7 +1187,7 @@ A.selRow = el => {
   render();
 };
 A.selAll = el => {
-  const ids = $$('[data-task-row]', el.closest('.tlist')).map(r => r.dataset.taskRow);
+  const ids = listedIds(el.dataset.key);
   const all = ids.every(i => S.ui.sel.has(i));
   ids.forEach(i => (all ? S.ui.sel.delete(i) : S.ui.sel.add(i)));
   render();
