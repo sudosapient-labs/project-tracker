@@ -320,6 +320,28 @@ test('search cuts only a long project description with an ellipsis', async () =>
   await expect(row('pswl')).toHaveText(`Verandah extension — ${'x'.repeat(70)}…`);
 });
 
+test('the upload bar in a task is as long as its percentage says, also after a render', async () => {
+  await visit(ada, '#project/swb/list');
+  await openTask(ada, 'Mention someone');
+  // Hold the upload at 60% until told to go on.
+  await ada.evaluate(() => {
+    const { send } = XMLHttpRequest.prototype;
+    XMLHttpRequest.prototype.send = function (body) {
+      XMLHttpRequest.prototype.send = send;
+      this.upload.dispatchEvent(new ProgressEvent('progress', { lengthComputable: true, loaded: 60, total: 100 }));
+      window.__goOn = () => send.call(this, body);
+    };
+  });
+  await ada.locator('.drawer .dsec-h input[type=file]').setInputFiles({ name: 'slow.txt', mimeType: 'text/plain', buffer: Buffer.from('slow') });
+  await expect(ada.locator('.drawer [id^="upct-"]')).toHaveText('60%');
+  await ada.locator('.drawer [data-a="toggleFavTask"]').click();
+  const bar = ada.locator('.drawer [id^="upbar-"]');
+  const part = () => bar.evaluate(el => el.getBoundingClientRect().width / /** @type {HTMLElement} */ (el.parentElement).getBoundingClientRect().width);
+  await expect.poll(part).toBeCloseTo(0.6, 1);
+  await ada.evaluate(() => window.__goOn());
+  await toastWith(ada, 'Uploaded slow.txt');
+});
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);
