@@ -2,7 +2,7 @@
 /* Scheduled work, run every few minutes by server/index.js: due-date reminders, overdue alerts and
    the weekday morning email digest. Each takes `now` so tests can run it at any moment. */
 import { canSeeProject } from '../src/core/access.js';
-import { dayOf, isOverdue, zoneParts } from '../packages/client/dates.js';
+import { addDaysToDay, dayOf, isOverdue, zoneParts } from '../packages/client/dates.js';
 import { clockOf } from './lib/clock.js';
 import { notifLine, notify, notifPrefs } from './notify.js';
 import { MAX_ATTEMPTS } from './lib/mailer.js';
@@ -27,7 +27,7 @@ export function runReminders({ db, repo, engine, mailer, config }, now = Date.no
       if (!tzs.has(t.assignee)) tzs.set(t.assignee, tzOf(repo, t.assignee));
       const tz = tzs.get(t.assignee);
       // Overdue once its time has passed (an all-day one, once its day has), as the app shows it.
-      const kind = dayOf(t.due, tz) === dayOf(now + DAY, tz) ? 'due_soon' : isOverdue(t.due, tz, now) ? 'overdue' : null;
+      const kind = dayOf(t.due, tz) === addDaysToDay(dayOf(now, tz), 1) ? 'due_soon' : isOverdue(t.due, tz, now) ? 'overdue' : null;
       if (!kind || db.get('SELECT 1 FROM reminders WHERE task_id = ? AND kind = ? AND due = ? AND assignee = ?', t.id, kind, t.due, t.assignee)) continue;
       db.run('INSERT INTO reminders (task_id, kind, due, assignee, sent_at) VALUES (?, ?, ?, ?, ?)', t.id, kind, t.due, t.assignee, now);
       notify(ctx, t.assignee, kind === 'due_soon' ? 'due' : 'overdue', {

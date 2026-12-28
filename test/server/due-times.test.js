@@ -183,6 +183,20 @@ describe('daylight saving', () => {
     runReminders(t, Date.parse('2026-09-06T04:00:01Z')); // 1:00 AM on Sep 6
     expect(await overdue()).toBe(1);
   });
+
+  it('knows tomorrow on a day of 25 hours and on the eve of one of 23', async () => {
+    const { t, ada, bob, notifs } = await workspace();
+    await bob.put('/api/me/state', { prefs: { tz: 'America/New_York' } });
+    await ada.sync([
+      { c: 'tasks', id: 't1', k: 'put', v: T('t1', { assignee: 'mbob', due: '2026-11-01' }) },
+      { c: 'tasks', id: 't2', k: 'put', v: T('t2', { assignee: 'mbob', due: '2026-03-08' }) },
+    ]);
+    const soon = async () => (await notifs(bob)).filter(n => n.text === 'is due tomorrow').map(n => n.task);
+    runReminders(t, Date.parse('2026-03-08T04:30:00Z')); // 11:30 PM on Mar 7
+    expect(await soon()).toEqual(['t2']);
+    runReminders(t, Date.parse('2026-11-01T04:10:00Z')); // 12:10 AM on Nov 1, the day t1 is due
+    expect(await soon()).toEqual(['t2']);
+  });
 });
 
 describe('the sync API', () => {
