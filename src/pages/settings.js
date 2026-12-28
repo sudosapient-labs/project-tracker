@@ -290,7 +290,7 @@ export function settingsBody(sec, title) {
         srow(
           'Time zone',
           'Used for due dates and reminders.',
-          zoneSel('data-in="prefSel" data-k="tz" aria-label="tz"', P.tz || '', P.tz ? '' : `Workspace time zone (${tzCity(d.ws.tz || 'UTC')})`),
+          zoneSel('data-in="prefSel" data-k="tz" data-row-label', P.tz || '', P.tz ? '' : `Workspace time zone (${tzCity(d.ws.tz || 'UTC')})`),
         ) +
         srow(
           'Time format',
@@ -336,7 +336,7 @@ export function settingsBody(sec, title) {
       return (
         H(`${plural(d.members.length, 'person', 'people')} ${d.members.length === 1 ? 'has' : 'have'} access to ${esc(d.ws.name)}.`) +
         `<div class="row" style="margin-bottom:12px"><button class="btn btn-primary" data-a="invite">${ic('user-plus', 14)}Invite member</button><button class="btn btn-secondary" data-a="go" data-r="members">Open member directory</button></div>
-      <div class="panel" style="overflow:hidden">${d.members.map(m => `<div class="mini" style="min-height:52px;cursor:default" data-ctx="member" data-id="${m.id}">${av(m.id, 'md', false)}<div class="grow"><div style="font-weight:500">${esc(m.name)}</div><div class="faint" style="font-size:12px">${esc(m.email)}</div></div>${m.status === 'invited' ? '<span class="badge amber">Invited</span>' : ''}${m.role === 'Owner' ? `<span class="pillbtn">${ic('crown', 13)}Owner</span>` : `<button class="pillbtn bordered" data-a="pop" data-pop="role" data-id="${m.id}">${m.role}${ic('chevron-down', 12)}</button>`}<button class="ibtn ibtn-sm" data-a="ctxBtn" data-ctx="member" data-id="${m.id}" aria-label="Options">${ic('ellipsis', 14)}</button></div>`).join('')}</div>`
+      <div class="panel" style="overflow:hidden">${d.members.map(m => `<div class="mini" style="min-height:52px;cursor:default" data-ctx="member" data-id="${m.id}">${av(m.id, 'md', false)}<div class="grow"><div style="font-weight:500">${esc(m.name)}</div><div class="faint" style="font-size:12px">${esc(m.email)}</div></div>${m.status === 'invited' ? '<span class="badge amber">Invited</span>' : ''}${m.role === 'Owner' || m.kind === 'bot' || !isAdminRole(me()) ? `<span class="pillbtn">${m.role === 'Owner' ? ic('crown', 13) : ''}${m.role}</span>` : `<button class="pillbtn bordered" data-a="pop" data-pop="role" data-id="${m.id}">${m.role}${ic('chevron-down', 12)}</button>`}<button class="ibtn ibtn-sm" data-a="ctxBtn" data-ctx="member" data-id="${m.id}" aria-label="Options">${ic('ellipsis', 14)}</button></div>`).join('')}</div>`
       );
     case 'teams':
       return H('Teams group people and projects.') + teamsGrid();
@@ -630,8 +630,8 @@ function botsSection() {
               `<span class="row" style="gap:8px">${ic('key-round', 14)}${esc(k.name)}<span class="badge">${k.scope === 'write' ? 'Read and write' : 'Read only'}</span>${k.actsForPeople ? '<span class="badge accent">Acts for people</span>' : ''}</span>`,
               `<span class="mono">${esc(k.prefix)}…</span> · Created by ${who(k.createdBy)} ${when(k.createdAt)} · ${k.lastUsedAt ? `Last used ${ago(k.lastUsedAt)}` : 'Never used'}${k.expiresAt ? ` · Expires ${when(k.expiresAt)}` : ''}`,
               `<button class="btn btn-danger-ghost btn-sm" data-a="revokeBotKey" data-id="${esc(b.id)}" data-key="${esc(k.id)}">Revoke</button>`,
-            ),
-          )
+            );
+          })
           .join('')
       : emptyLine('No keys yet.');
     return `${head}<div class="panel" style="padding:14px;margin:4px 0 12px" id="bot-panel">

@@ -207,6 +207,35 @@ test('someone who can only view a project gets no edit window from E and no edit
   await expect(ada.locator('.modal #f-title')).toHaveValue('Look only');
 });
 
+test('Settings shows a Member no control the server would refuse, and names the time zone picker', async () => {
+  await visit(bea, '#settings/workspace');
+  await expect(bea.locator('button.select-btn[data-for="ws-tz"]')).toBeDisabled();
+  await visit(bea, '#settings/members');
+  await expect(bea.locator('.mini', { hasText: BEA.name })).toContainText('Member');
+  await expect(bea.locator('[data-pop="role"]')).toHaveCount(0);
+  await visit(bea, '#settings/datetime');
+  await expect(bea.getByRole('button', { name: 'Time zone', exact: true })).toBeVisible();
+
+  // An Owner changes people's roles there, but not a bot's.
+  await visitWith(ada, '#settings/members', d =>
+    d.members.push({
+      id: 'mswbot',
+      name: 'Lanai Bot',
+      email: '',
+      role: 'Member',
+      team: '',
+      title: '',
+      c: '#6B7280',
+      status: 'active',
+      last: null,
+      tz: '',
+      kind: 'bot',
+    }),
+  );
+  await expect(ada.locator('.mini', { hasText: BEA.name }).locator('[data-pop="role"]')).toBeVisible();
+  await expect(ada.locator('.mini', { hasText: 'Lanai Bot' }).locator('[data-pop="role"]')).toHaveCount(0);
+});
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);

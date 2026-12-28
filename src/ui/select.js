@@ -14,6 +14,7 @@ export function enhanceSelects(root = document) {
     btn.type = 'button';
     btn.className = `${sel.className} select-btn`; // keeps size classes such as .select-sm
     btn.setAttribute('style', sel.getAttribute('style') || '');
+    btn.disabled = sel.disabled;
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');
     // The visible button is the control people reach, so it takes the select's name.

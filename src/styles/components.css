@@ -856,6 +856,10 @@
   min-width: 0;
   color: var(--text);
 }
+.select-btn:disabled {
+  color: var(--text-4);
+  cursor: not-allowed;
+}
 .select-btn[aria-expanded='true'] {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
