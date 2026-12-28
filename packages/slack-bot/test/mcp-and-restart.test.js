@@ -153,6 +153,14 @@ describe('the whole process', () => {
     return { bot, port, said, event, hang: () => (hung = true), asked: () => asked };
   }
 
+  it('answers its health check when it takes Slack’s requests over HTTP', async () => {
+    const { bot, port } = await start();
+    open.push(() => bot.stop());
+    const r = await fetch(`http://127.0.0.1:${port}/health`);
+    expect([r.status, await r.json()]).toEqual([200, { ok: true }]);
+    expect((await fetch(`http://127.0.0.1:${port}/other`)).status).toBe(404);
+  });
+
   it('someone asking while the tracker doesn’t answer is told so', async () => {
     const { bot, said, event, hang } = await start();
     open.push(() => bot.stop());

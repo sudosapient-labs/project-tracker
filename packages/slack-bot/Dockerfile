@@ -22,7 +22,7 @@ COPY --from=build /app /app
 COPY packages/slack-bot/docker-entrypoint.sh /usr/local/bin/sudo-tracker-entrypoint
 # Mappings, links, pending confirmations and conversations live on /data: mount a volume there.
 RUN mkdir -p /data && chown node:node /data
-# GET /health answers once the bot is connected to Slack (Socket Mode has no other HTTP).
+# GET /health answers once the bot is running, in Socket Mode and without it.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
 WORKDIR /app/packages/slack-bot

@@ -16,6 +16,9 @@ import { createHandlers } from './slack/handlers.js';
 
 // On shutdown, how long runs and an alerts check already going get to finish before the process stops.
 const STOP_WAIT = 10_000;
+// Where a host's health check is answered (/api/health too, the tracker's path, in case a host applies
+// the repository's root config).
+const HEALTH_PATHS = ['/health', '/api/health', '/'];
 
 export async function startApp(config, { log = console } = {}) {
   const store = openStore(config.db);
@@ -32,7 +35,12 @@ export async function startApp(config, { log = console } = {}) {
 
   const app = new App({
     token: config.slack.botToken,
-    ...(config.slack.socketMode ? { socketMode: true, appToken: config.slack.appToken } : { signingSecret: config.slack.signingSecret }),
+    ...(config.slack.socketMode
+      ? { socketMode: true, appToken: config.slack.appToken }
+      : {
+          signingSecret: config.slack.signingSecret,
+          customRoutes: HEALTH_PATHS.map(path => ({ path, method: 'GET', handler: (_req, res) => healthy(res, true) })),
+        }),
     logLevel: LogLevel.INFO,
   });
   const auth = await app.client.auth.test();
@@ -114,12 +122,12 @@ export async function startApp(config, { log = console } = {}) {
   };
 }
 
+function healthy(res, ok) {
+  res.writeHead(ok ? 200 : 404, { 'content-type': 'application/json' });
+  res.end(JSON.stringify(ok ? { ok: true } : { error: 'not found' }));
+}
+
 function healthServer(port, host) {
-  const server = http.createServer((req, res) => {
-    // /api/health too, the tracker's path, in case a host applies the repository's root config.
-    const ok = req.method === 'GET' && ['/health', '/api/health', '/'].includes(req.url);
-    res.writeHead(ok ? 200 : 404, { 'content-type': 'application/json' });
-    res.end(JSON.stringify(ok ? { ok: true } : { error: 'not found' }));
-  });
+  const server = http.createServer((req, res) => healthy(res, req.method === 'GET' && HEALTH_PATHS.includes(req.url)));
   return new Promise((resolve, reject) => server.once('error', reject).listen(port, host, () => resolve(server)));
 }
