@@ -708,6 +708,10 @@ describe('OpenAPI', () => {
     const html = await res.text();
     expect(html).toContain('POST</span> <code>/api/v1/tasks</code>');
     expect(html).not.toMatch(/<script>(?!<\/script>)/);
+    // The console can send every method a "Try it" button picks.
+    const picks = new Set([...html.matchAll(/data-method="(\w+)"/g)].map(m => m[1]));
+    const options = [...html.matchAll(/<option>(\w+)<\/option>/g)].map(m => m[1]);
+    expect(options.sort()).toEqual([...picks].sort());
     expect((await t.app.request('/api/docs/try.js')).headers.get('content-type')).toContain('javascript');
   });
 });
