@@ -25,6 +25,8 @@ describe('the two stored shapes', () => {
     expect(D.checkWhen('2026-02-31')).toMatchObject({ ok: false, error: 'That date doesn’t exist' });
     expect(D.checkWhen('2026-11-09T24:00Z')).toMatchObject({ ok: false });
     expect(D.checkWhen('tomorrow')).toMatchObject({ ok: false });
+    for (const o of ['+99:99', '+24:00', '-05:60'])
+      expect(D.checkWhen(`2026-11-09T10:00:00${o}`)).toEqual({ ok: false, error: 'That time zone offset doesn’t exist' });
   });
 });
 
@@ -106,7 +108,8 @@ describe('reading what people type', () => {
   });
 
   it('gives null for what it can’t read', () => {
-    for (const s of ['', 'soon', '2026-02-31', '2026-11-20 25:00', 'fri 13pm', 'today at']) expect(read(s)).toBe(null);
+    for (const s of ['', 'soon', '2026-02-31', '2026-11-20 25:00', 'fri 13pm', 'today at', '2026-11-20T09:30+99:99']) expect(read(s)).toBe(null);
+    expect(D.parseZoned('2026-11-20T09:30+99:99', IN, NOW)).toBe(null);
   });
 });
 

@@ -55,7 +55,9 @@ export function checkWhen(v) {
   if (!m) return { ok: false, error: 'Use YYYY-MM-DD or an ISO date-time' };
   if (!realDay(m[1]) || +m[2] > 23 || +m[3] > 59 || +(m[4] || 0) > 59) return { ok: false, error: 'That date doesn’t exist' };
   if (!m[5]) return { ok: false, error: 'Give the time zone: end with Z (UTC) or an offset like +05:30' };
-  return { ok: true, value: new Date(v).toISOString() };
+  const ms = Date.parse(v);
+  if (Number.isNaN(ms)) return { ok: false, error: 'That time zone offset doesn’t exist' };
+  return { ok: true, value: new Date(ms).toISOString() };
 }
 
 /* ---------- time zones ----------

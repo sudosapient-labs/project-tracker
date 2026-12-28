@@ -67,6 +67,17 @@ describe('due times through the API', () => {
     expect(s.body.subtasks.find(x => x.title === 'Check').due).toBe('2026-11-10T03:30:00.000Z');
   });
 
+  it('refuses a time zone offset that doesn’t exist, in a body and in a query', async () => {
+    const { api } = await workspace();
+    for (const o of ['+99:99', '+24:00']) {
+      const when = `2026-11-10T02:00:00${o}`;
+      const made = await api.post('/tasks', { project: 'WEB', title: 'Ship it', due: when });
+      expect([made.status, made.body.field]).toEqual([400, 'due']);
+      const list = await api.get(`/tasks?updatedSince=${encodeURIComponent(when)}`);
+      expect([list.status, list.body.field]).toEqual([400, 'updatedSince']);
+    }
+  });
+
   it('writes activity with the day and time the person sees, not the UTC day', async () => {
     const { api } = await workspace();
     const { body: task } = await api.post('/tasks', { project: 'WEB', title: 'Ship it' });
