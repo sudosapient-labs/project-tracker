@@ -141,12 +141,14 @@ export function describeAction({ name, args }, titles = {}, tz) {
     case 'update_task': {
       const changes = Object.entries(args)
         .filter(([f]) => f !== 'key')
-        .map(([f, v]) => (f === 'status' ? `status → ${statusName(v)}` : f === 'description' ? `description → “${esc(v)}”` : `${f} → ${value(f, v)}`));
+        .map(([f, v]) =>
+          f === 'status' ? `status → ${esc(statusName(v))}` : f === 'description' ? `description → “${esc(v)}”` : `${esc(f)} → ${value(f, v)}`,
+        );
       return `Change ${k}: ${changes.join(', ')}`;
     }
     case 'create_task': {
       const { title, project, assignee, due, ...rest } = args;
-      const more = Object.entries(rest).map(([f, v]) => `, ${f} ${value(f, v)}`);
+      const more = Object.entries(rest).map(([f, v]) => `, ${esc(f)} ${value(f, v)}`);
       return `Create “${esc(title)}” in ${esc(project)}${assignee ? ` for ${esc(assignee)}` : ''}${due ? `, due ${givenWhen(due, tz)}` : ''}${more.join('')}`;
     }
     case 'comment':
@@ -163,7 +165,7 @@ export function describeAction({ name, args }, titles = {}, tz) {
       // Any other tracker tool (the MCP ones): its name in words, then what it's given.
       const what = Object.entries(args || {})
         .filter(([f]) => f !== 'key')
-        .map(([f, v]) => `${f} ${value(f, v)}`);
+        .map(([f, v]) => `${esc(f)} ${value(f, v)}`);
       const verb = name.replace(/_/g, ' ');
       return `${verb.charAt(0).toUpperCase()}${verb.slice(1)}${k ? ` ${k}` : ''}${what.length ? `: ${what.join(', ')}` : ''}`;
     }
