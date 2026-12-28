@@ -10,7 +10,7 @@ import { ApiError, createClient, plainHttpRemote, seg } from '@sudosapient/clien
 import { clearConfig, configPath, loadConfig, saveConfig } from '@sudosapient/client/config';
 import { parseWhen } from '@sudosapient/client/dates';
 import { localTz, personTz, showDate } from './clock.js';
-import { ALIASES, NOUNS, PRIORITIES, STATUSES, nounHelp, rawApi, reaction, several } from './commands.js';
+import { ALIASES, NOUNS, nounHelp, rawApi, reaction, several, taskBody } from './commands.js';
 
 // Kept equal to package.json by release-please (extra-files in release-please-config.json).
 export const VERSION = '0.2.1'; // x-release-please-version
@@ -23,6 +23,7 @@ Usage
   sudo-cli whoami
   sudo-cli tasks [list] [--mine] [-p <project>] [-s <status>] [--all] [-n <limit>]
   sudo-cli tasks new "<title>" -p <project> [--due <date>] [-a <who>] [--priority <p>] [-d <text>]
+                                             and --start, --label, … (sudo-cli help tasks)
   sudo-cli tasks done <KEY>...
   sudo-cli tasks assign <KEY> <who>          who: me, a name, an email, or "none"
   sudo-cli tasks show <KEY>
@@ -356,17 +357,10 @@ export async function run(argv, io = {}) {
       case 'new': {
         const title = need(args.join(' ').trim(), 'Give the task a title: sudo-cli new "Fix login bug" -p WEB');
         const project = need(o.project || env.SUDO_PROJECT, 'Say which project: -p <project key> (or set SUDO_PROJECT).');
-        if (o.priority && !PRIORITIES.includes(o.priority)) throw new UsageError(`Priority is one of ${PRIORITIES.join(', ')}.`);
-        if (o.status && !STATUSES.includes(o.status)) throw new UsageError(`Status is one of ${STATUSES.join(', ')}.`);
-        const body = {
-          project,
-          title,
-          ...(o.due ? { due: x.date(o.due) } : {}),
-          ...(o.assignee ? { assignee: o.assignee } : {}),
-          ...(o.priority ? { priority: o.priority } : {}),
-          ...(o.status ? { status: o.status } : {}),
-          ...(o.desc ? { description: o.desc } : {}),
-        };
+        // An empty option (a script's unset variable) counts as not given.
+        const given = Object.fromEntries(Object.entries(o).filter(([, v]) => ![].concat(v).every(s => s === '')));
+        if (given.title || given.order) throw new UsageError('A new task takes its title as text, not --title, and no --order (see tasks edit).');
+        const body = { ...taskBody({ ...x, o: given }), project, title };
         // Safe to retry: the server replays the first response for the same Idempotency-Key.
         const t = await api().post('/tasks', body, { idempotencyKey: randomUUID() });
         if (o.json) json(t);

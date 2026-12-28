@@ -49,6 +49,7 @@ machine (`localhost`, `127.0.0.1`). For a workspace you really reach over plain 
 
 ```bash
 sudo-cli new "Fix login bug" -p WEB --due friday -a me --priority high   # quick capture
+sudo-cli new "Audit" -p WEB --start mon --label bug,qa --repeat weekly --estimate 3h --depends WEB-200
 sudo-cli tasks                    # my open tasks, newest first
 sudo-cli tasks -p WEB --all       # every task in WEB, done ones too
 sudo-cli show WEB-212

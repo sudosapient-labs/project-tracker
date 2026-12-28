@@ -11,8 +11,8 @@ import * as V from '@sudosapient/client/values';
 import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 import { showDate } from './clock.js';
 
-export const STATUSES = V.ids(V.STATUSES);
-export const PRIORITIES = V.ids(V.PRIORITIES);
+const STATUSES = V.ids(V.STATUSES);
+const PRIORITIES = V.ids(V.PRIORITIES);
 const PROJECT_STATUSES = V.ids(V.PROJECT_STATUSES);
 const LABELS = V.ids(V.LABELS);
 const { RECUR, ROLES } = V;
@@ -130,8 +130,8 @@ const filterOf = (x, s) => {
   return { field: m[1], op: m[2] === '=' ? 'is' : 'not', values: list(m[3]) };
 };
 
-/* Task fields from options, for edit (and the subset new uses in cli.js). */
-function taskBody(x) {
+/* Task fields from options, for edit and for new (in cli.js, which leaves out empty ones). */
+export function taskBody(x) {
   const o = x.o;
   const b = {};
   if (o.title != null) b.title = o.title;
@@ -194,7 +194,10 @@ export const NOUNS = {
     about: 'Tasks: list, create, edit, complete, assign, archive, delete',
     verbs: {
       list: { usage: 'tasks [list] [--mine] [-p <project>] [-s <status>] [--all] [--archived] [-n <limit>]' },
-      new: { usage: 'tasks new "<title>" -p <project> [--due <date>] [-a <who>] [--priority <p>] [-s <status>] [-d <text>]' },
+      new: {
+        usage:
+          'tasks new "<title>" -p <project> [--due <date>] [-a <who>] [--priority <p>] [-s <status>] [-d <text>]\n        [--start <date>] [--label <a,b>] [--repeat <r>] [--estimate <e>] [--depends <KEY,…>]   (values as in tasks edit)',
+      },
       show: { usage: 'tasks show <KEY>                  details, subtasks and comments (with their ids)' },
       done: { usage: 'tasks done <KEY>...' },
       assign: { usage: 'tasks assign <KEY> <who|none>' },

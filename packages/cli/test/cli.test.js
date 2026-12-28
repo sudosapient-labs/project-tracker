@@ -659,6 +659,33 @@ describe('every noun', () => {
     expect(t.db.all("SELECT json_extract(data, '$.via') v FROM activity").every(r => r.v === 'CLI')).toBe(true);
   });
 
+  it('tasks new: saves every option it takes, leaves out empty ones, and refuses the ones it can’t use', async () => {
+    const { ada, bob } = await team();
+    await ada('new', 'Design', '-p', 'WEB');
+    const full = ['--start', '2026-12-01', '--due', '2026-12-04', '--label', 'bug', '--label', 'qa', '--repeat', 'weekly', '--estimate', '3h'];
+    expect((await ada('new', 'Build', '-p', 'WEB', ...full, '--depends', 'WEB-201', '-a', 'none')).code).toBe(0);
+    const design = J(await ada('show', 'WEB-201', '--json'));
+    expect(J(await ada('show', 'WEB-202', '--json'))).toMatchObject({
+      start: '2026-12-01',
+      due: '2026-12-04',
+      labels: ['bug', 'qa'],
+      recurrence: 'Weekly',
+      estimate: '3h',
+      dependsOn: [design.id],
+      assignee: null,
+    });
+    // A script's unset variables: as if the option weren't there.
+    const empty = ['--due', '--start', '-a', '--priority', '-s', '-d', '--label', '--repeat', '--estimate', '--depends', '--order', '--title'].flatMap(k => [
+      k,
+      '',
+    ]);
+    expect(await bob('new', 'Plain', '-p', 'WEB', ...empty)).toMatchObject({ code: 0, err: '' });
+    expect(J(await bob('show', 'WEB-203', '--json'))).toMatchObject({ title: 'Plain', status: 'todo', priority: 'none', due: null, labels: [] });
+    expect((await ada('new', 'X', '-p', 'WEB', '--order', '3')).code).toBe(2);
+    expect((await ada('new', 'X', '-p', 'WEB', '--title', 'Y')).code).toBe(2);
+    expect((await ada('help', 'tasks')).out).toMatch(/tasks new .*\n.*--start <date>.*--label.*--repeat.*--estimate.*--depends/);
+  });
+
   it('show: the newest comments in time order, saying how many older ones it left out', async () => {
     const { ada, adaId, adaSession } = await team();
     await ada('new', 'Long', 'thread', '-p', 'WEB');
