@@ -28,6 +28,7 @@ import {
   confirmBlocks,
   createTaskModal,
   esc,
+  fitsCard,
   loadingModal,
   messageModal,
   modalValues,
@@ -43,6 +44,10 @@ const seg = ref => encodeURIComponent(String(ref).trim());
 const WORKING = '_Working on it…_';
 const RESTARTED = 'Sorry, I restarted before I finished this, so it may be only partly done. Ask me again if you still need it.';
 const MAX_CARDS = 5;
+// What the agent hears of a change too long to show on a Confirm card, and how often it may try again.
+const TOO_LONG =
+  'Not made: this change is too long to show in full on a Confirm card in Slack (about 8,000 characters). Shorten it, or tell them to make it in the app.';
+const TOO_LONG_TRIES = 3;
 const CONFIRM_TTL = 24 * 3600_000;
 const TRACKER_TIMEOUT = 20_000;
 // `/sudo my` reads at most this many of the person's open tasks.
@@ -134,13 +139,25 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     return Object.fromEntries(keys.map((key, i) => [key, found[i]]));
   }
 
-  /* Show what a run produced in the message at `ts`: the reply and task cards, or a confirmation. */
+  /* Show what a run produced in the message at `ts`: the reply and task cards, or a confirmation. A
+     confirmation shows every change it makes in full: the ones that don't fit wait for the next card
+     (`rest`), and one too long for any card goes back to the agent. */
   async function render({ out, ctx, channel, ts, threadId, requesterSlack, prefix = [] }) {
+    let titles = {};
+    for (let tries = 0; out.pending.length; tries++) {
+      titles = await titlesFor(ctx.api, out.pending);
+      const [long, rest] = [[], []];
+      for (const p of out.pending) (fitsCard([p], requesterSlack, titles, ctx.tz) ? rest : long).push(p.id);
+      if (!long.length) break;
+      if (tries === TOO_LONG_TRIES) throw new Error('that change is too long to confirm in Slack');
+      out = await agent.resume({ threadId, ids: long, rest, approve: false, ctx, pending: out.pending, why: TOO_LONG });
+    }
     if (out.pending.length) {
-      const titles = await titlesFor(ctx.api, out.pending);
+      const n = fitsCard(out.pending, requesterSlack, titles, ctx.tz);
+      const [shown, rest] = [out.pending.slice(0, n), out.pending.slice(n)];
       const id = store.saveConfirmation({
         threadId,
-        interrupts: out.pending.map(p => p.id),
+        interrupts: shown.map(p => p.id),
         requester: requesterSlack,
         channel,
         threadTs: ctx.slack.threadTs,
@@ -148,13 +165,13 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         // A card the agent made before stopping for Confirm is shown with the reply after it. The
         // changes' dates are already values (agent.js pins them on the asker's clock), and that
         // clock goes with them, for the card's words whenever Confirm is pressed.
-        data: { pending: out.pending, titles, slack: ctx.slack, card: ctx.card || null, tz: ctx.tz },
+        data: { pending: shown, rest, titles, slack: ctx.slack, card: ctx.card || null, tz: ctx.tz },
       });
       return slack.chat.update({
         channel,
         ts,
         text: 'Waiting for you to confirm',
-        blocks: [...prefix, ...confirmBlocks(id, out.pending, requesterSlack, titles, ctx.tz)],
+        blocks: [...prefix, ...confirmBlocks(id, shown, requesterSlack, titles, ctx.tz, rest.length)],
       });
     }
     const card = out.card ? cardBlocks(out.card) : null;
@@ -272,7 +289,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     const taken = store.takeConfirmation(id, { by: user, approve });
     if (!taken) return say('That was already handled.');
     const { channel, message_ts: ts } = taken;
-    const { pending, titles, slack: where } = taken.data;
+    const { pending, rest = [], titles, slack: where } = taken.data;
     // The clock the changes were asked on, saved with them (only a card from before it was saved
     // reads on the asker's clock now).
     const tz = validZone(taken.data.tz) || (await tzOf(user, who.member));
@@ -307,7 +324,16 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         // From here the change may be made. A restart after this can't tell whether it was, so
         // recover() says so rather than making it again (only create_task has an idempotency key).
         store.markResuming(id);
-        const out = await agent.resume({ threadId: taken.thread_id, ids: taken.interrupts, approve, ctx, pending });
+        // Cancel drops the changes that were to come on the next card too, as the card says.
+        const later = rest.map(p => p.id);
+        const out = await agent.resume({
+          threadId: taken.thread_id,
+          ids: approve ? taken.interrupts : [...taken.interrupts, ...later],
+          rest: approve ? later : [],
+          approve,
+          ctx,
+          pending: [...pending, ...rest],
+        });
         if (out.stale)
           return await slack.chat.update({
             channel,
@@ -343,7 +369,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       store.endRun(r.channel, r.ts);
     }
     for (const c of store.takenConfirmations()) {
-      const { pending, titles, tz } = c.data;
+      const { pending, rest = [], titles, tz } = c.data;
       const it = pending.length === 1 ? 'this change' : 'these changes';
       const where = { channel: c.channel, ts: c.message_ts };
       if (c.approve && !c.resumed_at) {
@@ -352,7 +378,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
           type: 'context',
           elements: [{ type: 'mrkdwn', text: `_I restarted before making ${it}, so nothing was changed. Confirm again if you still want it._` }],
         };
-        await show(where, { text: 'Waiting for you to confirm', blocks: [note, ...confirmBlocks(c.id, pending, c.requester, titles, tz)] });
+        await show(where, { text: 'Waiting for you to confirm', blocks: [note, ...confirmBlocks(c.id, pending, c.requester, titles, tz, rest.length)] });
         continue;
       }
       const note = c.approve

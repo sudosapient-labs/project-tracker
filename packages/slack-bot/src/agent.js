@@ -61,12 +61,19 @@ const textOf = m => {
 };
 
 /* What a run produced: the reply, the writes waiting for Confirm, the tasks it touched, and the card
-   (a json-render spec) to show under the reply, if the agent made one. */
-async function outcome(result, ctx) {
+   (a json-render spec) to show under the reply, if the agent made one. `asked`: changes already
+   pinned when they were first held, still waiting now: they keep those dates. */
+async function outcome(result, ctx, asked = []) {
+  const pinned = new Map(asked.map(p => [p.toolCallId, p.args]));
   const pending = await Promise.all(
     (result.__interrupt__ || [])
       .filter(i => i.value?.type === 'tool_approval')
-      .map(async i => ({ id: i.id, name: i.value.name, args: await pinDates(ctx, i.value.args), toolCallId: i.value.tool_call_id })),
+      .map(async i => ({
+        id: i.id,
+        name: i.value.name,
+        args: pinned.get(i.value.tool_call_id) || (await pinDates(ctx, i.value.args)),
+        toolCallId: i.value.tool_call_id,
+      })),
   );
   const last = [...(result.messages || [])].reverse().find(m => m.getType?.() === 'ai');
   return { text: pending.length ? '' : textOf(last).trim(), pending, touched: [...new Set(ctx.touched)], card: ctx.card || null };
@@ -114,7 +121,9 @@ export async function createSudoAgent({ config, store, model, tools = [], checkp
   const cfg = (threadId, ctx) => ({ configurable: { thread_id: threadId }, context: ctx, recursionLimit: 60, signal: AbortSignal.timeout(RUN_TIMEOUT) });
   const waitingIn = async threadId => {
     const st = await agent.getState({ configurable: { thread_id: threadId } });
-    return (st.tasks || []).flatMap(t => t.interrupts || []).filter(i => i.value?.type === 'tool_approval');
+    // A change confirmed while others of the same turn still wait keeps its interrupt in the state,
+    // next to its result: that one isn't waiting any more.
+    return (st.tasks || []).flatMap(t => (t.result === undefined ? t.interrupts || [] : [])).filter(i => i.value?.type === 'tool_approval');
   };
 
   return {
@@ -124,16 +133,18 @@ export async function createSudoAgent({ config, store, model, tools = [], checkp
       const result = await agent.invoke({ messages: [{ role: 'user', content: message }] }, cfg(threadId, ctx));
       return outcome(result, ctx);
     },
-    /* The person pressed Confirm (approve) or Cancel on a card showing the interrupts `ids`. Acts
-       only if exactly those are still waiting; otherwise the card is out of date ({ stale: true }).
-       `pending`: the changes as the card showed them (run's `pending`, saved with the card), whose
-       pinned dates are the ones made. */
-    async resume({ threadId, ids, approve, ctx, pending = [] }) {
+    /* The person pressed Confirm (approve) or Cancel on a card showing the interrupts `ids`. Acts on
+       those only, and only if exactly those and `rest` (the ones the card said are still to come) are
+       waiting; otherwise the card is out of date ({ stale: true }). `pending`: all of them as they
+       were asked (run's `pending`, saved with the card), whose pinned dates are the ones made. `why`:
+       what the model is told of a rejected one. */
+    async resume({ threadId, ids, rest = [], approve, ctx, pending = [], why = 'They pressed Cancel.' }) {
       const waiting = await waitingIn(threadId);
       const now = new Set(waiting.map(i => i.id));
-      if (!ids.length || ids.length !== now.size || !ids.every(id => now.has(id))) return { stale: true };
-      const result = await agent.invoke(new Command({ resume: decide(waiting, approve, 'They pressed Cancel.', pending) }), cfg(threadId, ctx));
-      return outcome(result, ctx);
+      if (!ids.length || ids.length + rest.length !== now.size || ![...ids, ...rest].every(id => now.has(id))) return { stale: true };
+      const deciding = waiting.filter(i => ids.includes(i.id));
+      const result = await agent.invoke(new Command({ resume: decide(deciding, approve, why, pending) }), cfg(threadId, ctx));
+      return outcome(result, ctx, pending);
     },
     /* Interrupts the saved graph is paused on, if any. */
     waiting: waitingIn,

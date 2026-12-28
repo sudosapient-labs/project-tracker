@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SLACK_USERS, call, fakeSlack, harness, tracker } from './helpers.js';
 import { level } from '../src/people.js';
 import { esc, mrkdwn } from '../src/slack/format.js';
@@ -346,6 +346,92 @@ describe('confirmations', () => {
     expect(h.slack.of('respond').at(-1).text).toContain('Only <@UBEA> can confirm this.');
     await press(h, 'pending_confirm', 'UBEA', beaCard);
     expect((await w.api.get(`/tasks/${b.key}`)).assignee).toBe('mbea');
+  });
+
+  /* The changes a Confirm card shows, as text. */
+  const shownOn = u =>
+    u.blocks
+      .filter(b => b.type === 'section')
+      .map(b => b.text.text)
+      .join('\n');
+  const withinLimits = u => {
+    expect(u.blocks.length).toBeLessThanOrEqual(50);
+    for (const b of u.blocks) if (b.text?.text) expect(b.text.text.length).toBeLessThanOrEqual(3000);
+  };
+
+  it('makes only the changes the card shows in full; the rest wait for the next card, with their dates as asked', async () => {
+    const w = await tracker();
+    const tasks = [];
+    for (let i = 0; i < 10; i++) tasks.push(await w.api.post('/tasks', { project: 'WEB', title: `Task ${i}` }));
+    const text = i => `start${i}. ${'x & y '.repeat(300)}end${i}.`;
+    const h = await harness(w, { turns: [tasks.map((t, i) => call('update_task', { key: t.key, description: text(i), due: 'tomorrow' })), []] });
+    const made = async () => (await Promise.all(tasks.map(t => w.api.get(`/tasks/${t.key}`)))).map(t => (t.description ? t.due : null));
+    const at = async (iso, fn) => {
+      vi.useFakeTimers({ now: Date.parse(iso), toFake: ['Date'] });
+      try {
+        return await fn();
+      } finally {
+        vi.useRealTimers();
+      }
+    };
+    await at('2026-11-09T10:00:00Z', () => mention(h, { ts: '500.000001' }));
+    let seen = 0;
+    let cards = 0;
+    for (let id = cardId(lastUpdate(h).blocks); id; id = cardId(lastUpdate(h).blocks)) {
+      const card = lastUpdate(h);
+      withinLimits(card);
+      const on = tasks.map((_, i) => i).filter(i => shownOn(card).includes(`end${i}.`) && i >= seen);
+      expect(on.length).toBeGreaterThan(0);
+      seen += on.length;
+      if (seen < 10) expect(allText(card.blocks)).toContain(`${10 - seen} more change`);
+      // Pressed the next day: "tomorrow" is still the day it was when they asked.
+      await at('2026-11-10T09:00:00Z', () => press(h, 'pending_confirm', 'UADA', id));
+      expect(await made()).toEqual(tasks.map((_, i) => (i < seen ? '2026-11-10' : null)));
+      cards++;
+    }
+    expect(seen).toBe(10);
+    expect(cards).toBeGreaterThan(1);
+  });
+
+  it('Cancel drops the changes still to come as well', async () => {
+    const w = await tracker();
+    const t = await w.api.post('/tasks', { project: 'WEB', title: 'Quiet' });
+    const h = await harness(w, { turns: [Array.from({ length: 4 }, (_, i) => call('comment', { key: t.key, text: `${i}`.repeat(6000) })), []] });
+    await mention(h, { ts: '510.000001' });
+    expect(allText(lastUpdate(h).blocks)).toContain('Cancel drops them too');
+    await press(h, 'pending_cancel', 'UADA', cardId(lastUpdate(h).blocks));
+    expect(cardId(lastUpdate(h).blocks)).toBeUndefined();
+    expect((await w.api.get(`/tasks/${t.key}/comments`)).data).toHaveLength(0);
+    expect(await h.agent.waiting(convo(h, 'C1', '510.000001', 'UADA'))).toEqual([]);
+  });
+
+  it('a change too long for any card goes back to the agent and is never made', async () => {
+    const w = await tracker();
+    const t = await w.api.post('/tasks', { project: 'WEB', title: 'Long one' });
+    const h = await harness(w, {
+      turns: [[call('update_task', { key: t.key, description: 'z'.repeat(20_000) }), call('comment', { key: t.key, text: 'Short' })], []],
+    });
+    await mention(h, { ts: '520.000001' });
+    const card = lastUpdate(h);
+    withinLimits(card);
+    expect(shownOn(card)).toContain('Short');
+    expect(shownOn(card)).not.toContain('zzz');
+    await press(h, 'pending_confirm', 'UADA', cardId(card.blocks));
+    expect((await w.api.get(`/tasks/${t.key}`)).description || '').toBe('');
+    expect((await w.api.get(`/tasks/${t.key}/comments`)).data).toHaveLength(1);
+    const st = await h.agent.graph.getState({ configurable: { thread_id: convo(h, 'C1', '520.000001', 'UADA') } });
+    expect(st.values.messages.find(m => m.getType() === 'tool' && m.name === 'update_task').content).toContain('too long to show in full');
+  });
+
+  it('shows everything a new task would be given when creates wait too', async () => {
+    const w = await tracker();
+    const h = await harness(w, {
+      confirm: 'all',
+      turns: [[call('create_task', { project: 'WEB', title: 'New', priority: 'high', description: `${'a'.repeat(700)} the end` })], []],
+    });
+    await mention(h, { ts: '530.000001' });
+    expect(shownOn(lastUpdate(h))).toContain('priority high');
+    expect(shownOn(lastUpdate(h))).toContain('the end');
   });
 
   it('a card whose changes aren’t the ones waiting any more changes nothing', async () => {

@@ -105,17 +105,25 @@ const short = (v, n) => {
    it can't be read (or `tz` isn't known: a card saved before it was kept). */
 const givenWhen = (v, tz) => {
   const value = tz && v ? parseWhen(v, tz) : null;
-  return value ? when(value, tz) : esc(short(v, 120));
+  return value ? when(value, tz) : esc(v);
 };
 
 /* The task a change waiting for Confirm is about: `key`, or `ref` for a task in delete and
    duplicate. */
 export const taskKeyOf = ({ name, args = {} }) => args.key || ((name === 'delete' || name === 'duplicate') && args.kind === 'task' ? args.ref : null) || null;
 
-/* A change waiting for Confirm, in words. `tz`: the clock of the person who asked. */
+/* A change waiting for Confirm, in words, with everything it would set in full: what's left out here
+   is confirmed unseen. `tz`: the clock of the person who asked. */
 export function describeAction({ name, args }, titles = {}, tz) {
   const key = taskKeyOf({ name, args });
-  const k = key ? `${esc(short(key, 30))}${titles[key] ? ` _${esc(short(titles[key], 80))}_` : ''}` : '';
+  // What a field is set to: text as it is, a list or an object as JSON.
+  const value = (f, v) =>
+    v === '' || v === null
+      ? 'none'
+      : (f === 'due' || f === 'start' || f === 'date') && typeof v === 'string'
+        ? givenWhen(v, tz)
+        : esc(typeof v === 'string' ? v : JSON.stringify(v));
+  const k = key ? `${esc(key)}${titles[key] ? ` _${esc(short(titles[key], 80))}_` : ''}` : '';
   switch (name) {
     case 'complete_task':
       return `Mark ${k} done`;
@@ -124,35 +132,26 @@ export function describeAction({ name, args }, titles = {}, tz) {
     case 'update_task': {
       const changes = Object.entries(args)
         .filter(([f]) => f !== 'key')
-        .map(([f, v]) =>
-          f === 'status'
-            ? `status → ${statusName(v)}`
-            : f === 'description'
-              ? `description → “${esc(short(v, 400))}”`
-              : `${f} → ${v === '' ? 'none' : f === 'due' ? givenWhen(v, tz) : esc(short(v, 120))}`,
-        );
+        .map(([f, v]) => (f === 'status' ? `status → ${statusName(v)}` : f === 'description' ? `description → “${esc(v)}”` : `${f} → ${value(f, v)}`));
       return `Change ${k}: ${changes.join(', ')}`;
     }
-    case 'create_task':
-      return `Create “${esc(short(args.title, 120))}” in ${esc(args.project)}${args.assignee ? ` for ${esc(args.assignee)}` : ''}${args.due ? `, due ${givenWhen(args.due, tz)}` : ''}`;
+    case 'create_task': {
+      const { title, project, assignee, due, ...rest } = args;
+      const more = Object.entries(rest).map(([f, v]) => `, ${f} ${value(f, v)}`);
+      return `Create “${esc(title)}” in ${esc(project)}${assignee ? ` for ${esc(assignee)}` : ''}${due ? `, due ${givenWhen(due, tz)}` : ''}${more.join('')}`;
+    }
     case 'comment':
-      return `Comment on ${k}: “${esc(short(args.text, 400))}”`;
+      return `Comment on ${k}: “${esc(args.text)}”`;
     case 'link_thread':
       return `Link this thread to ${k}`;
     case 'delete':
       return args.kind === 'task'
         ? `Delete task ${k}`
         : args.kind === 'project'
-          ? `Delete project ${esc(short(args.ref, 30))}`
-          : `Delete ${esc(args.kind || '')} ${esc(short(args.ref, 60))}`;
+          ? `Delete project ${esc(args.ref)}`
+          : `Delete ${esc(args.kind || '')} ${esc(args.ref)}`;
     default: {
       // Any other tracker tool (the MCP ones): its name in words, then what it's given.
-      const value = (f, v) =>
-        v === '' || v === null
-          ? 'none'
-          : (f === 'due' || f === 'start' || f === 'date') && typeof v === 'string'
-            ? givenWhen(v, tz)
-            : esc(short(typeof v === 'string' ? v : JSON.stringify(v), 200));
       const what = Object.entries(args || {})
         .filter(([f]) => f !== 'key')
         .map(([f, v]) => `${f} ${value(f, v)}`);
@@ -162,25 +161,68 @@ export function describeAction({ name, args }, titles = {}, tz) {
   }
 }
 
-/* The changes as a list that fits a section (3000 characters): the first ones in full, then a count. */
+/* `text` in pieces of at most `max` characters, never cut inside a link, a date token, an escaped
+   character or an emoji. */
+function pieces(text, max) {
+  const out = [''];
+  for (const atom of text.match(/<[^<>]*>|&\w+;|[\s\S]/gu) || []) {
+    if (out.at(-1).length + atom.length > max) out.push('');
+    out[out.length - 1] += atom;
+  }
+  return out;
+}
+
+/* A section holds 3000 characters, and Slack refuses a message whose blocks add up to too much text
+   (msg_blocks_too_long). A Confirm card takes up to this many sections of changes, which leaves room
+   for the last card's outcome above it. */
+const SECTION = 2900;
+const CARD_SECTIONS = 3;
+
+/* Lines as the texts of sections, in full: a line longer than a section runs on into the next ones. */
+function sections(lines) {
+  const out = [''];
+  for (const line of lines) {
+    const last = out.at(-1);
+    if (last && line.length <= SECTION && last.length + 1 + line.length > SECTION) out.push(line);
+    else out.splice(-1, 1, ...pieces(last ? `${last}\n${line}` : line, SECTION));
+  }
+  return out;
+}
+
+const confirmTexts = (pending, requesterSlack, titles, tz) =>
+  sections([
+    `<@${requesterSlack}>, confirm ${pending.length === 1 ? 'this change' : 'these changes'}:`,
+    ...pending.map(p => `• ${describeAction(p, titles, tz)}`),
+  ]);
+
+/* How many of these changes, from the first, one Confirm card can show in full (0: not even one). */
+export function fitsCard(pending, requesterSlack, titles, tz) {
+  let n = 0;
+  while (n < pending.length && confirmTexts(pending.slice(0, n + 1), requesterSlack, titles, tz).length <= CARD_SECTIONS) n++;
+  return n;
+}
+
+/* Changes already decided, as a list that fits a section: each shortened, the first ones, then a count. */
 function changeList(pending, titles, tz) {
   const lines = [];
   let used = 0;
   for (const [i, p] of pending.entries()) {
     const line = `• ${describeAction(p, titles, tz)}`;
-    if (used + line.length > 2500) {
+    const brief = line.length > 500 ? `${pieces(line, 499)[0]}…` : line;
+    if (used + brief.length > 2500) {
       lines.push(`…and ${pending.length - i} more`);
       break;
     }
-    lines.push(line);
-    used += line.length + 1;
+    lines.push(brief);
+    used += brief.length + 1;
   }
   return lines.join('\n');
 }
 
 /* A confirmation card. `id` is the card's own (store.saveConfirmation), so a press acts on exactly
-   these changes. `tz`: the asker's clock, which the changes' dates are on. */
-export function confirmBlocks(id, pending, requesterSlack, titles, tz) {
+   these changes, all shown in full (as many as fitsCard says). `more`: how many others wait for the
+   next card. `tz`: the asker's clock, which the changes' dates are on. */
+export function confirmBlocks(id, pending, requesterSlack, titles, tz, more = 0) {
   // Deleting is the one change that can't be taken back after a while: say so, and how many.
   // (undelete: tasks and comments, for 10 minutes. A project takes its tasks, files, events and
   // views with it, for good: server/sync/rules.js projects.remove.)
@@ -198,15 +240,23 @@ export function confirmBlocks(id, pending, requesterSlack, titles, tz) {
         },
       ]
     : [];
+  const others = more
+    ? [
+        {
+          type: 'context',
+          elements: [
+            {
+              type: 'mrkdwn',
+              text: `${more} more ${more === 1 ? 'change doesn’t' : 'changes don’t'} fit here. Confirm asks about ${more === 1 ? 'it' : 'them'} next; Cancel drops ${more === 1 ? 'it' : 'them'} too.`,
+            },
+          ],
+        },
+      ]
+    : [];
   return [
-    {
-      type: 'section',
-      text: {
-        type: 'mrkdwn',
-        text: `<@${requesterSlack}>, confirm ${pending.length === 1 ? 'this change' : 'these changes'}:\n${changeList(pending, titles, tz)}`,
-      },
-    },
+    ...confirmTexts(pending, requesterSlack, titles, tz).map(text => ({ type: 'section', text: { type: 'mrkdwn', text } })),
     ...warning,
+    ...others,
     {
       type: 'actions',
       block_id: 'pending',

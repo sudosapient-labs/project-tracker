@@ -81,7 +81,8 @@ default. Plans for what comes next: [ROADMAP.md](ROADMAP.md).
 **What waits for Confirm.** By default (`SLACK_BOT_CONFIRM=edits`), changes to what already exists
 (tasks, subtasks, assignments, completions, comments, projects and their sharing, files, events,
 views, teams, members, the workspace, bots) and every delete wait for the person who asked to press
-**Confirm**. Each card acts only on the changes it shows; a new
+**Confirm**. Each card shows its changes in full and acts only on those; when there are more than fit,
+Confirm asks about the rest on the next card, and a change too long for any card isn't made. A new
 message from that person cancels it (the card says so), and it expires after a day. Changes the
 person isn't allowed to make are refused at once, without a card. Creating a task and linking a
 thread run straight away, as in Linear, as do adding a project, a copy or an undo, and the
