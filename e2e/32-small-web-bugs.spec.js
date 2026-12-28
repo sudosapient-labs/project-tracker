@@ -150,3 +150,81 @@ test('deleting a file detaches only that one from its task, not another of the s
   expect(attachments).toHaveLength(1);
   expect(attachments[0].id).not.toBe(gone);
 });
+
+test('a subtask’s open menu stays on that subtask when an earlier one is removed', async () => {
+  const drop = async id => {
+    const { subtasks } = await serverTask(bea, 'tsws');
+    await sync(bea, [{ c: 'tasks', id: 'tsws', k: 'patch', v: { subtasks: subtasks.filter(s => s.id !== id) } }]);
+    await ada.waitForTimeout(1500); // the change reaches the tab over the live stream
+  };
+  await visit(ada, '#project/swb/list');
+  await openTask(ada, 'Three steps');
+  await ada.locator('.drawer .subt .s', { hasText: 'Two' }).click();
+  await ada.locator('.drawer [data-pop="subassignee"]').click();
+  await expect(ada.locator('.pop')).toBeVisible();
+  await drop('sw1');
+  await ada.locator('#pop-q').blur(); // a render waits while someone is typing
+  await expect(ada.locator('.drawer')).toContainText('Subtask 1 of 2');
+  await ada.locator('.pop [data-a="popPick"]', { hasText: BEA.name }).click();
+  await synced(ada);
+  const who = async () => Object.fromEntries((await serverTask(ada, 'tsws')).subtasks.map(s => [s.id, s.assignee ?? null]));
+  expect(await who()).toEqual({ sw2: beaId, sw3: null });
+
+  await ada.locator('.drawer [data-a="subNav"][data-d="1"]').click();
+  await ada.locator('.drawer [data-field="subdue"]').click();
+  await ada.locator('.pop .dp-chip', { hasText: 'Tomorrow' }).click();
+  await drop('sw2');
+  await ada.locator('.pop [data-a="popDateSave"]').click();
+  await synced(ada);
+  const { subtasks } = await serverTask(ada, 'tsws');
+  expect(subtasks.map(s => [s.id, !!s.due])).toEqual([['sw3', true]]);
+});
+
+test('an open menu or Share dialog closes when what it is about is deleted', async () => {
+  // Sent outside the page, so it reaches it over the live stream like anyone else's change.
+  const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);
+  await sync(ada, [
+    project('pswg', 'SWG', 'Short lived'),
+    project('pswh', 'SWH', 'Shared briefly'),
+    task('tswg', 'pswb', 'SWB-210', 'Blocked for now'),
+    {
+      c: 'members',
+      id: 'mswg',
+      k: 'put',
+      v: { id: 'mswg', name: 'Gil Gone', email: 'gil@example.com', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', last: null, tz: '' },
+    },
+  ]);
+  const pop = ada.locator('.pop');
+
+  await visit(ada, '#project/swb/list');
+  await openTask(ada, 'Blocked for now');
+  await ada.locator('.drawer [data-pop="deps"]').click();
+  await expect(pop).toBeVisible();
+  await del('tasks', 'tswg');
+  await ada.waitForTimeout(1000);
+  await ada.locator('#pop-q').blur(); // a render waits while someone is typing
+  await expect(pop).toHaveCount(0);
+  await expect(ada.locator('.drawer')).toHaveCount(0);
+
+  await visit(ada, '#project/swg/overview');
+  await ada.locator('[data-pop="pstatus"]').first().click();
+  await expect(pop).toBeVisible();
+  await del('projects', 'pswg');
+  await expect(pop).toHaveCount(0);
+
+  await visit(ada, '#members');
+  await ada.locator('tr', { hasText: 'Gil Gone' }).locator('[data-pop="role"]').click();
+  await expect(pop).toBeVisible();
+  await del('members', 'mswg');
+  await expect(pop).toHaveCount(0);
+  await expect(ada.locator('tr', { hasText: 'Gil Gone' })).toHaveCount(0);
+
+  await visit(ada, '#project/swh/list');
+  await ada.locator('.proj-h [data-a="share"]').last().click();
+  await expect(ada.locator('.modal')).toContainText('Shared briefly');
+  await del('projects', 'pswh');
+  await ada.waitForTimeout(1000);
+  await ada.locator('#share-in').blur();
+  await expect(ada.locator('.modal')).toHaveCount(0);
+  expect(await adaErrors()).toEqual([]);
+});

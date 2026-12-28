@@ -39,7 +39,7 @@ import { viewOf } from '../shell/view-engine.js';
 import { listedIds, rowPlace } from '../components/task-list.js';
 import { closeModal, openModal, popModal } from '../overlays/modals.js';
 import { TEMPLATES, starterTasks, templateIcon, templateOf } from '../../packages/client/templates.js';
-import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
+import { closePop, dateDirty, dpHead, openPop, popGone, popSub, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
 import { projectKey } from '../core/project-key.js';
@@ -290,7 +290,7 @@ A.setPref = el => {
 A.pop = el => {
   const d = el.dataset;
   const p = S.ui.pop;
-  if (p && p.type === d.pop && p.id === d.id && p.key === d.key && p.i == (d.i != null ? +d.i : undefined) && p.field === d.field) {
+  if (p && p.type === d.pop && p.id === d.id && p.key === d.key && p.i == (d.i != null ? +d.i : undefined) && p.sid === d.sid && p.field === d.field) {
     closePop();
     return;
   }
@@ -317,7 +317,7 @@ A.popPick = el => {
   }
   if (p.type === 'subassignee') {
     const t = task(p.id);
-    const sb = t?.subtasks[p.i];
+    const sb = popSub(p);
     if (!sb) return;
     v = v || null;
     S.ui.pop = null;
@@ -370,7 +370,7 @@ function setDate(p, v, keep) {
   if (!keep) S.ui.pop = null;
   if (p.field === 'subdue') {
     const t = task(p.id);
-    const sb = t?.subtasks[p.i];
+    const sb = popSub(p);
     if (!sb) return;
     mutate(() => {
       sb.due = v;
@@ -437,7 +437,7 @@ export function saveDatePop(dismissing) {
     setTimeout(() => $('#pop-time')?.select(), 0);
     return;
   }
-  if (!dateDirty(p)) return dismissing || closePop();
+  if (!dateDirty(p) || popGone(p)) return dismissing || closePop();
   const v = p.draft;
   // When dismissing, the click that dismissed decides what happens to the popover.
   setDate(p, v, dismissing);

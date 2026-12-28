@@ -20,6 +20,7 @@ export function openPop(el, extra = {}) {
     id: d.id,
     key: d.key,
     i: d.i != null ? +d.i : undefined,
+    sid: d.sid,
     field: d.field,
     date: d.date,
     x: r.left,
@@ -68,10 +69,24 @@ export function closePop() {
 export function tgt(p) {
   return p.id === '__form' ? S.ui.form : task(p.id);
 }
+/* The subtask a popover is about, by its id: its place in the list changes when someone else adds,
+   moves or removes one. */
+export const popSub = p => task(p.id)?.subtasks.find(s => s.id === p.sid);
 /* Current value behind a date popover: a task start/due, a subtask due or a form field. */
 export function dateVal(p) {
-  const t = tgt(p);
-  return (p.field === 'subdue' ? t?.subtasks[p.i]?.due : t?.[p.field]) || null;
+  return (p.field === 'subdue' ? popSub(p)?.due : tgt(p)?.[p.field]) || null;
+}
+/* What an open menu or Share dialog is about was deleted meanwhile, by someone else: close it, as
+   there is nothing left to show or change. */
+export function popGone(p) {
+  if (p.type === 'subassignee' || p.field === 'subdue') return !popSub(p);
+  if (p.type === 'pstatus') return !proj(p.id);
+  if (p.type === 'role') return !mem(p.id);
+  return (p.type === 'deps' || p.type === 'date') && !tgt(p);
+}
+export function dropGone() {
+  if (S.ui.pop && popGone(S.ui.pop)) S.ui.pop = null;
+  S.ui.modals = S.ui.modals.filter(m => m.type !== 'share' || proj(m.id));
 }
 export const dateDirty = p => (p.draft || null) !== dateVal(p);
 /* Date popover header: the draft value and whether it matches what is saved. */
@@ -119,8 +134,7 @@ export function popHtml(p) {
       style = 'width:220px';
       break;
     case 'subassignee': {
-      const tk = task(p.id);
-      const sb = tk?.subtasks[p.i];
+      const sb = popSub(p);
       if (!sb) break;
       inner = popList(
         [
