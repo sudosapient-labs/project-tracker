@@ -4,6 +4,10 @@
 
 const MAX_MESSAGES = 60;
 const MAX_CHARS = 2000;
+// Slack sends a thread oldest first, so its latest messages are on the last page. 200 a page is what
+// Slack recommends at most; past this many pages the rest is left out, and the transcript says so.
+const PAGE = 200;
+const MAX_PAGES = 20;
 
 /* `memberOf(slackUser)`: the tracker member a Slack account is (people.js resolve: their verified
    Slack email, or a link an admin made), or null. With it, a mention reads as that member, so
@@ -77,15 +81,27 @@ export function slackContext(slack, { botUserId, botName, memberOf = null }) {
     },
 
     /* The thread's messages after `since` (all when null), oldest first, except the messages in
-       `except` (the request itself, which the agent gets separately, and the bot's placeholder).
-       Returns { transcript }. */
+       `except` (the request itself, which the agent gets separately, and the bot's placeholder):
+       the latest MAX_MESSAGES of them. Returns { transcript }. */
     async thread(channel, threadTs, { since = null, except = [] } = {}) {
-      let messages;
-      try {
-        const r = await slack.conversations.replies({ channel, ts: threadTs, limit: 200 });
-        messages = r.messages || [];
-      } catch {
-        return { transcript: '' };
+      const messages = [];
+      let cursor;
+      for (let i = 0; i < MAX_PAGES; i++) {
+        try {
+          const r = await slack.conversations.replies({
+            channel,
+            ts: threadTs,
+            limit: PAGE,
+            ...(since ? { oldest: since } : {}),
+            ...(cursor ? { cursor } : {}),
+          });
+          messages.push(...(r.messages || []));
+          cursor = r.response_metadata?.next_cursor;
+        } catch {
+          // What was read so far still helps: `cursor` still says there's more.
+          break;
+        }
+        if (!cursor) break;
       }
       const fresh = messages.filter(
         m =>
@@ -100,6 +116,7 @@ export function slackContext(slack, { botUserId, botName, memberOf = null }) {
         lines.push(`${who}: ${[text, files].filter(Boolean).join(' ')}`);
       }
       if (fresh.length > MAX_MESSAGES) lines.unshift(`(${fresh.length - MAX_MESSAGES} earlier messages not shown)`);
+      if (cursor) lines.push('(the thread goes on: its latest messages couldn’t be read)');
       return { transcript: lines.join('\n') };
     },
   };

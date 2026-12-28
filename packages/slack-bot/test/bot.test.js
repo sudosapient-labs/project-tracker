@@ -96,6 +96,44 @@ describe('mentions', () => {
     expect(msg).toContain('Request from Ada Owner:\nwhat is this about?');
   });
 
+  it('reads the latest messages of a long thread, and what’s new in it for a follow-up', async () => {
+    const w = await tracker();
+    const say = i => ({ ts: `${1000 + i}.000000`, user: 'UBEA', text: `message ${i};` });
+    const thread = Array.from({ length: 450 }, (_, i) => say(i));
+    const slack = fakeSlack({ threads: { 'C1:1000.000000': thread } });
+    const h = await harness(w, { slack, turns: [[], []] });
+    const seen = [];
+    const orig = h.agent.run.bind(h.agent);
+    h.agent.run = async args => (seen.push(args.message), orig(args));
+    await mention(h, { ts: '1450.000000', thread_ts: '1000.000000' });
+    expect(seen[0]).toContain('message 449;');
+    expect(seen[0]).toContain('message 390;');
+    expect(seen[0]).not.toContain('message 389;');
+    expect(seen[0]).toContain('(390 earlier messages not shown)');
+
+    // Say it had read up to message 440 (the fake's own timestamps aren't on this thread's clock).
+    h.store.setCursor('C1:1000.000000:UADA', '1440.000000');
+    await mention(h, { ts: '1451.000000', thread_ts: '1000.000000' });
+    expect(seen[1]).toContain('message 441;');
+    expect(seen[1]).toContain('message 449;');
+    expect(seen[1]).not.toContain('message 440;');
+  });
+
+  it('says so when it can’t reach the end of a thread', async () => {
+    const w = await tracker();
+    const thread = Array.from({ length: 450 }, (_, i) => ({ ts: `${1000 + i}.000000`, user: 'UBEA', text: `message ${i};` }));
+    const slack = fakeSlack({ threads: { 'C1:1000.000000': thread } });
+    const replies = slack.conversations.replies;
+    slack.conversations.replies = args => (args.cursor ? Promise.reject(new Error('ratelimited')) : replies(args));
+    const h = await harness(w, { slack, turns: [[]] });
+    const seen = [];
+    const orig = h.agent.run.bind(h.agent);
+    h.agent.run = async args => (seen.push(args.message), orig(args));
+    await mention(h, { ts: '1450.000000', thread_ts: '1000.000000' });
+    expect(seen[0]).toContain('message 199;');
+    expect(seen[0]).toContain('its latest messages couldn’t be read');
+  });
+
   it('refuses people the tracker doesn’t know, without running the agent', async () => {
     const w = await tracker();
     const h = await harness(w, { turns: [[call('create_task', { project: 'WEB', title: 'x' })], []] });
