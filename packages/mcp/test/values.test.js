@@ -50,6 +50,14 @@ describe('MCP tool choices match the API', () => {
     expect(compared).toBeGreaterThanOrEqual(12);
   });
 
+  it('manage_member says which of its roles an invite refuses', async () => {
+    const t = setup();
+    const spec = await (await t.app.request('/api/v1/openapi.json')).json();
+    const invite = spec.paths['/members'].post.requestBody.content['application/json'].schema.properties.role.enum;
+    const { role } = TOOLS.manage_member.inputSchema.properties;
+    expect(role.description).toBe(`Not ${role.enum.filter(r => !invite.includes(r)).join(', ')} for invite`);
+  });
+
   it('share_project offers the share route’s permission levels', async () => {
     const t = setup();
     const spec = await (await t.app.request('/api/v1/openapi.json')).json();

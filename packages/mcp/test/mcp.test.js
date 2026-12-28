@@ -841,6 +841,16 @@ describe('everything else the app does', () => {
     ]);
   });
 
+  it('edit_subtasks: null clears a note, as it does a due or an assignee', async () => {
+    const { t, ada } = await workspace();
+    const mcp = await hosted(t, await apiKey(ada));
+    const { key } = await ok(mcp, 'create_task', { project: 'WEB', title: 'Runbook' });
+    const [{ id }] = (await ok(mcp, 'edit_subtasks', { key, add: ['Draft'] })).subtasks;
+    const noted = await ok(mcp, 'edit_subtasks', { key, update: [{ id, note: 'Ask Gus', due: '2026-11-20' }] });
+    expect(noted.subtasks).toEqual([{ id, title: 'Draft', note: 'Ask Gus', due: '2026-11-20' }]);
+    expect((await ok(mcp, 'edit_subtasks', { key, update: [{ id, note: null, due: null }] })).subtasks).toEqual([{ id, title: 'Draft' }]);
+  });
+
   it('projects and teams take the icon, colour and milestones the app offers', async () => {
     const { t, ada } = await workspace();
     await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
@@ -919,6 +929,10 @@ describe('everything else the app does', () => {
     expect(await ok(gm, 'mark_notifications_read', { ids: [inbox[0].id] })).toEqual({ updated: 1 });
     expect(await ok(gm, 'list_notifications', { unread: true })).toEqual([]);
     expect(await ok(gm, 'mark_notifications_read', { all: true })).toEqual({ updated: 0 });
+    expect((await call(gm, 'mark_notifications_read', { all: true, unread: true })).text).toBe('invalid_arguments: unread needs ids; all only marks read.');
+    expect((await call(gm, 'mark_notifications_read', {})).text).toBe('invalid_arguments: Give ids, or all: true.');
+    await ok(gm, 'mark_notifications_read', { ids: [inbox[0].id], unread: true });
+    expect(await ok(gm, 'list_notifications', { unread: true })).toHaveLength(1);
     expect((await ok(gm, 'list_activity', {})).some(a => a.includes(`created ${task.key}`))).toBe(true);
     expect((await ok(mcp, 'list_tasks', { project: 'OPS', assignee: 'Gus Guest' })).map(x => x.key)).toEqual([task.key]);
 

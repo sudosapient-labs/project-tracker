@@ -729,7 +729,7 @@ export const TOOLS = {
       {
         key: KEY,
         add: arr(str(), 'Titles'),
-        update: arr(obj({ id: str(), title: str(), done: BOOL, assignee: str(), due: DATE, note: str(' clears') }, ['id'])),
+        update: arr(obj({ id: str(), title: str(), done: BOOL, assignee: str(), due: DATE, note: str('"" clears') }, ['id'])),
         remove: arr(str(), 'Subtask ids'),
         promote: str('Subtask id'),
       },
@@ -989,7 +989,7 @@ export const TOOLS = {
         who: str('Who, for resend/update/remove'),
         email: str(),
         name: str(),
-        role: enm(V.ROLES),
+        role: enm(V.ROLES, 'Not Owner for invite'),
         team: str('"" for none'),
         title: str(),
       },
@@ -1065,11 +1065,11 @@ export const TOOLS = {
   },
   mark_notifications_read: {
     annotations: writes({ destructive: false, idempotent: true }),
-    description: 'Mark notifications read (ids, or all); unread: true marks them unread.',
+    description: 'Mark notifications read (ids, or all); unread: true marks ids unread.',
     inputSchema: obj({ ids: arr(str()), all: BOOL, unread: BOOL }),
     async run(api, { ids = [], all, unread }) {
       if (all && !unread) return api.post('/notifications/read-all');
-      if (!ids.length) throw bad('Give ids, or all: true.');
+      if (!ids.length) throw bad(unread ? 'unread needs ids; all only marks read.' : 'Give ids, or all: true.');
       const r = await steps(ids.map(id => ({ what: { id }, run: async () => void (await api.patch(`/notifications/${seg(id)}`, { read: !unread })) })));
       if (r.ok === false) incomplete(r, { updated: r.done.length });
       return { updated: ids.length };
