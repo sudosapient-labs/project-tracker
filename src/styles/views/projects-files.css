@@ -116,10 +116,10 @@
   margin: 0;
   letter-spacing: -0.018em;
 }
-/* tabs bleed to the edges; the first label still starts on the gutter (tab has 10px side padding) */
+/* tabs bleed to the edges; the first label still starts on the gutter (tab has 12px side padding) */
 .proj-h .tabs {
   margin: 0 calc(-1 * var(--gutter));
-  padding: 0 calc(var(--gutter) - 10px);
+  padding: 0 calc(var(--gutter) - 12px);
 }
 .feed {
   display: flex;

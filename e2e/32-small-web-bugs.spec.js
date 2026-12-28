@@ -417,3 +417,14 @@ test('Reduce motion in Settings stills what the device setting does, added rows 
   expect(await moving()).toEqual([]);
   await ada.emulateMedia({ reducedMotion: null });
 });
+
+test('the first project tab starts on the same line as the title', async () => {
+  await visit(ada, '#project/swb/list');
+  const [title, tab] = await ada.evaluate(() => {
+    const t = document.querySelector('.proj-h .tab');
+    return [document.querySelector('.proj-h .t').getBoundingClientRect().left, t.getBoundingClientRect().left + parseFloat(getComputedStyle(t).paddingLeft)];
+  });
+  expect(tab).toBeCloseTo(title, 0);
+  expect(await adaErrors()).toEqual([]);
+  expect(await beaErrors()).toEqual([]);
+});
