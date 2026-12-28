@@ -188,6 +188,50 @@ describe('completing and reopening through the API', () => {
   });
 });
 
+describe('when the next occurrence is due', () => {
+  /* The next occurrence of a task finished through the API by Ada, on her clock. */
+  async function next(tz, fields) {
+    const { ada, key, copies } = await workspace();
+    await ada.put('/api/me/state', { prefs: { tz } });
+    await ada.sync([patch('tasks', 'trec', fields)]);
+    expect((await (await key(ada)).post('/tasks/WEB-201/complete')).status).toBe(200);
+    return copies()[0];
+  }
+  const monthly = async (tz, due) => (await next(tz, { recur: 'Monthly', due })).due;
+
+  it('Monthly is the same day next month, or its last day', async () => {
+    expect(await monthly('UTC', '2026-01-01')).toBe('2026-02-01');
+    expect(await monthly('UTC', '2026-12-15')).toBe('2027-01-15');
+    expect(await monthly('UTC', '2026-01-31')).toBe('2026-02-28');
+    expect(await monthly('UTC', '2028-01-31')).toBe('2028-02-29');
+    // From there it goes by the day it has: nothing remembers the 31st.
+    expect(await monthly('UTC', '2026-02-28')).toBe('2026-03-28');
+  });
+
+  it('a timed Monthly goes by the finisher’s day and keeps their wall-clock time across a daylight-saving change', async () => {
+    // 2:00 AM on Jan 31 in India is Jan 30 in UTC; the next is 2:00 AM on Feb 28.
+    expect(await monthly('Asia/Kolkata', '2026-01-30T20:30:00.000Z')).toBe('2026-02-27T20:30:00.000Z');
+    // 10:00 AM in New York on Feb 15 (EST) and Mar 15 (EDT).
+    expect(await monthly('America/New_York', '2026-02-15T15:00:00.000Z')).toBe('2026-03-15T14:00:00.000Z');
+  });
+
+  it('subtask dues move on by the same repeat', async () => {
+    const sub = (id, due) => ({ id, title: id, done: true, assignee: null, due });
+    const subtasks = [sub('s1', '2026-01-28'), sub('s2', '2026-01-29T20:30:00.000Z'), sub('s3', null)];
+    const dues = async recur => (await next('Asia/Kolkata', { recur, due: '2026-01-31', subtasks })).subtasks.map(s => [s.done, s.due]);
+    expect(await dues('Monthly')).toEqual([
+      [false, '2026-02-28'],
+      [false, '2026-02-27T20:30:00.000Z'],
+      [false, null],
+    ]);
+    expect(await dues('Weekly')).toEqual([
+      [false, '2026-02-04'],
+      [false, '2026-02-05T20:30:00.000Z'],
+      [false, null],
+    ]);
+  });
+});
+
 describe('migration 013', () => {
   it('links the next occurrences made before, keeping any someone has worked on', () => {
     const db = new DatabaseSync(':memory:');

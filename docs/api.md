@@ -206,8 +206,9 @@ clock.
 
 Finishing a task (`status: done`, or `…/complete`) sets `completedAt` from the server's clock;
 moving it to any other status clears it. A repeating task finished with a due date gets one next
-occurrence (due moved on by the repeat, in the key's person's time zone), however many people
-finish it at once. Reopening the task removes that occurrence again only while nobody has changed
+occurrence (its due and its subtasks' dues moved on by the repeat, in the key's person's time zone;
+Monthly is the same day next month, or that month's last day), however many people finish it at
+once. Reopening the task removes that occurrence again only while nobody has changed
 or commented on it; otherwise it stays, and finishing again adds no other.
 
 `labels`, `dependsOn` and a project's `milestones` in a `PATCH` replace the whole list with the one sent (read the task, change the

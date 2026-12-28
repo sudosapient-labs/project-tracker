@@ -92,6 +92,8 @@ export const withTime = (v, hm) => (!v ? null : hm ? D.fromWallClock(dayKey(v), 
 /* Move a value to another day, keeping its time of day. */
 export const withDay = (v, day) => (hasTime(v) ? withTime(day, timeOf(v)) : day);
 export const shiftD = (v, n) => withDay(v, iso(addD(parse(v), n)));
+/* A repeating task's due in its next occurrence, as the server will schedule it. */
+export const nextRepeat = (v, recur) => D.nextRepeat(v, recur, timeZone);
 export const isPast = v => D.isOverdue(v, timeZone);
 export const dueSoon = v => hasTime(v) && instant(v) >= Date.now() && instant(v) - Date.now() <= 2 * 36e5;
 /* Display an 'HH:MM' wall-clock time in the selected time format. */

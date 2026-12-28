@@ -12,9 +12,8 @@
      has worked on it since, whatever its timestamps say) and nobody has commented on it.
    Clients can't set any of these fields (`serverOwned` in rules.js). */
 import crypto from 'node:crypto';
-import { RECUR_DAYS } from '../../src/core/constants.js';
 import { EDIT, canSeeProject, projectLevel } from '../../src/core/access.js';
-import { shiftDays } from '../../packages/client/dates.js';
+import { nextRepeat } from '../../packages/client/dates.js';
 import { clockOf } from '../lib/clock.js';
 import { newId } from '../lib/crypto.js';
 import { Reject } from '../lib/http.js';
@@ -87,14 +86,15 @@ export function settleStatus(ctx, before, t, { create, cascade }) {
   delete t.nextId;
 }
 
-/* The next occurrence of `t`: its due (and start) moved on by the repeat in the finisher's time
-   zone, open again, subtasks unticked, no attachments; created as the app creates a task, and
-   logged. */
+/* The next occurrence of `t`: its due (and start) and its subtasks' dues moved on by the repeat in
+   the finisher's time zone, open again, subtasks unticked, no attachments; created as the app
+   creates a task, and logged. */
 function scheduleNext(ctx, t, create) {
   const p = ctx.repo.get('projects', t.project);
   // Someone who can no longer open the project isn't given the new one (it would be refused).
   const keep = m => (m != null && canSeeProject(p, ctx.repo.get('members', m)) ? m : null);
-  const due = shiftDays(t.due, RECUR_DAYS[t.recur] || 7, clockOf(ctx.repo, ctx.uid).tz);
+  const { tz } = clockOf(ctx.repo, ctx.uid);
+  const due = nextRepeat(t.due, t.recur, tz);
   const order = ctx.repo.topOrder() + 1;
   const n = create(ctx, {
     id: newId('t'),
@@ -106,7 +106,7 @@ function scheduleNext(ctx, t, create) {
     due,
     start: due,
     labels: [...(t.labels || [])],
-    subtasks: (t.subtasks || []).map(s => ({ ...s, done: false, assignee: keep(s.assignee) })),
+    subtasks: (t.subtasks || []).map(s => ({ ...s, done: false, assignee: keep(s.assignee), ...(s.due ? { due: nextRepeat(s.due, t.recur, tz) } : {}) })),
     attachments: [],
     deps: [...(t.deps || [])],
     desc: t.desc || '',

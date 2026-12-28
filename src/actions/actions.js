@@ -12,16 +12,16 @@ import {
   fmtTime,
   instant,
   iso,
+  nextRepeat,
   parse,
   parseTime,
   plural,
-  shiftD,
   today,
   uid,
   withDay,
   withTime,
 } from '../core/utils.js';
-import { PR, PSTAT, RECUR_DAYS, ST, tzCity } from '../core/constants.js';
+import { PR, PSTAT, ST, tzCity } from '../core/constants.js';
 import { whenAct } from '../core/activity.js';
 import { projectCopy } from '../core/duplicate.js';
 import { D, S, allTasks, canManage, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
@@ -124,7 +124,7 @@ export function applyPatch(t, patch) {
         delete t.prevStatus;
       }
       if (nv === 'done' && t.recur && t.due && !(t.nextId && task(t.nextId)))
-        msgs.push(`Next “${t.title}” scheduled for ${fmtDateTime(shiftD(t.due, RECUR_DAYS[t.recur] || 7))}`);
+        msgs.push(`Next “${t.title}” scheduled for ${fmtDateTime(nextRepeat(t.due, t.recur))}`);
     } else if (k === 'assignee') logAct('assigned', t, nv ? `to ${mem(nv)?.name}` : '(unassigned)');
     else if (k === 'priority') logAct('changed priority of', t, `to ${PR[nv].name}`);
     else if (k === 'due' || k === 'start') {

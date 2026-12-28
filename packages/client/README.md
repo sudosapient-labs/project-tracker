@@ -52,8 +52,8 @@ try {
 - `@sudosapient/client/dates`: the one definition of a start or due, shared with the app and the
   server. A value is `'YYYY-MM-DD'` (all day) or a UTC instant (`'2026-11-09T18:29:00.000Z'`); read
   it in a time zone with `dayOf`, `timeOf`, `label`, `instant`, `isOverdue` and `compareDue`, move it
-  with `shiftDays`, and turn what people type (`'fri 5pm'`, `'2026-11-20 17:00'`) into one with
-  `parseWhen` or `fromWallClock`. `checkWhen` is the API's input check. Don't take a timed value's day
+  with `shiftDays` (or `nextRepeat`, to a repeating task's next occurrence), and turn what people
+  type (`'fri 5pm'`, `'2026-11-20 17:00'`) into one with `parseWhen` or `fromWallClock`. `checkWhen` is the API's input check. Don't take a timed value's day
   with `slice(0, 10)`: that's its UTC day.
   `validZone` says whether something is a time zone (an IANA name such as `Asia/Dubai`, not an
   offset) and gives it spelled one way (`asia/dubai` → `Asia/Dubai`), and `modernZone` also gives an old name under today's (`Asia/Calcutta` → `Asia/Kolkata`):
