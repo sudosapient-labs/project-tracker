@@ -406,7 +406,8 @@ describe('M5 the digest reads tasks as they are now', () => {
     const mail = t.db.get("SELECT body_text FROM outbox WHERE to_addr = 'bob@example.com' AND subject LIKE '%digest%'").body_text;
     expect(mail).toContain('An update on work you no longer have access to');
     expect(mail).not.toContain('Acme pricing');
-    expect(mail).not.toMatch(/PB?-\d+/);
+    // Its key before the move (PB-…) and now (PC-…).
+    expect(mail).not.toMatch(/P[BC]-\d+/);
   });
 });
 
