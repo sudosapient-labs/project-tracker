@@ -5,6 +5,7 @@
    one message. The bot reads the activity with its own key, so the project must be one it can open,
    and a private project's alerts go only to a private channel linked to it (shownHere), whoever
    linked it and however. */
+import { isTimed } from '@sudosapient/client/dates';
 import { shownHere } from './people.js';
 import { channelProject } from './links.js';
 import { esc, when } from './slack/format.js';
@@ -42,6 +43,10 @@ export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log 
     return (await dir.member(id))?.name || 'Someone';
   }
 
+  /* What an entry says after its verb. A due or start set to a time is worded by the tracker on one
+     clock ("to Nov 10, 5:00 PM"); a channel is read on many, so it's shown on each reader's. */
+  const words = e => (isTimed(e.when) ? `${e.extra.startsWith('to ') ? 'to ' : ''}${when(e.when, tz)}` : esc(e.extra));
+
   /* One message per task: what was done to it, in order. Entries without a task (the project
      itself) get one message together. */
   async function messages(project, entries) {
@@ -57,7 +62,7 @@ export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log 
       for (const e of es) {
         const it = taskId ? ' it' : '';
         const via = e.via ? ` _(via ${esc(e.via)})_` : '';
-        lines.push(`• ${esc(await nameOf(e.by))} ${esc(e.verb)}${it}${e.extra ? ` ${esc(e.extra)}` : ''}${via}`);
+        lines.push(`• ${esc(await nameOf(e.by))} ${esc(e.verb)}${it}${e.extra ? ` ${words(e)}` : ''}${via}`);
       }
       let head = `*${esc(project.name)}*`;
       if (taskId) {
