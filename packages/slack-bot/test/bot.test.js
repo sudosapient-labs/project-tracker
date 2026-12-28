@@ -659,6 +659,19 @@ describe('/sudo', () => {
     });
   });
 
+  const shortcut = (h, text) =>
+    h.handlers.onMessageShortcut({ shortcut: { trigger_id: 't1', user: { id: 'UBEA' }, channel: { id: 'C1' }, message: { ts: '5.1', text } } });
+  const field = (view, id) => view.blocks.find(b => b.block_id === id).element.initial_value;
+
+  it('Create task on a message fills the form with people’s names, not the agent’s notes on them', async () => {
+    const w = await tracker();
+    const h = await harness(w);
+    await shortcut(h, 'Ask <@UADA> and <@UOUT> to fix login');
+    const { view } = h.slack.of('views.update').at(-1);
+    expect(field(view, 'title')).toBe('Ask @Ada Owner and @Out Sider to fix login');
+    expect(field(view, 'description')).toBe('Ask @Ada Owner and @Out Sider to fix login');
+  });
+
   it('guidance and linking are for tracker admins', async () => {
     const w = await tracker();
     const h = await harness(w);

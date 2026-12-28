@@ -638,7 +638,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   async function onMessageShortcut({ shortcut }) {
     const channel = shortcut.channel.id;
     const msg = shortcut.message;
-    const [text, permalink] = await Promise.all([reader.plain(msg.text), reader.permalink(channel, msg.ts)]).catch(() => [msg.text || '', '']);
+    const [text, permalink] = await Promise.all([reader.plain(msg.text, { names: true }), reader.permalink(channel, msg.ts)]).catch(() => [msg.text || '', '']);
     return createTaskFlow({
       triggerId: shortcut.trigger_id,
       user: shortcut.user.id,

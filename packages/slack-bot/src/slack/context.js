@@ -39,11 +39,12 @@ export function slackContext(slack, { botUserId, botName, memberOf = null }) {
   }
 
   /* <@U123> → @Ada (mentionOf), <https://x|text> → text (https://x), and the bot's own mention
-     dropped. */
-  async function plain(text) {
+     dropped. `names`: for text people read (a form), mentions are plain names. */
+  async function plain(text, { names: onlyNames = false } = {}) {
     let out = String(text || '');
     const ids = [...new Set([...out.matchAll(/<@([A-Z0-9]+)(?:\|[^>]*)?>/g)].map(m => m[1]))];
-    for (const id of ids) out = out.replaceAll(new RegExp(`<@${id}(?:\\|[^>]*)?>`, 'g'), id === botUserId ? '' : await mentionOf(id));
+    for (const id of ids)
+      out = out.replaceAll(new RegExp(`<@${id}(?:\\|[^>]*)?>`, 'g'), id === botUserId ? '' : onlyNames ? `@${await nameOf(id)}` : await mentionOf(id));
     return out
       .replace(/<(https?:\/\/[^|>]+)\|([^>]+)>/g, '$2 ($1)')
       .replace(/<(https?:\/\/[^>]+)>/g, '$1')
