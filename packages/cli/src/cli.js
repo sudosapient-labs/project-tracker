@@ -218,7 +218,7 @@ export async function run(argv, io = {}) {
     if (!url || !key) throw new UsageError('Not logged in. Run: sudo-cli login --url https://your-workspace');
     needSecure(url);
     const a = createClient({ url, key, client: 'CLI', fetch: io.fetch, sleep: io.sleep, onRetry: rateLimited });
-    // JSON output escapes control characters itself; human output gets them stripped.
+    // JSON output escapes control characters (json below); human output gets them stripped.
     if (o.json) return a;
     const wrap =
       f =>
@@ -236,7 +236,8 @@ export async function run(argv, io = {}) {
       latest: wrap(a.latest),
     };
   };
-  const json = v => print(JSON.stringify(v, null, 2));
+  // JSON.stringify leaves DEL and the C1 controls (U+009B starts an escape sequence) as they are.
+  const json = v => print(JSON.stringify(v, null, 2).replace(/[\x7f-\x9f]/g, c => `\\u00${c.charCodeAt(0).toString(16)}`));
   const who = async a => new Map((await a.all('/members')).map(m => [m.id, m.name]));
   const pad = (s, n) => String(s ?? '').padEnd(n);
   const row = (t, names, tz) =>

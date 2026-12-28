@@ -500,6 +500,19 @@ describe('output the server controls', () => {
     for (const bad of ['\x1b', '\\u001b', '\\u0007']) expect(json.err).not.toContain(bad);
     expect(JSON.parse(json.err)).toMatchObject({ error: 'Nope]52;c;cm0gLXJmIH4=[2J', code: 'forbidden[31m' });
   });
+
+  it('escapes every control character in JSON output, keeping the value', async () => {
+    const me = { name: 'A\x1b[2J\x7f\x9b2J' };
+    for (const argv of [
+      ['whoami', '--json'],
+      ['api', 'GET', '/me'],
+    ]) {
+      const r = await against(me, 200, ...argv);
+      // eslint-disable-next-line no-control-regex -- matching control characters is the point
+      expect(r.out).not.toMatch(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/);
+      expect(JSON.parse(r.out)).toEqual(me);
+    }
+  });
 });
 
 describe('credentials', () => {
