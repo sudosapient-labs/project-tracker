@@ -505,6 +505,10 @@ export const RULES = {
   activity: {
     scope: v => v.project,
     create(ctx, a) {
+      // An entry about a task belongs to the project the task is in, whichever the client names (the
+      // task may have moved since), so nobody can write in the history of a task they can't open.
+      const t = typeof a.task === 'string' && ctx.repo.get('tasks', a.task);
+      if (t) a.project = t.project;
       // Workspace-wide entries (no project) are only written by the server itself.
       if (!a.project) throw new Reject('Activity has to belong to a project.', 400);
       // Commenting logs an entry too, so people who can only comment may log that.

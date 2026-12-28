@@ -173,6 +173,26 @@ describe('A2 per-person project permissions', () => {
     expect(oks(r)).toEqual([true, true]);
   });
 
+  it('nobody logs activity on a task they can’t open by naming a project they can', async () => {
+    const { ada, bob } = await people();
+    await ada.sync([
+      put('projects', project('p1')),
+      put('projects', project('sec', { private: true })),
+      put('tasks', task('t1', 'p1')),
+      put('tasks', task('t2', 'sec')),
+    ]);
+    const act = (id, tid, pid) => put('activity', { id, by: 'x', verb: 'completed', task: tid, project: pid, at: Date.now() });
+    const r = await bob.sync([act('a1', 't2', 'p1'), act('a2', 't1', 'p1')]);
+    expect(oks(r)).toEqual([false, true]);
+    expect((await boot(ada)).activity.map(a => a.id)).not.toContain('a1');
+
+    expect((await ada.sync([act('a4', { id: 't1' }, 'p1')])).body.results[0].status).toBe(400);
+
+    // An entry logged before the task moved (both sent together, e.g. after being offline) goes with it.
+    const moved = await ada.sync([patch('tasks', 't1', { project: 'sec' }), act('a3', 't1', 'p1')]);
+    expect(moved.body.results[1]).toMatchObject({ ok: true, v: { project: 'sec' } });
+  });
+
   it('defaults: the lead has full access, listed Guests comment, and any Member edits a workspace project', async () => {
     const { ada, bob, dan, gus } = await people();
     await ada.sync([put('projects', project('p1', { members: ['mgus'], lead: 'mbob' })), put('tasks', task('t1', 'p1'))]);
