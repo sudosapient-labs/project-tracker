@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { fromWallClock } from '../packages/client/dates.js';
+import { dayOf, fromWallClock } from '../packages/client/dates.js';
 import { ownerNow, signIn, watchErrors } from './helpers.js';
 
 /* A due reads the same in the List and the Table, under the same header, and the List's Due and
@@ -11,8 +11,6 @@ const headers = { 'x-requested-with': 'sudo-sapient' };
 const PROJECT = 'Marketing Campaign Launch';
 const TITLE = 'Print the launch posters';
 const EARLY = 'Book the print shop';
-// Always more than a week away, when a due reads as its date and year and not as "Fri".
-const YEAR = new Date().getUTCFullYear();
 
 /* A member of their own with India's zone saved, so nothing the other journeys leave on the owner
    (password, zone, saved views) matters, and 01:30 there is the day before in UTC. */
@@ -20,6 +18,9 @@ const MARGARET = { name: 'Margaret Hamilton', email: 'margaret@example.com', pas
 const IST = 'Asia/Kolkata';
 const tokenOf = link => link.split('#')[1].split('/')[1];
 test.use({ timezoneId: IST });
+
+/* The year after next: always far enough off to be shown with its year, never as a weekday. */
+const YEAR = Number(dayOf(Date.now(), IST).split('-')[0]) + 2;
 
 test.beforeAll(async ({ browser }) => {
   const ctx = await browser.newContext();
@@ -37,10 +38,10 @@ test.beforeAll(async ({ browser }) => {
   ).json();
   const rest = (method, url, data) => rq.fetch('/api/v1' + url, { method, headers: { authorization: `Bearer ${token}` }, ...(data ? { data } : {}) });
   if (!(await rest('GET', '/projects/MCL')).ok()) expect((await rest('POST', '/projects', { name: PROJECT, key: 'MCL' })).status()).toBe(201);
-  // The longest due there is ("Sep 30, 2027, 12:30 PM"), and one at 01:30 in India (Dec 31 in UTC).
+  // The longest due there is (like "Sep 30, 2028, 12:30 PM"), and one at 01:30 in India (Dec 31 in UTC).
   for (const [title, due] of [
-    [TITLE, fromWallClock(`${YEAR + 1}-09-30`, '12:30', IST)],
-    [EARLY, fromWallClock(`${YEAR + 2}-01-01`, '01:30', IST)],
+    [TITLE, fromWallClock(`${YEAR}-09-30`, '12:30', IST)],
+    [EARLY, fromWallClock(`${YEAR}-01-01`, '01:30', IST)],
   ])
     expect((await rest('POST', '/tasks', { project: 'MCL', title, due })).status()).toBe(201);
   await rq.post('/api/auth/logout', { headers, data: {} });
@@ -83,8 +84,8 @@ test('a task’s due reads the same in the List and the Table, under one header'
 
   await page.goto('/#project/mcl/list');
   const list = await listDues(page);
-  expect(list[TITLE]).toBe(`Sep 30, ${YEAR + 1}, 12:30 PM`);
-  expect(list[EARLY]).toBe(`Jan 1, ${YEAR + 2}, 1:30 AM`);
+  expect(list[TITLE]).toBe(`Sep 30, ${YEAR}, 12:30 PM`);
+  expect(list[EARLY]).toBe(`Jan 1, ${YEAR}, 1:30 AM`);
   await expect(page.locator('.tlist .thead')).toContainText('Due');
   await expect(page.locator('.tlist .thead')).not.toContainText('Due date');
 

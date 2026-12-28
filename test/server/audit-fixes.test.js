@@ -193,6 +193,10 @@ describe('H1 rich text is bounded before it is sanitised', () => {
       if (!richTextProblem(html)) cleanRich(html);
       expect(performance.now() - t1).toBeLessThan(limit);
     }
+    // Tags after a CDATA opening count, closed or not: the sanitiser opens them.
+    for (const html of ['<![CDATA[x>' + fill('<b>'), '<![CDATA[<noscript><math>' + fill('<b>'), '<![CDATA[>' + '<b>'.repeat(65) + ']]>'])
+      expect(richTextProblem(html), html.slice(0, 30)).toBe('Its formatting is nested too deeply.');
+    expect(richTextProblem('<p>a <![CDATA[ b ]]> c</p>')).toBeNull();
     expect(cleanRich('<p>a</p><iframe><b>hidden</b></iframe><p>b</p>')).toBe('<p>a</p><p>b</p>');
   });
 
@@ -272,10 +276,9 @@ describe('H1 rich text is bounded before it is sanitised', () => {
       const html = (pick(rnd(5)) + unit.repeat(Math.ceil(SIZE / unit.length))).slice(0, SIZE);
       timed.push({ html, ms: run(html) });
     }
-    // The slowest few, timed again against plain text (best of 3, interleaved). Without the depth limit
-    // they take 20-60 times as long as plain text. Some markup that is let through takes up to 6 times
-    // (an unclosed <![CDATA[), so the line is between the two. Re-parsed fallback content costs less
-    // than that: the test above checks it by what is kept.
+    // The slowest few, timed again against plain text (best of 3, interleaved). Linear work takes 2-3
+    // times as long as plain text. Don't loosen this when it fails now and then: that was tags after
+    // `<![CDATA[` going uncounted (#177), at 4-6 times; no depth limit at all is 20-60 times.
     for (const { html } of timed.sort((x, y) => y.ms - x.ms).slice(0, 5)) {
       let best = Infinity;
       let base = Infinity;
@@ -283,7 +286,7 @@ describe('H1 rich text is bounded before it is sanitised', () => {
         base = Math.min(base, run(plain));
         best = Math.min(best, run(html));
       }
-      expect(best, html.slice(0, 80)).toBeLessThan(12 * base);
+      expect(best, html.slice(0, 80)).toBeLessThan(3.5 * base + 25);
     }
   });
 
