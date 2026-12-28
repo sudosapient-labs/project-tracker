@@ -40,9 +40,12 @@ export function backupUploads(uploadDir, dir) {
   const out = path.join(dir, 'uploads');
   let n = 0;
   for (const rel of fs.readdirSync(uploadDir, { recursive: true })) {
+    // An upload still arriving; it may be finished, and so renamed, by now.
+    if (rel.endsWith('.part')) continue;
     const src = path.join(uploadDir, rel);
-    const st = fs.statSync(src);
-    if (!st.isFile() || rel.endsWith('.part')) continue;
+    // Nothing there: deleted since the folder was listed.
+    const st = fs.statSync(src, { throwIfNoEntry: false });
+    if (!st?.isFile()) continue;
     const dst = path.join(out, rel);
     if (fs.existsSync(dst) && fs.statSync(dst).size === st.size) continue;
     fs.mkdirSync(path.dirname(dst), { recursive: true });

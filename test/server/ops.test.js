@@ -94,6 +94,18 @@ describe('Ops: backups include uploads and work without pnpm', () => {
     expect(backupUploads(up, out)).toBe(0);
   });
 
+  it('goes on past an upload that finished, or a file deleted, since the folder was listed', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-bku-'));
+    const up = path.join(root, 'uploads');
+    fs.mkdirSync(up);
+    // Listed, but nothing there when it's read: what a link to a missing file looks like too.
+    for (const name of ['a.part', 'b']) fs.symlinkSync(path.join(root, 'gone'), path.join(up, name));
+    fs.writeFileSync(path.join(up, 'c'), 'kept');
+    expect(backupUploads(up, path.join(root, 'backups'))).toBe(1);
+    expect(fs.readFileSync(path.join(root, 'backups', 'uploads', 'c'), 'utf8')).toBe('kept');
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
   it('`node server/scripts/backup.js` defaults to `backups` next to the database, and copies uploads', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-bks-'));
     const dbPath = path.join(root, 'data', 'sudo-sapient.db');
