@@ -36,7 +36,7 @@ export const newId = prefix => prefix + crypto.randomBytes(12).toString('base64u
 
 /* ---------- TOTP (RFC 6238, SHA-1, 6 digits, 30 s) ---------- */
 const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-export function base32Encode(buf) {
+function base32Encode(buf) {
   let bits = 0,
     val = 0,
     out = '';
@@ -51,7 +51,7 @@ export function base32Encode(buf) {
   if (bits > 0) out += B32[(val << (5 - bits)) & 31];
   return out;
 }
-export function base32Decode(s) {
+function base32Decode(s) {
   const clean = s.replace(/=+$/, '').replace(/\s/g, '').toUpperCase();
   let bits = 0,
     val = 0;

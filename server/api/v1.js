@@ -19,7 +19,7 @@ import { openapi } from './openapi.js';
 import * as S from './schemas.js';
 import { registerMore } from './v1-more.js';
 
-export class ApiFail extends Error {
+class ApiFail extends Error {
   constructor(status, message, code, field, retryAfter) {
     super(message);
     Object.assign(this, { status, code, field, retryAfter });
@@ -34,7 +34,7 @@ const notFound = (what, field) => new ApiFail(404, `No ${what} with that id or k
    request only. The time format stays the key's person's. Nothing is saved, and what the server
    does for other people (notifications, reminders, repeats) keeps their own clocks. A value that
    isn't a zone is ignored. */
-export const TIME_ZONE_HEADER = 'Sudo-Time-Zone';
+const TIME_ZONE_HEADER = 'Sudo-Time-Zone';
 const askedZone = c => validTz((c.req.header(TIME_ZONE_HEADER) || '').trim());
 const onAsked = (own, asked) => (asked ? { ...own, tz: asked } : own);
 const clockOf = x => onAsked(memberClock(x.repo, x.me.id), x.askedTz);

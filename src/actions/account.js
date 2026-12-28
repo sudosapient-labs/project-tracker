@@ -45,7 +45,7 @@ A.savePassword = async () => {
 };
 
 /* Settings → Sessions shows live data: refresh the list whenever the section opens. */
-export async function refreshSessions() {
+async function refreshSessions() {
   try {
     D().sessions = await get('/api/auth/sessions');
     if (S.ui.route === 'settings') render();

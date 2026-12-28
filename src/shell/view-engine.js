@@ -83,7 +83,7 @@ function dueGroup(t) {
   const n = diffD(parse(t.due), today());
   return n < 0 ? 'earlier' : n === 0 ? 'today' : n <= 7 ? 'week' : 'later';
 }
-export function matchF(t, f) {
+function matchF(t, f) {
   if (!f.v || !f.v.length) return true;
   let hit;
   if (f.f === 'labels') hit = f.v.some(v => t.labels.includes(v));
@@ -167,7 +167,7 @@ export function groupTasks(ts, g) {
   });
   return g === 'status' || g === 'priority' ? groups : groups.filter(G => G.tasks.length);
 }
-export function filterChips(key) {
+function filterChips(key) {
   const v = viewOf(key);
   if (!v.filters.length) return '';
   const chips = v.filters

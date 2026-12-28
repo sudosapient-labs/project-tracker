@@ -23,7 +23,7 @@ const fieldRows = s =>
     )
     .join('');
 
-export function renderDocs(spec, { rateLimit }) {
+function renderDocs(spec, { rateLimit }) {
   const ops = Object.entries(spec.paths).flatMap(([path, m]) => Object.entries(m).map(([method, op]) => ({ path, method, op })));
   const byTag = spec.tags.map(t => [t.name, ops.filter(o => o.op.tags[0] === t.name)]);
   const opHtml = ({ path, method, op }) => {

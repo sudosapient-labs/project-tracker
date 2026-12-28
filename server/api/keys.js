@@ -10,7 +10,7 @@
 import { z } from 'zod';
 import { newId, sha256, token } from '../lib/crypto.js';
 
-export const KEY_PREFIX = 'ssk_';
+const KEY_PREFIX = 'ssk_';
 export const MAX_KEYS = 25;
 /* What a new key takes, and the budget personal and bot keys share. */
 export const keyFields = {

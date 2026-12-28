@@ -21,7 +21,7 @@ export function rowPlace(el) {
 /* Label and grid track of each list column. Due fits the longest date ("Sep 30, 2027, 12:30 PM") and
    reads as in the Table (both use relDate). Project takes a share of spare room so a long name isn't
    cut short beside empty space; every row uses the same template, so the columns still line up. */
-export const LCOLS = {
+const LCOLS = {
   status: ['Status', '126px'],
   assignee: ['Assignee', '150px'],
   priority: ['Priority', '108px'],
@@ -42,7 +42,7 @@ export function cellPrio(t) {
 export function cellDue(t) {
   return `<button class="pillbtn ${t.due ? (isOver(t) ? 'over' : '') : 'empty'}" data-a="pop" data-pop="date" data-field="due" data-id="${t.id}" aria-label="Due date">${t.due ? `${ic('calendar', 13)}<span class="num">${relDate(t.due)}</span>` : `${ic('calendar', 13)}<span>Set date</span>`}</button>`;
 }
-export function cellLabels(t) {
+function cellLabels(t) {
   return `<button class="pillbtn ${t.labels.length ? '' : 'empty'}" data-a="pop" data-pop="labels" data-id="${t.id}" aria-label="Labels" style="gap:4px;overflow:hidden">${t.labels.length ? t.labels.slice(0, 2).map(lbl).join('') + (t.labels.length > 2 ? `<span class="faint" style="font-size:11px">+${t.labels.length - 2}</span>` : '') : `${ic('tag', 13)}<span>Add</span>`}</button>`;
 }
 export function cellProject(t) {

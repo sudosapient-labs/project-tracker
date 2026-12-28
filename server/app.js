@@ -52,7 +52,7 @@ const TURNSTILE = 'https://challenges.cloudflare.com';
 // per-instance probe host), the probes on several ports (a host alone in CSP means 443).
 const PROTECT = 'https://*.protect.clerk.com';
 const PROTECT_ANY_PORT = 'https://*.protect.clerk.com:*';
-export function clerkSources(clerk) {
+function clerkSources(clerk) {
   const fapi = clerk && clerkFrontendApi(clerk.publishableKey);
   if (!fapi) return { script: [], connect: [], img: [], frame: [], worker: [] };
   return {

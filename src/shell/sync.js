@@ -639,7 +639,7 @@ let exitSends = null;
 let exitCtl = null;
 let exitOps = null;
 /* The ops, from the first, that fit in one keepalive request of `budget` bytes. */
-export function keepaliveBatch(ops, budget = KEEPALIVE_BYTES) {
+function keepaliveBatch(ops, budget = KEEPALIVE_BYTES) {
   const out = [];
   let left = budget - 12; // {"ops":[]}
   for (const op of ops) {
@@ -955,7 +955,7 @@ export function connectLive() {
     liveDelay = Math.min(liveDelay * 2, 30_000);
   };
 }
-export function disconnectLive() {
+function disconnectLive() {
   clearTimeout(liveT);
   if (live) live.close();
   live = null;

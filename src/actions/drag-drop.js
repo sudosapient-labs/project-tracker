@@ -7,8 +7,8 @@ import { fxSet, render } from '../shell/render.js';
 import { viewOf } from '../shell/view-engine.js';
 import { A, applyPatch, handleFiles, updateTask } from './actions.js';
 
-export let DRAG = null;
-export function clearDropMarks() {
+let DRAG = null;
+function clearDropMarks() {
   $$('.drop-line').forEach(x => x.remove());
   $$('.over').forEach(x => x.classList.remove('over'));
   $$('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));

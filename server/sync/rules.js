@@ -287,7 +287,7 @@ function deleteFileRow(ctx, f) {
 
 /* The keys someone made for bots stop working when they can no longer manage bots: they're removed,
    or they stop being an Owner or Admin. Their own personal keys aren't bot keys and stay. */
-export function revokeBotKeysMadeBy(ctx, uid) {
+function revokeBotKeysMadeBy(ctx, uid) {
   ctx.db.run('DELETE FROM api_keys WHERE created_by = ? AND user_id <> ?', uid, uid);
 }
 

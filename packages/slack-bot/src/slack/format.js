@@ -120,7 +120,7 @@ export const taskKeyOf = ({ name, args = {} }) => args.key || ((name === 'delete
 
 /* A change waiting for Confirm, in words, with everything it would set in full: what's left out here
    is confirmed unseen. `tz`: the clock of the person who asked. */
-export function describeAction({ name, args }, titles = {}, tz) {
+function describeAction({ name, args }, titles = {}, tz) {
   const key = taskKeyOf({ name, args });
   // What a field is set to: text as it is, dates as dates wherever they are, the rest as JSON.
   const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v);

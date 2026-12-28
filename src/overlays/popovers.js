@@ -73,7 +73,7 @@ export function tgt(p) {
    moves or removes one. */
 export const popSub = p => task(p.id)?.subtasks.find(s => s.id === p.sid);
 /* Current value behind a date popover: a task start/due, a subtask due or a form field. */
-export function dateVal(p) {
+function dateVal(p) {
   return (p.field === 'subdue' ? popSub(p)?.due : tgt(p)?.[p.field]) || null;
 }
 /* What an open menu or Share dialog is about was deleted meanwhile, by someone else: close it, as
@@ -99,13 +99,13 @@ export function dpHead(p) {
   const state = dateDirty(p) ? `<span class="dp-state dirty">Unsaved</span>` : v ? `<span class="dp-state ok">${ic('check', 12)}Saved</span>` : '';
   return `<div class="dp-head"><span class="dp-sum trunc">${sum}</span>${state}</div>`;
 }
-export function popList(items, opt = {}) {
+function popList(items, opt = {}) {
   const q = (S.ui.pop.q || '').toLowerCase();
   const list = items.filter(it => !q || it.name.toLowerCase().includes(q));
   return `${opt.search ? `<div class="pin"><input data-pop-q data-in="popQ" id="pop-q" placeholder="${opt.search}" value="${esc(S.ui.pop.q || '')}" aria-label="${opt.search}"></div>` : ''}
     ${list.map(it => `<button class="mi" data-a="${it.act || 'popPick'}" data-v="${esc(it.id)}" role="menuitemradio" aria-checked="${!!it.on}">${it.html || ''}<span class="trunc">${esc(it.name)}</span>${it.kbd ? `<span class="r"><kbd>${it.kbd}</kbd></span>` : ''}${it.on ? `<span class="ck">${ic('check', 14)}</span>` : ''}</button>`).join('') || `<div class="mi faint" style="cursor:default">No matches</div>`}`;
 }
-export function miniCal(p, val) {
+function miniCal(p, val) {
   const m = parse(p.m);
   const first = new Date(m.getFullYear(), m.getMonth(), 1);
   const start = startOfWeek(first);
@@ -396,7 +396,7 @@ export function popHtml(p) {
   if (!inner) return '';
   return `<div class="pop floating ${cls} ${S.ui.fx.pop ? 'enter' : ''}" role="menu" style="left:${p.x}px;top:${p.y}px;${style}" data-pop-root>${inner}</div>`;
 }
-export function filterBuilder(p) {
+function filterBuilder(p) {
   const v = viewOf(p.key);
   const rows = v.filters
     .map((f, i) => {

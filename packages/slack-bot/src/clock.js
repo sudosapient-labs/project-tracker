@@ -40,7 +40,7 @@ export function clockOf(member, { slackTz = null, fallback }) {
   return { tz: fallback, source: 'fallback' };
 }
 
-export const PROFILE_TTL = 5 * 60_000;
+const PROFILE_TTL = 5 * 60_000;
 
 /* Slack users' profile zones (for when the tracker doesn't say), each cached for `ttl`. `remember` takes a users.info answer someone
    else already fetched (people.js), so the profile isn't asked for twice. */

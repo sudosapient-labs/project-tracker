@@ -18,7 +18,7 @@ export const initials = name =>
 /* Ids are minted on the client and must stay unique across everyone's devices. */
 export const uid = (p = 'x') => p + randomHex(14);
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-export const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 export const MOD = isMac ? '⌘' : 'Ctrl';
 /* A screen used by touch (a phone, a tablet): nothing there may depend on hovering, and the system
    Back button closes what's open first (actions/back.js). The same test as the CSS's (hover: none). */
@@ -55,16 +55,16 @@ export const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 export const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export const WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 /* Set from preferences on every render (core/theme.js), so utils never depends on the store. */
-export let dateFormat = 'MMM d';
+let dateFormat = 'MMM d';
 export function setDateFormat(f) {
   dateFormat = f || 'MMM d';
 }
 /* Whose clock: set from core/clock.js (store.js on load, theme.js on every render). */
-export let timeZone = 'UTC';
+let timeZone = 'UTC';
 export function setTimeZone(tz) {
   if (tz) timeZone = tz;
 }
-export let timeFormat = '12';
+let timeFormat = '12';
 export function setTimeFormat(f) {
   timeFormat = String(f) === '24' ? '24' : '12';
 }

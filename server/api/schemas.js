@@ -136,7 +136,7 @@ export const Revoked = named(
   'The key that made the request is revoked and no longer works.',
 );
 
-export const Subtask = named(
+const Subtask = named(
   'Subtask',
   z.object({
     id: z.string(),

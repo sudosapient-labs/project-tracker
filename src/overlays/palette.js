@@ -30,7 +30,7 @@ function projectSuggestions() {
   ];
 }
 
-export function commands() {
+function commands() {
   return [
     { id: 'c-task', name: 'Create task', icon: 'plus', kbd: 'N', run: () => A.newTask(document.body) },
     { id: 'c-proj', name: 'Create project', icon: 'folder-plus', kbd: 'P', run: () => A.newProject() },
@@ -66,7 +66,7 @@ export function commands() {
     { id: 'c-out', name: 'Sign out', icon: 'log-out', run: () => A.signOut() },
   ];
 }
-export function paletteItems() {
+function paletteItems() {
   const pl = S.ui.palette;
   const q = pl.q.trim();
   const ql = q.toLowerCase();

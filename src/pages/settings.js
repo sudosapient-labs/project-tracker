@@ -13,7 +13,7 @@ import { pushHere, pushPermission, pushSupport, wantsPush } from '../actions/pus
 /* The day a moment (Unix ms: a key made, a key that expires) falls on, on the reader's clock. */
 const when = ms => (ms ? fmtDate(dayKey(ms)) : '');
 
-export const SET_NAV = [
+const SET_NAV = [
   [
     'General',
     [
@@ -64,7 +64,7 @@ export const SET_NAV = [
    row's title (its `data-row-label` becomes aria-labelledby), so a screen reader says "Mentions",
    not the setting's key. */
 let rows = 0;
-export function srow(t, d, ctl) {
+function srow(t, d, ctl) {
   const id = `srow-${++rows}`;
   const named = ctl.replace(/ data-row-label\b/g, ` aria-labelledby="${id}"`);
   return `<div class="srow"><div><div class="t"${named === ctl ? '' : ` id="${id}"`}>${t}</div>${d ? `<div class="d">${d}</div>` : ''}</div><div class="row">${named}</div></div>`;
@@ -133,8 +133,8 @@ function pushDevice(np) {
     `<button class="btn btn-primary btn-sm" data-a="pushHere" ${pushHere.busy ? 'disabled' : ''}>${ic('bell', 14)}Turn on push on this device</button>`,
   );
 }
-export const tog = (k, on, src = 'pref') => `<input type="checkbox" class="toggle" data-in="${src}Toggle" data-k="${k}" ${on ? 'checked' : ''} data-row-label>`;
-export const sel = (k, opts, v) =>
+const tog = (k, on, src = 'pref') => `<input type="checkbox" class="toggle" data-in="${src}Toggle" data-k="${k}" ${on ? 'checked' : ''} data-row-label>`;
+const sel = (k, opts, v) =>
   `<select class="select" style="width:auto;min-width:180px" data-in="prefSel" data-k="${k}" data-row-label>${opts
     .map(o => {
       const [val, n] = Array.isArray(o) ? o : [o, o];
@@ -143,7 +143,7 @@ export const sel = (k, opts, v) =>
     .join('')}</select>`;
 /* A time zone picker: the common zones, then every other one. `v` is listed even if this browser
    doesn't know it; `none` labels an empty first choice. */
-export function zoneSel(attrs, v, none = '') {
+function zoneSel(attrs, v, none = '') {
   const all = timeZones();
   const opt = z => `<option value="${esc(z.id)}" ${z.id === v ? 'selected' : ''}>${esc(z.name)}</option>`;
   const unknown = v && !all.some(z => z.id === v) ? [{ id: v, name: tzCity(v) }] : [];
@@ -174,7 +174,7 @@ export function pageSettings() {
     <div class="set-body" data-keep="set:${esc(sec)}"><div class="set-in">${settingsBody(sec, title[1])}</div></div>
   </div>`;
 }
-export function settingsBody(sec, title) {
+function settingsBody(sec, title) {
   const P = S.prefs;
   const d = D();
   const np = d.notifPrefs;

@@ -92,7 +92,7 @@ const sameSecret = (a, b) => typeof a === 'string' && sha256(a) === sha256(b);
 /* A current authenticator code (each time step works once) or an unused recovery code. Accepting
    one uses it up. Both are checked against the stored row as it is now, not the copy read when the
    request started, and consumed with a conditional UPDATE, so concurrent requests can't share one. */
-export function useSecondFactor(db, config, userId, raw) {
+function useSecondFactor(db, config, userId, raw) {
   const code = String(raw || '').replace(/\s/g, '');
   const user = db.get('SELECT totp_secret, recovery_codes FROM users WHERE id = ?', userId);
   if (!user) return false;
@@ -224,7 +224,7 @@ const passwordFailKey = em => `login-fail:${em}`;
 const confirmKey = user => `pw-confirm:${user.id}`;
 const PASSWORD_LOCKED = 'Too many incorrect passwords for this account. Try again in 15 minutes.';
 /* true, false, or 'locked' when the person's budget is used up (nothing was checked). */
-export async function checkPassword(limit, user, pw) {
+async function checkPassword(limit, user, pw) {
   const key = confirmKey(user);
   if (!limit.hit(key, LOGIN_FAILS, LOGIN_FAIL_MS)) return 'locked';
   const ok = await verifyPassword(pw, user.password_hash);
@@ -235,7 +235,7 @@ export async function checkPassword(limit, user, pw) {
 /* With Clerk on, Clerk owns passwords, two-factor, email and sessions: the app's own endpoints for
    them answer 410 (routes below), and what used to ask for the current password asks for a recent
    Clerk verification instead (confirmIdentity). */
-export const CLERK_MODE = { error: 'Sign-in is managed by Clerk on this server. Use Settings → Account.', code: 'clerk_mode' };
+const CLERK_MODE = { error: 'Sign-in is managed by Clerk on this server. Use Settings → Account.', code: 'clerk_mode' };
 const CLERK_OWNS = [
   'POST /signup',
   'POST /login',
@@ -261,7 +261,7 @@ const clerkOwns = (method, path) =>
 
 /* How recently (minutes) the person must have verified their first factor with Clerk for an action
    that used to ask for the password. */
-export const REVERIFY_MINUTES = 10;
+const REVERIFY_MINUTES = 10;
 const REVERIFY = { error: 'Confirm it’s you to continue.', code: 'reverify' };
 /* The `password` an action asks for: required without Clerk; with Clerk, none (a Clerk-Token header
    instead, see confirmIdentity). */
@@ -287,7 +287,7 @@ export async function confirmIdentity(c, limit, password, opts) {
   return null;
 }
 /* checkPassword as a route answers it: null when the password is right, else the error response. */
-export async function passwordError(c, limit, pw, { field = 'password', error = 'Your password is incorrect.' } = {}) {
+async function passwordError(c, limit, pw, { field = 'password', error = 'Your password is incorrect.' } = {}) {
   const ok = await checkPassword(limit, c.var.auth.user, pw);
   if (ok === true) return null;
   if (ok === 'locked') {

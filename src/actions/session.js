@@ -76,7 +76,7 @@ function adoptBrowserZone() {
 let reloading = null;
 let again = false;
 /* Re-read everything from the server (after reconnecting, or when access changed). */
-export function reload() {
+function reload() {
   // Asked again while one is loading: its data may be from before what this one is for (a change
   // missed while the live stream was down), so another follows it.
   if (reloading) {
@@ -469,7 +469,7 @@ A.doSignup = async () => {
   }
 };
 
-export function startResend() {
+function startResend() {
   S.ui.resendT = 30;
   clearInterval(startResend._i);
   startResend._i = setInterval(() => {

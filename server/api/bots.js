@@ -12,7 +12,7 @@ import { BOT_ROLES } from '../../packages/client/values.js';
 export { BOT_ROLES };
 export const MAX_BOTS = 50;
 /* RFC 2606 reserves `.invalid`: no address on it can ever receive mail. */
-export const BOT_DOMAIN = 'bot.invalid';
+const BOT_DOMAIN = 'bot.invalid';
 
 const botRows = db =>
   db.all("SELECT u.id, u.created_at, m.data FROM users u JOIN members m ON m.id = u.id WHERE u.kind = 'bot' ORDER BY u.created_at, u.rowid");

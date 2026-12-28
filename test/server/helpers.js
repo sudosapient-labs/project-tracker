@@ -28,7 +28,7 @@ export function setup(env = {}, deps = {}) {
 }
 
 /* Keeps every cookie the server sets (session and device), like a browser would. */
-export function client(app, { ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Chrome/130.0', clientId } = {}) {
+function client(app, { ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Chrome/130.0', clientId } = {}) {
   const jar = new Map();
   const cookieHeader = () => [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
   async function req(method, url, body, headers = {}) {

@@ -55,7 +55,7 @@ export const A = {},
 /* ---------- task mutations ---------- */
 /* The next key this tab expects the server to give: one past the project's counter (which only the
    server moves) and every key already in the project. The server keeps it if it's still free. */
-export function nextKey(p) {
+function nextKey(p) {
   const prefix = p.key + '-';
   const top = D().tasks.reduce((n, t) => (t.key?.startsWith(prefix) ? Math.max(n, +t.key.slice(prefix.length) || 0) : n), p.seq || 200);
   return prefix + (top + 1);
@@ -178,7 +178,7 @@ export function restore(snap) {
   save();
   render();
 }
-export async function copy(text, msg = 'Link copied') {
+async function copy(text, msg = 'Link copied') {
   try {
     await navigator.clipboard.writeText(text);
     toast(msg);
@@ -199,11 +199,11 @@ export async function busy(id, fn) {
     n?.removeAttribute('aria-busy');
   }
 }
-export function curProjectId() {
+function curProjectId() {
   if (S.ui.route === 'project') return S.ui.params.id;
   return null;
 }
-export function projectFromKey(key) {
+function projectFromKey(key) {
   if (!key) return null;
   if (key.startsWith('p:')) return key.slice(2);
   if (key.startsWith('sv:')) return D().savedViews.find(v => v.id === key.slice(3))?.project;
@@ -474,7 +474,7 @@ IN.popQ = el => {
     render();
   }
 };
-export const ctxTo = type => () => {
+const ctxTo = type => () => {
   S.ui.pop = { ...S.ui.pop, type, q: '' };
   if (type === 'date') S.ui.pop.m = iso(today());
   render();
@@ -1154,7 +1154,7 @@ function writeDesc(ed) {
 /* Someone else saved a description of `t` while this person was editing theirs (`mine`, not saved).
    Both are shown; they keep theirs (Cancel) or write `mine` over it, knowingly. One dialog per task:
    a later clash updates it with the newer text. */
-export function descConflict(t, mine) {
+function descConflict(t, mine) {
   const open = S.ui.modals.find(x => x.descConflict === t.id);
   const box = html =>
     `<div class="rte-body" style="margin-top:6px;padding:8px 10px;border:1px solid var(--border);border-radius:0;max-height:160px;overflow:auto">${richHtml(html) || '<i>Empty</i>'}</div>`;
@@ -1435,7 +1435,7 @@ function viewTasks(key) {
   const pid = projectFromKey(key);
   return applyView(pid ? tasksOf(pid) : allTasks(), viewOf(key));
 }
-export function colTasks(key, st) {
+function colTasks(key, st) {
   return viewTasks(key).filter(t => t.status === st);
 }
 A.colDoneAll = el => {
@@ -1559,7 +1559,7 @@ A.pformSet = el => {
   render();
 };
 export const makeKey = name => projectKey(name, k => D().projects.some(p => p.key === k));
-export function createProject(f, tmplId) {
+function createProject(f, tmplId) {
   const p = {
     id: uid('p'),
     key: makeKey(f.name),

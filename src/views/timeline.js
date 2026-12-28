@@ -8,7 +8,7 @@ import { startOfWeek } from './calendar.js';
 
 /* The grouping a timeline uses. The setting is shared by every timeline; inside a project every task
    is in that project, so Project groups by Status there instead (the setting itself stays Project). */
-export const tlGroupOf = p => (p && S.ui.tlGroup === 'project' ? 'status' : S.ui.tlGroup);
+const tlGroupOf = p => (p && S.ui.tlGroup === 'project' ? 'status' : S.ui.tlGroup);
 export function tlControls(key, p = null) {
   const g = tlGroupOf(p);
   return `${seg(
@@ -157,7 +157,7 @@ export function timelineHtml(ts, key, p) {
    by the day it falls on there), and each label may only use
    the room up to the next diamond. Long names are cut with an ellipsis, cramped ones show just the
    diamond; the full name and date are always in the hover tooltip. Labels never overlap. */
-export function msLane(ms, X, dw, y) {
+function msLane(ms, X, dw, y) {
   const byDate = {};
   ms.forEach(m => (byDate[dayKey(m.date)] ||= []).push(m));
   const pts = Object.entries(byDate)

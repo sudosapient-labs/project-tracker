@@ -115,7 +115,7 @@ export const S = {
 /* `save()` marks the store dirty. The sync layer (shell/sync.js) registers the handler that diffs
    S.data against what the server last confirmed and sends the changes. */
 export const saveHooks = { onSave: () => {} };
-export let _saveT;
+let _saveT;
 export function save() {
   document.documentElement.dataset.sync = 'saving';
   clearTimeout(_saveT);
@@ -146,7 +146,7 @@ export const visibleProjects = () =>
 /* What I may do in a project (core/access.js; the server enforces the same rules). Private projects
    are visible to their members only; guests only see projects they're added to. Projects I can't
    open arrive as stubs: id, key, name, icon, colour, lead (and, for admins, who has access). */
-export const projLevel = p => projectLevel(p, me());
+const projLevel = p => projectLevel(p, me());
 export const canSee = p => projLevel(p) > 0;
 export const canComment = p => projLevel(p) >= COMMENT;
 export const canEdit = p => projLevel(p) >= EDIT;
@@ -183,7 +183,7 @@ export function logAct(verb, t, extra = '') {
 }
 
 /* ---------- teams (workspace data) ---------- */
-export const NO_TEAM = { id: '', name: 'No team', icon: 'users', c: '#8A867E', desc: '' };
+const NO_TEAM = { id: '', name: 'No team', icon: 'users', c: '#8A867E', desc: '' };
 export const teamsList = () => D().teams;
 export function team(id) {
   return teamsList().find(t => t.id === id) || null;

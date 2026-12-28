@@ -38,7 +38,7 @@ const TYPES = {
   xls: 'application/vnd.ms-excel',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
-export const contentType = file => TYPES[path.extname(file).slice(1).toLowerCase()] || 'application/octet-stream';
+const contentType = file => TYPES[path.extname(file).slice(1).toLowerCase()] || 'application/octet-stream';
 
 /* A file name the server sent, made safe to create in a directory: its last path part, without
    control characters, never "", "." or "..". */
