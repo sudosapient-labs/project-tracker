@@ -672,6 +672,17 @@ describe('/sudo', () => {
     expect(field(view, 'description')).toBe('Ask @Ada Owner and @Out Sider to fix login');
   });
 
+  it('and opens before anything is looked up, within Slack’s 3 seconds', async () => {
+    const w = await tracker();
+    const h = await harness(w);
+    await shortcut(h, 'Ask <@UADA> to fix login');
+    expect(h.slack.calls[0].method).toBe('views.open');
+    expect(JSON.parse(h.slack.of('views.update').at(-1).view.private_metadata)).toMatchObject({
+      threadTs: '5.1',
+      permalink: 'https://slack.test/archives/C1/p51',
+    });
+  });
+
   it('guidance and linking are for tracker admins', async () => {
     const w = await tracker();
     const h = await harness(w);

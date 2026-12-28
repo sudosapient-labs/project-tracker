@@ -439,15 +439,16 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   ].join('\n');
 
   /* The create-task modal. Slack allows only 3 seconds between the click and opening a modal, so a
-     loading view opens first and the form replaces it once people and projects are looked up. */
-  async function createTaskFlow({ triggerId, user, channel, title = '', description = '', meta }) {
+     loading view opens first and the form replaces it once people and projects are looked up. `fill`:
+     what to fill the form with ({ title, description, meta }), looked up after that too. */
+  async function createTaskFlow({ triggerId, user, channel, fill }) {
     const opened = await slack.views.open({ trigger_id: triggerId, view: loadingModal() });
     const show = view => slack.views.update({ view_id: opened.view?.id, view });
     const who = await people.resolve(user);
     if (!who.member) return show(messageModal('Create task', unmatchedText(who, config.name)));
     const tz = await tzOf(user, who.member);
     const theirs = as(who.member, tz).dir;
-    const [visible, members] = await Promise.all([theirs.visible(who.member), theirs.members()]);
+    const [visible, members, { title = '', description = '', meta }] = await Promise.all([theirs.visible(who.member), theirs.members(), fill()]);
     const projects = visible.filter(p => !p.archived && level(p, who.member) >= EDIT);
     if (!projects.length) return show(messageModal('Create task', 'There’s no project you can add tasks to.'));
     return show(
@@ -481,8 +482,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         triggerId: command.trigger_id,
         user: command.user_id,
         channel: command.channel_id,
-        title,
-        meta: { channel: command.channel_id },
+        fill: () => ({ title, meta: { channel: command.channel_id } }),
       });
     }
 
@@ -638,14 +638,22 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   async function onMessageShortcut({ shortcut }) {
     const channel = shortcut.channel.id;
     const msg = shortcut.message;
-    const [text, permalink] = await Promise.all([reader.plain(msg.text, { names: true }), reader.permalink(channel, msg.ts)]).catch(() => [msg.text || '', '']);
+    const fill = async () => {
+      const [text, permalink] = await Promise.all([reader.plain(msg.text, { names: true }), reader.permalink(channel, msg.ts)]).catch(() => [
+        msg.text || '',
+        '',
+      ]);
+      return {
+        title: (text.split('\n').find(Boolean) || '').slice(0, 120),
+        description: text,
+        meta: { channel, threadTs: msg.thread_ts || msg.ts, permalink },
+      };
+    };
     return createTaskFlow({
       triggerId: shortcut.trigger_id,
       user: shortcut.user.id,
       channel,
-      title: (text.split('\n').find(Boolean) || '').slice(0, 120),
-      description: text,
-      meta: { channel, threadTs: msg.thread_ts || msg.ts, permalink },
+      fill,
     });
   }
 
