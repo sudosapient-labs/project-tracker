@@ -48,8 +48,9 @@ How Sudo Sapient protects accounts and data. Production behaviour applies whenev
 - Actions that otherwise ask for the current password need a recent Clerk verification instead: a
   Clerk session token (`Clerk-Token` header) for the same person, with a first-factor verification in
   the last 10 minutes. A signed-in browser alone, or someone else's token, gets `403 reverify`.
-- The Content-Security-Policy allows Clerk's Frontend API, `img.clerk.com` and Cloudflare's bot check
-  only while Clerk is on.
+- The Content-Security-Policy allows Clerk's Frontend API, `img.clerk.com`, Cloudflare's bot check and
+  Clerk Protect (`*.protect.clerk.com`, for scripts, frames and, on any port, requests) only while
+  Clerk is on. Without Clerk Protect, Clerk refuses every sign-up.
 
 ## Sign-in throttling and device cookies
 
@@ -177,11 +178,12 @@ open` only opens (or prints) a link on the workspace's own origin.
   one, no sign-in, reset, verify, invite or email-change link can be issued for one, a session row
   for one is ignored, and the mailer drops any `.invalid` address. Notifications (and so email and
   push) skip bots, and @mentions can't reach them.
-- Only Owners and Admins, with a signed-in session and its CSRF header, create, rename, re-scope and
-  remove bots and their keys (`/api/bots`); creating a key also needs the admin's current password.
-  Requests carrying a bearer key are refused (`403`), even alongside a session. Bots can only be
-  Members or Guests, and `kind` is server-owned: sync can't rename or promote a bot, or turn a
-  person into one.
+- Only Owners and Admins create, rename, re-scope and remove bots and revoke their keys: in Settings
+  (`/api/bots`, with a signed-in session and its CSRF header) or with their own Read and write API key
+  (`/api/v1/bots`). So a leaked admin key can do all of that. Only a session can make a bot's key, with
+  the admin's current password: `/api/bots` refuses requests carrying a bearer key (`403`), even
+  alongside a session, and `/api/v1` has no route that makes one. Bots can only be Members or
+  Guests, and `kind` is server-owned: sync can't rename or promote a bot, or turn a person into one.
 - Settings adds a bot and its first key in one transaction (`POST /api/bots` with `key`), after the
   same password (or Clerk re-verification) and Owner-only check for acting for people as any bot
   key: if the key can't be made, the bot is rolled back. Such a bot is a Member (workspace-wide:
