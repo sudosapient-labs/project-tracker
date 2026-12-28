@@ -390,3 +390,30 @@ test('an open menu or Share dialog closes when what it is about is deleted', asy
   await expect(ada.locator('.modal')).toHaveCount(0);
   expect(await adaErrors()).toEqual([]);
 });
+
+test('Reduce motion in Settings stills what the device setting does, added rows included', async () => {
+  const moving = () =>
+    ada.evaluate(() => {
+      const names = {};
+      const box = document.createElement('div');
+      box.innerHTML = `<div class="mini fx-added"></div><div class="kcard fx-added"></div><div class="subt fx-added"></div><div class="cev fx-moved"></div>
+        <div class="fx-done"><input type="checkbox" class="check"><span class="done-ic"></span><span class="tt">x</span></div><div class="pbody fx-tab"><div><div class="kcard"></div></div></div>
+        <div class="fx-route"><div class="bar"></div></div><div class="onb fx-step"><div><div class="ready-row"><span class="ok"></span></div></div></div>`;
+      document.body.append(box);
+      for (const el of box.querySelectorAll('.fx-added, .fx-moved, .check, .done-ic, .tt, .pbody .kcard, .bar, .ready-row, .ok'))
+        names[el.className + ' in ' + el.parentElement.className] = getComputedStyle(el).animationName;
+      box.remove();
+      return Object.entries(names).filter(([, n]) => n !== 'fadeOnly' && n !== 'none');
+    });
+  await visit(ada, '#settings/accessibility');
+  expect((await moving()).length).toBeGreaterThan(5);
+  expect((await ada.request.put('/api/me/state', { headers, data: { prefs: { motion: 'reduce' } } })).ok()).toBe(true);
+  await visit(ada, '#home');
+  await expect(ada.locator('html')).toHaveAttribute('data-motion', 'reduce');
+  expect(await moving()).toEqual([]);
+  expect((await ada.request.put('/api/me/state', { headers, data: { prefs: { motion: 'system' } } })).ok()).toBe(true);
+  await visit(ada, '#home');
+  await ada.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await moving()).toEqual([]);
+  await ada.emulateMedia({ reducedMotion: null });
+});
