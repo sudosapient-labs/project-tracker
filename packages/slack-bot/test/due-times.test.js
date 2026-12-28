@@ -122,6 +122,21 @@ describe('due times in the Slack bot', () => {
     expect((await w.api.get(`/tasks/${t.key}`)).due).toBe(null);
   });
 
+  it('and a subtask’s, making none of the call’s other changes', async () => {
+    const w = await tracker();
+    const t = await w.api.post('/tasks', { project: 'WEB', title: 'Add date filter' });
+    const { subtasks } = await w.api.post(`/tasks/${t.key}/subtasks`, { title: 'Design' });
+    const h = await harness(w, {
+      turns: [[call('edit_subtasks', { key: t.key, add: ['Build'], update: [{ id: subtasks[0].id, due: 'someday soon' }] })], []],
+    });
+    const results = toolResults(h);
+    await mention(h);
+    await h.handlers.idle();
+    expect(results.join('\n')).toContain('edit_subtasks: Not allowed: "someday soon" isn\'t a date.');
+    expect(JSON.stringify(h.slack.of('chat.update'))).not.toContain('"block_id":"pending"');
+    expect((await w.api.get(`/tasks/${t.key}`)).subtasks.map(s => s.title)).toEqual(['Design']);
+  });
+
   it('the create modal takes a time with the date, on the clock of the person filling it in', async () => {
     const w = await tracker();
     await saveZone(w, 'bea', IST);

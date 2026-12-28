@@ -100,6 +100,10 @@ const short = (v, n) => {
   return s.length > n ? s.slice(0, n - 1) + '…' : s;
 };
 
+/* The fields of a change that hold a start or due, its own or those of an item in a list (a subtask in
+   `update`, a milestone). */
+export const DATE_ARGS = ['due', 'start', 'date'];
+
 /* A start or due of a change waiting for Confirm, as when() shows it: a stored value (agent.js pins
    them), or on a card saved before that, the model's words on `tz`, the asker's clock; as given when
    it can't be read (or `tz` isn't known: a card saved before it was kept). */
@@ -116,13 +120,18 @@ export const taskKeyOf = ({ name, args = {} }) => args.key || ((name === 'delete
    is confirmed unseen. `tz`: the clock of the person who asked. */
 export function describeAction({ name, args }, titles = {}, tz) {
   const key = taskKeyOf({ name, args });
-  // What a field is set to: text as it is, a list or an object as JSON.
-  const value = (f, v) =>
-    v === '' || v === null
-      ? 'none'
-      : (f === 'due' || f === 'start' || f === 'date') && typeof v === 'string'
-        ? givenWhen(v, tz)
-        : esc(typeof v === 'string' ? v : JSON.stringify(v));
+  // What a field is set to: text as it is, dates as dates wherever they are, the rest as JSON.
+  const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  const value = (f, v, nested = false) => {
+    if (v === '' || v === null) return 'none';
+    if (DATE_ARGS.includes(f) && typeof v === 'string') return givenWhen(v, tz);
+    if (isObject(v))
+      return `(${Object.entries(v)
+        .map(([k, x]) => `${esc(k)} ${value(k, x, true)}`)
+        .join(', ')})`;
+    if (Array.isArray(v) && v.some(isObject)) return v.map(x => value(f, x, true)).join(', ');
+    return esc(typeof v === 'string' && !nested ? v : JSON.stringify(v));
+  };
   const k = key ? `${esc(key)}${titles[key] ? ` _${esc(short(titles[key], 80))}_` : ''}` : '';
   switch (name) {
     case 'complete_task':
