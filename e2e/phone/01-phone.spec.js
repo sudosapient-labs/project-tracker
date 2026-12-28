@@ -1151,7 +1151,7 @@ test("a project card's name opens it and its menu button is reachable, by touch,
 test('keyboard hints are left out on a touch screen, and kept on a desktop', async ({ page, browser }) => {
   const errors = watchErrors(page);
   await signInPhone(page);
-  // The board's inline composer, and a task's menu (Edit "E", Delete "Del").
+  // The board's inline composer, and a task's menu (Edit "E"; no key deletes a task).
   await visit(page, `project/${key}/board`);
   await page.locator('.bcol[data-drop-col="todo"] .addcard').tap();
   await expect(page.locator('.composer')).toBeVisible();
@@ -1194,7 +1194,7 @@ test('keyboard hints are left out on a touch screen, and kept on a desktop', asy
   await desk.page.keyboard.press('Escape');
   await desk.page.locator('.kcard', { hasText: 'Gear one' }).first().click({ button: 'right' });
   await expect(desk.page.locator('.pop.floating [data-a="editTask"]')).toHaveText(/^Edit\s*E$/, { useInnerText: true });
-  await expect(desk.page.locator('.pop.floating [data-a="delTask"]')).toHaveText(/^Delete\s*Del$/, { useInnerText: true });
+  await expect(desk.page.locator('.pop.floating [data-a="delTask"]')).toHaveText('Delete', { useInnerText: true });
   await desk.page.keyboard.press('Escape');
   await desk.page.evaluate(k => (location.hash = `project/${k}/list`), key);
   await desk.page.locator('.addrow[data-a="startComposer"]').first().click();

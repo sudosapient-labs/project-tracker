@@ -180,6 +180,33 @@ test('a subtask’s open menu stays on that subtask when an earlier one is remov
   expect(subtasks.map(s => [s.id, !!s.due])).toEqual([['sw3', true]]);
 });
 
+test('someone who can only view a project gets no edit window from E and no edits in a file’s menu', async () => {
+  const r = await ada.request.post('/api/files?project=pswv&name=plan.txt', {
+    headers: { ...headers, 'content-type': 'application/octet-stream' },
+    data: Buffer.from('plan'),
+  });
+  expect(r.ok()).toBe(true);
+  await visit(bea, '#project/swv/list');
+  await openTask(bea, 'Look only');
+  await bea.locator('.drawer').focus();
+  await bea.keyboard.press('e');
+  await bea.waitForTimeout(300);
+  await expect(bea.locator('.modal')).toHaveCount(0);
+
+  await visit(bea, '#project/swv/files');
+  await bea.locator('.fcard', { hasText: 'plan.txt' }).click({ button: 'right' });
+  await expect(bea.locator('.pop .mi')).toHaveText(['Preview', 'Copy link']);
+
+  // Someone who can edit still gets the window from E, and a menu without a key that does nothing.
+  await visit(ada, '#project/swv/list');
+  await ada.locator('[data-task-row]', { hasText: 'Look only' }).click({ button: 'right' });
+  await expect(ada.locator('.pop [data-a="delTask"]')).toHaveText('Delete');
+  await ada.locator('.pop [data-a="openTask"]').click();
+  await ada.locator('.drawer').focus();
+  await ada.keyboard.press('e');
+  await expect(ada.locator('.modal #f-title')).toHaveValue('Look only');
+});
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);

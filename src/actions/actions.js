@@ -24,7 +24,7 @@ import {
 import { PR, PSTAT, RECUR_DAYS, ST, tzCity } from '../core/constants.js';
 import { whenAct } from '../core/activity.js';
 import { projectCopy } from '../core/duplicate.js';
-import { D, S, allTasks, canManage, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
+import { D, S, allTasks, canEdit, canManage, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
 import { descMark, fileType, fsize, richHtml } from '../ui/helpers.js';
 import { plainDescText, textToHtml } from '../core/rich-text.js';
 import { effectiveDark } from '../core/theme.js';
@@ -629,7 +629,8 @@ A.delTask = el => {
 };
 A.editTask = el => {
   const t = task(el.dataset.id);
-  if (!t) return;
+  // The E key gets here without a click on an edit control, so it's checked here too.
+  if (!t || !canEdit(proj(t.project))) return;
   // A formatted description isn't offered as plain text (the modal links to the drawer editor
   // instead); descOrig is what the textarea starts with, so an untouched one is never rewritten.
   // What was typed here before Back closed it comes back, with where it started (drafts.js).

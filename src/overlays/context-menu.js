@@ -35,7 +35,7 @@ export function ctxMenu(p) {
       I('dupTask', 'copy', 'Duplicate') +
       I('archiveTask', 'archive', 'Archive') +
       sep +
-      I('delTask', 'trash-2', 'Delete', 'danger', 'Del')
+      I('delTask', 'trash-2', 'Delete', 'danger')
     );
   }
   if (p.ctx === 'project') {
@@ -91,6 +91,9 @@ export function ctxMenu(p) {
     );
   }
   if (p.ctx === 'file') {
+    const f = D().files.find(x => x.id === p.id);
+    if (!f) return '';
+    if (!canEdit(proj(f.project))) return I('previewFile', 'eye', 'Preview') + I('copyLink', 'link', 'Copy link');
     return (
       I('previewFile', 'eye', 'Preview') +
       I('renameFile', 'pencil', 'Rename') +
