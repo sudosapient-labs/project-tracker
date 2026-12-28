@@ -161,6 +161,15 @@ describe('invites', () => {
     expect(r.status).toBe(201);
     expect(r.body.user.role).toBe('Member');
   });
+
+  it('a sign-up sent twice at once makes one account, and says so to the second', async () => {
+    const t = setup({ ALLOW_OPEN_SIGNUP: 'true' });
+    await account(t);
+    const send = () => t.client().post('/api/auth/signup', { name: 'Eve', email: 'eve@example.com', password: PW });
+    const both = (await Promise.all([send(), send()])).sort((a, b) => a.status - b.status);
+    expect(both.map(r => r.status)).toEqual([201, 409]);
+    expect(both[1].body).toMatchObject({ field: 'email', error: expect.stringMatching(/already exists/) });
+  });
 });
 
 describe('two-factor authentication', () => {
