@@ -65,6 +65,12 @@ describe('due times through the API', () => {
     expect((await api.patch(`/tasks/${r.body.key}`, { due: '2026-11-10' })).body.due).toBe('2026-11-10');
     const s = await api.post(`/tasks/${r.body.key}/subtasks`, { title: 'Check', due: '2026-11-10T09:00:00+05:30' });
     expect(s.body.subtasks.find(x => x.title === 'Check').due).toBe('2026-11-10T03:30:00.000Z');
+
+    // The same for subtasks sent with a new task, which refuse a field they don't have.
+    const make = sub => api.post('/tasks', { project: 'WEB', title: 'Plan', subtasks: [{ title: 'Early', ...sub }] });
+    expect((await make({ due: '2026-11-10T02:00+05:30' })).body.subtasks[0].due).toBe('2026-11-09T20:30:00.000Z');
+    expect((await make({ due: '2026-11-10T02:00' })).status).toBe(400);
+    expect((await make({ dueDate: '2026-11-10' })).status).toBe(400);
   });
 
   it('refuses a time zone offset that doesn’t exist, in a body and in a query', async () => {

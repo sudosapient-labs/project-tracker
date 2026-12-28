@@ -604,6 +604,7 @@ export function v1Routes({ limit, uploads }) {
         title: s.title,
         done: !!s.done,
         ...(s.assignee != null ? { assignee: findMember(x, s.assignee, 'subtasks').id } : {}),
+        ...(s.due ? { due: s.due } : {}),
         ...(s.note ? { note: s.note } : {}),
       }));
       const t = newTask(x, { ...b, project: p.id, assignee, desc: descOf(b), subtasks, recur: b.recurrence ?? null });
