@@ -134,14 +134,14 @@ export function people({ slack, store, dir, home = {}, fallbackTz = 'UTC', now =
   };
 }
 
-/* Why someone couldn't be matched, in words for Slack. */
-export function unmatchedText(r, botName) {
+/* Why someone couldn't be matched, in words for Slack. `cmd`: the bot's command, when they used it. */
+export function unmatchedText(r, botName, cmd = '/sudo') {
   if (r.reason === 'no_member')
-    return `I couldn’t find a ${APP_NAME} member with your Slack email (${r.email}). Ask a workspace admin to invite that address, or to link you with \`/sudo link @you your-tracker-email\`.`;
+    return `I couldn’t find a ${APP_NAME} member with your Slack email (${r.email}). Ask a workspace admin to invite that address, or to link you with \`${cmd} link @you your-tracker-email\`.`;
   if (r.reason === 'no_email')
-    return `Your Slack profile doesn’t share an email address, so I can’t match you to a ${APP_NAME} member. Ask an admin to link you with \`/sudo link\`.`;
+    return `Your Slack profile doesn’t share an email address, so I can’t match you to a ${APP_NAME} member. Ask an admin to link you with \`${cmd} link\`.`;
   if (r.reason === 'bot') return `${botName} only takes requests from people.`;
   if (r.reason === 'external')
-    return `You’re in another Slack organisation, so I can’t match you to a ${APP_NAME} member by your Slack email. Ask an admin of this workspace’s tracker to link you with \`/sudo link\`.`;
+    return `You’re in another Slack organisation, so I can’t match you to a ${APP_NAME} member by your Slack email. Ask an admin of this workspace’s tracker to link you with \`${cmd} link\`.`;
   return `I couldn’t look up your Slack profile just now. Try again in a moment.`;
 }

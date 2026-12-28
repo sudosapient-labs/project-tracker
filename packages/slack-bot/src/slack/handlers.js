@@ -425,27 +425,29 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   }
 
   /* ---------- /sudo ---------- */
-  const HELP = [
-    `*${config.name}*: mention me in a thread or DM me to file and update tasks, e.g. “@${config.name} file this as a bug for me, due Friday”.`,
-    '• `/sudo new <title>`: create a task',
-    '• `/sudo my`: your open tasks',
-    '• `/sudo search <words>`: find tasks',
-    '• `/sudo project <KEY>`: link this channel to a project, as its settings in the app do (`/sudo project none` unlinks). Tasks filed here go to it, and its new tasks and changes are posted here',
-    '• `/sudo alerts off`: stop posting the linked project’s new tasks and changes here (`/sudo alerts on` starts again)',
-    '• `/sudo link`: how your Slack account maps to the tracker',
-    '• `/sudo guidance`: instructions the agent follows here (admins can set them)',
-    '• Message menu ⋯ → *Create task*: a task from any message',
-    'Private projects are only discussed in a DM with me, or in a private channel linked to that project.',
-  ].join('\n');
+  // `cmd`: the command as this Slack app has it (a second app in the workspace has another name).
+  const help = cmd =>
+    [
+      `*${config.name}*: mention me in a thread or DM me to file and update tasks, e.g. “@${config.name} file this as a bug for me, due Friday”.`,
+      `• \`${cmd} new <title>\`: create a task`,
+      `• \`${cmd} my\`: your open tasks`,
+      `• \`${cmd} search <words>\`: find tasks`,
+      `• \`${cmd} project <KEY>\`: link this channel to a project, as its settings in the app do (\`${cmd} project none\` unlinks). Tasks filed here go to it, and its new tasks and changes are posted here`,
+      `• \`${cmd} alerts off\`: stop posting the linked project’s new tasks and changes here (\`${cmd} alerts on\` starts again)`,
+      `• \`${cmd} link\`: how your Slack account maps to the tracker`,
+      `• \`${cmd} guidance\`: instructions the agent follows here (admins can set them)`,
+      '• Message menu ⋯ → *Create task*: a task from any message',
+      'Private projects are only discussed in a DM with me, or in a private channel linked to that project.',
+    ].join('\n');
 
   /* The create-task modal. Slack allows only 3 seconds between the click and opening a modal, so a
      loading view opens first and the form replaces it once people and projects are looked up. `fill`:
      what to fill the form with ({ title, description, meta }), looked up after that too. */
-  async function createTaskFlow({ triggerId, user, channel, fill }) {
+  async function createTaskFlow({ triggerId, user, channel, cmd, fill }) {
     const opened = await slack.views.open({ trigger_id: triggerId, view: loadingModal() });
     const show = view => slack.views.update({ view_id: opened.view?.id, view });
     const who = await people.resolve(user);
-    if (!who.member) return show(messageModal('Create task', unmatchedText(who, config.name)));
+    if (!who.member) return show(messageModal('Create task', unmatchedText(who, config.name, cmd)));
     const tz = await tzOf(user, who.member);
     const theirs = as(who.member, tz).dir;
     const [visible, members, { title = '', description = '', meta }] = await Promise.all([theirs.visible(who.member), theirs.members(), fill()]);
@@ -468,13 +470,14 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   const NAMED = ['my', 'search', 'project', 'alerts', 'link', 'unlink', 'guidance'];
 
   async function onCommand({ command, respond }) {
+    const cmd = command.command || '/sudo';
     const say = text => respond({ response_type: 'ephemeral', text });
     const [sub = '', ...rest] = String(command.text || '')
       .trim()
       .split(/\s+/);
     const arg = rest.join(' ').trim();
     const op = sub.toLowerCase();
-    if (!op || op === 'help') return say(HELP);
+    if (!op || op === 'help') return say(help(cmd));
     // `/sudo new <title>`, or just `/sudo <title>`: the create-task modal, opened before anything slow.
     if (!NAMED.includes(op)) {
       const title = op === 'new' ? arg : String(command.text).trim();
@@ -482,12 +485,13 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         triggerId: command.trigger_id,
         user: command.user_id,
         channel: command.channel_id,
+        cmd,
         fill: () => ({ title, meta: { channel: command.channel_id } }),
       });
     }
 
     const who = await people.resolve(command.user_id);
-    if (!who.member) return say(unmatchedText(who, config.name));
+    if (!who.member) return say(unmatchedText(who, config.name, cmd));
     const me = who.member;
     const tz = await tzOf(command.user_id, me);
     const { api, dir: theirs } = as(me, tz);
@@ -514,7 +518,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       );
     }
     if (op === 'search') {
-      if (!arg) return say('Usage: `/sudo search <words>`');
+      if (!arg) return say(`Usage: \`${cmd} search <words>\``);
       const ids = await visibleIds();
       const r = await api.get('/search', { q: arg, limit: 20 });
       const tasks = r.tasks.filter(t => ids.has(t.project));
@@ -530,7 +534,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
             ? `This channel is linked to *${esc(current.key)}*. New tasks default to it.`
             : key
               ? 'This channel is linked to a project you can’t open.'
-              : 'This channel isn’t linked to a project. `/sudo project <KEY>` links it, or link it in the project’s settings in the app.',
+              : `This channel isn’t linked to a project. \`${cmd} project <KEY>\` links it, or link it in the project’s settings in the app.`,
         );
       // This sets the default for everyone in the channel: Members and up who can edit the project.
       if (me.role === 'Guest') return say('Guests can’t change which project a channel is linked to.');
@@ -556,7 +560,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       store.setAlerts(command.channel_id, p?.key || null, me.id);
       if (unlink) return say('Unlinked this channel from its project. Its new tasks and changes aren’t posted here any more.');
       return say(
-        `Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here go to it, and its new tasks and changes are posted here (\`/sudo alerts off\` stops them).${moved ? ` It was linked to <#${moved}> before.` : ''}`,
+        `Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here go to it, and its new tasks and changes are posted here (\`${cmd} alerts off\` stops them).${moved ? ` It was linked to <#${moved}> before.` : ''}`,
       );
     }
     if (op === 'alerts') {
@@ -566,10 +570,10 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       if (!arg)
         return say(
           on
-            ? `Alerts are on: each new task and change in *${esc(key)}* is posted here. \`/sudo alerts off\` stops them.`
+            ? `Alerts are on: each new task and change in *${esc(key)}* is posted here. \`${cmd} alerts off\` stops them.`
             : key
-              ? `Alerts are off. \`/sudo alerts on\` posts each new task and change in *${esc(key)}* here.`
-              : 'This channel isn’t linked to a project. Link it with `/sudo project <KEY>` or in the project’s settings in the app.',
+              ? `Alerts are off. \`${cmd} alerts on\` posts each new task and change in *${esc(key)}* here.`
+              : `This channel isn’t linked to a project. Link it with \`${cmd} project <KEY>\` or in the project’s settings in the app.`,
         );
       if (me.role === 'Guest') return say('Guests can’t turn a channel’s alerts on or off.');
       if (/^(off|none|stop)$/i.test(arg)) {
@@ -577,8 +581,8 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         store.setAlerts(command.channel_id, key, me.id, Date.now(), { off: true });
         return say('Alerts are off. Nothing more is posted here about new tasks and changes.');
       }
-      if (!/^(on|start)$/i.test(arg)) return say('Usage: `/sudo alerts on` or `/sudo alerts off`');
-      if (!key) return say('Link this channel to a project first: `/sudo project <KEY>`.');
+      if (!/^(on|start)$/i.test(arg)) return say(`Usage: \`${cmd} alerts on\` or \`${cmd} alerts off\``);
+      if (!key) return say(`Link this channel to a project first: \`${cmd} project <KEY>\`.`);
       // The bot reads the project's activity with its own key, so it has to be able to open it.
       const p = await dir.project(key);
       if (!p) return say(`I can’t open ${esc(key)}, so I can’t read its activity. Add me (the bot member) to the project first.`);
@@ -592,7 +596,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       const m = /^<@([A-Z0-9]+)(?:\|[^>]*)?>\s*(.*)$/.exec(arg);
       if (!m)
         return say(
-          `You’re linked to *${esc(me.name)}* (${esc(me.email)}) in the tracker.${isAdmin(me) ? '\nAdmins: `/sudo link @person their-tracker-email` links someone whose Slack email differs; `/sudo unlink @person` undoes it.' : ''}`,
+          `You’re linked to *${esc(me.name)}* (${esc(me.email)}) in the tracker.${isAdmin(me) ? `\nAdmins: \`${cmd} link @person their-tracker-email\` links someone whose Slack email differs; \`${cmd} unlink @person\` undoes it.` : ''}`,
         );
       if (!isAdmin(me)) return say('Only tracker Owners and Admins can link other people.');
       if (m[1] === command.user_id) return say('You can’t link your own Slack account by hand.');
@@ -625,7 +629,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       const ws = store.guidance('workspace');
       const ch = store.guidance(command.channel_id);
       return say(
-        `*Workspace guidance:* ${ws ? esc(ws) : '_none_'}\n*This channel:* ${ch ? esc(ch) : '_none_'}${isAdmin(me) ? '\nSet with `/sudo guidance [channel] <text>`, clear with `/sudo guidance [channel] clear`.' : ''}`,
+        `*Workspace guidance:* ${ws ? esc(ws) : '_none_'}\n*This channel:* ${ch ? esc(ch) : '_none_'}${isAdmin(me) ? `\nSet with \`${cmd} guidance [channel] <text>\`, clear with \`${cmd} guidance [channel] clear\`.` : ''}`,
       );
     }
     if (!isAdmin(me)) return say('Only tracker Owners and Admins can change the guidance.');

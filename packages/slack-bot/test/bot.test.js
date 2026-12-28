@@ -703,6 +703,27 @@ describe('/sudo', () => {
     });
   });
 
+  it('names the command it was asked with, for a second Slack app with its own', async () => {
+    const w = await tracker();
+    const h = await harness(w);
+    const ask = async (text, user) => {
+      const out = [];
+      await h.handlers.onCommand({
+        command: { command: '/sudo-staging', text, user_id: user, channel_id: 'C1', trigger_id: 'trig' },
+        respond: async m => out.push(m.text),
+      });
+      return out.at(-1) ?? allText(h.slack.of('views.update').at(-1).view.blocks);
+    };
+    await h.handlers.onCommand({ command: { command: '/sudo-staging', text: 'project web', user_id: 'UADA', channel_id: 'C3' }, respond: async () => {} });
+    const said = [await ask('help', 'UADA'), await ask('my', 'UOUT'), await ask('new x', 'UOUT')];
+    for (const text of ['search', 'project', 'alerts', 'alerts on', 'alerts maybe', 'link', 'guidance']) said.push(await ask(text, 'UADA'));
+    for (const text of said) {
+      expect(text).toContain('/sudo-staging ');
+      expect(text).not.toContain('/sudo ');
+    }
+    expect(await run(h, 'help')).toContain('`/sudo new <title>`');
+  });
+
   it('guidance and linking are for tracker admins', async () => {
     const w = await tracker();
     const h = await harness(w);
