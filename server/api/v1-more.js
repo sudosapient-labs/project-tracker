@@ -480,7 +480,7 @@ export function registerMore(h) {
       const t = findTask(x, params.ref);
       const blank = { id: newId('s'), title: body.title, done: false };
       const { next, acts } = subChanges(x, blank, { ...body, title: undefined });
-      return subWrite(x, t, [...(t.subtasks || []), next], [['added subtask to', `“${body.title}”`], ...acts.filter(([v]) => v !== 'reopened subtask on')]);
+      return subWrite(x, t, [...(t.subtasks || []), next], [['added subtask to', `“${body.title}”`], ...acts]);
     },
   });
 

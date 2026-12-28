@@ -1,6 +1,3 @@
-/* =====================================================================
-   QUIRE — core: utils, icons, seed data, store, render loop, events
-   ===================================================================== */
 import { randomHex } from './random.js';
 import * as D from '../../packages/client/dates.js';
 // Web fonts load without blocking first paint (the link starts as media=print).

@@ -71,7 +71,7 @@ export function openapi(routes, { appUrl }) {
       operationId: rt.id,
       summary: rt.summary,
       tags: [rt.tag],
-      ...(parameters.length ? { parameters } : {}),
+      parameters,
       ...(rt.description || rt.admin ? { description: [rt.description, rt.admin ? 'Owners and Admins only.' : ''].filter(Boolean).join(' ') } : {}),
       ...body,
       responses: {

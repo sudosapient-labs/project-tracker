@@ -1,4 +1,4 @@
-/* ---------- icons: inlined Lucide subset (src/00-icons.js), rendered to inline svg ---------- */
+/* ---------- icons: inlined Lucide subset (virtual:icons, built by vite.config.js), rendered to inline svg ---------- */
 import { ICONS } from 'virtual:icons';
 import { esc } from './utils.js';
 import { tone } from './tone.js';
@@ -20,12 +20,12 @@ export const LOGO_D =
 const MARK_D = 'M70,0 289,0 289,62 161,58 140,88 141,91 154,95 289,132 222,353 0,353 10,246 141,259 144,182 26,132 23,128 14,84Z';
 export const LOGO = (h = 22) =>
   `<svg class="logo" height="${h}" width="${Math.round((h * 3136.14) / 353)}" viewBox="0 0 3136.14 353" role="img" aria-label="Sudo Sapient"><path fill-rule="evenodd" d="${LOGO_D}" fill="currentColor"/></svg>`;
-/* The product's endorsed lockup: S mark, the product name (set in Sapient Stone, approved for it),
-   "by" and the Sudo Sapient wordmark at about 45% of the name's cap height. The marks are the
-   company's; only the name is the product's. */
 /* The product's logo for a top bar: the S mark and the product name in Sapient Stone. */
 export const productLogo = name =>
   `<svg class="brand-mark" width="18" height="22" viewBox="0 0 289 353" aria-hidden="true"><path d="${MARK_D}" fill="currentColor"/></svg><span class="brand-name">${name}</span>`;
+/* The product's endorsed lockup: S mark, the product name (set in Sapient Stone, approved for it),
+   "by" and the Sudo Sapient wordmark at about 45% of the name's cap height. The marks are the
+   company's; only the name is the product's. */
 export const lockup = name =>
   `<div class="lockup"><svg class="lockup-mark" width="29" height="36" viewBox="0 0 289 353" aria-hidden="true"><path d="${MARK_D}" fill="currentColor"/></svg><div class="lockup-name">${name}</div><div class="lockup-by"><span>by</span>${LOGO(9)}</div></div>`;
 export const MARK = (px = 22) =>

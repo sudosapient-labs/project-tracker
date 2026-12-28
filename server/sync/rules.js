@@ -472,9 +472,6 @@ export const RULES = {
     },
     update(ctx, before, cm, keys) {
       needProject(ctx, before.project, COMMENT);
-      cm.by = before.by;
-      cm.task = before.task;
-      cm.project = before.project;
       // The author may change the text; everyone (the author too) may only add or remove their own
       // reactions. Who wrote it and when stay the server's.
       const mine = (a = {}, b = {}) =>
@@ -615,7 +612,6 @@ export const RULES = {
   },
 
   notifs: {
-    scope: v => v.uid,
     create() {
       throw new Reject('Notifications are created by the server.', 400);
     },

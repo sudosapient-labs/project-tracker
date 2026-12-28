@@ -2518,10 +2518,6 @@ A.onbNext = el => {
   render();
   focusAuth();
 };
-A.onbExit = () => {
-  S.ui.auth = null;
-  render();
-};
 /* `done` hands over once the workspace is made (session.js). */
 A.onbFinish = done => {
   const o = S.ui.onbData;

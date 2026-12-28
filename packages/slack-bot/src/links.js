@@ -41,7 +41,7 @@ export async function linkChannel({ api, dir, store }, channel, project) {
    A channel whose alerts were off keeps them off (a link in the tracker turns them on). */
 export async function moveOldLinks({ api, dir, store, log = console }) {
   for (const { channel, project: key, kept } of store.channelLinks()) {
-    // Not the terminal chat's stand-in channel (chat.js), nor one offered before.
+    // Only real channels (not a DM), and not one offered before.
     if (kept || !SLACK_CHANNEL.test(channel)) continue;
     try {
       const projects = await dir.projects();

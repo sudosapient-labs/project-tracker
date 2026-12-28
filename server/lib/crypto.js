@@ -87,7 +87,6 @@ export function totpStep(secret, code, t = Date.now()) {
   for (const d of [-1, 0, 1]) if (crypto.timingSafeEqual(Buffer.from(totpAt(secret, (now + d) * 30000)), Buffer.from(code))) return now + d;
   return null;
 }
-export const verifyTotp = (secret, code, t) => totpStep(secret, code, t) != null;
 
 export function newRecoveryCodes(n = 8) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

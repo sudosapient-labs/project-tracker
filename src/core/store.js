@@ -1,7 +1,7 @@
 // @ts-check
 /* ---------- store ---------- */
 import { iso, isPast, setTimeZone, today, uid } from './utils.js';
-import { PCOLORS, TEAMS_SEED, validTz } from './constants.js';
+import { PCOLORS, validTz } from './constants.js';
 import { zoneOf } from './clock.js';
 import { tone } from './tone.js';
 import { COMMENT, EDIT, canManageProject, projectLevel } from './access.js';
@@ -69,7 +69,6 @@ export const S = {
     // Signing in with Clerk: the server's `clerk` from /api/auth/session (core/clerk.js), else null.
     /** @type {{ publishableKey: string } | null} */
     clerk: null,
-    authStep: 'login',
     onb: 0,
     onbData: { use: 'product', team: 'kanban', size: '2-10', ws: '', proj: 'Website Launch', tmpl: 'web', invites: '' },
     route: 'home',
@@ -102,7 +101,6 @@ export const S = {
     inboxCat: 'all',
     inboxUnread: false,
     inboxSel: null,
-    settings: 'appearance',
     searchQ: '',
     searchCat: 'all',
     myView: 'list',
@@ -114,7 +112,7 @@ export const S = {
     kept: {},
   },
 };
-/* `save()` marks the store dirty. The sync layer (core/sync.js) registers the handler that diffs
+/* `save()` marks the store dirty. The sync layer (shell/sync.js) registers the handler that diffs
    S.data against what the server last confirmed and sends the changes. */
 export const saveHooks = { onSave: () => {} };
 export let _saveT;
@@ -184,13 +182,9 @@ export function logAct(verb, t, extra = '') {
   if (t) t.updated = Date.now();
 }
 
-/* ---------- teams (workspace data, seeded on first use) ---------- */
+/* ---------- teams (workspace data) ---------- */
 export const NO_TEAM = { id: '', name: 'No team', icon: 'users', c: '#8A867E', desc: '' };
-export function teamsList() {
-  const d = D();
-  if (!d.teams) d.teams = TEAMS_SEED.map(t => ({ ...t }));
-  return d.teams;
-}
+export const teamsList = () => D().teams;
 export function team(id) {
   return teamsList().find(t => t.id === id) || null;
 }

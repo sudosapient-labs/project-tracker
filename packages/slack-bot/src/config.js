@@ -92,7 +92,6 @@ export function loadConfig(env = process.env) {
     unfurlHosts: list(env.SLACK_BOT_UNFURL_HOSTS),
     db: path.join(dataDir, 'slack-bot.db'),
     checkpoints: path.join(dataDir, 'slack-bot-checkpoints.db'),
-    dataDir,
   };
 }
 

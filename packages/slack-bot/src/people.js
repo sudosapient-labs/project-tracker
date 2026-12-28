@@ -1,10 +1,9 @@
 /* Who is asking, and what they may see and change.
 
-   The bot acts in the tracker as its own bot member ("Sudo Tracker", created in Settings → API →
-   Bots), so the tracker's permission rules apply to the bot. Many people share it, though, and the
-   bot may be on projects they aren't, so every request is also checked against the requester:
-   their Slack account is mapped to a tracker member, and the bot only reads or changes projects
-   that member could open in the app (and only edits where they could edit).
+   Many people share the bot, so each request runs in the tracker as the person who asked
+   (Sudo-Acting-For, tracker.js) and the tracker enforces their access. Their Slack account is mapped
+   to a tracker member here, and the same access rule is checked before a change is offered for
+   Confirm or a private project is shown in a channel.
 
    Mapping: a Slack user's verified Slack email is matched to an active tracker member's email, for
    people of the bot's own Slack workspace only (not guests from other organisations in a Slack

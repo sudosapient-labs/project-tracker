@@ -585,7 +585,6 @@ export function v1Routes({ limit, uploads }) {
       const page = rows.slice(0, n);
       const last = page.at(-1);
       const nextCursor = more ? encodeCursor(last.created_at, last.id) : null;
-      // Echoed so a client can tell this server sorted by due (an older one ignores sort).
       return { data: page.map(r => x.V.task(JSON.parse(r.data))), nextCursor };
     },
   });
@@ -785,7 +784,6 @@ export function v1Routes({ limit, uploads }) {
     findProject,
     findTask,
     findMember,
-    people,
     counts,
     write,
     actOp,
@@ -798,7 +796,6 @@ export function v1Routes({ limit, uploads }) {
     decodeCursor,
     limit,
     uploads,
-    shortDate,
     whenFields,
     clockOf,
     memberClock,

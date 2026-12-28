@@ -1,6 +1,3 @@
-/* =====================================================================
-   SETTINGS · AUTH · ONBOARDING · DESIGN SYSTEM · SYSTEM STATES
-   ===================================================================== */
 import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
 import { APP_NAME, timeZones, tzCity } from '../core/constants.js';
@@ -165,7 +162,7 @@ const setNav = () => (S.ui.clerk ? SET_NAV.map(([g, items]) => [g, items.filter(
 const clerkAccount = () =>
   `<div class="sblock" style="margin-top:0"><h2>Sign-in and security</h2><p class="muted" style="font-size:13px">You sign in with <b>${esc(me().email)}</b>. Change your email or password, set up two-factor authentication, and see where you're signed in.</p><button class="btn btn-secondary" data-a="openClerkProfile" id="clerk-profile">${ic('user-cog', 14)}Manage sign-in and security</button></div>`;
 export function pageSettings() {
-  const sec = S.ui.params.sec || S.ui.settings || 'appearance';
+  const sec = S.ui.params.sec || 'appearance';
   const title = SET_NAV.flatMap(g => g[1]).find(x => x[0] === sec) || ['appearance', 'Appearance'];
   return `<div class="set">
     <nav class="set-nav" aria-label="Settings" data-keep="set-nav">${setNav()

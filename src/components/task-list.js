@@ -1,6 +1,3 @@
-/* =====================================================================
-   PAGES
-   ===================================================================== */
 import { ago, esc, fmtDateTime, relDate, touchUI } from '../core/utils.js';
 import { actExtra } from '../core/activity.js';
 import { ic } from '../core/icons.js';

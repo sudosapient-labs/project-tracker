@@ -113,11 +113,6 @@ reminders off`) and limits ("never nudge the same task twice in 2 days").
 
 ## Platform work along the way
 
-- **Delegated access.**
-  - The bot checks the requester's access itself (the app's `projectLevel` on `/api/v1`'s
-    projects, share-dialog levels included), while the tracker enforces only the bot's own key.
-  - An OAuth app or an "act for member" grant on the bot's key (#6) would have the tracker enforce
-    the requester's access too, with Activity showing "Sudo Tracker for Ada".
 - **Webhooks** (#6) replace polling for synced threads, notifications and project channels.
 - **Evals.**
   - A set of real (anonymised) threads with the tasks a good PM would file, run on every prompt

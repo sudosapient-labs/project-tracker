@@ -231,7 +231,7 @@ export function inviteModal(m, H) {
   const err = S.ui.errors.invite;
   return `${H('Invite to ' + esc(D().ws.name), 'Invited people get an email with a link to join.')}
   <form class="modal-b" data-submit="submitInvite">
-    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" ${errAttrs('inv-emails', err)} data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus>${esc((S.ui.inviteForm?.emails ?? S.ui.inviteDraft) || '')}</textarea>${fieldErr('inv-emails', err) || '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
+    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" ${errAttrs('inv-emails', err)} data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus>${esc(S.ui.inviteForm?.emails || '')}</textarea>${fieldErr('inv-emails', err) || '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
     <div class="row" style="gap:12px"><div class="field grow"><label class="label" for="inv-role">Role</label><select class="select" id="inv-role" data-in="inviteForm" data-f="role">${['Member', 'Admin', 'Guest'].map(r => `<option ${r === (S.ui.inviteForm?.role || 'Member') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
     <div class="field grow"><label class="label" for="inv-team">Team</label><select class="select" id="inv-team" data-in="inviteForm" data-f="team">${teamsList()
       .map(t => `<option value="${t.id}" ${t.id === S.ui.inviteForm?.team ? 'selected' : ''}>${esc(t.name)}</option>`)

@@ -58,7 +58,7 @@ export function botRoutes({ limit }) {
     if (!isAdminRole(c.var.auth.member)) return c.json({ error: 'Only owners and admins can manage bots.', code: 'forbidden' }, 403);
     return next();
   });
-  /* The bot named in the path, or a 404 response. */
+  /* The bot named in the path, or null. */
   const bot = c => {
     const m = c.var.repo.get('members', c.req.param('id'));
     return m?.kind === 'bot' ? m : null;

@@ -822,7 +822,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     onCreateSubmit,
     onLinkShared,
     recover,
-    /* For tests: wait until every queued run has finished. */
+    /* Wait until every queued run has finished (stopping, and tests). */
     idle: () => Promise.all([...locks.values()].map(p => p.catch(() => {}))),
   };
 }

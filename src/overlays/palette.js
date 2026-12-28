@@ -74,7 +74,7 @@ export function paletteItems() {
   if (pl.mode === 'cmd') {
     const cmds = commands().filter(c => !q || c.name.toLowerCase().includes(ql));
     if (!q) {
-      groups.push({ name: 'Suggestions', items: cmds.slice(0, 3).concat(cmds.filter(c => c.id === 'c-dark' || c.id === 'c-ws')) });
+      groups.push({ name: 'Suggestions', items: cmds.slice(0, 3).concat(cmds.filter(c => c.id === 'c-dark')) });
       const recent = sortTasks(
         allTasks().filter(t => t.assignee === D().me || t.fav),
         { f: 'updated', dir: 1 },

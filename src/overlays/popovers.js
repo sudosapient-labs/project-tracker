@@ -55,7 +55,7 @@ export function placePop() {
     h = el.offsetHeight;
   let x = p.x,
     y = p.y;
-  if (x + w > innerWidth - 8) x = Math.max(8, (p.right ? p.x : p.x + (p.w || 0)) - w);
+  if (x + w > innerWidth - 8) x = Math.max(8, p.x + (p.w || 0) - w);
   if (y + h > innerHeight - 8) y = Math.max(8, (p.top != null ? p.top - 4 : p.y) - h);
   el.style.left = x + 'px';
   el.style.top = y + 'px';

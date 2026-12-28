@@ -170,7 +170,6 @@ export function openStore(file = ':memory:') {
         permalink || null,
         now,
       ),
-    threadsOf: task => all('SELECT * FROM threads WHERE task = ? ORDER BY created_at', task),
     tasksIn: (channel, threadTs) => all('SELECT task FROM threads WHERE channel = ? AND thread_ts = ? ORDER BY created_at', channel, threadTs).map(r => r.task),
 
     /* A confirmation card: returns its id (the button's value). */
