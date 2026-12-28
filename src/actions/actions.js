@@ -1023,7 +1023,7 @@ IN.draft = el => {
   const before = el.value.slice(0, el.selectionStart);
   const m = before.match(/(?:^|\s)@([A-Za-z]*)$/);
   const prev = JSON.stringify(S.ui.mention);
-  S.ui.mention = m ? { tid: id, q: m[1] } : null;
+  S.ui.mention = m ? { tid: id, q: m[1], at: before.length } : null;
   if (S.ui.errors.comment && el.value.trim()) {
     S.ui.errors.comment = null;
     render();
@@ -1033,20 +1033,23 @@ IN.draft = el => {
 A.pickMention = el => {
   const id = el.dataset.id;
   const d = S.ui.drafts[id] || '';
-  S.ui.drafts[id] = d.replace(/@([A-Za-z]*)$/, '@' + el.dataset.name + ' ');
+  // The name goes where it was being typed, which needn't be the end of the draft.
+  const at = S.ui.mention?.at ?? d.length;
+  const before = d.slice(0, at).replace(/@([A-Za-z]*)$/, '@' + el.dataset.name + ' ');
+  S.ui.drafts[id] = before + d.slice(at).replace(/^ /, '');
   S.ui.mention = null;
   render();
   const ta = $('#d-cmt');
   if (ta) {
     ta.focus();
-    ta.setSelectionRange(ta.value.length, ta.value.length);
+    ta.setSelectionRange(before.length, before.length);
   }
 };
 A.insertAt = el => {
   const id = el.dataset.id;
   const d = S.ui.drafts[id] || '';
   S.ui.drafts[id] = d + (d && !d.endsWith(' ') ? ' @' : '@');
-  S.ui.mention = { tid: id, q: '' };
+  S.ui.mention = { tid: id, q: '', at: S.ui.drafts[id].length };
   render();
   const ta = $('#d-cmt');
   if (ta) {
