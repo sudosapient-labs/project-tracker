@@ -41,10 +41,14 @@ const OPTS = {
 };
 /* The options sanitize-html gives its parser (its htmlParserDefaults merged with ours). */
 const PARSER_OPTS = { decodeEntities: true };
+/* sanitize-html rewrites `<![CDATA[` like this before it parses, as browsers read it: a comment that
+   ends at the next `>`. Left as it is, the parser takes it as a comment up to `]]>` (or the end), so
+   tags the sanitiser opens after one would go uncounted. */
+const asSanitised = (/** @type {string} */ html) => html.replaceAll('<![CDATA[', '<!&#91;CDATA[');
 
 /* How deeply `html`'s elements nest, measured by running the very parser sanitize-html uses
-   (htmlparser2, the copy sanitize-html depends on, with the options it passes), so there is nothing
-   to keep in step with it. That parser's stack costs time proportional to its depth on every tag,
+   (htmlparser2, the copy sanitize-html depends on, with the options it passes) on the text it gives
+   it (asSanitised). That parser's stack costs time proportional to its depth on every tag,
    which is what makes sanitising deep markup superlinear; it stops as soon as the depth passes the
    limit, so this pass stays linear. */
 const htmlparser = createRequire(createRequire(import.meta.url).resolve('sanitize-html'))('htmlparser2');
@@ -65,7 +69,7 @@ function depth(html) {
     { ...PARSER_OPTS },
   );
   try {
-    parser.write(html);
+    parser.write(asSanitised(html));
     parser.end();
   } catch (e) {
     if (e !== TOO_DEEP) throw e;
