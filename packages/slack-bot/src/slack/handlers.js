@@ -49,19 +49,15 @@ const TOO_LONG =
   'Not made: this change is too long to show in full on a Confirm card in Slack (about 8,000 characters). Shorten it, or tell them to make it in the app.';
 const TOO_LONG_TRIES = 3;
 const CONFIRM_TTL = 24 * 3600_000;
-const TRACKER_TIMEOUT = 20_000;
 // `/sudo my` reads at most this many of the person's open tasks.
 const MY_CAP = 200;
 
 export function createHandlers({ config, store, agent, dir, people, slack, reader, fetch }) {
   /* A tracker client acting for `member` (the bot's key, sending Sudo-Acting-For): the tracker runs
      every request as them, with their role and project access, never the bot's, and Activity shows
-     "Ada via Slack". On `tz`, the clock of the person it acts for. Every call gives up after
-     TRACKER_TIMEOUT, so a hung tracker can't hold a conversation. A new one per request: its clock
+     "Ada via Slack". On `tz`, the clock of the person it acts for. A new one per request: its clock
      and its person are that request's only. */
-  const base = fetch || globalThis.fetch;
-  const timed = (url, init = {}) => base(url, { ...init, signal: init.signal || AbortSignal.timeout(TRACKER_TIMEOUT) });
-  const trackerAs = (member, tz) => trackerClient(config, { fetch: timed, tz, actingFor: member.id });
+  const trackerAs = (member, tz) => trackerClient(config, { fetch, tz, actingFor: member.id });
   /* The person's tracker client and their directory: the members and projects they can see, as the
      tracker shows them to them (people.js directory). `dir` above is the bot's own, for matching
      people and channel links. */
@@ -218,10 +214,17 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
      a flat DM). `convo`: the conversation (per person per thread, or per DM per day), or a function
      of the asker's time zone that gives it. */
   async function converse({ user, channel, ts, text, replyThread, convo: convoOf }) {
-    const who = await people.resolve(user);
+    let who, tz;
+    try {
+      who = await people.resolve(user);
+      tz = who.member && (await tzOf(user, who.member));
+    } catch (e) {
+      // The tracker didn't answer: they hear that, rather than nothing.
+      console.error('couldn’t look up who is asking', e);
+      return tell(channel, user, replyThread, failure(e));
+    }
     if (!who.member) return tell(channel, user, replyThread, unmatchedText(who, config.name));
     const member = who.member;
-    const tz = await tzOf(user, member);
     const convo = typeof convoOf === 'function' ? convoOf(tz) : convoOf;
 
     const placeholder = await post(channel, replyThread, { text: WORKING });

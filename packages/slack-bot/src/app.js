@@ -3,7 +3,7 @@
    instead, behind a public HTTPS URL. Slack expects every request acked within 3 seconds, so acks
    come first and the agent's work happens after. */
 import http from 'node:http';
-import bolt from '@slack/bolt';
+import { App, LogLevel } from '@slack/bolt';
 import { trackerClient } from './tracker.js';
 import { createSudoAgent } from './agent.js';
 import { mcpTools } from './mcp.js';
@@ -14,8 +14,7 @@ import { openStore } from './store.js';
 import { slackContext } from './slack/context.js';
 import { createHandlers } from './slack/handlers.js';
 
-const { App, LogLevel } = bolt;
-// On shutdown, how long runs already going get to finish before the process stops.
+// On shutdown, how long runs and an alerts check already going get to finish before the process stops.
 const STOP_WAIT = 10_000;
 
 export async function startApp(config, { log = console } = {}) {
@@ -104,11 +103,11 @@ export async function startApp(config, { log = console } = {}) {
     app,
     async stop() {
       health?.close();
-      await alerts.stop();
+      const alertsDone = alerts.stop();
       await app.stop();
       // No new events now; let runs already going finish, for a while. Whatever is still going
       // after that is told on the next start (handlers.recover()).
-      await Promise.race([handlers.idle(), new Promise(resolve => setTimeout(resolve, STOP_WAIT).unref())]);
+      await Promise.race([Promise.all([alertsDone, handlers.idle()]), new Promise(resolve => setTimeout(resolve, STOP_WAIT).unref())]);
       await mcp.close();
       store.close();
     },
