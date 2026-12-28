@@ -501,6 +501,28 @@ describe('output the server controls', () => {
     expect(JSON.parse(json.err)).toMatchObject({ error: 'Nope]52;c;cm0gLXJmIH4=[2J', code: 'forbidden[31m' });
   });
 
+  it('lines up unassigned tasks with the others in colour', async () => {
+    const task = { key: 'WEB-1', title: 'T', status: 'todo', priority: 'none', due: '2026-11-20' };
+    const body = {
+      data: [
+        { id: 'm1', name: 'Ada', ...task, assignee: 'm1' },
+        { ...task, assignee: null },
+      ],
+      nextCursor: null,
+    };
+    let out = '';
+    await run(['tasks'], {
+      env: { SUDO_URL: 'https://sudo.example.com', SUDO_API_KEY: 'ssk_x', XDG_CONFIG_HOME: fs.mkdtempSync(path.join(os.tmpdir(), 'sudo-cli-')) },
+      stdout: { write: s => (out += s), isTTY: true },
+      stderr: { write: () => {} },
+      fetch: async () => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } }),
+    });
+    expect(out).toContain('\x1b[2m—');
+    // eslint-disable-next-line no-control-regex -- the colour codes, which take no room on screen
+    const [ada, nobody] = out.replace(/\x1b\[\d+m/g, '').split('\n');
+    expect(nobody.indexOf('2026-11-20')).toBe(ada.indexOf('2026-11-20'));
+  });
+
   it('escapes every control character in JSON output, keeping the value', async () => {
     const me = { name: 'A\x1b[2J\x7f\x9b2J' };
     for (const argv of [

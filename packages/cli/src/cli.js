@@ -241,7 +241,7 @@ export async function run(argv, io = {}) {
   const who = async a => new Map((await a.all('/members')).map(m => [m.id, m.name]));
   const pad = (s, n) => String(s ?? '').padEnd(n);
   const row = (t, names, tz) =>
-    `${bold(pad(t.key, 9))} ${pad(t.status, 8)} ${pad(t.priority === 'none' ? '' : t.priority, 6)} ${pad(names.get(t.assignee) || dim('—'), 14)} ${pad(showDate(t.due, tz), 16)} ${t.title}`;
+    `${bold(pad(t.key, 9))} ${pad(t.status, 8)} ${pad(t.priority === 'none' ? '' : t.priority, 6)} ${names.get(t.assignee) ? pad(names.get(t.assignee), 14) : dim(pad('—', 14))} ${pad(showDate(t.due, tz), 16)} ${t.title}`;
   /* The person's clock (clock.js), asked of the server once, the first time it's needed. */
   let asked = null;
   let zone = null;
