@@ -234,9 +234,9 @@ function deleteTasksCascade(ctx, tasks) {
     }
     ctx.db.run("DELETE FROM favorites WHERE kind = 'tasks' AND entity_id = ?", t.id);
   }
-  // The first condition is the index's own (tasks_deps, migration 024): only tasks that wait on others are read.
+  // The first two conditions are the index's own (tasks_deps, migration 024): only tasks that wait on others are read.
   const deps =
-    "WHERE json_extract(data, '$.deps') != '[]' AND EXISTS (SELECT 1 FROM json_each(json_extract(data, '$.deps')) d WHERE d.value IN (SELECT value FROM json_each(?)))";
+    "WHERE json_type(data, '$.deps') = 'array' AND json_extract(data, '$.deps') != '[]' AND EXISTS (SELECT 1 FROM json_each(json_extract(data, '$.deps')) d WHERE d.value IN (SELECT value FROM json_each(?)))";
   for (const o of ctx.repo.all('tasks', deps, JSON.stringify([...gone]))) {
     if (gone.has(o.id)) continue;
     o.deps = o.deps.filter(d => !gone.has(d));

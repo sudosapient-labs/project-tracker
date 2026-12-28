@@ -1,6 +1,6 @@
 /* Creating and deleting tasks reads only what it needs, not every task in the workspace once per
    task: that ran inside the write transaction and stopped the server for everyone (a bulk delete of
-   200 tasks took 9 seconds with 20,000 tasks). What it decides (keys, order, dependencies) is unchanged. */
+   200 tasks took seconds with thousands of tasks). What it decides (keys, order, dependencies) is unchanged. */
 import { describe, expect, it } from 'vitest';
 import { account, apiKey, keyClient, setup } from './helpers.js';
 
@@ -64,6 +64,22 @@ describe('deleting tasks', () => {
     expect(['keep', 'w1', 'w2', 'w3'].map(id => stored(id).deps)).toEqual([[], ['keep'], [], ['keep']]);
     // The tab that sent it hears about the others, as before.
     expect(r.body.changes.filter(x => x.c === 'tasks').map(x => x.id).sort()).toEqual(['w1', 'w2']); // prettier-ignore
+  });
+});
+
+describe('a record from before dependencies were checked', () => {
+  it('doesn’t stop a delete, whatever its deps hold', async () => {
+    const { c, stored, seed } = await workspace();
+    seed([
+      task('gone', WEB, 1),
+      task('text', WEB, 2, { deps: 'gone' }),
+      task('json', WEB, 3, { deps: '["gone"]' }),
+      task('none', WEB, 4, { deps: null }),
+      task('w', WEB, 5, { deps: ['gone'] }),
+    ]);
+    expect((await c.sync([del('gone')])).body.results[0].ok).toBe(true);
+    expect(stored('w').deps).toEqual([]);
+    expect(stored('text').deps).toBe('gone');
   });
 });
 

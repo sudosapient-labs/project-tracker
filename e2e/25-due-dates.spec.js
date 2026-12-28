@@ -16,6 +16,9 @@ const EARLY = 'Book the print shop';
    (password, zone, saved views) matters, and 01:30 there is the day before in UTC. */
 const MARGARET = { name: 'Margaret Hamilton', email: 'margaret@example.com', password: 'apollo-guidance-11' };
 const IST = 'Asia/Kolkata';
+/* Next year and the one after, so both dues are always shown whole: a due in the next week reads as
+   its weekday, and one this year leaves the year out. */
+const Y = new Date().getUTCFullYear() + 1;
 const tokenOf = link => link.split('#')[1].split('/')[1];
 test.use({ timezoneId: IST });
 
@@ -37,8 +40,8 @@ test.beforeAll(async ({ browser }) => {
   if (!(await rest('GET', '/projects/MCL')).ok()) expect((await rest('POST', '/projects', { name: PROJECT, key: 'MCL' })).status()).toBe(201);
   // The longest due there is ("Sep 30, 2027, 12:30 PM"), and one at 01:30 in India (Dec 31 in UTC).
   for (const [title, due] of [
-    [TITLE, fromWallClock('2027-09-30', '12:30', IST)],
-    [EARLY, fromWallClock('2027-01-01', '01:30', IST)],
+    [TITLE, fromWallClock(`${Y}-09-30`, '12:30', IST)],
+    [EARLY, fromWallClock(`${Y + 1}-01-01`, '01:30', IST)],
   ])
     expect((await rest('POST', '/tasks', { project: 'MCL', title, due })).status()).toBe(201);
   await rq.post('/api/auth/logout', { headers, data: {} });
@@ -81,8 +84,8 @@ test('a task’s due reads the same in the List and the Table, under one header'
 
   await page.goto('/#project/mcl/list');
   const list = await listDues(page);
-  expect(list[TITLE]).toBe('Sep 30, 2027, 12:30 PM');
-  expect(list[EARLY]).toBe('Jan 1, 2027, 1:30 AM');
+  expect(list[TITLE]).toBe(`Sep 30, ${Y}, 12:30 PM`);
+  expect(list[EARLY]).toBe(`Jan 1, ${Y + 1}, 1:30 AM`);
   await expect(page.locator('.tlist .thead')).toContainText('Due');
   await expect(page.locator('.tlist .thead')).not.toContainText('Due date');
 
