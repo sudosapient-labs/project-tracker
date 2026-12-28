@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
@@ -41,7 +41,7 @@ jobs:
   check-npm:
     needs: release-please
     if: contains(needs.release-please.outputs.paths_released, 'packages/')
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -66,7 +66,7 @@ jobs:
   pack-npm:
     needs: release-please
     if: contains(needs.release-please.outputs.paths_released, 'packages/')
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -129,6 +129,8 @@ jobs:
   publish-npm:
     needs: [release-please, check-npm, pack-npm]
     if: contains(needs.release-please.outputs.paths_released, 'packages/')
+    # Stays on a GitHub-hosted runner: npm trusted publishing refuses self-hosted ones, which is how
+    # Depot's register (https://docs.npmjs.com/trusted-publishers).
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The npm environment deploys only from prod. It has no required reviewers on purpose: a pending
