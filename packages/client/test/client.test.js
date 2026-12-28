@@ -270,6 +270,8 @@ describe('compression', () => {
   /* A server that, like Railway's edge, doesn't compress for a client that lists brotli first. */
   it('asks for gzip, and reads JSON and downloads sent that way', async () => {
     const asked = [];
+    // Node lists brotli only over https, so a plain http test server needs that default put back.
+    const overHttps = (url, init) => fetch(url, { ...init, headers: { 'accept-encoding': 'br, gzip, deflate', ...init.headers } });
     const server = http.createServer((req, res) => {
       const accepts = String(req.headers['accept-encoding']);
       asked.push(accepts);
@@ -281,7 +283,7 @@ describe('compression', () => {
     });
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     try {
-      const api = createClient({ url: `http://127.0.0.1:${server.address().port}`, key: 'ssk_x' });
+      const api = createClient({ url: `http://127.0.0.1:${server.address().port}`, key: 'ssk_x', fetch: overHttps });
       expect(await api.get('/tasks/WEB-1')).toEqual({ title: 'नमस्ते '.repeat(200) });
       expect(new TextDecoder().decode((await api.download('/files/f1/content')).bytes)).toBe('the file');
       expect(asked).toEqual(['gzip, deflate', 'gzip, deflate']);
