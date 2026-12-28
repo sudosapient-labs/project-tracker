@@ -6,7 +6,7 @@ import { ownerNow, signIn, synced, watchErrors } from './helpers.js';
 
 const headers = { 'x-requested-with': 'sudo-sapient' };
 const N = 600;
-const pid = 'plong';
+const pid = 'plonglist';
 const put = (c, v) => ({ c, id: v.id, k: 'put', v });
 const project = {
   id: pid,
@@ -23,7 +23,7 @@ const project = {
 };
 /* Every task is To do but the last, so one group and one column are long. */
 const tasks = Array.from({ length: N }, (_, i) => ({
-  id: `tlong${i}`,
+  id: `tlonglist${i}`,
   key: `LONG-${201 + i}`,
   project: pid,
   title: `Row ${String(i).padStart(3, '0')}`,
