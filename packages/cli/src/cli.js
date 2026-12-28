@@ -483,12 +483,12 @@ export async function run(argv, io = {}) {
       case 'search': {
         const q = need(args.join(' ').trim(), 'What to search for? sudo-cli search "login bug"');
         const a = api();
-        const [r, names] = await Promise.all([a.get('/search', { q }), who(a)]);
+        const [r, names, shownTz] = await Promise.all([a.get('/search', { q }), who(a), showTz()]);
         if (o.json) {
           json(r);
           return 0;
         }
-        for (const t of r.tasks) print(row(t, names));
+        for (const t of r.tasks) print(row(t, names, shownTz));
         for (const p of r.projects) print(`${bold(pad(p.key, 9))} ${dim('project')}  ${p.name}`);
         for (const m of r.members) print(`${bold(pad(m.name, 22))} ${dim(m.email || m.kind)}`);
         if (!r.tasks.length && !r.projects.length && !r.members.length) print(dim('No matches.'));

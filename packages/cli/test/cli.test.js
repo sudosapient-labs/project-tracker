@@ -264,6 +264,7 @@ describe('whose clock', () => {
     expect(made.out).toMatch(/^Created WEB-201 Night deploy · due 2026-11-10 02:00/);
     expect(JSON.parse(t.db.get("SELECT data FROM tasks WHERE json_extract(data, '$.key') = 'WEB-201'").data).due).toBe('2026-11-09T20:30:00.000Z');
     expect((await c('tasks')).out).toMatch(/WEB-201\s+todo\s+Ada Owner\s+2026-11-10 02:00\s+Night deploy/);
+    expect((await c('search', 'Night')).out).toMatch(/WEB-201\s+todo\s+Ada Owner\s+2026-11-10 02:00\s+Night deploy/);
     // --json keeps the API's UTC value.
     expect(JSON.parse((await c('show', 'WEB-201', '--json')).out).due).toBe('2026-11-09T20:30:00.000Z');
     expect((await c('prefs')).out).toContain('Dates and times show on Asia/Kolkata (the workspace’s).');
