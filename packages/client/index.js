@@ -68,6 +68,9 @@ export function createClient({
         // URI-encoded: header values must be Latin-1, and client names needn't be.
         'x-sudo-client': encodeURIComponent(client),
         accept: 'application/json',
+        // Node's own default over https is 'br, gzip, deflate', which Railway's edge (where the hosted
+        // tracker runs) answers uncompressed. fetch still decodes the answer; browsers ignore this.
+        'accept-encoding': 'gzip, deflate',
         ...(raw ? { 'content-type': raw.type || 'application/octet-stream' } : body !== undefined ? { 'content-type': 'application/json' } : {}),
         ...(idempotencyKey ? { 'idempotency-key': idempotencyKey } : {}),
         ...(zone ? { 'sudo-time-zone': zone } : {}),

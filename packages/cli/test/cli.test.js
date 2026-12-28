@@ -208,6 +208,22 @@ describe('against a workspace', () => {
   });
 });
 
+describe('compression', () => {
+  it('asks the server for gzip on every request a command makes', async () => {
+    const t = setup();
+    const ada = await account(t);
+    const asked = [];
+    const fetch = (url, init) => {
+      asked.push(new Headers(init.headers).get('accept-encoding'));
+      return t.app.request(url, init);
+    };
+    const c = cli(t, { SUDO_URL: 'http://localhost', SUDO_API_KEY: await apiKey(ada.c) }, { fetch });
+    expect(await c('projects')).toMatchObject({ code: 0, err: '' });
+    expect(asked.length).toBeGreaterThan(0);
+    expect(new Set(asked)).toEqual(new Set(['gzip, deflate']));
+  });
+});
+
 describe('whose clock', () => {
   const machineTz = process.env.TZ;
   afterEach(() => {
