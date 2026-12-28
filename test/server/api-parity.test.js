@@ -245,6 +245,18 @@ describe('projects', () => {
     expect((await api.post('/projects/MAD/duplicate')).body.key).toBe('MADXX');
   });
 
+  it('finds a free key within 8 letters when the one asked for, or made from the name, is taken', async () => {
+    const { ada, key } = await workspace();
+    const api = await key(ada);
+    const made = async body => (await api.post('/projects', body)).body.key;
+    const asked = [];
+    for (let i = 0; i < 3; i++) asked.push(await made({ name: 'Platform', key: 'PLATFORM' }));
+    expect(asked).toEqual(['PLATFORM', 'PLATFORA', 'PLATFORB']);
+    const named = [];
+    for (let i = 0; i < 7; i++) named.push(await made({ name: 'Mobile App Delivery' }));
+    expect(named.slice(5)).toEqual(['MADXXXXX', 'MADXXXXA']);
+  });
+
   it('request access answers the same whether or not the project exists, and notifies the lead', async () => {
     const { t, bob, gus, key, adaId } = await workspace();
     const api = await key(bob);

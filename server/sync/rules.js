@@ -6,6 +6,7 @@ import { PR, ST } from '../../src/core/constants.js';
 import { COMMENT, EDIT, PERMS, VIEW, canManageProject, canSeeProject, isAdminRole, projectLevel } from '../../src/core/access.js';
 import { fileType, fsize } from '../../src/core/file-types.js';
 import { keyNumbers } from '../repo.js';
+import { freeKey } from '../../src/core/project-key.js';
 import { Reject } from '../lib/http.js';
 import { cleanCheckedRich, richTextProblem } from '../lib/rich-text.js';
 import { RICH_MS_PER_REQUEST } from './budget.js';
@@ -410,7 +411,7 @@ export const RULES = {
       notGuest(ctx, 'create projects');
       delete p.seq;
       needMember(ctx, p.lead, 'project lead');
-      while (ctx.db.get("SELECT 1 FROM projects WHERE json_extract(data, '$.key') = ?", p.key)) p.key += 'X';
+      if (typeof p.key === 'string') p.key = freeKey(p.key, k => !!ctx.db.get("SELECT 1 FROM projects WHERE json_extract(data, '$.key') = ?", k));
       p.members = [...new Set([ctx.uid, ...(p.members || [])])].filter(m => ctx.repo.get('members', m));
       p.perms = { ...validPerms(p.perms), [ctx.uid]: 'Full access' };
       settlePrivacy(p, 'private' in p ? ['private'] : ['access']);
