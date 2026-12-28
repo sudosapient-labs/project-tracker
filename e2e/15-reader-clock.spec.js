@@ -58,7 +58,8 @@ test.describe('in India', () => {
     await page.goto('/#project/rtr/list');
     await page.locator('[data-a="openTask"]', { hasText: 'Cut the release' }).first().click();
     await page.locator('.drawer [data-pop="date"][data-field="due"]').click();
-    await page.locator(`.pop [data-a="popPick"][data-v="${DAY}"]`).click();
+    // The day in the calendar: a quick pick (Today, Tomorrow, Next week…) can be the same day.
+    await page.locator(`.pop .dp-day[data-v="${DAY}"]`).click();
     await page.locator('.pop [data-a="popTimeOn"]').click();
     await page.locator('#pop-time').fill('6:30 pm');
     await page.locator('.pop [data-a="popDateSave"]').click();
@@ -68,8 +69,7 @@ test.describe('in India', () => {
     // His standup, on his calendar at 10:00.
     await page.goto('/#project/rtr/calendar');
     await expect(page.locator(`[data-drop-day="${DAY}"] .cev.event`)).toContainText('10:00 AM');
-    // The date picker's day buttons carry inline hover handlers, which the CSP blocks (and reports).
-    expect(await errors(['Executing inline event handler'])).toEqual([]);
+    expect(await errors()).toEqual([]);
   });
 });
 

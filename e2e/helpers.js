@@ -13,22 +13,29 @@ export async function ownerNow(request) {
 export const MATE = { name: 'Grace Hopper', email: 'grace@example.com', password: 'compiler-nanosecond-2' };
 
 /* Collect uncaught page errors and error toasts (e.g. a change the server rejected), so every
-   journey also asserts the app never crashed or silently failed to save. Call `errors()` at the end. */
+   journey also asserts the app never crashed or silently failed to save. Toasts are logged to the
+   console as they appear, so one shown before a reload counts too. Call `errors()` at the end. */
+const TOAST = 'error toast: ';
 export function watchErrors(page) {
   const list = [];
   page.on('pageerror', e => list.push(e.message));
-  page.on('console', m => m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(m.text()) && list.push(m.text()));
-  page.addInitScript(() => {
-    window.__errToasts = [];
+  page.on('console', m => {
+    if (m.text().startsWith(TOAST)) list.push(m.text().slice(TOAST.length));
+    else if (m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(m.text())) list.push(m.text());
+  });
+  page.addInitScript(prefix => {
     addEventListener('DOMContentLoaded', () =>
-      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.querySelector?.('.bad') && window.__errToasts.push(n.textContent)))).observe(
+      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.querySelector?.('.bad') && console.debug(prefix + n.textContent)))).observe(
         document.getElementById('toasts'),
         { childList: true },
       ),
     );
-  });
-  const out = async (allow = []) => [...list, ...(await page.evaluate(() => window.__errToasts || []))].filter(e => !allow.some(a => e.includes(a)));
-  return out;
+  }, TOAST);
+  return async (allow = []) => {
+    // A round trip to the page, so what it logged before this has arrived.
+    await page.evaluate(() => {});
+    return list.filter(e => !allow.some(a => e.includes(a)));
+  };
 }
 
 export async function signIn(page, { email, password }) {

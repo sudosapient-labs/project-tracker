@@ -207,7 +207,9 @@ test('hostile values in every user-controlled field render as text', async () =>
 
   // The workspace calendar has the event with no project too, in month and week view.
   await visit('#calendar');
-  for (const ev of await page.locator('.cev.event').all()) {
+  const events = page.locator('.cev.event', { hasText: '<img src=x' });
+  await expect(events).toHaveCount(2);
+  for (const ev of await events.all()) {
     await ev.click();
     await inert('event popover (workspace calendar)');
     await page.keyboard.press('Escape');
@@ -238,6 +240,7 @@ test('hostile values in every user-controlled field render as text', async () =>
   await expect(drawer.locator('.react').first()).toBeVisible();
   await expect(drawer.locator('#d-desc a')).not.toHaveAttribute('href', /javascript/);
   await inert('task drawer');
+  await expect(drawer.locator('.attc')).toHaveCount(2);
   for (const att of await drawer.locator('.attc').all()) {
     await att.click();
     await expect(page.locator('.modal')).toBeVisible();
