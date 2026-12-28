@@ -14,6 +14,8 @@ export function pageSystem() {
   const B = (cls, lab, st = '') => `<button class="btn ${cls} ${st}" ${st === 'dis' ? 'disabled' : ''}>${lab}</button>`;
   const states = ['', 'state-hover', 'state-active', 'state-focus', 'dis', 'is-loading'];
   const stN = ['Default', 'Hover', 'Active', 'Focus', 'Disabled', 'Loading'];
+  // The demo workspace's task, else any task here; a workspace may have none.
+  const sample = task('t3') || allTasks()[0];
   return `<div class="page">
     <div class="ph"><div><h1>Design system</h1><p>Tokens and components that make up ${APP_NAME}. Switch themes to see both palettes.</p></div><div class="acts">${seg(
       'Theme',
@@ -124,7 +126,7 @@ export function pageSystem() {
       <div class="tabs">${['Overview', 'Board', 'List', 'Table'].map((t, i) => `<button class="tab ${i === 1 ? 'on' : ''}">${t}</button>`).join('')}</div>
       <div class="row"><div class="seg"><button class="on">${ic('layout-grid', 13)}Grid</button><button>${ic('list', 13)}List</button><button>${ic('table-2', 13)}Table</button></div><span class="chip">${ic('circle-dot', 12)}<b>Status</b> is <span>In Progress</span><span class="ibtn">${ic('x', 12)}</span></span></div></div></div></div>
     <div class="ds-sec"><h2>Data display</h2><div class="grid2" style="grid-template-columns:300px 1fr">
-      <div style="background:var(--sunken);padding:10px;border-radius:var(--r-lg)">${kcard(task('t3') || allTasks()[0])}</div>
+      <div style="background:var(--sunken);padding:10px;border-radius:var(--r-lg)">${sample ? kcard(sample) : empty('list-checks', 'No tasks yet', 'A task card shows here once there is one.', '', 'sm')}</div>
       <div class="col" style="gap:12px"><div class="ds-row"><span class="lab">Avatar</span>${['m1', 'm2', 'm3'].map(i => av(i, 'sm')).join('')}${av('m4')}${av('m5', 'md')}${av('m6', 'lg')}${av(null)}${avStack(['m1', 'm2', 'm3', 'm4', 'm5', 'm6'], 4, 'md')}</div>
       <div class="ds-row"><span class="lab">Badge</span><span class="badge">Default</span><span class="badge accent">Accent</span><span class="badge green"><span class="dot"></span>Active</span><span class="badge amber"><span class="dot"></span>Invited</span><span class="badge red">3 overdue</span>${pStatus('active')}${pStatus('risk')}</div>
       <div class="ds-row"><span class="lab">Progress</span><span style="width:200px;display:flex">${progBar(64)}</span><span style="width:120px;display:flex">${progBar(100, 'green')}</span><span style="width:120px;display:flex">${progBar(30, 'red')}</span></div>
@@ -134,7 +136,7 @@ export function pageSystem() {
         .join('')}</div></div></div></div>
     <div class="ds-sec"><h2>Feedback</h2>
       <div class="col" style="gap:8px;margin-bottom:12px"><div class="alert info">${ic('info', 15)}<span><b>Heads up.</b> Timeline dependencies are shown as dashed when out of order.</span></div><div class="alert ok">${ic('circle-check', 15)}<span>Project archived. <button class="link">Undo</button></span></div><div class="alert warn">${ic('triangle-alert', 15)}<span>3 tasks due this week are not started.</span></div><div class="alert danger">${ic('circle-alert', 15)}<span>Your changes couldn't be saved. <button class="link">Try again</button></span></div></div>
-      <div class="ds-row"><span class="lab">Triggers</span><button class="btn btn-secondary" data-a="demoToast" data-v="ok">Toast</button><button class="btn btn-secondary" data-a="demoToast" data-v="err">Error toast</button><button class="btn btn-secondary" data-tip="Tooltips pair with icon buttons">Tooltip</button><button class="btn btn-secondary" data-a="newTask">Modal</button><button class="btn btn-secondary" data-a="openTask" data-id="t3">Drawer</button><button class="btn btn-secondary" data-a="demoConfirm">Confirmation</button><button class="btn btn-secondary" data-a="openPalette">Command menu</button></div></div>
+      <div class="ds-row"><span class="lab">Triggers</span><button class="btn btn-secondary" data-a="demoToast" data-v="ok">Toast</button><button class="btn btn-secondary" data-a="demoToast" data-v="err">Error toast</button><button class="btn btn-secondary" data-tip="Tooltips pair with icon buttons">Tooltip</button><button class="btn btn-secondary" data-a="newTask">Modal</button><button class="btn btn-secondary" data-a="openTask" data-id="${sample?.id || ''}" ${sample ? '' : 'disabled'}>Drawer</button><button class="btn btn-secondary" data-a="demoConfirm">Confirmation</button><button class="btn btn-secondary" data-a="openPalette">Command menu</button></div></div>
     <div class="ds-sec"><h2>Iconography <span>Lucide · 1.8px stroke · 12–18px</span></h2><div class="panel" style="padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;color:var(--text-2)">${['house', 'inbox', 'circle-check', 'star', 'search', 'bell', 'folder-kanban', 'list-checks', 'calendar', 'chart-gantt', 'users', 'activity', 'settings', 'plus', 'list-filter', 'arrow-up-down', 'rows-3', 'share-2', 'ellipsis', 'paperclip', 'message-square', 'tag', 'link', 'copy', 'pencil', 'trash-2', 'archive', 'upload', 'repeat', 'timer', 'git-branch', 'lock', 'eye', 'at-sign', 'sun', 'moon'].map(i => `<span style="height:36px;display:grid;place-items:center" title="${i}">${ic(i, 17)}</span>`).join('')}</div></div>
   </div>`;
 }
@@ -168,7 +170,7 @@ export function pageStates() {
       ${card('Form validation', 'text-cursor-input', `<div style="padding:18px" class="col"><div class="field"><label class="label" for="st-e">Email</label><input class="input is-error" id="st-e" value="hello@sudosapient" aria-invalid="true"><span class="err">${ic('circle-alert', 12)}Enter a valid email, like name@company.com</span></div></div>`)}
     </div>
     <h2 class="sec" style="margin:28px 0 10px">Confirmation dialogs</h2>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-secondary" data-a="delProject" data-id="p5" data-demo="1">${ic('trash-2', 14)}Delete project</button><button class="btn btn-secondary" data-a="delTask" data-id="t10" data-demo="1">${ic('trash-2', 14)}Delete task</button><button class="btn btn-secondary" data-a="removeMember" data-id="m8" data-demo="1">${ic('user-minus', 14)}Remove member</button><button class="btn btn-secondary" data-a="archiveProject" data-id="p7" data-demo="1">${ic('archive', 14)}Archive project</button></div>
-    <p class="faint" style="font-size:12.5px;margin-top:8px">These open the real dialogs. Confirming performs the action on demo data; use Help → Reset demo data to restore.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-secondary" data-a="demoConfirm" data-v="delProject">${ic('trash-2', 14)}Delete project</button><button class="btn btn-secondary" data-a="demoConfirm" data-v="delTask">${ic('trash-2', 14)}Delete task</button><button class="btn btn-secondary" data-a="demoConfirm" data-v="removeMember">${ic('user-minus', 14)}Remove member</button><button class="btn btn-secondary" data-a="demoConfirm" data-v="archiveProject">${ic('archive', 14)}Archive project</button></div>
+    <p class="faint" style="font-size:12.5px;margin-top:8px">These are previews with made-up names. Confirming one changes nothing.</p>
   </div>`;
 }

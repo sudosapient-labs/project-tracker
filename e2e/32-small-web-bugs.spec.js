@@ -259,6 +259,24 @@ test('when someone was last active grows in an open tab, and editing them doesnâ
 /* The Members page without a reload. */
 const visitMembers = page => page.evaluate(() => void (location.hash = '#members'));
 
+test('the Design system and System states pages work in a workspace with no demo data', async () => {
+  await visitWith(ada, '#system', d => (d.tasks = []));
+  await expect(ada.getByRole('heading', { name: 'Design system' })).toBeVisible();
+  await expect(ada.getByText('No tasks yet')).toBeVisible();
+
+  await visit(ada, '#states');
+  const sent = [];
+  ada.on('request', r => r.url().includes('/api/sync') && sent.push(r.url()));
+  for (const name of ['Delete project', 'Delete task', 'Remove member', 'Archive project']) {
+    await ada.locator('.page').getByRole('button', { name }).click();
+    await ada.locator('.modal').getByRole('button', { name }).click();
+    await expect(ada.locator('.modal')).toHaveCount(0);
+    await toastWith(ada, 'nothing was changed');
+  }
+  await ada.waitForTimeout(400);
+  expect(sent).toEqual([]);
+});
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);

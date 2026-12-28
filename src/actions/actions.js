@@ -618,7 +618,7 @@ A.delTask = el => {
     const snap = snapshot();
     if (mutate(() => deleteTasks([t.id]))) toast(`Deleted “${t.title}”`, { action: 'Undo', onAction: () => restore(snap) });
   };
-  if (S.prefs.confirmDel === false && !el.dataset.demo) return run();
+  if (S.prefs.confirmDel === false) return run();
   confirmDlg({
     title: 'Delete task?',
     body: `<b>${esc(t.title)}</b>${t.subtasks.length ? `, its ${plural(t.subtasks.length, 'subtask')},` : ''} and ${plural(commentsOf(t.id).length, 'comment')} will be permanently deleted.`,
@@ -2117,13 +2117,34 @@ A.demoToast = el => {
     setTimeout(() => toast('Loaded successfully'), 1300);
   } else toast('Moved “Create homepage wireframes” to Review', { action: 'Undo', onAction: () => toast('Undone', { kind: 'info' }) });
 };
-A.demoConfirm = () =>
-  confirmDlg({
+/* Samples for the Design system and System states pages. They act on nothing: those pages are in
+   every workspace, where the names below mean nobody and no project. */
+const DEMO_CONFIRMS = {
+  archiveProject: {
     title: 'Archive Marketing Website?',
     body: 'The project will be hidden from the sidebar. You can restore it any time.',
     ok: 'Archive project',
     icon: 'archive',
-    run: () => toast('This was a preview — nothing was archived', { kind: 'info' }),
+  },
+  delProject: {
+    title: 'Delete Marketing Website?',
+    body: "This permanently deletes the project and its <b>12 tasks</b>, files, and comments for everyone. This can't be undone.",
+    ok: 'Delete project',
+    danger: true,
+  },
+  delTask: { title: 'Delete task?', body: '<b>Create homepage wireframes</b> and 2 comments will be permanently deleted.', ok: 'Delete task', danger: true },
+  removeMember: {
+    title: 'Remove Sarah Chen?',
+    body: "Sarah Chen will lose access to the workspace immediately. This can't be undone: to bring them back, invite them again.",
+    ok: 'Remove member',
+    danger: true,
+    icon: 'user-minus',
+  },
+};
+A.demoConfirm = el =>
+  confirmDlg({
+    ...DEMO_CONFIRMS[el.dataset.v || 'archiveProject'],
+    run: () => toast('This was a preview — nothing was changed', { kind: 'info' }),
   });
 A.demoLoad = el => {
   el.classList.add('is-loading');
