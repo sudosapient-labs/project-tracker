@@ -24,6 +24,13 @@ async function pick(page, label, option) {
   await page.locator(`button.select-btn[aria-label="${label}"]`).first().click();
   await page.locator('[role="listbox"] [role="option"]', { hasText: option }).first().click();
 }
+/* What the server has listed for someone on Analytical Engine, read by the server's permission rules. */
+const savedPerm = async (page, email) => {
+  const { projects, members } = (await (await page.request.get('/api/bootstrap')).json()).data;
+  const p = projects.find(x => x.name === 'Analytical Engine');
+  const id = members.find(x => x.email === email)?.id;
+  return p.members.includes(id) ? p.perms[id] : 'not listed';
+};
 const share = page => page.locator('.proj-h [data-a="share"]').last().click();
 const closeModal = page => page.locator('.modal .modal-f [data-a="closeModal"]').click();
 
@@ -91,10 +98,15 @@ test('someone who can only view gets the project without editing controls', asyn
   await share(ada);
   await ada.locator('.modal [data-a="shareInvite"]').click();
   await expect(ada.locator('#share-in-err')).toContainText('Enter a name or email');
-  await ada.fill('#share-in', 'Charles');
+  // The level chosen first stays while a name is typed, and is the one the suggested person gets.
+  await pick(ada, 'Permission', 'Can view');
+  await ada.locator('#share-in').pressSequentially('Charles');
+  await expect(ada.locator('#share-perm')).toHaveValue('Can view');
   await ada.locator('.modal [data-a="shareAdd"]', { hasText: 'Charles Babbage' }).click();
-  await pick(ada, 'Permission for Charles Babbage', 'Can view');
+  await toastWith(ada, 'Shared with Charles Babbage: Can view');
+  await expect(ada.locator('.modal select[aria-label="Permission for Charles Babbage"]')).toHaveValue('Can view');
   await synced(ada);
+  expect(await savedPerm(ada, CHARLES.email)).toBe('Can view');
   await closeModal(ada);
 
   // Charles is still on the locked page; it opens up without a reload.
@@ -106,7 +118,40 @@ test('someone who can only view gets the project without editing controls', asyn
   await expect(charles.locator('.drawer #d-title')).toHaveAttribute('readonly', '');
   await expect(charles.locator('.drawer .cbox')).toBeHidden();
   await charles.locator('.drawer [data-a="closeDrawer"]').click();
+  // The server refuses an edit too.
+  const { tasks, projects } = (await (await charles.request.get('/api/bootstrap')).json()).data;
+  const t = tasks.find(x => x.project === projects.find(p => p.name === 'Analytical Engine').id);
+  await charles.request.post('/api/sync', {
+    headers: { 'x-requested-with': 'sudo-sapient' },
+    data: { ops: [{ c: 'tasks', id: t.id, k: 'patch', v: { title: 'Changed by a viewer' } }] },
+  });
+  const after = (await (await ada.request.get('/api/bootstrap')).json()).data.tasks.find(x => x.id === t.id);
+  expect(after.title).toBe(t.title);
   expect(await charlesErrors()).toEqual([]);
+});
+
+test('typing a whole email address gives the chosen level, with Enter and with Invite', async () => {
+  await share(ada);
+  await pick(ada, 'Permission for Charles Babbage', 'Remove access');
+  await synced(ada);
+  expect(await savedPerm(ada, CHARLES.email)).toBe('not listed');
+
+  await pick(ada, 'Permission', 'Can comment');
+  await ada.locator('#share-in').pressSequentially(CHARLES.email);
+  await ada.locator('#share-in').press('Enter');
+  await toastWith(ada, 'Shared with Charles Babbage');
+  await synced(ada);
+  expect(await savedPerm(ada, CHARLES.email)).toBe('Can comment');
+
+  // Someone new to the workspace, invited as a Guest.
+  await pick(ada, 'Permission', 'Can view');
+  await ada.locator('#share-in').pressSequentially('viewer@example.com');
+  await ada.locator('.modal [data-a="shareInvite"]').click();
+  await toastWith(ada, 'Invitation sent to viewer@example.com');
+  await synced(ada);
+  expect(await savedPerm(ada, 'viewer@example.com')).toBe('Can view');
+  await closeModal(ada);
+  expect(await adaErrors()).toEqual([]);
 });
 
 test('an owner can recover access to a private project they are not in', async () => {
