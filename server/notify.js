@@ -3,6 +3,7 @@
    recipient's notification preferences (Settings → Notifications). */
 import { newId } from './lib/crypto.js';
 import { canSeeProject } from '../src/core/access.js';
+import { findMentions } from '../src/core/mentions.js';
 import { wantsPush } from '../src/core/push-prefs.js';
 import { APP_NAME } from '../packages/client/values.js';
 
@@ -135,9 +136,12 @@ export function notify(ctx, to, reason, n, task = null) {
    can't be mentioned. */
 export function mentioned(repo, text) {
   const out = new Map();
-  const members = repo.all('members').filter(m => m.status === 'active' && m.kind !== 'bot');
-  for (const m of members) if (text.includes('@' + m.name)) out.set(m.id, 'mention');
-  for (const t of repo.all('teams')) if (text.includes('@' + t.name)) for (const m of members) if (m.team === t.id && !out.has(m.id)) out.set(m.id, 'team');
+  const everyone = repo.all('members');
+  const teams = repo.all('teams');
+  const named = new Set(findMentions(text, [...everyone, ...teams]).flatMap(x => x.who));
+  const members = everyone.filter(m => m.status === 'active' && m.kind !== 'bot');
+  for (const m of members) if (named.has(m)) out.set(m.id, 'mention');
+  for (const t of teams) if (named.has(t)) for (const m of members) if (m.team === t.id && !out.has(m.id)) out.set(m.id, 'team');
   if (/@(workspace|everyone)\b/i.test(text)) for (const m of members) if (!out.has(m.id)) out.set(m.id, 'everyone');
   return out;
 }

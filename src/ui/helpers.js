@@ -4,6 +4,7 @@ import { diffD, dueSoon, esc, hasTime, initials, isPast, parse, relDate, today }
 import { ic } from '../core/icons.js';
 import { LB, PR, PSTAT, ST } from '../core/constants.js';
 import { D, isBot, mem, pColor } from '../core/store.js';
+import { findMentions } from '../core/mentions.js';
 import { tone } from '../core/tone.js';
 import { RICH_ATTRS, RICH_SCHEMES, RICH_TAGS } from '../core/rich-text.js';
 
@@ -101,12 +102,17 @@ export function hl(text, q) {
   if (i < 0) return esc(text);
   return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
 }
+/* A comment with the people it mentions marked. */
 export function fmtComment(txt) {
-  let h = esc(txt);
-  D().members.forEach(m => {
-    h = h.split('@' + esc(m.name)).join(`<span class="mention">@${esc(m.name)}</span>`);
-  });
-  return h;
+  const people = new Set(D().members);
+  let h = '';
+  let from = 0;
+  for (const { start, end, who } of findMentions(txt, [...D().members, ...D().teams])) {
+    if (!who.some(x => people.has(x))) continue;
+    h += `${esc(txt.slice(from, start))}<span class="mention">${esc(txt.slice(start, end))}</span>`;
+    from = end;
+  }
+  return h + esc(txt.slice(from));
 }
 export const FT = {
   fig: { c: tone('#8662C9'), i: 'pen-tool', n: 'Figma' },
