@@ -35,7 +35,7 @@ import { autosize, focusKey, fxSet, go, render, renderErrors } from '../shell/re
 import { applyRemote, commit, onSync, restoreSnapshot, retryNow, takeSnapshot } from '../shell/sync.js';
 import { MERGED, mergeField } from '../core/merge.js';
 import { dismissPushNudge, enablePush, explainPush, refreshPush, turnOnPushHere } from './push.js';
-import { viewOf } from '../shell/view-engine.js';
+import { applyView, groupTasks, viewOf } from '../shell/view-engine.js';
 import { listedIds, rowPlace } from '../components/task-list.js';
 import { closeModal, openModal, popModal } from '../overlays/modals.js';
 import { TEMPLATES, starterTasks, templateIcon, templateOf } from '../../packages/client/templates.js';
@@ -1200,15 +1200,20 @@ A.clearSel = () => {
   S.ui.sel.clear();
   render();
 };
+/* The selected tasks the bar counts: the ones in the list's groups, not those a filter or search hides. */
+const selShown = key =>
+  groupTasks(viewTasks(key), viewOf(key).group)
+    .flatMap(g => g.tasks)
+    .filter(t => S.ui.sel.has(t.id));
 A.bulkSet = el => {
   const f = el.dataset.f;
   let v = el.dataset.v || null;
-  const ids = [...S.ui.sel];
+  const ts = selShown(S.ui.pop.key);
   S.ui.pop = null;
-  if (mutate(() => ids.forEach(id => applyPatch(task(id), { [f]: v })))) toast(`Updated ${plural(ids.length, 'task')}`);
+  if (mutate(() => ts.forEach(t => applyPatch(t, { [f]: v })))) toast(`Updated ${plural(ts.length, 'task')}`);
 };
-A.bulkDelete = () => {
-  const ids = [...S.ui.sel];
+A.bulkDelete = el => {
+  const ids = selShown(el.dataset.key).map(t => t.id);
   confirmDlg({
     title: `Delete ${plural(ids.length, 'task')}?`,
     body: 'The selected tasks, their subtasks, and comments will be permanently deleted.',
@@ -1216,7 +1221,8 @@ A.bulkDelete = () => {
     danger: true,
     run: () => {
       const snap = snapshot();
-      if (mutate(() => deleteTasks(ids))) toast(`Deleted ${plural(ids.length, 'task')}`, { action: 'Undo', onAction: () => restore(snap) });
+      const n = ids.filter(task).length; // someone may have deleted some while the dialog was open
+      if (mutate(() => deleteTasks(ids))) toast(`Deleted ${plural(n, 'task')}`, { action: 'Undo', onAction: () => restore(snap) });
     },
   });
 };
@@ -1404,9 +1410,13 @@ A.colAdd = el => {
   S.ui.pop = null;
   A.startComposer({ dataset: { ctx: key, group: el.dataset.id, gb: JSON.stringify({ status: el.dataset.id, ...(pid ? { project: pid } : {}) }) } });
 };
-export function colTasks(key, st) {
+/* The tasks a view shows (its project, filters and search), whether or not they're drawn yet. */
+function viewTasks(key) {
   const pid = projectFromKey(key);
-  return (pid ? tasksOf(pid) : allTasks()).filter(t => t.status === st);
+  return applyView(pid ? tasksOf(pid) : allTasks(), viewOf(key));
+}
+export function colTasks(key, st) {
+  return viewTasks(key).filter(t => t.status === st);
 }
 A.colDoneAll = el => {
   const ts = colTasks(S.ui.pop.key, el.dataset.id);
@@ -1434,10 +1444,13 @@ A.colArchive = () => {
     toast(`Archived ${ts.length} completed tasks`, { action: 'Undo', onAction: () => restore(snap) });
 };
 A.colSortPrio = el => {
-  const ts = colTasks(S.ui.pop.key, el.dataset.id).sort((a, b) => PR[b.priority].w - PR[a.priority].w);
-  const base = Math.min(...ts.map(t => t.order));
+  const ts = colTasks(S.ui.pop.key, el.dataset.id).sort((a, b) => PR[b.priority].w - PR[a.priority].w || a.order - b.order);
+  // The cards trade places among themselves, so tasks the board hides keep theirs. Two that share
+  // a place are set just apart.
+  const places = ts.map(t => t.order).sort((a, b) => a - b);
+  for (let i = 1; i < places.length; i++) places[i] = Math.max(places[i], places[i - 1] + 1e-6);
   S.ui.pop = null;
-  mutate(() => ts.forEach((t, i) => (t.order = base + i * 0.001)));
+  mutate(() => ts.forEach((t, i) => (t.order = places[i])));
 };
 
 /* calendar & timeline */
