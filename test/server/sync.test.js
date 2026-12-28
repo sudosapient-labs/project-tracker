@@ -102,6 +102,20 @@ describe('projects and tasks', () => {
     expect((await owner.sync([patch('tasks', 't1', { due: '2028-02-29' })])).body.results[0].ok).toBe(true);
   });
 
+  it('refuses a comment without text and an invite without an address as invalid, not as a fault of its own', async () => {
+    const { owner } = await team();
+    await owner.sync([put('projects', project('p1')), put('tasks', task('t1', 'p1'))]);
+    const c = { id: 'c1', task: 't1', by: 'x', at: 1 };
+    const m = { id: 'mx', name: 'X', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' };
+    const r = await owner.sync([put('comments', { ...c, text: 5 }), put('comments', c), put('members', { ...m, email: 5 }), put('members', m)]);
+    expect(r.body.results.map(x => [x.status, x.error.split(':')[0]])).toEqual([
+      [400, 'text'],
+      [400, 'text'],
+      [400, 'email'],
+      [400, 'email'],
+    ]);
+  });
+
   it('keeps favourites per person', async () => {
     const { owner, bob } = await team();
     await owner.sync([put('projects', project('p1'))]);

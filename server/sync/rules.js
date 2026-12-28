@@ -462,6 +462,8 @@ export const RULES = {
       // Reactions are added afterwards, each by the person reacting.
       cm.re = {};
       cm.project = t.project;
+      // Read here, before the schema checks the record (engine.js).
+      if (typeof cm.text !== 'string') throw new Reject('text: Expected text.', 400);
       const reached = mentioned(ctx.repo, cm.text);
       for (const [id, reason] of reached) notify(ctx, id, reason, { type: 'mention', task: t.id, text: 'mentioned you in', snippet: clip(cm.text) });
       if (t.assignee && !reached.has(t.assignee))
@@ -540,6 +542,7 @@ export const RULES = {
       if (ctx.db.get('SELECT 1 FROM retired_members WHERE id = ?', m.id))
         throw new Reject('That id belonged to someone who left. Invite them with a new one.', 409);
       delete m.kind;
+      if (typeof m.email !== 'string') throw new Reject('email: Enter a valid email address', 400);
       m.email = m.email.trim().toLowerCase();
       if (ctx.db.get("SELECT 1 FROM members WHERE lower(json_extract(data, '$.email')) = ?", m.email))
         throw new Reject(`${m.email} is already in the workspace.`, 409);
