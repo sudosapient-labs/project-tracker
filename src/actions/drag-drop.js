@@ -137,11 +137,13 @@ document.addEventListener('drop', e => {
     } else order = colTs.length ? colTs[colTs.length - 1].order + 1 : t.order;
     const moved = t.status !== d.col;
     fxSet({ moved: t.id });
-    mutate(() => {
-      t.order = order;
-      if (moved) applyPatch(t, { status: d.col });
-    });
-    if (moved) toast(`Moved “${t.title}” to ${ST[d.col].name}`, { ms: 2200 });
+    mutate(
+      () => {
+        t.order = order;
+        if (moved) applyPatch(t, { status: d.col });
+      },
+      () => moved && toast(`Moved “${t.title}” to ${ST[d.col].name}`, { ms: 2200 }),
+    );
   } else if (d.type === 'row' && d.target) {
     placeRow(d);
   } else if (d.type === 'cal' && d.day) {
@@ -151,8 +153,9 @@ document.addEventListener('drop', e => {
     const due = withDay(t.due, d.day);
     const shift = t.start && t.due ? diffD(parse(d.day), parse(t.due)) : null;
     fxSet({ moved: t.id });
-    updateTask(t.id, { due, ...(shift != null ? { start: shiftD(t.start, shift) } : {}) });
-    toast(`Rescheduled “${t.title}” to ${fmtDateTime(due)}`, { ms: 2200 });
+    updateTask(t.id, { due, ...(shift != null ? { start: shiftD(t.start, shift) } : {}) }, () =>
+      toast(`Rescheduled “${t.title}” to ${fmtDateTime(due)}`, { ms: 2200 }),
+    );
   }
 });
 
@@ -270,8 +273,9 @@ document.addEventListener('pointerdown', e => {
       render();
       return;
     }
-    updateTask(t.id, { due: shiftD(t.due, days), start: t.start ? shiftD(t.start, days) : null });
-    toast(`Moved “${t.title}” ${plural(Math.abs(days), 'day')} ${days > 0 ? 'later' : 'earlier'}`, { ms: 2200 });
+    const done = () => toast(`Moved “${t.title}” ${plural(Math.abs(days), 'day')} ${days > 0 ? 'later' : 'earlier'}`, { ms: 2200 });
+    // Refused: the bar goes back to where it was.
+    if (!updateTask(t.id, { due: shiftD(t.due, days), start: t.start ? shiftD(t.start, days) : null }, done)) render();
   };
   addEventListener('pointermove', mv);
   addEventListener('pointerup', up);

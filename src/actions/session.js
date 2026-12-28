@@ -707,10 +707,7 @@ async function finishSetup() {
   refreshPush();
 }
 const onbFinish = A.onbFinish;
-A.onbFinish = async () => {
-  onbFinish();
-  await finishSetup();
-};
+A.onbFinish = () => onbFinish(finishSetup);
 A.onbExit = async () => {
   await finishSetup();
   S.ui.auth = null;

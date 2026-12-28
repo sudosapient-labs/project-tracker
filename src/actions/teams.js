@@ -7,7 +7,7 @@ import { D, S, mem, team, teamsList } from '../core/store.js';
 import { mutate, toast } from '../ui/toast.js';
 import { go, render } from '../shell/render.js';
 import { openModal } from '../overlays/modals.js';
-import { A, IN, confirmDlg, restore, snapshot } from './actions.js';
+import { A, IN, confirmDlg, editGone, restore, snapshot } from './actions.js';
 import { flushModal, takeForm } from './drafts.js';
 
 A.newTeam = () => {
@@ -71,6 +71,7 @@ A.submitTeam = () => {
     $('#tm-name')?.focus();
     return;
   }
+  if (m.edit && !team(m.edit)) return editGone('team');
   let t;
   const ok = mutate(() => {
     if (m.edit) {

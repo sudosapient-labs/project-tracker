@@ -115,6 +115,11 @@ describe('keepModal / takeForm', () => {
     S.ui.modals = [{ type: 'prompt', title: 'Rename view', value: 'Mill v2', form }];
     keepModal();
     expect(takeForm('prompt', 'Rename view').value).toBe('Mill v2');
+    // One about a record is that record's: not offered when another is renamed.
+    S.ui.modals = [{ type: 'prompt', title: 'Rename view', edit: 'v1', value: 'Mill v2', form }];
+    keepModal();
+    expect(takeForm('prompt', 'v2')).toBe(null);
+    expect(takeForm('prompt', 'v1').value).toBe('Mill v2');
   });
   it('does not turn an unset project due into null when the date field is empty', () => {
     const modal = {

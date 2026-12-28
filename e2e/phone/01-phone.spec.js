@@ -376,6 +376,31 @@ test('an invite and a new team keep what was typed through Back', async ({ page 
   expect(await errors()).toEqual([]);
 });
 
+test('a rename kept through Back is offered for that view only, not for another', async ({ page }) => {
+  await signInPhone(page);
+  const headers = { 'x-requested-with': 'sudo-sapient' };
+  const { data } = await (await page.request.get('/api/bootstrap')).json();
+  const project = data.projects.find(p => p.key.toLowerCase() === key).id;
+  const view = (id, name) => ({ c: 'savedViews', id, k: 'put', v: { id, project, name, type: 'list', filters: [] } });
+  await page.request.post('/api/sync', { headers, data: { ops: [view('vgear', 'Gears'), view('vcog', 'Cogs')] } });
+  const rename = async name => {
+    await page.locator('.tab', { hasText: name }).click({ button: 'right' });
+    await page.locator('.pop [data-a="renameView"]').tap();
+  };
+  await visit(page, `project/${key}/list`);
+  await rename('Gears');
+  await page.fill('#prompt-in', 'Big gears');
+  await page.goBack();
+  await expect(page.locator('.modal')).toHaveCount(0);
+  await rename('Cogs');
+  await expect(page.locator('#prompt-in')).toHaveValue('Cogs');
+  await page.locator('.modal [data-a="closeModal"]').first().tap();
+  await rename('Gears');
+  await expect(page.locator('#prompt-in')).toHaveValue('Big gears');
+  await page.locator('.modal [data-a="closeModal"]').first().tap();
+  await page.request.post('/api/sync', { headers, data: { ops: ['vgear', 'vcog'].map(id => ({ c: 'savedViews', id, k: 'del' })) } });
+});
+
 test('a task opened from a link: after a tap, Back closes it and stays in the app', async ({ page, context }) => {
   await signInPhone(page);
   await visit(page, `project/${key}/list`);

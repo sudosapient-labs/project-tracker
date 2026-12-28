@@ -143,22 +143,29 @@ export function applyPatch(t, patch) {
   }
   return msgs;
 }
-export function updateTask(id, patch) {
+/* `done` runs once the change is made (see mutate); returns whether it was. */
+export function updateTask(id, patch, done) {
   if (id === '__form') {
     Object.assign(S.ui.form, patch);
     render();
-    return;
+    return true;
   }
   const t = task(id);
-  if (!t) return;
+  if (!t) return false;
   let msgs = [];
-  if (
-    mutate(() => {
+  return mutate(
+    () => {
       msgs = applyPatch(t, patch);
-    })
-  )
-    msgs.forEach(m => toast(m, { kind: 'info' }));
+    },
+    () => {
+      msgs.forEach(m => toast(m, { kind: 'info' }));
+      done?.();
+    },
+  );
 }
+/* Save in an edit window whose record someone deleted (or closed to this person) meanwhile: say so.
+   The window stays open, so what was typed can still be copied out of it. */
+export const editGone = what => toast(`This ${what} was deleted, or you no longer have access to it. Your changes can't be saved.`, { kind: 'err', ms: 7000 });
 export function confirmDlg(o) {
   S.ui.confirmText = '';
   openModal({ type: 'confirm', ...o });
@@ -329,31 +336,35 @@ A.popPick = el => {
   }
   if (p.type === 'pstatus') {
     const pr = proj(p.id);
-    mutate(() => {
-      pr.status = v;
-      D().activity.unshift({
-        id: uid('a'),
-        by: D().me,
-        verb: 'changed status of project',
-        task: null,
-        project: pr.id,
-        at: Date.now(),
-        extra: 'to ' + PSTAT[v].name,
-      });
-    });
+    mutate(
+      () => {
+        pr.status = v;
+        D().activity.unshift({
+          id: uid('a'),
+          by: D().me,
+          verb: 'changed status of project',
+          task: null,
+          project: pr.id,
+          at: Date.now(),
+          extra: 'to ' + PSTAT[v].name,
+        });
+      },
+      () => toast(`${pr.name} marked ${PSTAT[v].name}`),
+    );
     S.ui.pop = null;
     render();
-    toast(`${pr.name} marked ${PSTAT[v].name}`);
     return;
   }
   if (p.type === 'role') {
     const m = mem(p.id);
-    mutate(() => {
-      m.role = v;
-    });
+    mutate(
+      () => {
+        m.role = v;
+      },
+      () => toast(`${m.name} is now ${v === 'Admin' ? 'an' : 'a'} ${v}`),
+    );
     S.ui.pop = null;
     render();
-    toast(`${m.name} is now ${v === 'Admin' ? 'an' : 'a'} ${v}`);
     return;
   }
   const field = { status: 'status', priority: 'priority', assignee: 'assignee', project: 'project', recur: 'recur', estimate: 'estimate' }[p.type];
@@ -364,8 +375,9 @@ A.popPick = el => {
   S.ui.pop = null;
   updateTask(p.id, { [field]: v });
 };
-/* Store a start/due/subtask due from the date popover; `keep` leaves the popover open. */
-function setDate(p, v, keep) {
+/* Store a start/due/subtask due from the date popover; `keep` leaves the popover open, `done` runs
+   once it's stored. */
+function setDate(p, v, keep, done) {
   v = v || null;
   if (!keep) S.ui.pop = null;
   if (p.field === 'subdue') {
@@ -375,13 +387,13 @@ function setDate(p, v, keep) {
     mutate(() => {
       sb.due = v;
       logAct('set a subtask due date on', t, whenAct('set a subtask due date on', v, fmtDateTime));
-    });
+    }, done);
     return;
   }
   const patch = { [p.field]: v };
   const t = tgt(p);
   if (p.field === 'due' && v && p.id !== '__form' && t.start && instant(t.start) > instant(v, true)) patch.start = v;
-  updateTask(p.id, patch);
+  updateTask(p.id, patch, done);
 }
 /* Date popover: edits change p.draft and are written only by Save (or a click outside). The time is
    wall-clock time in the selected zone; an empty time makes the value all day. */
@@ -439,10 +451,9 @@ export function saveDatePop(dismissing) {
   }
   if (!dateDirty(p) || popGone(p)) return dismissing || closePop();
   const v = p.draft;
-  // When dismissing, the click that dismissed decides what happens to the popover.
-  setDate(p, v, dismissing);
   const what = p.field === 'start' ? 'Start date' : 'Due date';
-  if (p.id !== '__form') toast(v ? `${what} saved · ${fmtDateTime(v)}` : `${what} cleared`, { ms: 2400 });
+  // When dismissing, the click that dismissed decides what happens to the popover.
+  setDate(p, v, dismissing, () => toast(v ? `${what} saved · ${fmtDateTime(v)}` : `${what} cleared`, { ms: 2400 }));
 }
 A.popDateSave = () => saveDatePop();
 A.popToggleLabel = el => {
@@ -542,21 +553,25 @@ A.toggleDone = el => {
 };
 A.toggleFavTask = el => {
   const t = task(el.dataset.id);
-  mutate(() => {
-    t.fav = !t.fav;
-  });
+  mutate(
+    () => {
+      t.fav = !t.fav;
+    },
+    () => toast(t.fav ? 'Added to favorites' : 'Removed from favorites', { ms: 1800 }),
+  );
   S.ui.pop = null;
-  toast(t.fav ? 'Added to favorites' : 'Removed from favorites', { ms: 1800 });
   render();
 };
 A.toggleFavProj = el => {
   const p = proj(el.dataset.id);
-  mutate(() => {
-    p.fav = !p.fav;
-  });
+  mutate(
+    () => {
+      p.fav = !p.fav;
+    },
+    () => toast(p.fav ? `Added ${p.name} to favorites` : 'Removed from favorites', { ms: 1800 }),
+  );
   S.ui.pop = null;
   render();
-  toast(p.fav ? `Added ${p.name} to favorites` : 'Removed from favorites', { ms: 1800 });
 };
 A.copyLink = el => {
   S.ui.pop = null;
@@ -584,23 +599,28 @@ A.dupTask = el => {
   const t = task(el.dataset.id);
   S.ui.pop = null;
   let n;
-  mutate(() => {
-    n = createTask({ ...JSON.parse(JSON.stringify(t)), id: uid('t'), key: undefined, title: t.title + ' (copy)', created: Date.now(), fav: false });
-    n.key = nextKey(proj(n.project));
-  });
-  toast('Task duplicated', { action: 'Open', onAction: () => A.openTask({ dataset: { id: n.id } }) });
+  mutate(
+    () => {
+      n = createTask({ ...JSON.parse(JSON.stringify(t)), id: uid('t'), key: undefined, title: t.title + ' (copy)', created: Date.now(), fav: false });
+      n.key = nextKey(proj(n.project));
+    },
+    () => toast('Task duplicated', { action: 'Open', onAction: () => A.openTask({ dataset: { id: n.id } }) }),
+  );
 };
 A.archiveTask = el => {
   const t = task(el.dataset.id);
-  const snap = snapshot();
+  let snap;
   S.ui.pop = null;
-  if (S.ui.drawer === t.id) S.ui.drawer = null;
-  mutate(() => {
-    t.archived = true;
-    t.archivedAt = Date.now();
-    logAct('archived', t);
-  });
-  toast(`Archived “${t.title}”`, { action: 'Undo', onAction: () => restore(snap) });
+  mutate(
+    () => {
+      snap = snapshot();
+      if (S.ui.drawer === t.id) S.ui.drawer = null;
+      t.archived = true;
+      t.archivedAt = Date.now();
+      logAct('archived', t);
+    },
+    () => toast(`Archived “${t.title}”`, { action: 'Undo', onAction: () => restore(snap) }),
+  );
 };
 export function deleteTasks(ids) {
   const set = new Set(ids);
@@ -737,6 +757,7 @@ A.submitTask = () => {
     $('#f-title')?.focus();
     return;
   }
+  if (m.edit && !task(m.edit)) return editGone('task');
   S.ui.errors = {};
   // Attachments upload once the task exists on the server.
   const files = f.files.map(x => x.file).filter(Boolean);
@@ -958,11 +979,13 @@ A.expandRow = el => {
 A.rmAttach = el => {
   const t = task(el.dataset.id);
   const f = t.attachments.find(a => a.id === el.dataset.aid);
-  mutate(() => {
-    t.attachments = t.attachments.filter(a => a.id !== el.dataset.aid);
-    logAct('removed a file from', t);
-  });
-  toast(`Removed ${f.name}`);
+  mutate(
+    () => {
+      t.attachments = t.attachments.filter(a => a.id !== el.dataset.aid);
+      logAct('removed a file from', t);
+    },
+    () => toast(`Removed ${f.name}`),
+  );
 };
 A.filePreview = el => {
   const t = task(el.dataset.tid);
@@ -1084,11 +1107,14 @@ A.postComment = el => {
 };
 A.delComment = el => {
   const c = D().comments.find(x => x.id === el.dataset.id);
-  const snap = snapshot();
-  mutate(() => {
-    D().comments = D().comments.filter(x => x !== c);
-  });
-  toast('Comment deleted', { action: 'Undo', onAction: () => restore(snap) });
+  let snap;
+  mutate(
+    () => {
+      snap = snapshot();
+      D().comments = D().comments.filter(x => x !== c);
+    },
+    () => toast('Comment deleted', { action: 'Undo', onAction: () => restore(snap) }),
+  );
 };
 A.react = el => {
   const c = D().comments.find(x => x.id === el.dataset.id);
@@ -1363,10 +1389,11 @@ A.saveViewSubmit = () => {
 A.renameView = el => {
   const v = D().savedViews.find(x => x.id === el.dataset.id);
   S.ui.pop = null;
-  const kept = takeForm('prompt', 'Rename view');
+  const kept = takeForm('prompt', v.id);
   openModal({
     type: 'prompt',
     title: 'Rename view',
+    edit: v.id,
     label: 'View name',
     value: kept?.value ?? v.name,
     form: kept || { value: v.name, opened: { value: v.name } },
@@ -1507,7 +1534,8 @@ IN.pform = el => {
   // The date input shows a due's day on this person's clock. The same day again keeps the due as it
   // is (a time it has stays); another day is that day, all day, as a date input gives.
   if (el.dataset.f === 'due' && f.due && el.value === dayKey(f.due)) return;
-  f[el.dataset.f] = el.value;
+  // (An emptied date input gives '': no target date is null.)
+  f[el.dataset.f] = el.dataset.f === 'due' ? el.value || null : el.value;
   if (el.dataset.f === 'name' && S.ui.errors.pname && el.value.trim()) {
     S.ui.errors.pname = null;
     render();
@@ -1535,7 +1563,8 @@ export function createProject(f, tmplId) {
     status: 'planning',
     team: f.team,
     lead: f.lead,
-    due: f.due || dOff(30),
+    // Cleared in the window (null), it has none; setup doesn't ask for one.
+    due: f.due === undefined ? dOff(30) : f.due,
     start: dOff(0),
     fav: false,
     members: [...new Set([D().me, f.lead])],
@@ -1561,6 +1590,7 @@ A.submitProject = () => {
   }
   if (m.edit) {
     const p = proj(m.edit);
+    if (!p) return editGone('project');
     // Only what was changed in this window since it opened, so someone else's change saved
     // meanwhile keeps their value.
     const patch = {};
@@ -1601,24 +1631,26 @@ A.dupProject = el => {
   const p = proj(el.dataset.id);
   S.ui.pop = null;
   let n;
-  mutate(() => {
-    const copy = projectCopy(p, tasksOf(p.id), {
-      id: uid('p'),
-      key: makeKey(p.name + ' copy'),
-      me: D().me,
-      today: dOff(0),
-      now: Date.now(),
-      order: Math.max(0, ...D().tasks.map(t => t.order)) + 1,
-      newTaskId: () => uid('t'),
-      memberOf: mem,
-    });
-    n = { ...copy.project, last: Date.now() };
-    D().projects.push(n);
-    D().projOrder.unshift(n.id);
-    D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: n.id, at: Date.now(), extra: '' });
-    copy.tasks.forEach(createTask);
-  });
-  toast(`Duplicated ${p.name}`, { action: 'Open', onAction: () => go('project', { id: n.id }) });
+  mutate(
+    () => {
+      const copy = projectCopy(p, tasksOf(p.id), {
+        id: uid('p'),
+        key: makeKey(p.name + ' copy'),
+        me: D().me,
+        today: dOff(0),
+        now: Date.now(),
+        order: Math.max(0, ...D().tasks.map(t => t.order)) + 1,
+        newTaskId: () => uid('t'),
+        memberOf: mem,
+      });
+      n = { ...copy.project, last: Date.now() };
+      D().projects.push(n);
+      D().projOrder.unshift(n.id);
+      D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: n.id, at: Date.now(), extra: '' });
+      copy.tasks.forEach(createTask);
+    },
+    () => toast(`Duplicated ${p.name}`, { action: 'Open', onAction: () => go('project', { id: n.id }) }),
+  );
 };
 A.archiveProject = el => {
   const p = proj(el.dataset.id);
@@ -1644,11 +1676,13 @@ A.archiveProject = el => {
 };
 A.restoreProject = el => {
   const p = proj(el.dataset.id);
-  mutate(() => {
-    p.archived = false;
-    p.archivedAt = null;
-  });
-  toast(`Restored ${p.name}`);
+  mutate(
+    () => {
+      p.archived = false;
+      p.archivedAt = null;
+    },
+    () => toast(`Restored ${p.name}`),
+  );
 };
 A.delProject = el => {
   const p = proj(el.dataset.id);
@@ -1719,10 +1753,13 @@ A.shareAdd = el => {
   const p = proj(el.dataset.id);
   const m = mem(el.dataset.mid);
   const { perm } = S.ui.modals[S.ui.modals.length - 1];
-  mutate(() => listOn(p, m.id, perm));
-  S.ui.shareQ = '';
-  render();
-  toast(`Shared with ${m.name}: ${perm}`);
+  mutate(
+    () => {
+      listOn(p, m.id, perm);
+      S.ui.shareQ = '';
+    },
+    () => toast(`Shared with ${m.name}: ${perm}`),
+  );
 };
 A.shareInvite = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
@@ -1738,10 +1775,13 @@ A.shareInvite = () => {
   S.ui.errors.share = null;
   const ex = D().members.find(x => (x.email || '').toLowerCase() === v.toLowerCase() || x.name.toLowerCase() === v.toLowerCase());
   if (ex) {
-    if (!p.members.includes(ex.id)) mutate(() => listOn(p, ex.id, perm));
-    S.ui.shareQ = '';
-    render();
-    toast(`Shared with ${ex.name}`);
+    mutate(
+      () => {
+        S.ui.shareQ = '';
+        if (!p.members.includes(ex.id)) listOn(p, ex.id, perm);
+      },
+      () => toast(`Shared with ${ex.name}`),
+    );
     return;
   }
   if (!/^\S+@\S+\.\S+$/.test(v)) {
@@ -1752,31 +1792,39 @@ A.shareInvite = () => {
     .split('@')[0]
     .replace(/[._-]+/g, ' ')
     .replace(/\b\w/g, c => c.toUpperCase());
-  mutate(() => {
-    const id = uid('m');
-    D().members.push({ id, name: nm, email: v, role: 'Guest', team: p.team, title: 'Guest', c: '#6B7280', status: 'invited', last: null, tz: '—' });
-    listOn(p, id, perm);
-  });
-  S.ui.shareQ = '';
-  render();
-  toast(`Invitation sent to ${v}`);
+  mutate(
+    () => {
+      const id = uid('m');
+      D().members.push({ id, name: nm, email: v, role: 'Guest', team: p.team, title: 'Guest', c: '#6B7280', status: 'invited', last: null, tz: '—' });
+      listOn(p, id, perm);
+      S.ui.shareQ = '';
+    },
+    () => toast(`Invitation sent to ${v}`),
+  );
 };
 IN.sharePerm = el => {
   const p = proj(el.dataset.id);
   const mid = el.dataset.mid;
-  if (el.value === '__remove') {
-    const snap = snapshot();
-    mutate(() => {
-      p.members = p.members.filter(x => x !== mid);
-    });
-    toast(`Removed ${memName(mid)}`, { action: 'Undo', onAction: () => restore(snap) });
-  } else {
-    mutate(() => {
-      p.perms = p.perms || {};
-      p.perms[mid] = el.value;
-    });
-    toast(`${memName(mid)}: ${el.value}`, { ms: 1800 });
-  }
+  const perm = el.value;
+  let snap;
+  const made =
+    perm === '__remove'
+      ? mutate(
+          () => {
+            snap = snapshot();
+            p.members = p.members.filter(x => x !== mid);
+          },
+          () => toast(`Removed ${memName(mid)}`, { action: 'Undo', onAction: () => restore(snap) }),
+        )
+      : mutate(
+          () => {
+            p.perms = p.perms || {};
+            p.perms[mid] = perm;
+          },
+          () => toast(`${memName(mid)}: ${perm}`, { ms: 1800 }),
+        );
+  // Refused: the select goes back to what they have.
+  if (!made) render();
 };
 IN.shareAccess = el => {
   const p = proj(el.dataset.id);
@@ -1973,10 +2021,11 @@ IN.fileSort = el => {
 A.renameFile = el => {
   const f = D().files.find(x => x.id === el.dataset.id);
   S.ui.pop = null;
-  const kept = takeForm('prompt', 'Rename file');
+  const kept = takeForm('prompt', f.id);
   openModal({
     type: 'prompt',
     title: 'Rename file',
+    edit: f.id,
     label: 'File name',
     value: kept?.value ?? f.name,
     form: kept || { value: f.name, opened: { value: f.name } },
@@ -1992,11 +2041,13 @@ A.renameFile = el => {
 A.dupFile = el => {
   const f = D().files.find(x => x.id === el.dataset.id);
   S.ui.pop = null;
-  mutate(() => {
-    const i = D().files.indexOf(f);
-    D().files.splice(i + 1, 0, { ...f, id: uid('f'), name: f.name.replace(/(\.[^.]+)$/, ' copy$1'), at: Date.now(), by: D().me });
-  });
-  toast('File duplicated');
+  mutate(
+    () => {
+      const i = D().files.indexOf(f);
+      D().files.splice(i + 1, 0, { ...f, id: uid('f'), name: f.name.replace(/(\.[^.]+)$/, ' copy$1'), at: Date.now(), by: D().me });
+    },
+    () => toast('File duplicated'),
+  );
 };
 A.delFile = el => {
   const f = D().files.find(x => x.id === el.dataset.id);
@@ -2458,45 +2509,51 @@ A.onbExit = () => {
   S.ui.auth = null;
   render();
 };
-A.onbFinish = () => {
+/* `done` hands over once the workspace is made (session.js). */
+A.onbFinish = done => {
   const o = S.ui.onbData;
   let p;
-  mutate(() => {
-    if (o.ws.trim()) {
-      D().ws = { name: o.ws.trim(), c: '#5A67D8' };
-    }
-    S.prefs.defaultTab = { kanban: 'board', list: 'list', timeline: 'timeline', table: 'table' }[o.team] || 'board';
-    const tm = templateOf(o.tmpl) || TEMPLATES[2];
-    p = createProject(
-      {
-        name: o.proj.trim() || tm.name,
-        icon: templateIcon(tm.id),
-        color: 'indigo',
-        team: me().team,
-        lead: D().me,
-        desc: `Created during setup from the ${tm.name} template.`,
-      },
-      tm.id,
-    );
-    (o.invites || '')
-      .split(',')
-      .filter(x => EMAIL_RE.test(x))
-      .forEach(e =>
-        D().members.push({
-          id: uid('m'),
-          name: e.split('@')[0].replace(/\b\w/g, c => c.toUpperCase()),
-          email: e,
-          role: 'Member',
+  mutate(
+    () => {
+      if (o.ws.trim()) {
+        D().ws = { name: o.ws.trim(), c: '#5A67D8' };
+      }
+      S.prefs.defaultTab = { kanban: 'board', list: 'list', timeline: 'timeline', table: 'table' }[o.team] || 'board';
+      const tm = templateOf(o.tmpl) || TEMPLATES[2];
+      p = createProject(
+        {
+          name: o.proj.trim() || tm.name,
+          icon: templateIcon(tm.id),
+          color: 'indigo',
           team: me().team,
-          title: 'Member',
-          c: '#6B7280',
-          status: 'invited',
-          last: null,
-          tz: '—',
-        }),
+          lead: D().me,
+          desc: `Created during setup from the ${tm.name} template.`,
+        },
+        tm.id,
       );
-  });
-  S.ui.auth = null;
-  go('project', { id: p.id, tab: S.prefs.defaultTab });
-  toast(`Welcome to ${D().ws.name}`);
+      (o.invites || '')
+        .split(',')
+        .filter(x => EMAIL_RE.test(x))
+        .forEach(e =>
+          D().members.push({
+            id: uid('m'),
+            name: e.split('@')[0].replace(/\b\w/g, c => c.toUpperCase()),
+            email: e,
+            role: 'Member',
+            team: me().team,
+            title: 'Member',
+            c: '#6B7280',
+            status: 'invited',
+            last: null,
+            tz: '—',
+          }),
+        );
+    },
+    () => {
+      S.ui.auth = null;
+      go('project', { id: p.id, tab: S.prefs.defaultTab });
+      toast(`Welcome to ${D().ws.name}`);
+      done();
+    },
+  );
 };

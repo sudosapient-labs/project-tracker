@@ -237,6 +237,45 @@ for (const dropped of [true, false])
     await put({ prefs: { theme: 'light', density: 'comfortable' } });
   });
 
+test('a change refused offline doesn’t say it was made, and Try again makes it once back', async ({ page }) => {
+  const crashes = [];
+  page.on('pageerror', e => crashes.push(e.message));
+  // Toasts stay up, so a slow machine still finds their buttons.
+  await page.addInitScript(() => {
+    const set = window.setTimeout;
+    window.setTimeout = (fn, ms, ...a) => set(fn, ms === 4200 ? 60_000 : ms, ...a);
+  });
+  await signIn(page, OWNER);
+  await expect(page.locator('.side')).toBeVisible();
+  await sync(page, [task('tuns6', 'punsaved', 'UNS-6', 'Copy me')]);
+  await page.goto('/#project/uns/list');
+  await openTask(page, 'Copy me');
+  await page.route('**/api/**', route => route.abort('internetdisconnected'));
+  await rename(page, 'Copy me offline');
+  await expect(page.locator('html')).toHaveAttribute('data-sync', 'offline');
+
+  await page.locator('.drawer [data-pop="date"][data-field="due"]').click();
+  await page.locator('.pop [data-a="popPick"]', { hasText: 'Tomorrow' }).click();
+  await page.locator('.pop [data-a="popDateSave"]').click();
+  await toastWith(page, "You're offline");
+  await page.locator('.drawer [data-a="closeDrawer"]').first().click();
+  await page.locator('[data-task-row="tuns6"]').click({ button: 'right' });
+  await page.locator('.pop [data-a="dupTask"]').click();
+  const refused = page.locator('#toasts .toast', { hasText: "You're offline" }).last();
+  await expect(refused).toBeVisible();
+  await expect(page.locator('#toasts .toast', { hasText: /Due date saved|Task duplicated/ })).toHaveCount(0);
+
+  await page.unroute('**/api/**');
+  await page.evaluate(() => dispatchEvent(new Event('online')));
+  await synced(page);
+  await refused.getByRole('button', { name: 'Try again' }).click();
+  await page.locator('#toasts .toast', { hasText: 'Task duplicated' }).getByRole('button', { name: 'Open' }).click();
+  await expect(page.locator('#d-title')).toHaveValue('Copy me offline (copy)');
+  await synced(page);
+  expect((await state(page)).data.tasks.filter(t => t.title === 'Copy me offline (copy)')).toHaveLength(1);
+  expect(crashes).toEqual([]);
+});
+
 test('changes missed while the live stream was down arrive, even when the first reload fails', async ({ page }) => {
   await holdStream(page);
   await signIn(page, OWNER);

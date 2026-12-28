@@ -25,14 +25,17 @@ export function toast(msg, opt = {}) {
   host.appendChild(el);
   setTimeout(kill, opt.ms || 4200);
 }
-/* guarded mutation: simulates offline failures for the "Failed to save" state */
-export function mutate(fn, label) {
+/* Guarded mutation: refused while offline, with a toast. Whatever says or relies on the change having
+   been made (a success toast, its Undo or Open, going to what it created) goes in `done`, which runs
+   only once it has been, also when that's by Try again. Returns whether the change was made. */
+export function mutate(fn, done) {
   if (S.ui.offline) {
-    toast("Your changes couldn't be saved. You're offline.", { kind: 'err', action: 'Try again', onAction: () => mutate(fn, label) });
+    toast("Your changes couldn't be saved. You're offline.", { kind: 'err', action: 'Try again', onAction: () => mutate(fn, done) });
     return false;
   }
   fn();
   save();
   render();
+  done?.();
   return true;
 }
