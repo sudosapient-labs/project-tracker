@@ -1,4 +1,4 @@
-/* Screenshots of the key screens, for design review (docs/redesign-mocks/).
+/* Screenshots of the key screens, for design review.
 
    Seeds a throwaway demo workspace, serves the built app on 127.0.0.1 and photographs each screen on
    a desktop and a phone, in the light and dark themes.
@@ -15,7 +15,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
-const out = path.resolve(process.argv[2] || 'docs/redesign-mocks/after');
+if (!process.argv[2]) throw new Error('Say where to save the screenshots: node scripts/capture-mocks.js <out-dir>');
+const out = path.resolve(process.argv[2]);
 const port = Number(process.env.MOCKS_PORT || '8796');
 const clerkKey = (process.env.MOCKS_CLERK_PUBLISHABLE_KEY || '').trim();
 
