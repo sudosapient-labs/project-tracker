@@ -125,12 +125,13 @@ server from starting, like a short `SECRET_KEY`, rather than serving a file Andr
 
 ## Development and test only
 
-| Variable             | Default            | Meaning                                                                                              |
-| -------------------- | ------------------ | ---------------------------------------------------------------------------------------------------- |
-| `DISABLE_RATE_LIMIT` | `false`            | Turns off every in-memory rate limit. The e2e server sets it; never set it in production.            |
-| `DEMO_PASSWORD`      | `sapient-demo-123` | Password for the demo people `pnpm db:seed` creates.                                                 |
-| `API_PORT`           | `8787`             | Where Vite's dev server proxies `/api` and `/.well-known`. Set it if the API runs on another `PORT`. |
-| `E2E_PORT`           | `8790`             | Port of the throwaway server `pnpm test:e2e` starts.                                                 |
+| Variable             | Default            | Meaning                                                                                                                                  |
+| -------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `DISABLE_RATE_LIMIT` | `false`            | Turns off every in-memory rate limit. The e2e server sets it; never set it in production.                                                |
+| `DEMO_PASSWORD`      | `sapient-demo-123` | Password for the demo people `pnpm db:seed` creates.                                                                                     |
+| `API_PORT`           | `8787`             | Where Vite's dev server proxies `/api` and `/.well-known`. Set it if the API runs on another `PORT`.                                     |
+| `E2E_PORT`           | `8790`             | Port of the throwaway server `pnpm test:e2e` starts.                                                                                     |
+| `E2E_GROUP`          | none               | Run one of CI's groups of end-to-end tests (`pwa`, `audit`, `sync`, `rest` or `phone`; see `playwright.config.js`). Unset runs them all. |
 
 ## The Docker image
 

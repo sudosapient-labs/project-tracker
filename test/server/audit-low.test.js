@@ -367,9 +367,14 @@ describe('the cost of one person’s sync requests', () => {
   it('drops an over-long href before the slow link check, keeping ordinary links', () => {
     const html = '<a href="https://x.test/' + '<!---->'.repeat(14_000) + '">x</a>';
     cleanRich(html);
-    const t0 = performance.now();
-    expect(cleanRich(html)).toBe('<a>x</a>');
-    expect(performance.now() - t0).toBeLessThan(40);
+    // Best of 5, so a pause on a busy machine doesn't fail it: about 10 ms, and 400 ms without the drop.
+    let best = Infinity;
+    for (let i = 0; i < 5; i++) {
+      const t0 = performance.now();
+      expect(cleanRich(html)).toBe('<a>x</a>');
+      best = Math.min(best, performance.now() - t0);
+    }
+    expect(best).toBeLessThan(100);
     const ok = `<a href="https://example.com/${'a'.repeat(HREF_MAX - 30)}">ok</a>`;
     expect(cleanRich(ok)).toBe(ok);
     expect(cleanRich('<a href="javascript:alert(1)">x</a>')).toBe('<a>x</a>');

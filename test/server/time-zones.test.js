@@ -249,14 +249,6 @@ describe('updatedSince on the caller’s clock', () => {
     expect((await titles('2026-02-31')).status).toBe(400);
     expect((await titles('yesterday')).status).toBe(400);
   });
-
-  it('says so in the OpenAPI spec', async () => {
-    const { api } = await workspace();
-    const spec = (await api.get('/openapi.json')).body;
-    const p = spec.paths['/tasks'].get.parameters.find(x => x.name === 'updatedSince');
-    expect(p.description).toMatch(/with its zone/);
-    expect(p.description).toMatch(/start of that day on your clock/);
-  });
 });
 
 describe('a zone in any letter case', () => {

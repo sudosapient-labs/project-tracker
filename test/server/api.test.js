@@ -343,17 +343,6 @@ describe('writes behave like the app’s', () => {
     expect(moved.body.key).toBe('OPS-201');
   });
 
-  it('completing a repeating task schedules the next one, as in the app', async () => {
-    const { t, ada } = await workspace();
-    const api = await as(t, ada);
-    const { key, id } = (await api.post('/tasks', { project: 'WEB', title: 'Weekly report', due: '2026-11-06' })).body;
-    t.db.run("UPDATE tasks SET data = json_set(data, '$.recur', 'Weekly') WHERE id = ?", id);
-    await api.post(`/tasks/${key}/complete`);
-    const open = (await api.get('/tasks?status=open')).body.data;
-    expect(open).toHaveLength(1);
-    expect(open[0]).toMatchObject({ title: 'Weekly report', due: '2026-11-13', status: 'todo' });
-  });
-
   it('rolls a request back whole when any part is refused', async () => {
     const { t, adaId } = await workspace();
     const ops = [

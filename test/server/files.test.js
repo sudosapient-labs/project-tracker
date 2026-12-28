@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { account, setup } from './helpers.js';
 
 const project = {
@@ -103,8 +103,7 @@ describe('files', () => {
     expect(fs.existsSync(disk)).toBe(true);
     expect((await t.app.request('/api/files/fcopy/x', { headers: { cookie: c.cookie } })).status).toBe(200);
     await c.sync([{ c: 'files', id: 'fcopy', k: 'del' }]);
-    await new Promise(r => setTimeout(r, 50));
-    expect(fs.existsSync(disk)).toBe(false);
+    await vi.waitFor(() => expect(fs.existsSync(disk)).toBe(false), { timeout: 5000 });
   });
 
   it('refuses uploads and downloads in projects the person cannot see', async () => {

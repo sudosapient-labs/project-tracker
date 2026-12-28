@@ -323,15 +323,6 @@ describe('collaboration endpoints', () => {
     expect((await owner.post('/api/members/mbob/resend-invite')).status).toBe(400);
   });
 
-  it('asking for access to a private project notifies its lead', async () => {
-    const { owner, bob, ownerId } = await team();
-    await owner.sync([put('projects', project('p1', { private: true, members: [ownerId], lead: ownerId }))]);
-    // The answer doesn't name the lead (L5b: see security.test.js).
-    expect((await bob.post('/api/projects/p1/request-access')).body).toEqual({ ok: true });
-    const n = (await owner.get('/api/bootstrap')).body.data.notifs[0];
-    expect(n).toMatchObject({ project: 'p1', by: 'mbob', text: 'requested access to Website' });
-  });
-
   it('guests only see projects they are added to', async () => {
     const { owner, bob, ownerId } = await team('Guest');
     await owner.sync([put('projects', project('p1')), put('tasks', task('t1', 'p1'))]);

@@ -11,6 +11,8 @@ const headers = { 'x-requested-with': 'sudo-sapient' };
 const PROJECT = 'Marketing Campaign Launch';
 const TITLE = 'Print the launch posters';
 const EARLY = 'Book the print shop';
+// Always more than a week away, when a due reads as its date and year and not as "Fri".
+const YEAR = new Date().getUTCFullYear();
 
 /* A member of their own with India's zone saved, so nothing the other journeys leave on the owner
    (password, zone, saved views) matters, and 01:30 there is the day before in UTC. */
@@ -37,8 +39,8 @@ test.beforeAll(async ({ browser }) => {
   if (!(await rest('GET', '/projects/MCL')).ok()) expect((await rest('POST', '/projects', { name: PROJECT, key: 'MCL' })).status()).toBe(201);
   // The longest due there is ("Sep 30, 2027, 12:30 PM"), and one at 01:30 in India (Dec 31 in UTC).
   for (const [title, due] of [
-    [TITLE, fromWallClock('2027-09-30', '12:30', IST)],
-    [EARLY, fromWallClock('2027-01-01', '01:30', IST)],
+    [TITLE, fromWallClock(`${YEAR + 1}-09-30`, '12:30', IST)],
+    [EARLY, fromWallClock(`${YEAR + 2}-01-01`, '01:30', IST)],
   ])
     expect((await rest('POST', '/tasks', { project: 'MCL', title, due })).status()).toBe(201);
   await rq.post('/api/auth/logout', { headers, data: {} });
@@ -81,8 +83,8 @@ test('a task’s due reads the same in the List and the Table, under one header'
 
   await page.goto('/#project/mcl/list');
   const list = await listDues(page);
-  expect(list[TITLE]).toBe('Sep 30, 2027, 12:30 PM');
-  expect(list[EARLY]).toBe('Jan 1, 2027, 1:30 AM');
+  expect(list[TITLE]).toBe(`Sep 30, ${YEAR + 1}, 12:30 PM`);
+  expect(list[EARLY]).toBe(`Jan 1, ${YEAR + 2}, 1:30 AM`);
   await expect(page.locator('.tlist .thead')).toContainText('Due');
   await expect(page.locator('.tlist .thead')).not.toContainText('Due date');
 
