@@ -302,6 +302,15 @@ test('the Inbox names someone who left, and an expired bot key says so', async (
   await expect(ada.locator('.srow', { hasText: 'New key' })).not.toContainText('Expired');
 });
 
+test('the password meter calls a password too short until the form would take it', async () => {
+  await visit(ada, '#settings/password');
+  await ada.locator('#pw-new').pressSequentially('Abcdef1!x');
+  const field = ada.locator('.field', { has: ada.locator('#pw-new') });
+  await expect(field).toContainText('Too short');
+  await ada.locator('#pw-new').pressSequentially('y');
+  await expect(field).toContainText('Good');
+});
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);

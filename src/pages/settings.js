@@ -678,10 +678,13 @@ function botsSection() {
 }
 export function strengthMeter(pw) {
   let s = 0;
-  if (pw.length >= 8) s++;
-  if (pw.length >= 12) s++;
-  if (/[0-9]/.test(pw) && /[a-zA-Z]/.test(pw)) s++;
-  if (/[^a-zA-Z0-9]/.test(pw)) s++;
+  // Under 10 characters is refused whatever it's made of (server/routes/auth.js).
+  if (pw.length >= 10) {
+    s++;
+    if (pw.length >= 12) s++;
+    if (/[0-9]/.test(pw) && /[a-zA-Z]/.test(pw)) s++;
+    if (/[^a-zA-Z0-9]/.test(pw)) s++;
+  }
   const c = ['var(--red)', 'var(--red)', 'var(--amber)', 'var(--green)', 'var(--green)'][s];
   const n = ['Too short', 'Weak', 'Fair', 'Good', 'Strong'][s];
   return pw
