@@ -69,7 +69,7 @@ export function pageSearch() {
               r.projects
                 .map(
                   p =>
-                    `<div class="mini" data-a="go" data-r="project" data-id="${p.id}">${pIcon(p, '', 13)}<span class="tt">${hl(p.name, q)} <span class="faint" style="font-size:12px">— ${esc(p.desc.slice(0, 70))}…</span></span>${pStatus(p.status)}</div>`,
+                    `<div class="mini" data-a="go" data-r="project" data-id="${p.id}">${pIcon(p, '', 13)}<span class="tt">${hl(p.name, q)}${p.desc ? ` <span class="faint" style="font-size:12px">— ${esc(p.desc.slice(0, 70))}${p.desc.length > 70 ? '…' : ''}</span>` : ''}</span>${pStatus(p.status)}</div>`,
                 )
                 .join(''),
             ) +

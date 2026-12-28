@@ -311,6 +311,15 @@ test('the password meter calls a password too short until the form would take it
   await expect(field).toContainText('Good');
 });
 
+test('search cuts only a long project description with an ellipsis', async () => {
+  await visit(ada, '#search');
+  await ada.locator('.page input').first().fill('Verandah');
+  const row = id => ada.locator(`.mini[data-r="project"][data-id="${id}"] .tt`);
+  await expect(row('pswv')).toHaveText('Verandah — Only to look at');
+  await expect(row('pswe')).toHaveText('Verandah empty');
+  await expect(row('pswl')).toHaveText(`Verandah extension — ${'x'.repeat(70)}…`);
+});
+
 test('an open menu or Share dialog closes when what it is about is deleted', async () => {
   // Sent outside the page, so it reaches it over the live stream like anyone else's change.
   const del = (c, id) => sync(ada, [{ c, id, k: 'del' }]);
