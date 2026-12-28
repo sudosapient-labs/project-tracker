@@ -10,7 +10,7 @@
 import { PCOLORS, PSTAT, validTz } from '../../src/core/constants.js';
 import { EDIT, canSeeProject, projectLevel } from '../../src/core/access.js';
 import { projectCopy } from '../../src/core/duplicate.js';
-import { slackChannelOf } from '../../packages/client/values.js';
+import { nameFromEmail, slackChannelOf } from '../../packages/client/values.js';
 import { newId } from '../lib/crypto.js';
 import { RESTORE_MS } from '../sync/engine.js';
 import { HOUR, INVITES_PER_HOUR, projectFor } from '../sync/rules.js';
@@ -713,14 +713,6 @@ export function registerMore(h) {
     ok: ok(S.Member),
     run: (x, { params }) => x.V.member(findMember(x, params.ref, 'ref')),
   });
-  /* The app's name for someone invited by email: the part before @, words capitalised. */
-  const nameFromEmail = e =>
-    e
-      .split('@')[0]
-      .replace(/[._-]+/g, ' ')
-      .replace(/\b\w/g, ch => ch.toUpperCase())
-      .trim()
-      .slice(0, 80) || e;
   route('post', '/members', {
     id: 'inviteMember',
     tag: 'Members',

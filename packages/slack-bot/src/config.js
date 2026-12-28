@@ -98,15 +98,11 @@ export function loadConfig(env = process.env) {
 /* What the bot can't run without. `surface`: 'slack' (the default) or 'chat' (the terminal, no Slack). */
 export function assertReady(cfg, { surface = 'slack' } = {}) {
   const missing = [];
-  if (surface === 'chat') {
-    if (!cfg.tracker.url) missing.push('SUDO_URL');
-    if (!cfg.tracker.key) missing.push('SUDO_API_KEY');
-    if (missing.length) throw new Error(`Set ${missing.join(', ')} (see packages/slack-bot/README.md).`);
-    return;
+  if (surface !== 'chat') {
+    if (!cfg.slack.botToken) missing.push('SLACK_BOT_TOKEN');
+    if (cfg.slack.socketMode && !cfg.slack.appToken) missing.push('SLACK_APP_TOKEN');
+    if (!cfg.slack.socketMode && !cfg.slack.signingSecret) missing.push('SLACK_SIGNING_SECRET');
   }
-  if (!cfg.slack.botToken) missing.push('SLACK_BOT_TOKEN');
-  if (cfg.slack.socketMode && !cfg.slack.appToken) missing.push('SLACK_APP_TOKEN');
-  if (!cfg.slack.socketMode && !cfg.slack.signingSecret) missing.push('SLACK_SIGNING_SECRET');
   if (!cfg.tracker.url) missing.push('SUDO_URL');
   if (!cfg.tracker.key) missing.push('SUDO_API_KEY');
   if (missing.length) throw new Error(`Set ${missing.join(', ')} (see packages/slack-bot/README.md).`);

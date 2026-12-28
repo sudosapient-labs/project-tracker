@@ -43,7 +43,8 @@ import { closePop, dateDirty, dpHead, openPop, popGone, popSub, tgt } from '../o
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
 import { projectKey } from '../core/project-key.js';
-import { slackChannelOf } from '../../packages/client/values.js';
+import { nameFromEmail, slackChannelOf } from '../../packages/client/values.js';
+import { EMAIL_RE } from '../core/credentials.js';
 
 export const A = {},
   IN = {},
@@ -339,15 +340,7 @@ A.popPick = el => {
     mutate(
       () => {
         pr.status = v;
-        D().activity.unshift({
-          id: uid('a'),
-          by: D().me,
-          verb: 'changed status of project',
-          task: null,
-          project: pr.id,
-          at: Date.now(),
-          extra: 'to ' + PSTAT[v].name,
-        });
+        logAct('changed status of project', null, { project: pr.id, extra: 'to ' + PSTAT[v].name });
       },
       () => toast(`${pr.name} marked ${PSTAT[v].name}`),
     );
@@ -1587,7 +1580,7 @@ export function createProject(f, tmplId) {
   };
   D().projects.push(p);
   D().projOrder.unshift(p.id);
-  D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: p.id, at: Date.now(), extra: '' });
+  logAct('created project', null, { project: p.id, extra: '' });
   for (const t of starterTasks(tmplId, D().me, dOff(0))) createTask({ ...t, project: p.id });
   return p;
 }
@@ -1659,7 +1652,7 @@ A.dupProject = el => {
       n = { ...copy.project, last: Date.now() };
       D().projects.push(n);
       D().projOrder.unshift(n.id);
-      D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: n.id, at: Date.now(), extra: '' });
+      logAct('created project', null, { project: n.id, extra: '' });
       copy.tasks.forEach(createTask);
     },
     () => toast(`Duplicated ${p.name}`, { action: 'Open', onAction: () => go('project', { id: n.id }) }),
@@ -1774,6 +1767,12 @@ A.shareAdd = el => {
     () => toast(`Shared with ${m.name}: ${perm}`),
   );
 };
+/* Add someone as invited (the server emails them the link); returns their id. */
+function inviteMember(email, role, team) {
+  const id = uid('m');
+  D().members.push({ id, name: nameFromEmail(email), email, role, team, title: role, c: '#6B7280', status: 'invited', last: null, tz: '—' });
+  return id;
+}
 A.shareInvite = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
   const p = proj(m.id);
@@ -1797,19 +1796,13 @@ A.shareInvite = () => {
     );
     return;
   }
-  if (!/^\S+@\S+\.\S+$/.test(v)) {
+  if (!EMAIL_RE.test(v)) {
     toast('Enter a valid email address, like name@company.com', { kind: 'err' });
     return;
   }
-  const nm = v
-    .split('@')[0]
-    .replace(/[._-]+/g, ' ')
-    .replace(/\b\w/g, c => c.toUpperCase());
   mutate(
     () => {
-      const id = uid('m');
-      D().members.push({ id, name: nm, email: v, role: 'Guest', team: p.team, title: 'Guest', c: '#6B7280', status: 'invited', last: null, tz: '—' });
-      listOn(p, id, perm);
+      listOn(p, inviteMember(v, 'Guest', p.team), perm);
       S.ui.shareQ = '';
     },
     () => toast(`Invitation sent to ${v}`),
@@ -1870,7 +1863,7 @@ A.submitInvite = () => {
     .split(/[\s,;]+/)
     .map(s => s.trim())
     .filter(Boolean);
-  const bad = list.filter(e => !/^\S+@\S+\.\S+$/.test(e));
+  const bad = list.filter(e => !EMAIL_RE.test(e));
   if (!list.length) {
     S.ui.errors.invite = 'Enter at least one email address';
     renderErrors();
@@ -1885,22 +1878,7 @@ A.submitInvite = () => {
     if (
       !mutate(() =>
         list.forEach(e => {
-          if (!D().members.some(m => m.email === e))
-            D().members.push({
-              id: uid('m'),
-              name: e
-                .split('@')[0]
-                .replace(/[._-]+/g, ' ')
-                .replace(/\b\w/g, c => c.toUpperCase()),
-              email: e,
-              role,
-              team,
-              title: role,
-              c: '#6B7280',
-              status: 'invited',
-              last: null,
-              tz: '—',
-            });
+          if (!D().members.some(m => m.email === e)) inviteMember(e, role, team);
         }),
       )
     )
@@ -2458,7 +2436,6 @@ A.toggleShowPw = () => {
     i.focus();
   }
 };
-export const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
 /* onboarding */
 A.onbSet = el => {
@@ -2543,20 +2520,7 @@ A.onbFinish = done => {
       (o.invites || '')
         .split(',')
         .filter(x => EMAIL_RE.test(x))
-        .forEach(e =>
-          D().members.push({
-            id: uid('m'),
-            name: e.split('@')[0].replace(/\b\w/g, c => c.toUpperCase()),
-            email: e,
-            role: 'Member',
-            team: me().team,
-            title: 'Member',
-            c: '#6B7280',
-            status: 'invited',
-            last: null,
-            tz: '—',
-          }),
-        );
+        .forEach(e => inviteMember(e, 'Member', me().team));
     },
     () => {
       S.ui.auth = null;

@@ -4,7 +4,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { GONE, currentAuthSamePassword, requireAuth } from '../auth.js';
 import { parseBody } from '../lib/http.js';
-import { confirmIdentity, currentPassword, disableTwoFactor, endOtherSessions, issueToken, retireEmailChanges } from './auth.js';
+import { confirmIdentity, currentPassword, disableTwoFactor, endOtherSessions, issueToken, queueInvite, retireEmailChanges } from './auth.js';
 import { HOUR, INVITES_PER_HOUR, canSee } from '../sync/rules.js';
 import { isAdminRole } from '../../src/core/access.js';
 import { notify } from '../notify.js';
@@ -28,19 +28,9 @@ export function resendInvite({ db, repo, config, mailer }, me, m) {
   if (!m) return { error: 'That person is no longer in the workspace.', status: 404 };
   if (m.kind === 'bot') return { error: 'Bots can’t be invited: they only use API keys.', status: 400 };
   if (m.status !== 'invited') return { error: `${m.name} has already joined.`, status: 400 };
-  const ws = repo.workspace();
   const link = db.tx(() => {
     db.run("UPDATE auth_tokens SET used_at = ? WHERE kind = 'invite' AND email = ? AND used_at IS NULL", Date.now(), m.email);
-    const l = issueToken(db, config, 'invite', m.email);
-    mailer.queue({
-      to: m.email,
-      subject: `${me.name} invited you to ${ws?.name || APP_NAME}`,
-      intro: `${me.name} invited you to join ${ws?.name || 'their workspace'} on ${APP_NAME}.`,
-      action: 'Accept invite',
-      link: l,
-      outro: 'The invite expires in 14 days.',
-    });
-    return l;
+    return queueInvite({ db, repo, config, mailer }, me, m.email);
   });
   mailer.drain();
   return { link };

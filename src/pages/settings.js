@@ -555,9 +555,8 @@ function apiSection() {
   }
   <form data-submit="createApiKey" class="sblock" style="margin-top:0"><h2>New key</h2><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
     <div class="field" style="flex:1;min-width:200px"><label class="label" for="api-name">Name</label><input class="input ${err ? 'is-error' : ''}" id="api-name" ${errAttrs('api-name', err)} data-in="apiName" placeholder="e.g. Laptop CLI, Claude" maxlength="60" value="${esc(S.ui.apiName || '')}">${fieldErr('api-name', err)}</div>
-    <div class="field"><label class="label" for="api-scope">Access</label><select class="select" id="api-scope" style="width:auto;min-width:150px"><option value="write">Read and write</option><option value="read">Read only</option></select></div>
-    ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="api-pw">Your password</label><input type="password" class="input ${S.ui.errors.apiPw ? 'is-error' : ''}" id="api-pw" ${errAttrs('api-pw', S.ui.errors.apiPw)} data-hold autocomplete="current-password">${fieldErr('api-pw', S.ui.errors.apiPw)}</div>`}
-    <div class="field"><label class="label" for="api-exp">Expires</label><select class="select" id="api-exp" style="width:auto;min-width:120px"><option value="90">In 90 days</option><option value="30">In 30 days</option><option value="365">In a year</option><option value="">Never</option></select></div>
+    ${keyOpts('api')}
+    ${pwField('api-pw', S.ui.errors.apiPw)}
     <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createApiKey" id="api-create">${ic('plus', 14)}Create key</button></div>
   </div></form>
   <div class="sblock"><h2>Your keys</h2>${

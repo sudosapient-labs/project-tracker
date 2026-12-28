@@ -181,26 +181,36 @@ export function filterChips(key) {
     .join('');
   return `<div class="chipsbar">${ic('list-filter', 13)}${chips}<button class="btn btn-sm btn-ghost" data-a="pop" data-pop="filter" data-key="${key}">${ic('plus', 12)}Add</button><span class="sp"></span><button class="btn btn-sm btn-ghost" data-a="clearFilters" data-key="${key}">Clear all</button></div>`;
 }
+/* How a view can be sorted and grouped (name, icon), as its menus and the toolbar's buttons say it. The Sort
+   menu leaves out estimate and project, which the table's headers sort by. */
+export const SORTS = {
+  manual: 'Manual',
+  priority: 'Priority',
+  due: 'Due date',
+  start: 'Start date',
+  title: 'Title',
+  status: 'Status',
+  assignee: 'Assignee',
+  created: 'Created',
+  updated: 'Last updated',
+  estimate: 'Estimate',
+  project: 'Project',
+};
+export const GROUPS = {
+  status: ['Status', 'circle-dot'],
+  priority: ['Priority', 'signal-high'],
+  assignee: ['Assignee', 'user'],
+  project: ['Project', 'folder'],
+  due: ['Due date', 'calendar'],
+  none: ['No grouping', 'minus'],
+};
 export function viewToolbar(key, opt = {}) {
   const v = viewOf(key);
-  const sortName = {
-    manual: 'Manual',
-    title: 'Title',
-    due: 'Due date',
-    priority: 'Priority',
-    status: 'Status',
-    created: 'Created',
-    updated: 'Updated',
-    assignee: 'Assignee',
-    start: 'Start date',
-    estimate: 'Estimate',
-    project: 'Project',
-  }[v.sort.f];
   return `<div class="toolbar" role="toolbar">
     <div class="inwrap">${ic('search', 13)}<input class="input search-sm" id="vq-${key}" data-in="viewQ" data-key="${key}" placeholder="Search tasks" value="${esc(v.q)}" aria-label="Search tasks"></div>
     <button class="btn btn-ghost ${v.filters.length ? 'on' : ''}" data-a="pop" data-pop="filter" data-key="${key}">${ic('list-filter', 14)}Filter${v.filters.length ? ` <span class="badge accent" style="height:16px;padding:0 5px">${v.filters.length}</span>` : ''}</button>
-    ${opt.sort !== false ? `<button class="btn btn-ghost" data-a="pop" data-pop="sort" data-key="${key}">${ic('arrow-up-down', 14)}<span class="hide-m">Sort:</span> ${sortName}</button>` : ''}
-    ${opt.group !== false ? `<button class="btn btn-ghost" data-a="pop" data-pop="group" data-key="${key}">${ic('rows-3', 14)}<span class="hide-m">Group:</span> ${{ status: 'Status', priority: 'Priority', assignee: 'Assignee', project: 'Project', due: 'Due date', none: 'None' }[v.group]}</button>` : ''}
+    ${opt.sort !== false ? `<button class="btn btn-ghost" data-a="pop" data-pop="sort" data-key="${key}">${ic('arrow-up-down', 14)}<span class="hide-m">Sort:</span> ${SORTS[v.sort.f]}</button>` : ''}
+    ${opt.group !== false ? `<button class="btn btn-ghost" data-a="pop" data-pop="group" data-key="${key}">${ic('rows-3', 14)}<span class="hide-m">Group:</span> ${GROUPS[v.group]?.[0]}</button>` : ''}
     ${opt.cols ? `<button class="btn btn-ghost" data-a="pop" data-pop="cols" data-key="${key}">${ic('columns-3', 14)}Columns</button>` : ''}
     ${opt.extra || ''}
     <span class="sp"></span>

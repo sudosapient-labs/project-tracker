@@ -11,11 +11,10 @@ import { Reject } from '../lib/http.js';
 import { cleanCheckedRich, richTextProblem } from '../lib/rich-text.js';
 import { RICH_MS_PER_REQUEST } from './budget.js';
 import { mentioned, notify } from '../notify.js';
-import { issueToken } from '../routes/auth.js';
+import { queueInvite } from '../routes/auth.js';
 import { dayOf, fromWallClock, instant, isCanonical, label, timeOf } from '../../packages/client/dates.js';
 import { clockOf } from '../lib/clock.js';
 import { LIFECYCLE, createdStatus, settleStatus } from './task-status.js';
-import { APP_NAME } from '../../packages/client/values.js';
 
 export { projectLevel };
 export const isAdmin = ctx => isAdminRole(ctx.me);
@@ -547,17 +546,7 @@ export const RULES = {
       if (m.role === 'Owner' || (m.role === 'Admin' && !isAdmin(ctx))) m.role = 'Member';
       m.status = 'invited';
       m.last = null;
-      const ws = ctx.repo.workspace();
-      const link = issueToken(ctx.db, ctx.config, 'invite', m.email);
-      ctx.mailer.queue({
-        to: m.email,
-        subject: `${ctx.me.name} invited you to ${ws?.name || APP_NAME}`,
-        intro: `${ctx.me.name} invited you to join ${ws?.name || 'their workspace'} on ${APP_NAME}.`,
-        action: 'Accept invite',
-        link,
-        outro: 'The invite expires in 14 days.',
-      });
-      ctx.links.push(link);
+      ctx.links.push(queueInvite(ctx, ctx.me, m.email));
       return m;
     },
     update(ctx, before, m, keys) {

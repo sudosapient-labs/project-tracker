@@ -4,6 +4,7 @@
    limit in the engine. */
 import { z } from 'zod';
 import { FILTER_FIELDS, PCOLORS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, validTz } from '../../src/core/constants.js';
+import { EMAIL_RE } from '../../src/core/credentials.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
 import { isCanonical } from '../../packages/client/dates.js';
 import { FILTER_OPS, SLACK_CHANNEL, VIEW_TYPES } from '../../packages/client/values.js';
@@ -16,7 +17,9 @@ const ts = z.number().finite().nonnegative();
 // (all day, a day that exists) or a UTC instant as Date#toISOString writes it (timed). Nothing else,
 // so every reader can rely on the shape.
 const date = z.string().refine(isCanonical, 'Invalid date').nullable().optional();
-const color = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Invalid colour');
+/* A colour as it's stored: #RRGGBB. */
+export const COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
+const color = z.string().regex(COLOR_RE, 'Invalid colour');
 // An IANA time zone ('Asia/Dubai', 'UTC').
 export const timeZone = z.string().refine(v => !!validTz(v), 'Unknown time zone');
 // A team reference: a team id, or '' for none.
@@ -86,10 +89,7 @@ export const SCHEMAS = {
   members: z.looseObject({
     id,
     name: text(80).min(1, 'Enter a name'),
-    email: z
-      .string()
-      .max(254)
-      .regex(/^\S+@\S+\.\S+$/, 'Enter a valid email address'),
+    email: z.string().max(254).regex(EMAIL_RE, 'Enter a valid email address'),
     role: z.enum(ROLES),
     team: teamRef,
     title: text(80),

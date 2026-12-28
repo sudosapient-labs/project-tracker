@@ -34,14 +34,11 @@ import { listKeys } from '../api/keys.js';
 import { listBots } from '../api/bots.js';
 import { isAdminRole } from '../../src/core/access.js';
 import { tokenHash } from '../../src/core/links.js';
+import { EMAIL_RE, PASSWORD_HINT, strongPassword } from '../../src/core/credentials.js';
 import { APP_NAME } from '../../packages/client/values.js';
 
-const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const email = z.string().trim().toLowerCase().max(254).regex(EMAIL_RE, 'Enter a valid email, like name@company.com');
-const password = z
-  .string()
-  .max(200)
-  .refine(p => p.length >= 10 && /[0-9\W]/.test(p), 'Use at least 10 characters, including a number or symbol');
+const password = z.string().max(200).refine(strongPassword, PASSWORD_HINT);
 
 const AVATAR_COLORS = ['#5A67D8', '#C54B78', '#3B82C4', '#23918A', '#C48A1E', '#8662C9', '#3D8E5F', '#C0612B'];
 export const avatarColor = seed => AVATAR_COLORS[[...seed].reduce((a, ch) => a + ch.charCodeAt(0), 0) % AVATAR_COLORS.length];
@@ -65,7 +62,7 @@ export function issueToken(db, config, kind, emailAddr, userId = null) {
   const now = Date.now();
   if (kind === 'verify' || kind === 'reset')
     db.run('UPDATE auth_tokens SET used_at = ? WHERE email = ? AND kind = ? AND used_at IS NULL', now, emailAddr, kind);
-  if (kind === 'email') db.run("UPDATE auth_tokens SET used_at = ? WHERE user_id = ? AND kind = 'email' AND used_at IS NULL", now, userId);
+  if (kind === 'email') retireEmailChanges(db, userId);
   db.run(
     'INSERT INTO auth_tokens (token_hash, kind, user_id, email, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)',
     sha256(raw),
@@ -114,6 +111,29 @@ export function endOtherSessions(db, engine, userId, keepId = null) {
   const ids = db.all('SELECT id FROM sessions WHERE user_id = ? AND id IS NOT ?', userId, keepId).map(s => s.id);
   db.run('DELETE FROM sessions WHERE user_id = ? AND id IS NOT ?', userId, keepId);
   ids.forEach(id => engine.disconnectSession(id));
+}
+const queueVerify = (mailer, to, name, link) =>
+  mailer.queue({
+    to,
+    subject: `Verify your email for ${APP_NAME}`,
+    intro: `Hi ${name}, confirm this is your email address to finish setting up your ${APP_NAME} account.`,
+    action: 'Verify email',
+    link,
+    outro: 'The link expires in 48 hours. If you didn’t create an account, you can ignore this email.',
+  });
+/* Email `to` an invite from `me`, with a fresh token; returns its link. */
+export function queueInvite({ db, repo, config, mailer }, me, to) {
+  const ws = repo.workspace();
+  const link = issueToken(db, config, 'invite', to);
+  mailer.queue({
+    to,
+    subject: `${me.name} invited you to ${ws?.name || APP_NAME}`,
+    intro: `${me.name} invited you to join ${ws?.name || 'their workspace'} on ${APP_NAME}.`,
+    action: 'Accept invite',
+    link,
+    outro: 'The invite expires in 14 days.',
+  });
+  return link;
 }
 /* Pending email changes stop working whenever the account is secured again (password changed or
    reset, sessions revoked, two-factor changed, account deleted): a stolen session can't park one
@@ -358,15 +378,7 @@ export function authRoutes({ limit }) {
         );
         if (inviteOk) useToken(db, inviteTok);
         const link = inviteOk ? null : issueToken(db, config, 'verify', em, member.id);
-        if (link)
-          mailer.queue({
-            to: em,
-            subject: `Verify your email for ${APP_NAME}`,
-            intro: `Hi ${name}, confirm this is your email address to finish setting up your ${APP_NAME} account.`,
-            action: 'Verify email',
-            link,
-            outro: 'The link expires in 48 hours. If you didn’t create an account, you can ignore this email.',
-          });
+        if (link) queueVerify(mailer, em, name, link);
         return { member, link };
       });
     } catch (e) {
@@ -416,14 +428,7 @@ export function authRoutes({ limit }) {
     const { user, member } = c.var.auth;
     if (user.email_verified_at) return c.json(sessionState(c));
     const link = issueToken(db, config, 'verify', user.email, user.id);
-    mailer.queue({
-      to: user.email,
-      subject: `Verify your email for ${APP_NAME}`,
-      intro: `Hi ${member.name}, confirm this is your email address to finish setting up your ${APP_NAME} account.`,
-      action: 'Verify email',
-      link,
-      outro: 'The link expires in 48 hours.',
-    });
+    queueVerify(mailer, user.email, member.name, link);
     mailer.drain();
     return c.json({ ok: true, ...devLink(c, link) });
   });

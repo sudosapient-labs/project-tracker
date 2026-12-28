@@ -27,6 +27,7 @@
      card       the card (a json-render spec) show_card set for the reply, if any */
 import { tool } from 'langchain';
 import * as z from 'zod';
+import { seg } from '@sudosapient/client';
 import { compareDue, label, parseZoned } from '@sudosapient/client/dates';
 import { STATUSES, ids } from '@sudosapient/client/values';
 import { TOOLS as MCP, Incomplete, checkArgs, fence, isAdmin as adminTool, tzOf, useTimeZone } from '@sudosapient/mcp/tools';
@@ -36,7 +37,6 @@ import { CARD_GUIDE, cardSpec, renderCard } from './slack/cards.js';
 import { DATE_ARGS } from './slack/format.js';
 
 const STATUS = ids(STATUSES);
-const seg = ref => encodeURIComponent(String(ref).trim());
 const compact = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && v !== false && !(Array.isArray(v) && !v.length)));
 
 /* A refusal the model should read and explain, not an error that stops the run. */

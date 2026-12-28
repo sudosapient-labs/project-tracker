@@ -7,7 +7,8 @@ import { D, S, keysRevokedByPasswordChange } from '../core/store.js';
 import { api, del, get, post } from '../core/api.js';
 import { toast } from '../ui/toast.js';
 import { render, renderErrors } from '../shell/render.js';
-import { A, EMAIL_RE, busy, confirmDlg } from './actions.js';
+import { EMAIL_RE, PASSWORD_HINT, strongPassword } from '../core/credentials.js';
+import { A, busy, confirmDlg } from './actions.js';
 import { signedOut } from './session.js';
 import { openClerkProfile, withClerkToken } from './clerk.js';
 
@@ -22,7 +23,7 @@ A.savePassword = async () => {
     cf = $('#pw-conf').value;
   S.ui.pwDone = false;
   if (!cur) e.pwCur = 'Enter your current password';
-  if (nw.length < 10 || !/[0-9\W]/.test(nw)) e.pwNew = 'Use at least 10 characters, including a number or symbol';
+  if (!strongPassword(nw)) e.pwNew = PASSWORD_HINT;
   if (nw !== cf) e.pwConf = "Passwords don't match";
   if (Object.keys(e).length) return renderErrors();
   try {

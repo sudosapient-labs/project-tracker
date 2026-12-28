@@ -223,4 +223,4 @@ The card is flat: "root" is the key of the Card, and "elements" lists every elem
 
 Example: { "root": "card", "elements": [
   { "key": "card", "type": "Card", "props": { "title": "Ada's open work", "subtitle": "4 tasks, 1 overdue" }, "children": ["tasks"] },
-  { "key": "tasks", "type": "Table", "props": { "caption": "Open tasks", "headers": ["Task", "Title", "Status", "Due"], "rows": [["WEB-12", "Fix login loop", "In progress", "Nov 3 (overdue)"], ["WEB-15", "Pricing page copy", "To do", "Nov 14, 17:00 GMT+4"]] }, "children": [] } ] }`;
+  { "key": "tasks", "type": "Table", "props": { "caption": "Open tasks", "headers": ["Task", "Title", "Status", "Due"], "rows": [["WEB-12", "Fix login loop", "In Progress", "Nov 3 (overdue)"], ["WEB-15", "Pricing page copy", "To Do", "Nov 14, 17:00 GMT+4"]] }, "children": [] } ] }`;

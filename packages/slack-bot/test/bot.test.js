@@ -549,7 +549,7 @@ describe('task cards', () => {
     expect((await w.api.get(`/tasks/${t.key}`)).assignee).toBe('mbea');
     await click(h, { action_id: 'task_status', selected_option: { value: `${t.key}|review` } }, 'UBEA', message);
     expect((await w.api.get(`/tasks/${t.key}`)).status).toBe('review');
-    expect(allText(lastUpdate(h).blocks)).toContain('moved to In review');
+    expect(allText(lastUpdate(h).blocks)).toContain('moved to Review');
   });
 
   it('a Guest can’t change tasks from a card', async () => {

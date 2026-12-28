@@ -18,6 +18,7 @@
 
    Handlers take Bolt's listener arguments but only use plain fields and the Web API client, so tests
    drive them with a fake client. app.js wires them to Bolt and acks. */
+import { seg } from '@sudosapient/client';
 import { compareDue, dayOf, fromWallClock, validZone } from '@sudosapient/client/dates';
 import { trackerClient } from '../tracker.js';
 import { EDIT, VIEW, directory, isAdmin, level, shownHere, unmatchedText } from '../people.js';
@@ -40,7 +41,6 @@ import {
   when,
 } from './format.js';
 
-const seg = ref => encodeURIComponent(String(ref).trim());
 const WORKING = '_Working on it…_';
 const RESTARTED = 'Sorry, I restarted before I finished this, so it may be only partly done. Ask me again if you still need it.';
 const MAX_CARDS = 5;

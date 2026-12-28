@@ -9,7 +9,7 @@ import { GONE, currentAuth, requireAuth } from '../auth.js';
 import { newId } from '../lib/crypto.js';
 import { fileType, fsize } from '../../src/core/file-types.js';
 import { EDIT } from '../../src/core/access.js';
-import { canSee, projectLevel } from '../sync/rules.js';
+import { HOUR, canSee, projectLevel } from '../sync/rules.js';
 
 const INLINE = /^(image\/(png|jpeg|gif|webp)|application\/pdf|text\/plain)$/;
 const safeName = n =>
@@ -17,7 +17,6 @@ const safeName = n =>
     .replace(/[\\/\0\r\n"]/g, '_')
     .slice(0, 255) || 'file';
 
-const HOUR = 3_600_000;
 /* Bytes stored for the whole workspace; copies of a file share one stored blob. */
 const storedBytes = db => db.get('SELECT COALESCE(SUM(bytes), 0) n FROM (SELECT DISTINCT storage_key, bytes FROM files WHERE storage_key IS NOT NULL)').n;
 /* Free bytes on the volume holding the uploads (and, on Railway, the database), or Infinity if unknown. */

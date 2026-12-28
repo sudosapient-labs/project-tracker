@@ -7,9 +7,8 @@
    take (the bot can't edit that project, or the project already has a channel there: the table
    let several channels share a project) stays in the table and keeps working, until the channel is
    linked in the tracker or `/sudo project` changes it there. */
+import { seg } from '@sudosapient/client';
 import { SLACK_CHANNEL } from '@sudosapient/client/values';
-
-const seg = ref => encodeURIComponent(String(ref).trim());
 
 /* The key of the project `channel` is linked to, or null. */
 export async function channelProject(dir, store, channel) {
