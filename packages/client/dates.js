@@ -164,7 +164,9 @@ export const addDaysToDay = (/** @type {string} */ day, /** @type {number} */ n)
   new Date(Date.parse(day + 'T00:00:00Z') + n * DAY_MS).toISOString().slice(0, 10);
 
 /**
- * A wall-clock day and time in a time zone, as a stored timed value (UTC).
+ * A wall-clock day and time in a time zone, as a stored timed value (UTC). A time the clocks skip
+ * for daylight saving goes forward by what they skip: 02:30 is 03:30 that day, and a day whose
+ * midnight is skipped starts at 01:00, never on the day before.
  * @param {string} day 'YYYY-MM-DD'
  * @param {string} hm 'HH:MM' (24h)
  * @param {string} tz
@@ -174,8 +176,13 @@ export function fromWallClock(day, hm, tz) {
   const [h, mi] = hm.split(':').map(Number);
   const guess = Date.UTC(y, m - 1, d, h, mi);
   // Two passes, so a time next to a daylight-saving change lands on the right side of it.
-  const ms = guess - offset(guess, tz);
-  return new Date(guess - offset(ms, tz)).toISOString();
+  const first = offset(guess, tz);
+  const ms = guess - first;
+  const off = offset(ms, tz);
+  const at = guess - off;
+  // Neither offset gives the time asked for: it's skipped, and the later of the two is after the gap.
+  const skipped = off !== first && offset(at, tz) !== off;
+  return new Date(skipped ? Math.max(ms, at) : at).toISOString();
 }
 
 /* ---------- reading values ---------- */

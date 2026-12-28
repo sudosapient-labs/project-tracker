@@ -172,6 +172,19 @@ describe('due times in notifications and reminders', () => {
   });
 });
 
+describe('daylight saving', () => {
+  it('calls an all-day task overdue only once its day is over, where the clocks skip midnight', async () => {
+    const { t, ada, bob, notifs } = await workspace();
+    await bob.put('/api/me/state', { prefs: { tz: 'America/Santiago' } });
+    await ada.sync([{ c: 'tasks', id: 't1', k: 'put', v: T('t1', { assignee: 'mbob', due: '2026-09-05' }) }]);
+    const overdue = async () => (await notifs(bob)).filter(n => n.text === 'is overdue').length;
+    runReminders(t, Date.parse('2026-09-06T03:30:00Z')); // 11:30 PM on Sep 5
+    expect(await overdue()).toBe(0);
+    runReminders(t, Date.parse('2026-09-06T04:00:01Z')); // 1:00 AM on Sep 6
+    expect(await overdue()).toBe(1);
+  });
+});
+
 describe('the sync API', () => {
   it('only takes the two stored shapes', async () => {
     const { ada } = await workspace();

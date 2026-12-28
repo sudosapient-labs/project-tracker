@@ -79,6 +79,25 @@ describe('reading a value in a time zone', () => {
     expect(D.fromWallClock('2026-11-09', '23:59', IN)).toBe('2026-11-09T18:29:00.000Z');
     expect(D.fromWallClock('2026-07-01', '09:00', NY)).toBe('2026-07-01T13:00:00.000Z');
   });
+
+  it('moves a time the clocks skip forward, east and west of UTC, and leaves the times around it', () => {
+    const at = (day, hm, tz) => D.label(D.fromWallClock(day, hm, tz), tz);
+    expect(at('2026-03-08', '02:30', NY)).toBe('2026-03-08 03:30');
+    expect(at('2026-03-29', '02:30', 'Europe/Berlin')).toBe('2026-03-29 03:30');
+    expect(at('2026-10-04', '02:15', 'Australia/Lord_Howe')).toBe('2026-10-04 02:45'); // half an hour
+    for (const hm of ['01:59', '03:00']) expect(at('2026-03-08', hm, NY)).toBe(`2026-03-08 ${hm}`);
+    // 1:30 happens twice when they go back: the first one, as before.
+    expect(D.fromWallClock('2026-11-01', '01:30', NY)).toBe('2026-11-01T05:30:00.000Z');
+    expect(D.parseWhen('2026-03-08 2:30am', NY, NOW)).toBe('2026-03-08T07:30:00.000Z');
+  });
+
+  it('starts a day whose midnight is skipped on that day, so the day before is whole', () => {
+    const CL = 'America/Santiago';
+    expect(D.label(new Date(D.instant('2026-09-06', CL)).toISOString(), CL)).toBe('2026-09-06 01:00');
+    // 23:30 on Sep 5 there.
+    expect(D.isOverdue('2026-09-05', CL, Date.parse('2026-09-06T03:30:00Z'))).toBe(false);
+    expect(D.isOverdue('2026-09-05', CL, Date.parse('2026-09-06T04:00:00Z'))).toBe(true);
+  });
 });
 
 describe('reading what people type', () => {
