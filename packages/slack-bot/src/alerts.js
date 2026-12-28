@@ -10,9 +10,11 @@ import { channelProject } from './links.js';
 import { esc, when } from './slack/format.js';
 
 export const ALERT_EVERY = 30_000;
-// Activity read per check, at most: past this, the oldest are dropped and the message says so.
+// Most checks find nothing new, so the first page is short; any news on it reads full pages after it.
+const FIRST_PAGE = 10;
 const PAGE = 100;
-const MAX_PAGES = 5;
+// Activity read per check, at most: past this, the oldest are dropped and the message says so.
+const MAX_PAGES = 6;
 
 export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log = console, every = ALERT_EVERY }) {
   /* Entries newer than where the channel's last check got to, oldest first. */
@@ -22,11 +24,14 @@ export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log 
     let cursor;
     let more = false;
     for (let i = 0; i < MAX_PAGES; i++) {
-      const r = await api.get('/activity', { project: a.project, limit: PAGE, ...(cursor ? { cursor } : {}) });
+      const r = await api.get('/activity', { project: a.project, limit: i ? PAGE : FIRST_PAGE, ...(cursor ? { cursor } : {}) });
       const page = r.data.filter(e => e.at > a.since || (e.at === a.since && !seen.has(e.id)));
       out.push(...page);
-      // Newest first: once a page reaches back past `since`, there's nothing older to read.
-      if (page.length < r.data.length || !r.nextCursor) break;
+      // Newest first: once a full page reaches back past `since`, there's nothing older to read. The
+      // order is when the tracker saved each entry, but `at` is its author's clock, which may be
+      // minutes behind, so an old-looking entry on the short page can have new ones below it: that
+      // page ends the check only when nothing on it is new.
+      if (!r.nextCursor || (i ? page.length < r.data.length : !page.length)) break;
       cursor = r.nextCursor;
       more = i === MAX_PAGES - 1;
     }
