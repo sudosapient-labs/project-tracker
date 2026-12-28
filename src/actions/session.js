@@ -35,7 +35,7 @@ import {
   stopSync,
   takeKept,
 } from '../shell/sync.js';
-import { A, EMAIL_RE, confirmDlg } from './actions.js';
+import { A, EMAIL_RE, confirmDlg, focusAuth } from './actions.js';
 import { disablePushHere, onPushChange, refreshPush } from './push.js';
 import { SIGNED_OUT_SCREENS as AUTH_SCREENS, authScreen, isClerkRoute, isClerkScreen, signedOutScreen } from '../core/clerk.js';
 import { clerkSignOut, onClerkReauth, onClerkSignIn } from './clerk.js';
@@ -272,7 +272,7 @@ function show(screen) {
   S.ui.auth = authScreen(screen, S.ui.clerk);
   S.ui.errors = {};
   render();
-  setTimeout(() => $('.auth input')?.focus(), 20);
+  focusAuth();
 }
 const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
 

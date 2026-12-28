@@ -288,7 +288,8 @@ describe('H1 rich text is bounded before it is sanitised', () => {
       }
       expect(best, html.slice(0, 80)).toBeLessThan(3.5 * base + 25);
     }
-  });
+    // About 7 s of work, so a busy machine needs more than the default 15 s.
+  }, 60_000);
 
   it('stops sanitising for a request once it has taken too long, whatever the checks say', async () => {
     const { t, ada } = await workspace();

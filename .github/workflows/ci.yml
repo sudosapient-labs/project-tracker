@@ -56,13 +56,8 @@ jobs:
           if-no-files-found: error
 
   # The Playwright journeys run against the build above, so they prove the artifact that was built.
-  # Split into groups that run side by side (playwright.config.js says what is in each).
   e2e:
     needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        group: [pwa, audit, sync, rest, phone]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -74,12 +69,10 @@ jobs:
           path: dist/
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e:run
-        env:
-          E2E_GROUP: ${{ matrix.group }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
-          name: playwright-traces-${{ matrix.group }}
+          name: playwright-traces
           path: test-results/
 
   # The images Railway builds after a merge, built here first: the app's starts and answers
