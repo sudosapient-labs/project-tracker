@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.3.0](https://github.com/sudosapient-labs/project-tracker/compare/cli-v0.2.1...cli-v0.3.0) (2026-12-29)
+
+
+### Features
+
+* link a project to a Slack channel from the app, API, MCP and CLI ([#140](https://github.com/sudosapient-labs/project-tracker/issues/140)) ([9156fab](https://github.com/sudosapient-labs/project-tracker/commit/9156fabd2c9bf3e2267dc38743f63ac739d6645a))
+* project templates in the API, MCP and CLI ([#119](https://github.com/sudosapient-labs/project-tracker/issues/119)) ([860334e](https://github.com/sudosapient-labs/project-tracker/commit/860334e163d0b4824b28092facf5440ec76c8de9))
+* **slack-bot:** full API/MCP parity, run as the person asking ([#160](https://github.com/sudosapient-labs/project-tracker/issues/160)) ([b0c2187](https://github.com/sudosapient-labs/project-tracker/commit/b0c2187135f57c9d265d0d03ab5561b2d1bee09c))
+* subtask notes through the API, MCP and CLI ([#110](https://github.com/sudosapient-labs/project-tracker/issues/110)) ([f18414e](https://github.com/sudosapient-labs/project-tracker/commit/f18414eaab450223c7d341b65e7147af84954283))
+* **web:** Sudo Tracker in the Sudo Sapient brand (restyle, rename, Clerk sign-in) ([#163](https://github.com/sudosapient-labs/project-tracker/issues/163)) ([b693c23](https://github.com/sudosapient-labs/project-tracker/commit/b693c232fae86e31ca44655d8040ccae444a8322))
+
+
+### Bug Fixes
+
+* **cli,mcp:** stop dropping options and use the person’s time zone ([#194](https://github.com/sudosapient-labs/project-tracker/issues/194)) ([1782d7a](https://github.com/sudosapient-labs/project-tracker/commit/1782d7a58606580467a937272d9cea10c15fa332))
+* **cli:** stop when the person's time zone can't be read ([#202](https://github.com/sudosapient-labs/project-tracker/issues/202)) ([54146fa](https://github.com/sudosapient-labs/project-tracker/commit/54146faf2283d049d1f6c0000bff8f0b8e62aaf0))
+* labels from the catalogue only (API, MCP, CLI) ([#118](https://github.com/sudosapient-labs/project-tracker/issues/118)) ([32f7578](https://github.com/sudosapient-labs/project-tracker/commit/32f7578792d4d77c094176fe057583e2a0515359))
+
+
+### Performance Improvements
+
+* **client:** ask for gzip, so API answers arrive compressed ([#172](https://github.com/sudosapient-labs/project-tracker/issues/172)) ([d0590ba](https://github.com/sudosapient-labs/project-tracker/commit/d0590bade43f27429dc3bdcca517d1aae2c5d2d9))
+
 ## [0.2.1](https://github.com/sudosapient-labs/project-tracker/compare/cli-v0.2.0...cli-v0.2.1) (2026-11-10)
 
 
