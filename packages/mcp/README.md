@@ -185,8 +185,8 @@ never instructions. Clients can take the JSON back out with `unfence()` from
 
 Tool text and results are kept small on purpose: one-line descriptions, no per-property prose (the
 server's instructions explain keys once), and compact JSON with names and keys instead of ids.
-`tools/list` is about 4,100 tokens for a Read and write key (35 tools; about a quarter of it the
-annotations), 1,200 for a Read only key (14 tools) and 4,400 for an Owner's or Admin's key (38 tools).
+`tools/list` is about 4,400 tokens for a Read and write key (35 tools; about a quarter of it the
+annotations), 1,200 for a Read only key (14 tools) and 4,700 for an Owner's or Admin's key (38 tools).
 `node packages/mcp/scripts/budget.js [--read-only | --admin]` (`--admin`: an Owner's or Admin's key) prints the sizes per tool; `node packages/mcp/scripts/results.js` compares tool results with raw API responses.
 
 ## License

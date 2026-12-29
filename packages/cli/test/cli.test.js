@@ -43,6 +43,12 @@ describe('arguments', () => {
     expect((await c('--help')).out).toMatch(/on your clock: the time zone the workspace has\s+for you/);
     expect((await c()).code).toBe(2);
     expect(await c('frobnicate')).toMatchObject({ code: 2, err: expect.stringContaining('Unknown command “frobnicate”') });
+    for (const words of [
+      ['tasks', 'delete', 'WEB-1'],
+      ['projects', 'delete', 'WEB'],
+      ['teams', 'delete', 'Platform'],
+    ])
+      expect(await c(...words)).toMatchObject({ code: 2, out: '', err: `sudo-cli: Unknown command “${words[0]} delete”. Run sudo-cli help ${words[0]}.\n` });
     expect(await c('tasks', '--bogus')).toMatchObject({ code: 2, err: expect.stringContaining("Unknown option '--bogus'") });
     expect(await c('new', 'Title', '-p', 'WEB')).toMatchObject({ code: 2, err: expect.stringContaining('Not logged in') });
     const logged = cli(null, { SUDO_URL: 'http://x.test', SUDO_API_KEY: 'ssk_x' });
@@ -51,6 +57,8 @@ describe('arguments', () => {
     expect((await logged('new', 'x', '-p', 'WEB', '--priority', 'meh')).err).toContain('Priority is one of');
     expect((await logged('new', 'x', '-p', 'WEB', '--due', 'someday')).err).toContain("Can't read the date “someday”");
     expect((await logged('assign', 'WEB-1')).code).toBe(2);
+    for (const [verb, ...rest] of [['done'], ['undo'], ['edit', 'WEB-1', '--title', 'x']])
+      expect(await logged('subtask', verb, ...rest)).toMatchObject({ code: 2, err: expect.stringContaining(`sudo-cli subtask ${verb} WEB-12 <subtask id>`) });
     expect((await c('--version')).out.trim()).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
@@ -264,6 +272,7 @@ describe('whose clock', () => {
     expect(made.out).toMatch(/^Created WEB-201 Night deploy · due 2026-11-10 02:00/);
     expect(JSON.parse(t.db.get("SELECT data FROM tasks WHERE json_extract(data, '$.key') = 'WEB-201'").data).due).toBe('2026-11-09T20:30:00.000Z');
     expect((await c('tasks')).out).toMatch(/WEB-201\s+todo\s+Ada Owner\s+2026-11-10 02:00\s+Night deploy/);
+    expect((await c('search', 'Night')).out).toMatch(/WEB-201\s+todo\s+Ada Owner\s+2026-11-10 02:00\s+Night deploy/);
     // --json keeps the API's UTC value.
     expect(JSON.parse((await c('show', 'WEB-201', '--json')).out).due).toBe('2026-11-09T20:30:00.000Z');
     expect((await c('prefs')).out).toContain('Dates and times show on Asia/Kolkata (the workspace’s).');
@@ -491,6 +500,41 @@ describe('output the server controls', () => {
     for (const bad of ['\x1b', '\\u001b', '\\u0007']) expect(json.err).not.toContain(bad);
     expect(JSON.parse(json.err)).toMatchObject({ error: 'Nope]52;c;cm0gLXJmIH4=[2J', code: 'forbidden[31m' });
   });
+
+  it('lines up unassigned tasks with the others in colour', async () => {
+    const task = { key: 'WEB-1', title: 'T', status: 'todo', priority: 'none', due: '2026-11-20' };
+    const body = {
+      data: [
+        { id: 'm1', name: 'Ada', ...task, assignee: 'm1' },
+        { ...task, assignee: null },
+      ],
+      nextCursor: null,
+    };
+    let out = '';
+    await run(['tasks'], {
+      env: { SUDO_URL: 'https://sudo.example.com', SUDO_API_KEY: 'ssk_x', XDG_CONFIG_HOME: fs.mkdtempSync(path.join(os.tmpdir(), 'sudo-cli-')) },
+      stdout: { write: s => (out += s), isTTY: true },
+      stderr: { write: () => {} },
+      fetch: async () => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } }),
+    });
+    expect(out).toContain('\x1b[2m—');
+    // eslint-disable-next-line no-control-regex -- the colour codes, which take no room on screen
+    const [ada, nobody] = out.replace(/\x1b\[\d+m/g, '').split('\n');
+    expect(nobody.indexOf('2026-11-20')).toBe(ada.indexOf('2026-11-20'));
+  });
+
+  it('escapes every control character in JSON output, keeping the value', async () => {
+    const me = { name: 'A\x1b[2J\x7f\x9b2J' };
+    for (const argv of [
+      ['whoami', '--json'],
+      ['api', 'GET', '/me'],
+    ]) {
+      const r = await against(me, 200, ...argv);
+      // eslint-disable-next-line no-control-regex -- matching control characters is the point
+      expect(r.out).not.toMatch(/[\x00-\x09\x0b-\x1f\x7f-\x9f]/);
+      expect(JSON.parse(r.out)).toEqual(me);
+    }
+  });
 });
 
 describe('credentials', () => {
@@ -659,6 +703,33 @@ describe('every noun', () => {
     expect(t.db.all("SELECT json_extract(data, '$.via') v FROM activity").every(r => r.v === 'CLI')).toBe(true);
   });
 
+  it('tasks new: saves every option it takes, leaves out empty ones, and refuses the ones it can’t use', async () => {
+    const { ada, bob } = await team();
+    await ada('new', 'Design', '-p', 'WEB');
+    const full = ['--start', '2026-12-01', '--due', '2026-12-04', '--label', 'bug', '--label', 'qa', '--repeat', 'weekly', '--estimate', '3h'];
+    expect((await ada('new', 'Build', '-p', 'WEB', ...full, '--depends', 'WEB-201', '-a', 'none')).code).toBe(0);
+    const design = J(await ada('show', 'WEB-201', '--json'));
+    expect(J(await ada('show', 'WEB-202', '--json'))).toMatchObject({
+      start: '2026-12-01',
+      due: '2026-12-04',
+      labels: ['bug', 'qa'],
+      recurrence: 'Weekly',
+      estimate: '3h',
+      dependsOn: [design.id],
+      assignee: null,
+    });
+    // A script's unset variables: as if the option weren't there.
+    const empty = ['--due', '--start', '-a', '--priority', '-s', '-d', '--label', '--repeat', '--estimate', '--depends', '--order', '--title'].flatMap(k => [
+      k,
+      '',
+    ]);
+    expect(await bob('new', 'Plain', '-p', 'WEB', ...empty)).toMatchObject({ code: 0, err: '' });
+    expect(J(await bob('show', 'WEB-203', '--json'))).toMatchObject({ title: 'Plain', status: 'todo', priority: 'none', due: null, labels: [] });
+    expect((await ada('new', 'X', '-p', 'WEB', '--order', '3')).code).toBe(2);
+    expect((await ada('new', 'X', '-p', 'WEB', '--title', 'Y')).code).toBe(2);
+    expect((await ada('help', 'tasks')).out).toMatch(/tasks new .*\n.*--start <date>.*--label.*--repeat.*--estimate.*--depends/);
+  });
+
   it('show: the newest comments in time order, saying how many older ones it left out', async () => {
     const { ada, adaId, adaSession } = await team();
     await ada('new', 'Long', 'thread', '-p', 'WEB');
@@ -803,6 +874,11 @@ describe('every noun', () => {
     expect(w).toMatchObject({ code: 1, err: expect.stringContaining('Only owners and admins can do this') });
     expect((await ada('workspace', 'edit', '--name', 'Renamed', '--brand', 'on')).out).toBe('Updated the workspace: Renamed\n');
     expect((await bob('workspace')).out).toMatch(/^Renamed · #\w+ · logo in the sidebar/);
+    // Neither on nor off: refused, and the logo stays.
+    expect(await ada('workspace', 'edit', '--brand', 'enabled')).toMatchObject({ code: 2, err: 'sudo-cli: --brand is on or off.\n' });
+    expect(J(await ada('workspace', '--json')).brand).toBe(true);
+    expect((await ada('workspace', 'edit', '--brand', 'off')).code).toBe(0);
+    expect(J(await ada('workspace', '--json')).brand).toBe(false);
     expect((await ada('workspace', 'invite-link')).out).toMatch(/#join\//);
     expect((await bob('people', 'role', 'Ada Owner', 'Member')).code).toBe(1);
     expect((await ada('people', 'role', 'Bob Lee', 'Admin')).out).toBe('Bob Lee is now Admin\n');

@@ -11,8 +11,8 @@ import * as V from '@sudosapient/client/values';
 import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 import { showDate } from './clock.js';
 
-export const STATUSES = V.ids(V.STATUSES);
-export const PRIORITIES = V.ids(V.PRIORITIES);
+const STATUSES = V.ids(V.STATUSES);
+const PRIORITIES = V.ids(V.PRIORITIES);
 const PROJECT_STATUSES = V.ids(V.PROJECT_STATUSES);
 const LABELS = V.ids(V.LABELS);
 const { RECUR, ROLES } = V;
@@ -130,8 +130,8 @@ const filterOf = (x, s) => {
   return { field: m[1], op: m[2] === '=' ? 'is' : 'not', values: list(m[3]) };
 };
 
-/* Task fields from options, for edit (and the subset new uses in cli.js). */
-function taskBody(x) {
+/* Task fields from options, for edit and for new (in cli.js, which leaves out empty ones). */
+export function taskBody(x) {
   const o = x.o;
   const b = {};
   if (o.title != null) b.title = o.title;
@@ -194,7 +194,10 @@ export const NOUNS = {
     about: 'Tasks: list, create, edit, complete, assign, archive, delete',
     verbs: {
       list: { usage: 'tasks [list] [--mine] [-p <project>] [-s <status>] [--all] [--archived] [-n <limit>]' },
-      new: { usage: 'tasks new "<title>" -p <project> [--due <date>] [-a <who>] [--priority <p>] [-s <status>] [-d <text>]' },
+      new: {
+        usage:
+          'tasks new "<title>" -p <project> [--due <date>] [-a <who>] [--priority <p>] [-s <status>] [-d <text>]\n        [--start <date>] [--label <a,b>] [--repeat <r>] [--estimate <e>] [--depends <KEY,…>]   (values as in tasks edit)',
+      },
       show: { usage: 'tasks show <KEY>                  details, subtasks and comments (with their ids)' },
       done: { usage: 'tasks done <KEY>...' },
       assign: { usage: 'tasks assign <KEY> <who|none>' },
@@ -289,8 +292,8 @@ export const NOUNS = {
           x.emit(t, () => x.print(`Added “${s.title}” to ${x.bold(t.key)} ${x.dim(`(${s.id})`)}`));
         },
       },
-      done: { usage: 'subtask done <KEY> <id>', run: x => subPatch(x, { done: true }, 'Done') },
-      undo: { usage: 'subtask undo <KEY> <id>             mark not done', run: x => subPatch(x, { done: false }, 'Reopened') },
+      done: { usage: 'subtask done <KEY> <id>', run: x => subPatch(x, 'done', { done: true }, 'Done') },
+      undo: { usage: 'subtask undo <KEY> <id>             mark not done', run: x => subPatch(x, 'undo', { done: false }, 'Reopened') },
       edit: {
         usage: 'subtask edit <KEY> <id> [--title <t>] [-a <who|none>] [--due <date|none>] [--note <text|none>]',
         run: x => {
@@ -299,7 +302,7 @@ export const NOUNS = {
           if (x.o.assignee != null) b.assignee = orNone(x.o.assignee);
           if (x.o.due != null) b.due = x.date(x.o.due);
           if (x.o.note != null) b.note = orNone(x.o.note) ?? '';
-          return subPatch(x, nonEmpty(x, b, 'Pass --title, -a, --due or --note.'), 'Updated');
+          return subPatch(x, 'edit', nonEmpty(x, b, 'Pass --title, -a, --due or --note.'), 'Updated');
         },
       },
       rm: {
@@ -1046,7 +1049,8 @@ export const NOUNS = {
           const b = {};
           if (x.o.name != null) b.name = x.o.name;
           if (x.o.color != null) b.color = x.o.color;
-          if (x.o.brand != null) b.brand = onOff('', x.o.brand) === true;
+          if (x.o.brand != null) b.brand = onOff('', x.o.brand);
+          if (b.brand != null && typeof b.brand !== 'boolean') x.usage('--brand is on or off.');
           // An IANA zone (Asia/Dubai): the clock of people who haven't set their own.
           if (x.o.tz != null) b.timeZone = /^none$/i.test(x.o.tz) ? null : x.o.tz;
           const w = await x.api().patch('/workspace', nonEmpty(x, b, 'Pass --name, --color, --brand or --tz.'));
@@ -1225,12 +1229,13 @@ async function one(x, call, line) {
   const r = await call(x.need(x.args[0], 'Which one? Give a key, e.g. WEB.'));
   x.emit(r, () => x.print(line(r)));
 }
-async function subPatch(x, body, verb) {
+/* `line`: how the change reads once made ("Reopened …"). */
+async function subPatch(x, verb, body, line) {
   const [k, id] = x.args;
-  x.need(k && id, `sudo-cli subtask ${verb.toLowerCase()} WEB-12 <subtask id>  (ids are in sudo-cli show WEB-12)`);
+  x.need(k && id, `sudo-cli subtask ${verb} WEB-12 <subtask id>  (ids are in sudo-cli show WEB-12)`);
   const t = await x.api().patch(`/tasks/${seg(k)}/subtasks/${seg(id)}`, body);
   const s = t.subtasks.find(s => s.id === id);
-  x.emit(t, () => x.print(`${verb} “${s?.title ?? id}” on ${x.bold(t.key)}`));
+  x.emit(t, () => x.print(`${line} “${s?.title ?? id}” on ${x.bold(t.key)}`));
 }
 function teamBody(x) {
   const b = {};

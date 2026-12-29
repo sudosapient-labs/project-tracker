@@ -395,6 +395,34 @@ describe('dates and times on the person’s clock', () => {
     }
   });
 
+  it('after a failed request for the zone, saves nothing on this machine’s clock and asks again', async () => {
+    const machineTz = process.env.TZ;
+    process.env.TZ = 'America/Los_Angeles';
+    try {
+      const { t, ada } = await workspace();
+      await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
+      let down = true;
+      const fetch = (url, init) =>
+        down && String(url).endsWith('/me/preferences') ? Promise.resolve(new Response('', { status: 503 })) : t.app.request(url, init);
+      const api = createClient({ url: '', key: await apiKey(ada), client: 'Claude', fetch });
+      // One client for the whole session, as in sudo-mcp over stdio.
+      const mcp = createMcp({ connect: () => ({ api, scope: 'write' }) });
+      const run = async (name, args) => (await mcp.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, {})).result;
+      const night = { project: 'WEB', title: 'Night deploy', due: '2026-11-10 02:00' };
+      expect((await run('create_task', night)).content[0].text).toMatch(/^http_503:/);
+      expect(t.db.get('SELECT COUNT(*) n FROM tasks').n).toBe(0);
+      // Results are still shown meanwhile.
+      expect((await run('list_tasks', { project: 'WEB' })).isError).toBeFalsy();
+      down = false;
+      const { key } = unfence((await run('create_task', night)).content[0].text);
+      expect(JSON.parse(t.db.get("SELECT data FROM tasks WHERE json_extract(data, '$.key') = ?", key).data).due).toBe('2026-11-09T20:30:00.000Z');
+      expect(unfence((await run('get_task', { key })).content[0].text).due).toBe('2026-11-10 02:00');
+    } finally {
+      if (machineTz === undefined) delete process.env.TZ;
+      else process.env.TZ = machineTz;
+    }
+  });
+
   it('counts a task overdue on the person’s clock in a project summary', async () => {
     const { t, ada } = await workspace();
     await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
@@ -499,6 +527,27 @@ describe('a client acting for someone on another clock (useTimeZone)', () => {
     expect(await dueLine('Asia/Kolkata')).toMatch(/to Nov 10, 6:30 PM$/);
     expect(await dueLine('UTC')).toMatch(/to Nov 10, 1:00 PM$/);
     expect((await asking('Asia/Dubai')('list_events', {}))[0]).toMatchObject({ date: '2026-11-20', time: '08:30' });
+  });
+
+  it('stays on that clock after a settings change, as what the server words does', async () => {
+    const { t, ada } = await workspace();
+    await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
+    // A tracker that names the key's person's zone, whatever the client sends.
+    const fetch = (url, init) => {
+      const headers = new Headers(init.headers);
+      if (String(url).endsWith('/me/preferences')) headers.delete('sudo-time-zone');
+      return t.app.request(url, { ...init, headers });
+    };
+    const api = useTimeZone(createClient({ url: '', key: await apiKey(ada), client: 'Team', fetch }), 'Asia/Dubai');
+    const mcp = createMcp({ connect: () => ({ api, scope: 'write' }) });
+    const run = async (name, args) =>
+      unfence((await mcp.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, {})).result.content[0].text);
+    const { key } = await run('create_task', { project: 'WEB', title: 'Ship it' });
+    await run('update_settings', { notifications: { email_comment: true } });
+    await run('update_task', { key, due: '2026-11-10 02:00' });
+    const task = await run('get_task', { key });
+    expect(task.due).toBe('2026-11-10 02:00');
+    expect(task.activity.find(l => l.includes('changed due date of'))).toMatch(/to Nov 10, 2:00 AM$/);
   });
 });
 
@@ -792,6 +841,16 @@ describe('everything else the app does', () => {
     ]);
   });
 
+  it('edit_subtasks: null clears a note, as it does a due or an assignee', async () => {
+    const { t, ada } = await workspace();
+    const mcp = await hosted(t, await apiKey(ada));
+    const { key } = await ok(mcp, 'create_task', { project: 'WEB', title: 'Runbook' });
+    const [{ id }] = (await ok(mcp, 'edit_subtasks', { key, add: ['Draft'] })).subtasks;
+    const noted = await ok(mcp, 'edit_subtasks', { key, update: [{ id, note: 'Ask Gus', due: '2026-11-20' }] });
+    expect(noted.subtasks).toEqual([{ id, title: 'Draft', note: 'Ask Gus', due: '2026-11-20' }]);
+    expect((await ok(mcp, 'edit_subtasks', { key, update: [{ id, note: null, due: null }] })).subtasks).toEqual([{ id, title: 'Draft' }]);
+  });
+
   it('projects and teams take the icon, colour and milestones the app offers', async () => {
     const { t, ada } = await workspace();
     await ada.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
@@ -870,6 +929,10 @@ describe('everything else the app does', () => {
     expect(await ok(gm, 'mark_notifications_read', { ids: [inbox[0].id] })).toEqual({ updated: 1 });
     expect(await ok(gm, 'list_notifications', { unread: true })).toEqual([]);
     expect(await ok(gm, 'mark_notifications_read', { all: true })).toEqual({ updated: 0 });
+    expect((await call(gm, 'mark_notifications_read', { all: true, unread: true })).text).toBe('invalid_arguments: unread needs ids; all only marks read.');
+    expect((await call(gm, 'mark_notifications_read', {})).text).toBe('invalid_arguments: Give ids, or all: true.');
+    await ok(gm, 'mark_notifications_read', { ids: [inbox[0].id], unread: true });
+    expect(await ok(gm, 'list_notifications', { unread: true })).toHaveLength(1);
     expect((await ok(gm, 'list_activity', {})).some(a => a.includes(`created ${task.key}`))).toBe(true);
     expect((await ok(mcp, 'list_tasks', { project: 'OPS', assignee: 'Gus Guest' })).map(x => x.key)).toEqual([task.key]);
 

@@ -10,7 +10,7 @@ import { ApiError, createClient, plainHttpRemote, seg } from '@sudosapient/clien
 import { clearConfig, configPath, loadConfig, saveConfig } from '@sudosapient/client/config';
 import { parseWhen } from '@sudosapient/client/dates';
 import { localTz, personTz, showDate } from './clock.js';
-import { ALIASES, NOUNS, PRIORITIES, STATUSES, nounHelp, rawApi, reaction, several } from './commands.js';
+import { ALIASES, NOUNS, nounHelp, rawApi, reaction, several, taskBody } from './commands.js';
 
 // Kept equal to package.json by release-please (extra-files in release-please-config.json).
 export const VERSION = '0.2.1'; // x-release-please-version
@@ -23,6 +23,7 @@ Usage
   sudo-cli whoami
   sudo-cli tasks [list] [--mine] [-p <project>] [-s <status>] [--all] [-n <limit>]
   sudo-cli tasks new "<title>" -p <project> [--due <date>] [-a <who>] [--priority <p>] [-d <text>]
+                                             and --start, --label, … (sudo-cli help tasks)
   sudo-cli tasks done <KEY>...
   sudo-cli tasks assign <KEY> <who>          who: me, a name, an email, or "none"
   sudo-cli tasks show <KEY>
@@ -177,23 +178,26 @@ export async function run(argv, io = {}) {
   let table = null;
   const verbOf = (n, v) => (NOUNS[n].verbs[v]?.run ? NOUNS[n].verbs[v] : null);
   const n0 = noun(cmd);
+  const unknown = () => {
+    err.write(`sudo-cli: Unknown command “${[cmd, args[0]].filter(Boolean).join(' ')}”. Run sudo-cli help ${n0}.\n`);
+    return 2;
+  };
   if (n0 === 'tasks') {
     const sub = args[0];
     if (verbOf('tasks', sub)) table = { noun: 'tasks', verb: sub, args: args.slice(1) };
-    else [cmd, ...args] = ['new', 'done', 'assign', 'show', 'list'].includes(sub) ? [sub === 'list' ? 'ls' : sub, ...args.slice(1)] : ['ls', ...args];
+    else if (args.length && !['new', 'done', 'assign', 'show', 'list'].includes(sub)) return unknown();
+    else [cmd, args] = [!sub || sub === 'list' ? 'ls' : sub, args.slice(1)];
   } else if (n0 === 'projects') {
     if (verbOf('projects', args[0])) table = { noun: 'projects', verb: args[0], args: args.slice(1) };
-    else [cmd, args] = ['projects', args[0] === 'list' ? args.slice(1) : args];
+    else if (args.length && args[0] !== 'list') return unknown();
+    else [cmd, args] = ['projects', args.slice(1)];
   } else if (n0 === 'comment') {
     if (verbOf('comment', args[0])) table = { noun: 'comment', verb: args[0], args: args.slice(1) };
     else cmd = 'comment';
   } else if (n0 === 'me' && !args.length) cmd = 'whoami';
   else if (n0) {
     const v = verbOf(n0, args[0]) ? args[0] : !args.length || args[0].startsWith('-') ? NOUNS[n0].default : null;
-    if (!v || !verbOf(n0, v)) {
-      err.write(`sudo-cli: Unknown command “${[cmd, args[0]].filter(Boolean).join(' ')}”. Run sudo-cli help ${n0}.\n`);
-      return 2;
-    }
+    if (!v || !verbOf(n0, v)) return unknown();
     table = { noun: n0, verb: v, args: v === args[0] ? args.slice(1) : args };
   }
 
@@ -214,7 +218,7 @@ export async function run(argv, io = {}) {
     if (!url || !key) throw new UsageError('Not logged in. Run: sudo-cli login --url https://your-workspace');
     needSecure(url);
     const a = createClient({ url, key, client: 'CLI', fetch: io.fetch, sleep: io.sleep, onRetry: rateLimited });
-    // JSON output escapes control characters itself; human output gets them stripped.
+    // JSON output escapes control characters (json below); human output gets them stripped.
     if (o.json) return a;
     const wrap =
       f =>
@@ -232,11 +236,12 @@ export async function run(argv, io = {}) {
       latest: wrap(a.latest),
     };
   };
-  const json = v => print(JSON.stringify(v, null, 2));
+  // JSON.stringify leaves DEL and the C1 controls (U+009B starts an escape sequence) as they are.
+  const json = v => print(JSON.stringify(v, null, 2).replace(/[\x7f-\x9f]/g, c => `\\u00${c.charCodeAt(0).toString(16)}`));
   const who = async a => new Map((await a.all('/members')).map(m => [m.id, m.name]));
   const pad = (s, n) => String(s ?? '').padEnd(n);
   const row = (t, names, tz) =>
-    `${bold(pad(t.key, 9))} ${pad(t.status, 8)} ${pad(t.priority === 'none' ? '' : t.priority, 6)} ${pad(names.get(t.assignee) || dim('—'), 14)} ${pad(showDate(t.due, tz), 16)} ${t.title}`;
+    `${bold(pad(t.key, 9))} ${pad(t.status, 8)} ${pad(t.priority === 'none' ? '' : t.priority, 6)} ${names.get(t.assignee) ? pad(names.get(t.assignee), 14) : dim(pad('—', 14))} ${pad(showDate(t.due, tz), 16)} ${t.title}`;
   /* The person's clock (clock.js), asked of the server once, the first time it's needed. */
   let asked = null;
   let zone = null;
@@ -356,17 +361,10 @@ export async function run(argv, io = {}) {
       case 'new': {
         const title = need(args.join(' ').trim(), 'Give the task a title: sudo-cli new "Fix login bug" -p WEB');
         const project = need(o.project || env.SUDO_PROJECT, 'Say which project: -p <project key> (or set SUDO_PROJECT).');
-        if (o.priority && !PRIORITIES.includes(o.priority)) throw new UsageError(`Priority is one of ${PRIORITIES.join(', ')}.`);
-        if (o.status && !STATUSES.includes(o.status)) throw new UsageError(`Status is one of ${STATUSES.join(', ')}.`);
-        const body = {
-          project,
-          title,
-          ...(o.due ? { due: x.date(o.due) } : {}),
-          ...(o.assignee ? { assignee: o.assignee } : {}),
-          ...(o.priority ? { priority: o.priority } : {}),
-          ...(o.status ? { status: o.status } : {}),
-          ...(o.desc ? { description: o.desc } : {}),
-        };
+        // An empty option (a script's unset variable) counts as not given.
+        const given = Object.fromEntries(Object.entries(o).filter(([, v]) => ![].concat(v).every(s => s === '')));
+        if (given.title || given.order) throw new UsageError('A new task takes its title as text, not --title, and no --order (see tasks edit).');
+        const body = { ...taskBody({ ...x, o: given }), project, title };
         // Safe to retry: the server replays the first response for the same Idempotency-Key.
         const t = await api().post('/tasks', body, { idempotencyKey: randomUUID() });
         if (o.json) json(t);
@@ -489,12 +487,12 @@ export async function run(argv, io = {}) {
       case 'search': {
         const q = need(args.join(' ').trim(), 'What to search for? sudo-cli search "login bug"');
         const a = api();
-        const [r, names] = await Promise.all([a.get('/search', { q }), who(a)]);
+        const [r, names, shownTz] = await Promise.all([a.get('/search', { q }), who(a), showTz()]);
         if (o.json) {
           json(r);
           return 0;
         }
-        for (const t of r.tasks) print(row(t, names));
+        for (const t of r.tasks) print(row(t, names, shownTz));
         for (const p of r.projects) print(`${bold(pad(p.key, 9))} ${dim('project')}  ${p.name}`);
         for (const m of r.members) print(`${bold(pad(m.name, 22))} ${dim(m.email || m.kind)}`);
         if (!r.tasks.length && !r.projects.length && !r.members.length) print(dim('No matches.'));
