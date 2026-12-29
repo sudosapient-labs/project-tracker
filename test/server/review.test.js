@@ -280,6 +280,29 @@ describe('M1 wrong two-factor codes count per account', () => {
     expect(t.db.get('SELECT tfa_failed, tfa_locked_until FROM users')).toEqual({ tfa_failed: 0, tfa_locked_until: null });
   });
 
+  it('counts codes tried to turn two-factor off in the same limit, and the password still turns it off', async () => {
+    const t = setup();
+    const { c } = await account(t);
+    const secret = (await c.post('/api/auth/2fa/setup', { password: PW })).body.secret;
+    await c.post('/api/auth/2fa/enable', { code: code(secret) });
+    const d = t.client();
+    await d.post('/api/auth/login', { email: 'ada@example.com', password: PW });
+    for (let i = 0; i < 3; i++) await d.post('/api/auth/2fa/verify', { code: '000000' });
+    const off = body => c.post('/api/auth/2fa/disable', body);
+    for (let i = 0; i < 6; i++) expect((await off({ code: '000000' })).status).toBe(400);
+    const tenth = await off({ code: '000000' });
+    expect(tenth).toMatchObject({ status: 429, body: { code: 'two_factor_locked' } });
+    expect(t.db.get("SELECT body_text body FROM outbox WHERE to_addr = 'ada@example.com' ORDER BY id DESC").body).toMatch(/was signed in to your account/);
+
+    // Paused everywhere: the right code neither turns it off nor signs in.
+    expect((await off({ code: code(secret, 1) })).status).toBe(429);
+    expect((await d.post('/api/auth/2fa/verify', { code: code(secret, 1) })).status).toBe(429);
+    expect(t.db.get('SELECT totp_enabled FROM users').totp_enabled).toBe(1);
+
+    expect((await off({ password: PW })).status).toBe(200);
+    expect(t.db.get('SELECT totp_enabled FROM users').totp_enabled).toBe(0);
+  });
+
   it('a correct code resets the count', async () => {
     const t = setup();
     const { c } = await account(t);

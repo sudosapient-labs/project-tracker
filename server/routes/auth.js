@@ -135,6 +135,25 @@ function tfaFailed(db, userId, now = Date.now()) {
   return false;
 }
 const TFA_LOCKED = 'Too many incorrect two-factor codes for this account. Two-factor sign-in is paused for 15 minutes; try again after that.';
+/* The refusal while the account's two-factor is paused, or null. Checked before a code is tried. */
+function tfaPaused(c, userId, now = Date.now()) {
+  const until = c.var.db.get('SELECT tfa_locked_until t FROM users WHERE id = ?', userId).t;
+  if (!(until > now)) return null;
+  c.header('Retry-After', String(Math.ceil((until - now) / 1000)));
+  return c.json({ error: TFA_LOCKED, code: 'two_factor_locked' }, 429);
+}
+/* Tell the person their two-factor was just paused. `how`: what whoever entered the codes had. */
+function mailTfaPaused({ mailer, config }, user, how) {
+  mailer.queue({
+    to: user.email,
+    subject: `Someone is entering wrong two-factor codes for your ${APP_NAME} account`,
+    intro: `There were ${TFA_ACCOUNT_FAILS} incorrect two-factor codes for your ${APP_NAME} account in the last 15 minutes, so two-factor sign-in is paused for 15 minutes. Whoever entered them ${how}. If this wasn’t you, change your password now.`,
+    action: 'Change your password',
+    link: `${config.appUrl}/#settings/password`,
+    outro: 'Your account stays protected by two-factor authentication.',
+  });
+  mailer.drain();
+}
 
 export const disableTwoFactor = (db, userId) =>
   db.run(
@@ -480,11 +499,8 @@ export function authRoutes({ limit }) {
     const taking = !linked() && who ? personByEmail(db, who.email) : null;
     if (taking && !taking.clerk_user_id && taking.email_verified_at && taking.totp_enabled) {
       const now = Date.now();
-      const locked = db.get('SELECT tfa_locked_until t FROM users WHERE id = ?', taking.id).t;
-      if (locked > now) {
-        c.header('Retry-After', String(Math.ceil((locked - now) / 1000)));
-        return c.json({ error: TFA_LOCKED, code: 'two_factor_locked' }, 429);
-      }
+      const paused = tfaPaused(c, taking.id, now);
+      if (paused) return paused;
       if (!b.data.code)
         return c.json(
           { error: 'This account has two-factor sign-in on. Enter a code from your authenticator app or a recovery code.', code: 'two_factor_required' },
@@ -579,26 +595,15 @@ export function authRoutes({ limit }) {
   r.post('/2fa/verify', limit('2fa', 10, MIN), requireAuth('session'), async c => {
     const b = await parseBody(c, z.object({ code: z.string().trim().max(20) }));
     if (b.error) return b.error;
-    const { db, config, mailer } = c.var;
+    const { db, config } = c.var;
     const { session, user } = c.var.auth;
     if (!session.pending_2fa) return c.json(sessionState(c));
     const now = Date.now();
-    const locked = db.get('SELECT tfa_locked_until t FROM users WHERE id = ?', user.id).t;
-    if (locked > now) {
-      c.header('Retry-After', String(Math.ceil((locked - now) / 1000)));
-      return c.json({ error: TFA_LOCKED, code: 'two_factor_locked' }, 429);
-    }
+    const paused = tfaPaused(c, user.id, now);
+    if (paused) return paused;
     if (!useSecondFactor(db, config, user.id, b.data.code)) {
       if (tfaFailed(db, user.id, now)) {
-        mailer.queue({
-          to: user.email,
-          subject: `Someone is entering wrong two-factor codes for your ${APP_NAME} account`,
-          intro: `There were ${TFA_ACCOUNT_FAILS} incorrect two-factor codes for your ${APP_NAME} account in the last 15 minutes, so two-factor sign-in is paused for 15 minutes. Whoever entered them knew your password. If this wasn’t you, change your password now.`,
-          action: 'Change your password',
-          link: `${config.appUrl}/#settings/password`,
-          outro: 'Your account stays protected by two-factor authentication.',
-        });
-        mailer.drain();
+        mailTfaPaused(c.var, user, 'knew your password');
         return c.json({ error: TFA_LOCKED, code: 'two_factor_locked' }, 429);
       }
       db.run('UPDATE sessions SET failed_2fa = failed_2fa + 1 WHERE id = ?', session.id);
@@ -874,14 +879,24 @@ export function authRoutes({ limit }) {
     return c.json({ ok: true, recoveryCodes: codes });
   });
 
-  /* Turning two-factor off needs the password or a current code, not just a signed-in browser. */
+  /* Turning two-factor off needs the password or a current code, not just a signed-in browser. Wrong
+     codes count against the account as they do when signing in, so this isn't a way around that limit. */
   r.post('/2fa/disable', limit('2fa-disable', 10, 10 * MIN), requireAuth('account'), async c => {
     const b = await parseBody(c, z.object({ password: z.string().max(200).optional(), code: z.string().trim().max(20).optional() }));
     if (b.error) return b.error;
     const { db, config } = c.var;
     const { user } = c.var.auth;
     const pw = b.data.password ? await checkPassword(limit, user, b.data.password) : false;
-    const ok = pw === true || (b.data.code && useSecondFactor(db, config, user.id, b.data.code));
+    let ok = pw === true;
+    if (!ok && b.data.code) {
+      const paused = tfaPaused(c, user.id);
+      if (paused) return paused;
+      ok = useSecondFactor(db, config, user.id, b.data.code);
+      if (!ok && tfaFailed(db, user.id)) {
+        mailTfaPaused(c.var, user, 'was signed in to your account');
+        return c.json({ error: TFA_LOCKED, code: 'two_factor_locked' }, 429);
+      }
+    }
     if (!ok && pw === 'locked') return c.json({ error: PASSWORD_LOCKED, code: 'locked' }, 429);
     if (!ok) return c.json({ error: 'Enter your current password or a code from your authenticator app.', field: 'confirm' }, 400);
     if (!currentAuthSamePassword(db, c.var.auth)) return c.json(GONE, 401);
