@@ -357,6 +357,8 @@ test('an open menu or Share dialog closes when what it is about is deleted', asy
     },
   ]);
   const pop = ada.locator('.pop');
+  // Not by locator: it may have closed already, when its field didn't have the focus.
+  const leaveField = () => ada.evaluate(() => /** @type {HTMLElement | null} */ (document.activeElement)?.blur());
 
   await visit(ada, '#project/swb/list');
   await openTask(ada, 'Blocked for now');
@@ -364,7 +366,7 @@ test('an open menu or Share dialog closes when what it is about is deleted', asy
   await expect(pop).toBeVisible();
   await del('tasks', 'tswg');
   await ada.waitForTimeout(1000);
-  await ada.locator('#pop-q').blur(); // a render waits while someone is typing
+  await leaveField(); // a render waits while someone is typing
   await expect(pop).toHaveCount(0);
   await expect(ada.locator('.drawer')).toHaveCount(0);
 
@@ -386,7 +388,7 @@ test('an open menu or Share dialog closes when what it is about is deleted', asy
   await expect(ada.locator('.modal')).toContainText('Shared briefly');
   await del('projects', 'pswh');
   await ada.waitForTimeout(1000);
-  await ada.locator('#share-in').blur();
+  await leaveField();
   await expect(ada.locator('.modal')).toHaveCount(0);
   expect(await adaErrors()).toEqual([]);
 });
