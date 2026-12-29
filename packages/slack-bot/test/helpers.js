@@ -94,7 +94,13 @@ export function fakeSlack({ threads = {}, channels = {}, users = SLACK_USERS } =
       info: rec('conversations.info', ({ channel }) => ({
         channel: { id: channel, name: 'general', is_im: channel.startsWith('D'), is_private: /^[DG]/.test(channel), ...channels[channel] },
       })),
-      replies: rec('conversations.replies', ({ channel, ts }) => ({ messages: threads[`${channel}:${ts}`] || [] })),
+      // Like Slack: oldest first, after `oldest`, a page at a time.
+      replies: rec('conversations.replies', ({ channel, ts, oldest = '0', limit = 1000, cursor = '0' }) => {
+        const all = (threads[`${channel}:${ts}`] || []).filter(m => Number(m.ts) > Number(oldest));
+        const end = Number(cursor) + limit;
+        const more = end < all.length;
+        return { messages: all.slice(Number(cursor), end), has_more: more, response_metadata: { next_cursor: more ? String(end) : '' } };
+      }),
     },
     chat: {
       postMessage: rec('chat.postMessage', args => {

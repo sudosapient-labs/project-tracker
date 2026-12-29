@@ -33,6 +33,7 @@ import { TOOLS as MCP, Incomplete, checkArgs, fence, isAdmin as adminTool, isWri
 import { canManageProject } from '@sudosapient/client/access';
 import { COMMENT, EDIT, VIEW, isAdmin, level, shownHere } from './people.js';
 import { CARD_GUIDE, cardSpec, renderCard } from './slack/cards.js';
+import { DATE_ARGS } from './slack/format.js';
 
 const STATUS = ids(STATUSES);
 const seg = ref => encodeURIComponent(String(ref).trim());
@@ -208,10 +209,12 @@ const NEEDS = {
 
 /* What Slack adds to the tracker's own checks for a call: what it names may be shown here, the
    person has the access the change needs (NEEDS), and a read across projects is refused where some
-   of them may not be. request_access names a project the person can't open yet, so it isn't
+   of them may not be. A subtask's due it can't read is refused too, before any of the call's other
+   changes is made. request_access names a project the person can't open yet, so it isn't
    looked up. Throws Refused. */
 async function placeFor(ctx, name, a) {
   if (name === 'request_access') return;
+  if (name === 'edit_subtasks' && Array.isArray(a.update)) for (const u of a.update) await dueArg(ctx, u?.due);
   const need = NEEDS[name]?.(a) ?? VIEW;
   const { projects, tasks } = named(name, a);
   for (const p of projects) await projectFor(ctx, p, need);
@@ -464,16 +467,17 @@ export async function wouldBeAllowed(ctx, name, args = {}) {
 
 /* A change waiting for Confirm with its dates as the values they stand for now, on the asker's clock:
    "tomorrow 10:00" is read once, when the card is made, so the card and the change Confirm makes are
-   the same moment, however late (or after however many restarts) it's pressed. The bot's tools take
-   one date, `due`; `start` is here for when one does. An unreadable date is left as it is (the tool
-   refuses it). */
-const DATE_ARGS = ['due', 'start', 'date'];
+   the same moment, however late (or after however many restarts) it's pressed. That goes for the
+   change's own dates and those of the items in its lists (subtasks, milestones). An unreadable date is
+   left as it is (the tool refuses it). */
 export async function pinDates(ctx, args = {}) {
   const tz = await tzIn(ctx);
-  const pin = v => (typeof v === 'string' && v ? parseZoned(v, tz) || v : v);
-  const out = { ...args };
-  for (const k of DATE_ARGS) out[k] = pin(out[k]);
-  for (const k of DATE_ARGS) if (out[k] === undefined) delete out[k];
-  if (Array.isArray(out.milestones)) out.milestones = out.milestones.map(m => (m && typeof m === 'object' && m.date ? { ...m, date: pin(m.date) } : m));
+  const pin = o => {
+    const out = { ...o };
+    for (const k of DATE_ARGS) if (typeof out[k] === 'string' && out[k]) out[k] = parseZoned(out[k], tz) || out[k];
+    return out;
+  };
+  const out = pin(args);
+  for (const [k, v] of Object.entries(out)) if (Array.isArray(v)) out[k] = v.map(x => (x && typeof x === 'object' && !Array.isArray(x) ? pin(x) : x));
   return out;
 }

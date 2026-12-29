@@ -213,6 +213,25 @@ describe('project alerts', () => {
     expect(await run(h, 'alerts on', { channel: 'C9' })).toContain('Alerts are on');
   });
 
+  it('show a changed due time on each reader’s clock, and an all-day one as a plain day', async () => {
+    const { w, h, alerts, posts } = await setup();
+    await run(h, 'project ops');
+    const t = await w.api.post('/tasks', { project: 'OPS', title: 'Restock' });
+    const { subtasks } = await w.api.post(`/tasks/${t.key}/subtasks`, { title: 'Count' });
+    await alerts.tick();
+    // 02:00 on Nov 10 in India, still Nov 9 in UTC.
+    const due = '2026-11-09T20:30:00.000Z';
+    const token = `<!date^${Date.parse(due) / 1000}^{date_short_pretty} {time}|2026-11-09 8:30 PM UTC>`;
+    await w.api.patch(`/tasks/${t.key}`, { due });
+    await w.api.patch(`/tasks/${t.key}/subtasks/${subtasks[0].id}`, { due });
+    await alerts.tick();
+    expect(posts().at(-1).text).toContain(`changed due date of it to ${token}`);
+    expect(posts().at(-1).text).toContain(`set a subtask due date on it ${token}`);
+    await w.api.patch(`/tasks/${t.key}`, { due: '2026-11-12' });
+    await alerts.tick();
+    expect(posts().at(-1).text).toMatch(/changed due date of it to Nov 12/);
+  });
+
   it('never post a private project linked to a public channel in the app', async () => {
     const { w, alerts, posts } = await setup();
     // The tracker can't ask Slack whether a channel is private; the bot does, before posting.

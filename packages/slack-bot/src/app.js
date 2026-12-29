@@ -3,7 +3,7 @@
    instead, behind a public HTTPS URL. Slack expects every request acked within 3 seconds, so acks
    come first and the agent's work happens after. */
 import http from 'node:http';
-import bolt from '@slack/bolt';
+import { App, LogLevel } from '@slack/bolt';
 import { trackerClient } from './tracker.js';
 import { createSudoAgent } from './agent.js';
 import { mcpTools } from './mcp.js';
@@ -14,9 +14,11 @@ import { openStore } from './store.js';
 import { slackContext } from './slack/context.js';
 import { createHandlers } from './slack/handlers.js';
 
-const { App, LogLevel } = bolt;
-// On shutdown, how long runs already going get to finish before the process stops.
+// On shutdown, how long runs and an alerts check already going get to finish before the process stops.
 const STOP_WAIT = 10_000;
+// Where a host's health check is answered (/api/health too, the tracker's path, in case a host applies
+// the repository's root config).
+const HEALTH_PATHS = ['/health', '/api/health', '/'];
 
 export async function startApp(config, { log = console } = {}) {
   const store = openStore(config.db);
@@ -33,7 +35,12 @@ export async function startApp(config, { log = console } = {}) {
 
   const app = new App({
     token: config.slack.botToken,
-    ...(config.slack.socketMode ? { socketMode: true, appToken: config.slack.appToken } : { signingSecret: config.slack.signingSecret }),
+    ...(config.slack.socketMode
+      ? { socketMode: true, appToken: config.slack.appToken }
+      : {
+          signingSecret: config.slack.signingSecret,
+          customRoutes: HEALTH_PATHS.map(path => ({ path, method: 'GET', handler: (_req, res) => healthy(res, true) })),
+        }),
     logLevel: LogLevel.INFO,
   });
   const auth = await app.client.auth.test();
@@ -104,23 +111,23 @@ export async function startApp(config, { log = console } = {}) {
     app,
     async stop() {
       health?.close();
-      await alerts.stop();
+      const alertsDone = alerts.stop();
       await app.stop();
       // No new events now; let runs already going finish, for a while. Whatever is still going
       // after that is told on the next start (handlers.recover()).
-      await Promise.race([handlers.idle(), new Promise(resolve => setTimeout(resolve, STOP_WAIT).unref())]);
+      await Promise.race([Promise.all([alertsDone, handlers.idle()]), new Promise(resolve => setTimeout(resolve, STOP_WAIT).unref())]);
       await mcp.close();
       store.close();
     },
   };
 }
 
+function healthy(res, ok) {
+  res.writeHead(ok ? 200 : 404, { 'content-type': 'application/json' });
+  res.end(JSON.stringify(ok ? { ok: true } : { error: 'not found' }));
+}
+
 function healthServer(port, host) {
-  const server = http.createServer((req, res) => {
-    // /api/health too, the tracker's path, in case a host applies the repository's root config.
-    const ok = req.method === 'GET' && ['/health', '/api/health', '/'].includes(req.url);
-    res.writeHead(ok ? 200 : 404, { 'content-type': 'application/json' });
-    res.end(JSON.stringify(ok ? { ok: true } : { error: 'not found' }));
-  });
+  const server = http.createServer((req, res) => healthy(res, req.method === 'GET' && HEALTH_PATHS.includes(req.url)));
   return new Promise((resolve, reject) => server.once('error', reject).listen(port, host, () => resolve(server)));
 }

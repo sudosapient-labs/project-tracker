@@ -327,6 +327,21 @@ describe('a waiting change keeps the moment it was asked for', () => {
     expect(blocksOf(h, card.ts)).toContain(token(DUBAI, '2026-11-10 5:00 PM GMT+4'));
   });
 
+  it('so is a subtask’s due, and the card shows it as a date', async () => {
+    const { w, bea } = await team();
+    const { subtasks } = await w.api.post(`/tasks/${bea.key}/subtasks`, { title: 'Book the room' });
+    const [{ id: sub }] = subtasks;
+    const h = await harness(w, { model: new PerPerson(() => [call('edit_subtasks', { key: bea.key, update: [{ id: sub, due: 'tomorrow 17:00' }] })]) });
+    await at(ASKED, async () => {
+      await mention(h, 'UBEA', '22.1');
+      await h.handlers.idle();
+    });
+    const card = h.slack.of('chat.update').at(-1);
+    expect(JSON.stringify(card.blocks)).toContain(`due ${token(DUBAI, '2026-11-10 5:00 PM GMT+4')}`);
+    await at(ASKED + 20 * 3_600_000, () => press(h, 'UBEA', cardId(card.blocks)));
+    expect((await w.api.get(`/tasks/${bea.key}`)).subtasks.find(s => s.id === sub).due).toBe(DUBAI);
+  });
+
   it('and after a restart', async () => {
     const { w } = await team();
     const h = await harness(w, {

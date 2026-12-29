@@ -28,6 +28,7 @@ import {
   confirmBlocks,
   createTaskModal,
   esc,
+  fitsCard,
   loadingModal,
   messageModal,
   modalValues,
@@ -43,20 +44,20 @@ const seg = ref => encodeURIComponent(String(ref).trim());
 const WORKING = '_Working on it…_';
 const RESTARTED = 'Sorry, I restarted before I finished this, so it may be only partly done. Ask me again if you still need it.';
 const MAX_CARDS = 5;
+// What the agent hears of a change too long to show on a Confirm card, and how often it may try again.
+const TOO_LONG =
+  'Not made: this change is too long to show in full on a Confirm card in Slack (about 8,000 characters). Shorten it, or tell them to make it in the app.';
+const TOO_LONG_TRIES = 3;
 const CONFIRM_TTL = 24 * 3600_000;
-const TRACKER_TIMEOUT = 20_000;
 // `/sudo my` reads at most this many of the person's open tasks.
 const MY_CAP = 200;
 
 export function createHandlers({ config, store, agent, dir, people, slack, reader, fetch }) {
   /* A tracker client acting for `member` (the bot's key, sending Sudo-Acting-For): the tracker runs
      every request as them, with their role and project access, never the bot's, and Activity shows
-     "Ada via Slack". On `tz`, the clock of the person it acts for. Every call gives up after
-     TRACKER_TIMEOUT, so a hung tracker can't hold a conversation. A new one per request: its clock
+     "Ada via Slack". On `tz`, the clock of the person it acts for. A new one per request: its clock
      and its person are that request's only. */
-  const base = fetch || globalThis.fetch;
-  const timed = (url, init = {}) => base(url, { ...init, signal: init.signal || AbortSignal.timeout(TRACKER_TIMEOUT) });
-  const trackerAs = (member, tz) => trackerClient(config, { fetch: timed, tz, actingFor: member.id });
+  const trackerAs = (member, tz) => trackerClient(config, { fetch, tz, actingFor: member.id });
   /* The person's tracker client and their directory: the members and projects they can see, as the
      tracker shows them to them (people.js directory). `dir` above is the bot's own, for matching
      people and channel links. */
@@ -134,13 +135,25 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     return Object.fromEntries(keys.map((key, i) => [key, found[i]]));
   }
 
-  /* Show what a run produced in the message at `ts`: the reply and task cards, or a confirmation. */
+  /* Show what a run produced in the message at `ts`: the reply and task cards, or a confirmation. A
+     confirmation shows every change it makes in full: the ones that don't fit wait for the next card
+     (`rest`), and one too long for any card goes back to the agent. */
   async function render({ out, ctx, channel, ts, threadId, requesterSlack, prefix = [] }) {
+    let titles = {};
+    for (let tries = 0; out.pending.length; tries++) {
+      titles = await titlesFor(ctx.api, out.pending);
+      const [long, rest] = [[], []];
+      for (const p of out.pending) (fitsCard([p], requesterSlack, titles, ctx.tz) ? rest : long).push(p.id);
+      if (!long.length) break;
+      if (tries === TOO_LONG_TRIES) throw new Error('that change is too long to confirm in Slack');
+      out = await agent.resume({ threadId, ids: long, rest, approve: false, ctx, pending: out.pending, why: TOO_LONG });
+    }
     if (out.pending.length) {
-      const titles = await titlesFor(ctx.api, out.pending);
+      const n = fitsCard(out.pending, requesterSlack, titles, ctx.tz);
+      const [shown, rest] = [out.pending.slice(0, n), out.pending.slice(n)];
       const id = store.saveConfirmation({
         threadId,
-        interrupts: out.pending.map(p => p.id),
+        interrupts: shown.map(p => p.id),
         requester: requesterSlack,
         channel,
         threadTs: ctx.slack.threadTs,
@@ -148,13 +161,13 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         // A card the agent made before stopping for Confirm is shown with the reply after it. The
         // changes' dates are already values (agent.js pins them on the asker's clock), and that
         // clock goes with them, for the card's words whenever Confirm is pressed.
-        data: { pending: out.pending, titles, slack: ctx.slack, card: ctx.card || null, tz: ctx.tz },
+        data: { pending: shown, rest, titles, slack: ctx.slack, card: ctx.card || null, tz: ctx.tz },
       });
       return slack.chat.update({
         channel,
         ts,
         text: 'Waiting for you to confirm',
-        blocks: [...prefix, ...confirmBlocks(id, out.pending, requesterSlack, titles, ctx.tz)],
+        blocks: [...prefix, ...confirmBlocks(id, shown, requesterSlack, titles, ctx.tz, rest.length)],
       });
     }
     const card = out.card ? cardBlocks(out.card) : null;
@@ -201,10 +214,17 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
      a flat DM). `convo`: the conversation (per person per thread, or per DM per day), or a function
      of the asker's time zone that gives it. */
   async function converse({ user, channel, ts, text, replyThread, convo: convoOf }) {
-    const who = await people.resolve(user);
+    let who, tz;
+    try {
+      who = await people.resolve(user);
+      tz = who.member && (await tzOf(user, who.member));
+    } catch (e) {
+      // The tracker didn't answer: they hear that, rather than nothing.
+      console.error('couldn’t look up who is asking', e);
+      return tell(channel, user, replyThread, failure(e));
+    }
     if (!who.member) return tell(channel, user, replyThread, unmatchedText(who, config.name));
     const member = who.member;
-    const tz = await tzOf(user, member);
     const convo = typeof convoOf === 'function' ? convoOf(tz) : convoOf;
 
     const placeholder = await post(channel, replyThread, { text: WORKING });
@@ -272,7 +292,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
     const taken = store.takeConfirmation(id, { by: user, approve });
     if (!taken) return say('That was already handled.');
     const { channel, message_ts: ts } = taken;
-    const { pending, titles, slack: where } = taken.data;
+    const { pending, rest = [], titles, slack: where } = taken.data;
     // The clock the changes were asked on, saved with them (only a card from before it was saved
     // reads on the asker's clock now).
     const tz = validZone(taken.data.tz) || (await tzOf(user, who.member));
@@ -307,7 +327,16 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         // From here the change may be made. A restart after this can't tell whether it was, so
         // recover() says so rather than making it again (only create_task has an idempotency key).
         store.markResuming(id);
-        const out = await agent.resume({ threadId: taken.thread_id, ids: taken.interrupts, approve, ctx, pending });
+        // Cancel drops the changes that were to come on the next card too, as the card says.
+        const later = rest.map(p => p.id);
+        const out = await agent.resume({
+          threadId: taken.thread_id,
+          ids: approve ? taken.interrupts : [...taken.interrupts, ...later],
+          rest: approve ? later : [],
+          approve,
+          ctx,
+          pending: [...pending, ...rest],
+        });
         if (out.stale)
           return await slack.chat.update({
             channel,
@@ -343,7 +372,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       store.endRun(r.channel, r.ts);
     }
     for (const c of store.takenConfirmations()) {
-      const { pending, titles, tz } = c.data;
+      const { pending, rest = [], titles, tz } = c.data;
       const it = pending.length === 1 ? 'this change' : 'these changes';
       const where = { channel: c.channel, ts: c.message_ts };
       if (c.approve && !c.resumed_at) {
@@ -352,7 +381,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
           type: 'context',
           elements: [{ type: 'mrkdwn', text: `_I restarted before making ${it}, so nothing was changed. Confirm again if you still want it._` }],
         };
-        await show(where, { text: 'Waiting for you to confirm', blocks: [note, ...confirmBlocks(c.id, pending, c.requester, titles, tz)] });
+        await show(where, { text: 'Waiting for you to confirm', blocks: [note, ...confirmBlocks(c.id, pending, c.requester, titles, tz, rest.length)] });
         continue;
       }
       const note = c.approve
@@ -399,29 +428,32 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   }
 
   /* ---------- /sudo ---------- */
-  const HELP = [
-    `*${config.name}*: mention me in a thread or DM me to file and update tasks, e.g. “@${config.name} file this as a bug for me, due Friday”.`,
-    '• `/sudo new <title>`: create a task',
-    '• `/sudo my`: your open tasks',
-    '• `/sudo search <words>`: find tasks',
-    '• `/sudo project <KEY>`: link this channel to a project, as its settings in the app do (`/sudo project none` unlinks). Tasks filed here go to it, and its new tasks and changes are posted here',
-    '• `/sudo alerts off`: stop posting the linked project’s new tasks and changes here (`/sudo alerts on` starts again)',
-    '• `/sudo link`: how your Slack account maps to the tracker',
-    '• `/sudo guidance`: instructions the agent follows here (admins can set them)',
-    '• Message menu ⋯ → *Create task*: a task from any message',
-    'Private projects are only discussed in a DM with me, or in a private channel linked to that project.',
-  ].join('\n');
+  // `cmd`: the command as this Slack app has it (a second app in the workspace has another name).
+  const help = cmd =>
+    [
+      `*${config.name}*: mention me in a thread or DM me to file and update tasks, e.g. “@${config.name} file this as a bug for me, due Friday”.`,
+      `• \`${cmd} new <title>\`: create a task`,
+      `• \`${cmd} my\`: your open tasks`,
+      `• \`${cmd} search <words>\`: find tasks`,
+      `• \`${cmd} project <KEY>\`: link this channel to a project, as its settings in the app do (\`${cmd} project none\` unlinks). Tasks filed here go to it, and its new tasks and changes are posted here`,
+      `• \`${cmd} alerts off\`: stop posting the linked project’s new tasks and changes here (\`${cmd} alerts on\` starts again)`,
+      `• \`${cmd} link\`: how your Slack account maps to the tracker`,
+      `• \`${cmd} guidance\`: instructions the agent follows here (admins can set them)`,
+      '• Message menu ⋯ → *Create task*: a task from any message',
+      'Private projects are only discussed in a DM with me, or in a private channel linked to that project.',
+    ].join('\n');
 
   /* The create-task modal. Slack allows only 3 seconds between the click and opening a modal, so a
-     loading view opens first and the form replaces it once people and projects are looked up. */
-  async function createTaskFlow({ triggerId, user, channel, title = '', description = '', meta }) {
+     loading view opens first and the form replaces it once people and projects are looked up. `fill`:
+     what to fill the form with ({ title, description, meta }), looked up after that too. */
+  async function createTaskFlow({ triggerId, user, channel, cmd, fill }) {
     const opened = await slack.views.open({ trigger_id: triggerId, view: loadingModal() });
     const show = view => slack.views.update({ view_id: opened.view?.id, view });
     const who = await people.resolve(user);
-    if (!who.member) return show(messageModal('Create task', unmatchedText(who, config.name)));
+    if (!who.member) return show(messageModal('Create task', unmatchedText(who, config.name, cmd)));
     const tz = await tzOf(user, who.member);
     const theirs = as(who.member, tz).dir;
-    const [visible, members] = await Promise.all([theirs.visible(who.member), theirs.members()]);
+    const [visible, members, { title = '', description = '', meta }] = await Promise.all([theirs.visible(who.member), theirs.members(), fill()]);
     const projects = visible.filter(p => !p.archived && level(p, who.member) >= EDIT);
     if (!projects.length) return show(messageModal('Create task', 'There’s no project you can add tasks to.'));
     return show(
@@ -441,13 +473,14 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   const NAMED = ['my', 'search', 'project', 'alerts', 'link', 'unlink', 'guidance'];
 
   async function onCommand({ command, respond }) {
+    const cmd = command.command || '/sudo';
     const say = text => respond({ response_type: 'ephemeral', text });
     const [sub = '', ...rest] = String(command.text || '')
       .trim()
       .split(/\s+/);
     const arg = rest.join(' ').trim();
     const op = sub.toLowerCase();
-    if (!op || op === 'help') return say(HELP);
+    if (!op || op === 'help') return say(help(cmd));
     // `/sudo new <title>`, or just `/sudo <title>`: the create-task modal, opened before anything slow.
     if (!NAMED.includes(op)) {
       const title = op === 'new' ? arg : String(command.text).trim();
@@ -455,13 +488,13 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         triggerId: command.trigger_id,
         user: command.user_id,
         channel: command.channel_id,
-        title,
-        meta: { channel: command.channel_id },
+        cmd,
+        fill: () => ({ title, meta: { channel: command.channel_id } }),
       });
     }
 
     const who = await people.resolve(command.user_id);
-    if (!who.member) return say(unmatchedText(who, config.name));
+    if (!who.member) return say(unmatchedText(who, config.name, cmd));
     const me = who.member;
     const tz = await tzOf(command.user_id, me);
     const { api, dir: theirs } = as(me, tz);
@@ -488,7 +521,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       );
     }
     if (op === 'search') {
-      if (!arg) return say('Usage: `/sudo search <words>`');
+      if (!arg) return say(`Usage: \`${cmd} search <words>\``);
       const ids = await visibleIds();
       const r = await api.get('/search', { q: arg, limit: 20 });
       const tasks = r.tasks.filter(t => ids.has(t.project));
@@ -504,7 +537,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
             ? `This channel is linked to *${esc(current.key)}*. New tasks default to it.`
             : key
               ? 'This channel is linked to a project you can’t open.'
-              : 'This channel isn’t linked to a project. `/sudo project <KEY>` links it, or link it in the project’s settings in the app.',
+              : `This channel isn’t linked to a project. \`${cmd} project <KEY>\` links it, or link it in the project’s settings in the app.`,
         );
       // This sets the default for everyone in the channel: Members and up who can edit the project.
       if (me.role === 'Guest') return say('Guests can’t change which project a channel is linked to.');
@@ -530,7 +563,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       store.setAlerts(command.channel_id, p?.key || null, me.id);
       if (unlink) return say('Unlinked this channel from its project. Its new tasks and changes aren’t posted here any more.');
       return say(
-        `Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here go to it, and its new tasks and changes are posted here (\`/sudo alerts off\` stops them).${moved ? ` It was linked to <#${moved}> before.` : ''}`,
+        `Linked this channel to *${esc(p.key)} ${esc(p.name)}*. Tasks filed here go to it, and its new tasks and changes are posted here (\`${cmd} alerts off\` stops them).${moved ? ` It was linked to <#${moved}> before.` : ''}`,
       );
     }
     if (op === 'alerts') {
@@ -540,10 +573,10 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       if (!arg)
         return say(
           on
-            ? `Alerts are on: each new task and change in *${esc(key)}* is posted here. \`/sudo alerts off\` stops them.`
+            ? `Alerts are on: each new task and change in *${esc(key)}* is posted here. \`${cmd} alerts off\` stops them.`
             : key
-              ? `Alerts are off. \`/sudo alerts on\` posts each new task and change in *${esc(key)}* here.`
-              : 'This channel isn’t linked to a project. Link it with `/sudo project <KEY>` or in the project’s settings in the app.',
+              ? `Alerts are off. \`${cmd} alerts on\` posts each new task and change in *${esc(key)}* here.`
+              : `This channel isn’t linked to a project. Link it with \`${cmd} project <KEY>\` or in the project’s settings in the app.`,
         );
       if (me.role === 'Guest') return say('Guests can’t turn a channel’s alerts on or off.');
       if (/^(off|none|stop)$/i.test(arg)) {
@@ -551,8 +584,8 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
         store.setAlerts(command.channel_id, key, me.id, Date.now(), { off: true });
         return say('Alerts are off. Nothing more is posted here about new tasks and changes.');
       }
-      if (!/^(on|start)$/i.test(arg)) return say('Usage: `/sudo alerts on` or `/sudo alerts off`');
-      if (!key) return say('Link this channel to a project first: `/sudo project <KEY>`.');
+      if (!/^(on|start)$/i.test(arg)) return say(`Usage: \`${cmd} alerts on\` or \`${cmd} alerts off\``);
+      if (!key) return say(`Link this channel to a project first: \`${cmd} project <KEY>\`.`);
       // The bot reads the project's activity with its own key, so it has to be able to open it.
       const p = await dir.project(key);
       if (!p) return say(`I can’t open ${esc(key)}, so I can’t read its activity. Add me (the bot member) to the project first.`);
@@ -566,7 +599,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       const m = /^<@([A-Z0-9]+)(?:\|[^>]*)?>\s*(.*)$/.exec(arg);
       if (!m)
         return say(
-          `You’re linked to *${esc(me.name)}* (${esc(me.email)}) in the tracker.${isAdmin(me) ? '\nAdmins: `/sudo link @person their-tracker-email` links someone whose Slack email differs; `/sudo unlink @person` undoes it.' : ''}`,
+          `You’re linked to *${esc(me.name)}* (${esc(me.email)}) in the tracker.${isAdmin(me) ? `\nAdmins: \`${cmd} link @person their-tracker-email\` links someone whose Slack email differs; \`${cmd} unlink @person\` undoes it.` : ''}`,
         );
       if (!isAdmin(me)) return say('Only tracker Owners and Admins can link other people.');
       if (m[1] === command.user_id) return say('You can’t link your own Slack account by hand.');
@@ -599,7 +632,7 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
       const ws = store.guidance('workspace');
       const ch = store.guidance(command.channel_id);
       return say(
-        `*Workspace guidance:* ${ws ? esc(ws) : '_none_'}\n*This channel:* ${ch ? esc(ch) : '_none_'}${isAdmin(me) ? '\nSet with `/sudo guidance [channel] <text>`, clear with `/sudo guidance [channel] clear`.' : ''}`,
+        `*Workspace guidance:* ${ws ? esc(ws) : '_none_'}\n*This channel:* ${ch ? esc(ch) : '_none_'}${isAdmin(me) ? `\nSet with \`${cmd} guidance [channel] <text>\`, clear with \`${cmd} guidance [channel] clear\`.` : ''}`,
       );
     }
     if (!isAdmin(me)) return say('Only tracker Owners and Admins can change the guidance.');
@@ -612,14 +645,22 @@ export function createHandlers({ config, store, agent, dir, people, slack, reade
   async function onMessageShortcut({ shortcut }) {
     const channel = shortcut.channel.id;
     const msg = shortcut.message;
-    const [text, permalink] = await Promise.all([reader.plain(msg.text), reader.permalink(channel, msg.ts)]).catch(() => [msg.text || '', '']);
+    const fill = async () => {
+      const [text, permalink] = await Promise.all([reader.plain(msg.text, { names: true }), reader.permalink(channel, msg.ts)]).catch(() => [
+        msg.text || '',
+        '',
+      ]);
+      return {
+        title: (text.split('\n').find(Boolean) || '').slice(0, 120),
+        description: text,
+        meta: { channel, threadTs: msg.thread_ts || msg.ts, permalink },
+      };
+    };
     return createTaskFlow({
       triggerId: shortcut.trigger_id,
       user: shortcut.user.id,
       channel,
-      title: (text.split('\n').find(Boolean) || '').slice(0, 120),
-      description: text,
-      meta: { channel, threadTs: msg.thread_ts || msg.ts, permalink },
+      fill,
     });
   }
 

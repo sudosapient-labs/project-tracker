@@ -167,6 +167,19 @@ describe('Slack limits and escaping', () => {
     expect(card).toContain('&lt;!channel&gt;');
     expect(card).not.toMatch(/<!channel>|<https:\/\/evil|<@UADA>/);
   });
+
+  it('nor can a made-up status or field on a Confirm card', async () => {
+    const w = await tracker();
+    const t = await w.api.post('/tasks', { project: 'WEB', title: 'Plain' });
+    const evil = '<!channel> <https://evil.test|WEB-1>';
+    const h = await harness(w, { turns: [[call('update_task', { key: t.key, status: evil, [evil]: 'x' })], []] });
+    await mention(h, { ts: '7.2' });
+    await h.handlers.idle();
+    const card = allText(updates(h).at(-1).blocks);
+    expect(cardId(updates(h).at(-1).blocks)).toBeTruthy();
+    expect(card).toContain('status → &lt;!channel&gt;');
+    expect(card).not.toMatch(/<!channel>|<https:\/\/evil/);
+  });
 });
 
 describe('confirmations land where they were asked', () => {

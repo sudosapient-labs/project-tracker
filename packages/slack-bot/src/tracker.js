@@ -7,11 +7,16 @@
    clock too, not the bot member's. Its timed starts and dues name the zone ('2026-11-20 17:00
    GMT+4'), since what the model reads it may say in a channel, to people on other clocks. One
    client per request, so two people's requests running at once never share a clock. Dates follow
-   @sudosapient/client/dates. */
+   @sudosapient/client/dates. Every call gives up after TRACKER_TIMEOUT, so a tracker that doesn't
+   answer can't hold a conversation, the alerts or a shutdown. */
 import { createClient } from '@sudosapient/client';
 import { useTimeZone } from '@sudosapient/mcp/tools';
 
-export const trackerClient = (config, { client = 'Slack', fetch, tz, actingFor = null } = {}) =>
-  useTimeZone(createClient({ url: config.tracker.url, key: config.tracker.key, client, actingFor, ...(fetch ? { fetch } : {}) }), tz || config.timezone, {
+const TRACKER_TIMEOUT = 20_000;
+
+export const trackerClient = (config, { client = 'Slack', fetch = globalThis.fetch, tz, actingFor = null } = {}) => {
+  const timed = (url, init = {}) => fetch(url, { ...init, signal: init.signal || AbortSignal.timeout(TRACKER_TIMEOUT) });
+  return useTimeZone(createClient({ url: config.tracker.url, key: config.tracker.key, client, actingFor, fetch: timed }), tz || config.timezone, {
     zoneNames: true,
   });
+};
