@@ -26,3 +26,19 @@ export function parseHash(h = '') {
 
 /* The hash for a page, with the task open over it (none: just the page). */
 export const withTask = (page, key) => (key ? `${page}${TASK}${encodeURIComponent(key)}` : page);
+
+/* The routes whose hash carries a one-time token (`#reset/<token>`), emailed or, for `setup`, printed
+   to the log. The server builds its links with tokenHash, the app boots with the token
+   (actions/session.js), and hideLinkTokens keeps it out of analytics (analytics.js). */
+export const TOKEN_ROUTES = ['verify', 'reset', 'invite', 'join', 'setup', 'email'];
+export function tokenHash(route, token) {
+  if (!TOKEN_ROUTES.includes(route)) throw new Error(`Not a token route: ${route}`);
+  return `#${route}/${token}`;
+}
+const TOKEN_HASH = new RegExp(`^#(?:${TOKEN_ROUTES.join('|')})/`);
+export const isTokenHash = hash => TOKEN_HASH.test(hash);
+
+/* `text` with the token of every such link in it hidden and its route kept (`#reset/hidden`), and of
+   the API's addresses for them (`/api/auth/reset/<token>`). Also when a mail app encoded the link. */
+const TOKEN_IN_TEXT = new RegExp(`((?:#|%23|/api/auth/)(?:${TOKEN_ROUTES.join('|')})(?:/|%2F))[^\\s"'<>?&#]+`, 'gi');
+export const hideLinkTokens = text => text.replace(TOKEN_IN_TEXT, '$1hidden');

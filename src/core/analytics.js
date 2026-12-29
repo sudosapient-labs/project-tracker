@@ -4,6 +4,8 @@
    clicks, and people are anonymous. The library loads as its own chunk, only on the live site, with
    everything bundled so it fetches no scripts from elsewhere (the CSP allows none). */
 
+import { hideLinkTokens } from './links.js';
+
 const HOST = 'tracker.sudosapient.dev';
 const KEY = 'phc_ykBw5zrzn6ruuNKhJPkowanqZW6GaFrAsChGfWqSBgTk';
 export const POSTHOG_API = 'https://us.i.posthog.com';
@@ -35,6 +37,26 @@ export function reportError(e) {
   }
 }
 
+/* `v` with the one-time tokens of links hidden in every string in it, keys too (a heatmap's points are
+   keyed by URL). */
+function hideTokens(v) {
+  if (typeof v === 'string') return hideLinkTokens(v);
+  if (Array.isArray(v)) return v.map(hideTokens);
+  if (v && Object.getPrototypeOf(v) === Object.prototype) return Object.fromEntries(Object.entries(v).map(([k, x]) => [hideLinkTokens(k), hideTokens(x)]));
+  return v;
+}
+
+/* The URLs PostHog keeps in the browser: the first one a person opened, which /flags sends without
+   passing before_send, and the session's. Runs before its first request; the first URL is written
+   only once, so setting it here is final (and cleans one kept by an earlier version). */
+function cleanKept(posthog) {
+  posthog.persistence?.set_initial_person_info();
+  for (const k of ['$initial_person_info', '$client_session_props']) {
+    const kept = posthog.get_property(k);
+    if (kept) posthog.register({ [k]: hideTokens(kept) });
+  }
+}
+
 export async function startAnalytics(where = location) {
   if (where.hostname !== HOST) return null;
   try {
@@ -49,6 +71,11 @@ export async function startAnalytics(where = location) {
       mask_all_element_attributes: true,
       capture_exceptions: true,
       session_recording: { maskAllInputs: true, maskTextSelector: '*', blockSelector: 'img, video, canvas' },
+      // The one-time token in a link (#reset/<token>) isn't sent: every event, heatmap and replay
+      // passes before_send (a replay's page and request URLs aren't compressed yet there), and
+      // cleanKept covers /flags, which doesn't.
+      loaded: cleanKept,
+      before_send: hideTokens,
       // Task keys and ids in the hash are fine; nothing else in a URL is sent.
       sanitize_properties: p => {
         for (const k of ['$current_url', '$referrer', '$initial_current_url']) if (typeof p[k] === 'string') p[k] = p[k].split('?')[0];
