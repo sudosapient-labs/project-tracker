@@ -16,6 +16,8 @@ const FIRST_PAGE = 10;
 const PAGE = 100;
 // Activity read per check, at most: past this, the oldest are dropped and the message says so.
 const MAX_PAGES = 6;
+// Posted entries remembered per channel: more than one check reads.
+const KEEP_SEEN = 1000;
 
 export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log = console, every = ALERT_EVERY }) {
   /* Entries newer than where the channel's last check got to, oldest first. */
@@ -26,7 +28,7 @@ export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log 
     let more = false;
     for (let i = 0; i < MAX_PAGES; i++) {
       const r = await api.get('/activity', { project: a.project, limit: i ? PAGE : FIRST_PAGE, ...(cursor ? { cursor } : {}) });
-      const page = r.data.filter(e => e.at > a.since || (e.at === a.since && !seen.has(e.id)));
+      const page = r.data.filter(e => e.at >= a.since && !seen.has(e.id));
       out.push(...page);
       // Newest first: once a full page reaches back past `since`, there's nothing older to read. The
       // order is when the tracker saved each entry, but `at` is its author's clock, which may be
@@ -111,8 +113,10 @@ export function projectAlerts({ api, store, slack, dir, reader, tz = 'UTC', log 
         if (more) texts.unshift(`_Lots happened in *${esc(project.name)}* at once; these are the latest ${entries.length} changes._`);
         for (const text of texts) await slack.chat.postMessage({ channel: a.channel, text, unfurl_links: false, unfurl_media: false });
         const last = entries.at(-1).at;
-        const ids = entries.filter(e => e.at === last).map(e => e.id);
-        store.advanceAlerts(a.channel, last, last === a.since ? [...a.seen, ...ids] : ids);
+        // The last one saved needn't have the latest `at` (see fresh), so the ones past it are remembered
+        // too, or the next check would post them again.
+        const ids = entries.filter(e => e.at >= last).map(e => e.id);
+        store.advanceAlerts(a.channel, last, [...a.seen, ...ids].slice(-KEEP_SEEN));
       } catch (e) {
         log.error(`alerts for ${a.channel} failed`, e);
       }

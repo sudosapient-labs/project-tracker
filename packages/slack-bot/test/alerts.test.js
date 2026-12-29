@@ -129,6 +129,14 @@ describe('project alerts', () => {
     expect((await withActivity(upTo(11).map(() => ({ at: 1000, saved: 1000 })))).things).toEqual(upTo(11));
   });
 
+  it('post each entry once when the last one saved is not the latest by its author’s clock', async () => {
+    const rows = [
+      { at: 5000, saved: 1000 },
+      { at: 1001, saved: 1001 },
+    ];
+    expect((await withActivity(rows)).things).toEqual([0, 1]);
+  });
+
   it('say so when there is more than one check reads, keeping the latest', async () => {
     const { text, things } = await withActivity(upTo(600).map(i => ({ at: 1000 + i, saved: 1000 + i })));
     expect(text).toContain('these are the latest 510 changes');
