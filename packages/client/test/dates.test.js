@@ -13,7 +13,17 @@ describe('the two stored shapes', () => {
   it('knows them, and nothing else is canonical', () => {
     expect(D.isCanonical('2026-11-09')).toBe(true);
     expect(D.isCanonical('2026-11-09T18:29:00.000Z')).toBe(true);
-    for (const v of ['2026-02-31', '2026-11-09T18:29Z', '2026-11-09T23:59', '2026-11-09T23:59:00+05:30', '9 Nov', '', null])
+    for (const v of [
+      '2026-02-31',
+      '2026-11-09T18:29Z',
+      '2026-11-09T23:59',
+      '2026-11-09T23:59:00+05:30',
+      '2026-11-09T25:00:00.000Z',
+      '2026-11-09T10:60:00.000Z',
+      '9 Nov',
+      '',
+      null,
+    ])
       expect(D.isCanonical(v)).toBe(false);
   });
 

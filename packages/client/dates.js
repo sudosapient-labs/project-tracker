@@ -39,7 +39,10 @@ export const isAllDay = (/** @type {unknown} */ v) => typeof v === 'string' && D
 export const isTimed = (/** @type {unknown} */ v) => typeof v === 'string' && v.length > 10 && v[10] === 'T';
 /** Exactly one of the two stored shapes. */
 export const isCanonical = (/** @type {unknown} */ v) =>
-  typeof v === 'string' && ((DAY_RE.test(v) && realDay(v)) || (CANONICAL_RE.test(v) && realDay(v.slice(0, 10)) && new Date(v).toISOString() === v));
+  typeof v === 'string' &&
+  ((DAY_RE.test(v) && realDay(v)) ||
+    // An hour or minute that doesn't exist (T25:00) has no moment, and toISOString would throw on it.
+    (CANONICAL_RE.test(v) && realDay(v.slice(0, 10)) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString() === v));
 
 /**
  * Check a value given to the API and bring it to its stored shape: a real 'YYYY-MM-DD', or an ISO

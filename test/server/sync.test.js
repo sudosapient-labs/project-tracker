@@ -102,6 +102,17 @@ describe('projects and tasks', () => {
     expect((await owner.sync([patch('tasks', 't1', { due: '2028-02-29' })])).body.results[0].ok).toBe(true);
   });
 
+  it('refuses a due at an hour that doesn’t exist as invalid, and saves the rest of the batch', async () => {
+    const { owner } = await team();
+    await owner.sync([put('projects', project('p1')), put('tasks', task('t1', 'p1'))]);
+    const r = await owner.sync([patch('tasks', 't1', { due: '2026-11-09T25:00:00.000Z' }), patch('tasks', 't1', { title: 'Still saved' })]);
+    expect(r.status).toBe(200);
+    expect(r.body.results).toMatchObject([
+      { ok: false, status: 400 },
+      { ok: true, v: { title: 'Still saved', due: null } },
+    ]);
+  });
+
   it('refuses a comment without text and an invite without an address as invalid, not as a fault of its own', async () => {
     const { owner } = await team();
     await owner.sync([put('projects', project('p1')), put('tasks', task('t1', 'p1'))]);
