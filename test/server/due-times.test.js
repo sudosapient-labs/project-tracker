@@ -65,6 +65,23 @@ describe('due times through the API', () => {
     expect((await api.patch(`/tasks/${r.body.key}`, { due: '2026-11-10' })).body.due).toBe('2026-11-10');
     const s = await api.post(`/tasks/${r.body.key}/subtasks`, { title: 'Check', due: '2026-11-10T09:00:00+05:30' });
     expect(s.body.subtasks.find(x => x.title === 'Check').due).toBe('2026-11-10T03:30:00.000Z');
+
+    // The same for subtasks sent with a new task, which refuse a field they don't have.
+    const make = sub => api.post('/tasks', { project: 'WEB', title: 'Plan', subtasks: [{ title: 'Early', ...sub }] });
+    expect((await make({ due: '2026-11-10T02:00+05:30' })).body.subtasks[0].due).toBe('2026-11-09T20:30:00.000Z');
+    expect((await make({ due: '2026-11-10T02:00' })).status).toBe(400);
+    expect((await make({ dueDate: '2026-11-10' })).status).toBe(400);
+  });
+
+  it('refuses a time zone offset that doesn’t exist, in a body and in a query', async () => {
+    const { api } = await workspace();
+    for (const o of ['+99:99', '+24:00']) {
+      const when = `2026-11-10T02:00:00${o}`;
+      const made = await api.post('/tasks', { project: 'WEB', title: 'Ship it', due: when });
+      expect([made.status, made.body.field]).toEqual([400, 'due']);
+      const list = await api.get(`/tasks?updatedSince=${encodeURIComponent(when)}`);
+      expect([list.status, list.body.field]).toEqual([400, 'updatedSince']);
+    }
   });
 
   it('writes activity with the day and time the person sees, not the UTC day', async () => {
@@ -152,6 +169,33 @@ describe('due times in notifications and reminders', () => {
     expect(await overdue()).toEqual(['t1']);
     runReminders(t, Date.parse('2026-11-09T18:30:00Z')); // midnight, Nov 10
     expect(await overdue()).toEqual(['t1', 't2']);
+  });
+});
+
+describe('daylight saving', () => {
+  it('calls an all-day task overdue only once its day is over, where the clocks skip midnight', async () => {
+    const { t, ada, bob, notifs } = await workspace();
+    await bob.put('/api/me/state', { prefs: { tz: 'America/Santiago' } });
+    await ada.sync([{ c: 'tasks', id: 't1', k: 'put', v: T('t1', { assignee: 'mbob', due: '2026-09-05' }) }]);
+    const overdue = async () => (await notifs(bob)).filter(n => n.text === 'is overdue').length;
+    runReminders(t, Date.parse('2026-09-06T03:30:00Z')); // 11:30 PM on Sep 5
+    expect(await overdue()).toBe(0);
+    runReminders(t, Date.parse('2026-09-06T04:00:01Z')); // 1:00 AM on Sep 6
+    expect(await overdue()).toBe(1);
+  });
+
+  it('knows tomorrow on a day of 25 hours and on the eve of one of 23', async () => {
+    const { t, ada, bob, notifs } = await workspace();
+    await bob.put('/api/me/state', { prefs: { tz: 'America/New_York' } });
+    await ada.sync([
+      { c: 'tasks', id: 't1', k: 'put', v: T('t1', { assignee: 'mbob', due: '2026-11-01' }) },
+      { c: 'tasks', id: 't2', k: 'put', v: T('t2', { assignee: 'mbob', due: '2026-03-08' }) },
+    ]);
+    const soon = async () => (await notifs(bob)).filter(n => n.text === 'is due tomorrow').map(n => n.task);
+    runReminders(t, Date.parse('2026-03-08T04:30:00Z')); // 11:30 PM on Mar 7
+    expect(await soon()).toEqual(['t2']);
+    runReminders(t, Date.parse('2026-11-01T04:10:00Z')); // 12:10 AM on Nov 1, the day t1 is due
+    expect(await soon()).toEqual(['t2']);
   });
 });
 

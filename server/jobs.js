@@ -2,7 +2,7 @@
 /* Scheduled work, run every few minutes by server/index.js: due-date reminders, overdue alerts and
    the weekday morning email digest. Each takes `now` so tests can run it at any moment. */
 import { canSeeProject } from '../src/core/access.js';
-import { dayOf, isOverdue, zoneParts } from '../packages/client/dates.js';
+import { addDaysToDay, dayOf, isOverdue, zoneParts } from '../packages/client/dates.js';
 import { clockOf } from './lib/clock.js';
 import { notifLine, notify, notifPrefs } from './notify.js';
 import { MAX_ATTEMPTS } from './lib/mailer.js';
@@ -14,12 +14,12 @@ const tzOf = (repo, uid) => clockOf(repo, uid).tz;
 
 /* "Due tomorrow" (Push → Due date reminders) and "overdue" (Assignments → overdue) for assignees,
    once per task, due date and assignee (someone it's reassigned to is reminded too), judged by the
-   assignee's own time zone. */
+   assignee's own time zone. Nothing for archived tasks, or tasks in archived projects. */
 export function runReminders({ db, repo, engine, mailer, config }, now = Date.now()) {
   const ctx = { repo, uid: null, now, changes: [], mailer, config };
   const tasks = repo.all(
     'tasks',
-    "WHERE json_extract(data, '$.status') != 'done' AND json_extract(data, '$.assignee') IS NOT NULL AND json_extract(data, '$.due') IS NOT NULL AND COALESCE(json_extract(data, '$.archived'), 0) = 0",
+    "WHERE json_extract(data, '$.status') != 'done' AND json_extract(data, '$.assignee') IS NOT NULL AND json_extract(data, '$.due') IS NOT NULL AND COALESCE(json_extract(data, '$.archived'), 0) = 0 AND NOT EXISTS (SELECT 1 FROM projects p WHERE p.id = tasks.project_id AND json_extract(p.data, '$.archived'))",
   );
   const tzs = new Map();
   db.tx(() => {
@@ -27,7 +27,7 @@ export function runReminders({ db, repo, engine, mailer, config }, now = Date.no
       if (!tzs.has(t.assignee)) tzs.set(t.assignee, tzOf(repo, t.assignee));
       const tz = tzs.get(t.assignee);
       // Overdue once its time has passed (an all-day one, once its day has), as the app shows it.
-      const kind = dayOf(t.due, tz) === dayOf(now + DAY, tz) ? 'due_soon' : isOverdue(t.due, tz, now) ? 'overdue' : null;
+      const kind = dayOf(t.due, tz) === addDaysToDay(dayOf(now, tz), 1) ? 'due_soon' : isOverdue(t.due, tz, now) ? 'overdue' : null;
       if (!kind || db.get('SELECT 1 FROM reminders WHERE task_id = ? AND kind = ? AND due = ? AND assignee = ?', t.id, kind, t.due, t.assignee)) continue;
       db.run('INSERT INTO reminders (task_id, kind, due, assignee, sent_at) VALUES (?, ?, ?, ?, ?)', t.id, kind, t.due, t.assignee, now);
       notify(ctx, t.assignee, kind === 'due_soon' ? 'due' : 'overdue', {

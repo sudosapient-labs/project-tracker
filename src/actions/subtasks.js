@@ -1,7 +1,8 @@
 /* =====================================================================
    ACTIONS · SUBTASKS: open, navigate, rename, notes, promote
    ===================================================================== */
-import { $, esc } from '../core/utils.js';
+import { textToHtml } from '../core/rich-text.js';
+import { $ } from '../core/utils.js';
 import { S, logAct, save, task } from '../core/store.js';
 import { mutate, toast } from '../ui/toast.js';
 import { render } from '../shell/render.js';
@@ -67,7 +68,7 @@ A.promoteSub = el => {
         priority: t.priority,
         due: s.due || null,
         labels: [...t.labels],
-        desc: s.note ? `<p>${esc(s.note)}</p>` : '',
+        desc: textToHtml(s.note),
       });
       t.subtasks = t.subtasks.filter(x => x !== s);
       logAct('converted a subtask of', t, `into ${n.key}`);

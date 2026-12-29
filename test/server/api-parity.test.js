@@ -245,6 +245,18 @@ describe('projects', () => {
     expect((await api.post('/projects/MAD/duplicate')).body.key).toBe('MADXX');
   });
 
+  it('finds a free key within 8 letters when the one asked for, or made from the name, is taken', async () => {
+    const { ada, key } = await workspace();
+    const api = await key(ada);
+    const made = async body => (await api.post('/projects', body)).body.key;
+    const asked = [];
+    for (let i = 0; i < 3; i++) asked.push(await made({ name: 'Platform', key: 'PLATFORM' }));
+    expect(asked).toEqual(['PLATFORM', 'PLATFORA', 'PLATFORB']);
+    const named = [];
+    for (let i = 0; i < 7; i++) named.push(await made({ name: 'Mobile App Delivery' }));
+    expect(named.slice(5)).toEqual(['MADXXXXX', 'MADXXXXA']);
+  });
+
   it('request access answers the same whether or not the project exists, and notifies the lead', async () => {
     const { t, bob, gus, key, adaId } = await workspace();
     const api = await key(bob);
@@ -325,6 +337,11 @@ describe('tasks', () => {
     const promoted = await api.post(`/tasks/${b.body.key}/subtasks/${del.body.subtasks[1].id}/promote`);
     expect(promoted.body).toMatchObject({ title: 'Test', due: '2026-11-18' });
     expect(acts(t).at(-1)).toMatchObject({ verb: 'converted a subtask of', extra: `into ${promoted.body.key}` });
+
+    // Its note becomes the description as text typed there would: blank lines part paragraphs.
+    const noted = await api.post(`/tasks/${a.key}/subtasks`, { title: 'Brief', note: 'one\ntwo <b>\n\nthree' });
+    const brief = await api.post(`/tasks/${a.key}/subtasks/${noted.body.subtasks.at(-1).id}/promote`);
+    expect(brief.body.descriptionHtml).toBe('<p>one<br>two &lt;b&gt;</p><p>three</p>');
 
     const dup = await api.post(`/tasks/${a.key}/duplicate`);
     expect(dup.body).toMatchObject({ title: 'Design (copy)', project: 'pweb' });

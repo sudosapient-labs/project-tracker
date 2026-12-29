@@ -317,13 +317,16 @@ export function authRoutes({ limit }) {
     // whether the address has an account, a pending invite or neither, so sign-up can't be used to
     // find out who is in the workspace.
     if (repo.workspace() && !config.allowOpenSignup && !inviteOk && !joinOk) return inviteOnly(c);
-    if (db.get('SELECT 1 FROM users WHERE email = ?', em))
-      return c.json({ error: 'An account with this email already exists. Sign in instead.', field: 'email' }, 409);
+    const taken = () => !!db.get('SELECT 1 FROM users WHERE email = ?', em);
+    const alreadyTaken = () => c.json({ error: 'An account with this email already exists. Sign in instead.', field: 'email' }, 409);
+    if (taken()) return alreadyTaken();
 
     const hash = await hashPassword(pw);
     let out;
     try {
       out = db.tx(() => {
+        // Again, now that nothing can come between: the same sign-up may have been sent twice.
+        if (taken()) throw Object.assign(new Error('email-taken'), { status: 409 });
         const now = Date.now();
         const member = admitMember(c.var, { name, em, ownsInvite: !!inviteOk, joinOk });
         db.run(
@@ -351,6 +354,7 @@ export function authRoutes({ limit }) {
       if (e.code === 'invite_required')
         return c.json({ error: `${em} has a pending invite. Use the invite link in that email to join.`, field: 'email', code: 'invite_required' }, 403);
       if (e.status === 403) return inviteOnly(c);
+      if (e.status === 409) return alreadyTaken();
       throw e;
     }
     mailer.drain();

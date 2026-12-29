@@ -129,6 +129,21 @@ describe('scheduled jobs', () => {
     ]);
   });
 
+  it('reminds nobody about work in an archived project, until it is restored', async () => {
+    const { t, ada, bob } = await pair();
+    const now = Date.parse('2026-11-04T12:00:00Z');
+    await bob.put('/api/me/state', { prefs: { tz: 'UTC' } });
+    await ada.sync([
+      { c: 'tasks', id: 't1', k: 'put', v: T('t1', { assignee: 'mbob', due: '2026-11-05' }) },
+      { c: 'tasks', id: 't2', k: 'put', v: T('t2', { assignee: 'mbob', due: '2026-11-01' }) },
+    ]);
+    const archive = archived => ada.sync([{ c: 'projects', id: 'p1', k: 'patch', v: { archived } }]);
+    await archive(true);
+    expect(runReminders(t, now)).toBe(0);
+    await archive(false);
+    expect(runReminders(t, now)).toBe(2);
+  });
+
   it('sends a weekday digest after 8:00 local time, once a day, only with unread news', async () => {
     const { t, ada, bob, mails } = await pair();
     await bob.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });

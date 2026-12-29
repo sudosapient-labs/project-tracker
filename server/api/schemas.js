@@ -55,6 +55,7 @@ const date = z
   .describe(WHEN);
 const ms = z.number().int().describe('Unix time in milliseconds');
 const ref = z.string().min(1).max(254);
+const who = ref.describe('Member id, email, name or "me"');
 // Any IANA time zone. Whose clock is used is decided by server/lib/clock.js.
 const tz = z
   .string()
@@ -328,20 +329,18 @@ const fields = {
   recurrence: z.enum(RECUR).nullable().describe('Daily, Weekly, Every 2 weeks or Monthly; null for none'),
   dependsOn: z.array(ref).max(100).describe('Task ids or keys this one waits on; replaces the list'),
 };
+export const SubtaskCreate = z.strictObject({
+  title: z.string().trim().min(1, 'Give the subtask a name').max(500),
+  done: z.boolean().optional(),
+  assignee: who.nullable().optional(),
+  due: date.nullable().optional(),
+  note: z.string().max(10_000).optional().describe('Plain-text note; "" clears it'),
+});
 export const TaskCreate = z
   .strictObject({
     project: ref.describe('Project id or key'),
     ...fields,
-    subtasks: z
-      .array(
-        z.object({
-          title: z.string().trim().min(1).max(500),
-          done: z.boolean().optional(),
-          assignee: ref.nullable().optional(),
-          note: z.string().max(10_000).optional(),
-        }),
-      )
-      .max(200),
+    subtasks: z.array(SubtaskCreate).max(200),
   })
   .partial()
   .required({ project: true, title: true });
@@ -525,7 +524,6 @@ export const ProjectMemberParams = z.object({ ref: ref.describe('Project id or k
 export const ReactionParams = z.object({ id: ref.describe('Comment id'), emoji: z.enum(REACTIONS) });
 export const BotKeyParams = z.object({ id: ref.describe('Bot id'), keyId: ref.describe('Key id') });
 
-const who = ref.describe('Member id, email, name or "me"');
 const projectFields = {
   name: z.string().trim().min(1, 'Give the project a name').max(120),
   description: z.string().max(5000),
@@ -637,13 +635,6 @@ export const WorkspaceUpdate = z
   })
   .partial();
 
-export const SubtaskCreate = z.strictObject({
-  title: z.string().trim().min(1, 'Give the subtask a name').max(500),
-  done: z.boolean().optional(),
-  assignee: who.nullable().optional(),
-  due: date.nullable().optional(),
-  note: z.string().max(10_000).optional().describe('Plain-text note; "" clears it'),
-});
 export const SubtaskUpdate = SubtaskCreate.partial();
 
 export const CommentUpdate = CommentCreate;

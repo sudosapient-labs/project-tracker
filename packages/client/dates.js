@@ -39,7 +39,10 @@ export const isAllDay = (/** @type {unknown} */ v) => typeof v === 'string' && D
 export const isTimed = (/** @type {unknown} */ v) => typeof v === 'string' && v.length > 10 && v[10] === 'T';
 /** Exactly one of the two stored shapes. */
 export const isCanonical = (/** @type {unknown} */ v) =>
-  typeof v === 'string' && ((DAY_RE.test(v) && realDay(v)) || (CANONICAL_RE.test(v) && realDay(v.slice(0, 10)) && new Date(v).toISOString() === v));
+  typeof v === 'string' &&
+  ((DAY_RE.test(v) && realDay(v)) ||
+    // An hour or minute that doesn't exist (T25:00) has no moment, and toISOString would throw on it.
+    (CANONICAL_RE.test(v) && realDay(v.slice(0, 10)) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString() === v));
 
 /**
  * Check a value given to the API and bring it to its stored shape: a real 'YYYY-MM-DD', or an ISO
@@ -55,7 +58,9 @@ export function checkWhen(v) {
   if (!m) return { ok: false, error: 'Use YYYY-MM-DD or an ISO date-time' };
   if (!realDay(m[1]) || +m[2] > 23 || +m[3] > 59 || +(m[4] || 0) > 59) return { ok: false, error: 'That date doesn’t exist' };
   if (!m[5]) return { ok: false, error: 'Give the time zone: end with Z (UTC) or an offset like +05:30' };
-  return { ok: true, value: new Date(v).toISOString() };
+  const ms = Date.parse(v);
+  if (Number.isNaN(ms)) return { ok: false, error: 'That time zone offset doesn’t exist' };
+  return { ok: true, value: new Date(ms).toISOString() };
 }
 
 /* ---------- time zones ----------
@@ -162,7 +167,9 @@ export const addDaysToDay = (/** @type {string} */ day, /** @type {number} */ n)
   new Date(Date.parse(day + 'T00:00:00Z') + n * DAY_MS).toISOString().slice(0, 10);
 
 /**
- * A wall-clock day and time in a time zone, as a stored timed value (UTC).
+ * A wall-clock day and time in a time zone, as a stored timed value (UTC). A time the clocks skip
+ * for daylight saving goes forward by what they skip: 02:30 is 03:30 that day, and a day whose
+ * midnight is skipped starts at 01:00, never on the day before.
  * @param {string} day 'YYYY-MM-DD'
  * @param {string} hm 'HH:MM' (24h)
  * @param {string} tz
@@ -172,8 +179,13 @@ export function fromWallClock(day, hm, tz) {
   const [h, mi] = hm.split(':').map(Number);
   const guess = Date.UTC(y, m - 1, d, h, mi);
   // Two passes, so a time next to a daylight-saving change lands on the right side of it.
-  const ms = guess - offset(guess, tz);
-  return new Date(guess - offset(ms, tz)).toISOString();
+  const first = offset(guess, tz);
+  const ms = guess - first;
+  const off = offset(ms, tz);
+  const at = guess - off;
+  // Neither offset gives the time asked for: it's skipped, and the later of the two is after the gap.
+  const skipped = off !== first && offset(at, tz) !== off;
+  return new Date(skipped ? Math.max(ms, at) : at).toISOString();
 }
 
 /* ---------- reading values ---------- */

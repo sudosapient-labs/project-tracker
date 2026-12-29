@@ -6,6 +6,7 @@ import { PR, ST } from '../../src/core/constants.js';
 import { COMMENT, EDIT, PERMS, VIEW, canManageProject, canSeeProject, isAdminRole, projectLevel } from '../../src/core/access.js';
 import { fileType, fsize } from '../../src/core/file-types.js';
 import { keyNumbers } from '../repo.js';
+import { freeKey } from '../../src/core/project-key.js';
 import { Reject } from '../lib/http.js';
 import { cleanCheckedRich, richTextProblem } from '../lib/rich-text.js';
 import { RICH_MS_PER_REQUEST } from './budget.js';
@@ -410,7 +411,7 @@ export const RULES = {
       notGuest(ctx, 'create projects');
       delete p.seq;
       needMember(ctx, p.lead, 'project lead');
-      while (ctx.db.get("SELECT 1 FROM projects WHERE json_extract(data, '$.key') = ?", p.key)) p.key += 'X';
+      if (typeof p.key === 'string') p.key = freeKey(p.key, k => !!ctx.db.get("SELECT 1 FROM projects WHERE json_extract(data, '$.key') = ?", k));
       p.members = [...new Set([ctx.uid, ...(p.members || [])])].filter(m => ctx.repo.get('members', m));
       p.perms = { ...validPerms(p.perms), [ctx.uid]: 'Full access' };
       settlePrivacy(p, 'private' in p ? ['private'] : ['access']);
@@ -461,6 +462,8 @@ export const RULES = {
       // Reactions are added afterwards, each by the person reacting.
       cm.re = {};
       cm.project = t.project;
+      // Read here, before the schema checks the record (engine.js).
+      if (typeof cm.text !== 'string') throw new Reject('text: Expected text.', 400);
       const reached = mentioned(ctx.repo, cm.text);
       for (const [id, reason] of reached) notify(ctx, id, reason, { type: 'mention', task: t.id, text: 'mentioned you in', snippet: clip(cm.text) });
       if (t.assignee && !reached.has(t.assignee))
@@ -505,6 +508,10 @@ export const RULES = {
   activity: {
     scope: v => v.project,
     create(ctx, a) {
+      // An entry about a task belongs to the project the task is in, whichever the client names (the
+      // task may have moved since), so nobody can write in the history of a task they can't open.
+      const t = typeof a.task === 'string' && ctx.repo.get('tasks', a.task);
+      if (t) a.project = t.project;
       // Workspace-wide entries (no project) are only written by the server itself.
       if (!a.project) throw new Reject('Activity has to belong to a project.', 400);
       // Commenting logs an entry too, so people who can only comment may log that.
@@ -535,6 +542,7 @@ export const RULES = {
       if (ctx.db.get('SELECT 1 FROM retired_members WHERE id = ?', m.id))
         throw new Reject('That id belonged to someone who left. Invite them with a new one.', 409);
       delete m.kind;
+      if (typeof m.email !== 'string') throw new Reject('email: Enter a valid email address', 400);
       m.email = m.email.trim().toLowerCase();
       if (ctx.db.get("SELECT 1 FROM members WHERE lower(json_extract(data, '$.email')) = ?", m.email))
         throw new Reject(`${m.email} is already in the workspace.`, 409);
