@@ -21,11 +21,10 @@ const PING_MS = 25_000;
    can ask for. */
 export const SYNCS_PER_MINUTE = 600;
 
-/* Save a person's display preferences, view settings and sidebar state (each optional; `prefs`
-   replaces theirs whole). Shared with the public API's PATCH /me/preferences. */
-/* `prefs` are merged key by key into what's saved: each client sends only what it changed, so a tab
-   left open can't put back a setting (a time zone) changed since elsewhere (the CLI, MCP, the API,
-   another device). `views` and `collapsed` are replaced. */
+/* Save a person's display preferences, view settings and sidebar state (each optional). Shared with
+   the public API's PATCH /me/preferences. `prefs` are merged key by key and `views` view by view
+   into what's saved: each client sends only what it changed, so a tab left open can't put back a
+   setting (a time zone, a sort) changed since elsewhere (the CLI, MCP, the API, another device). */
 export function saveState({ repo, engine }, uid, { prefs, views, collapsed }) {
   const patch = {};
   if (prefs) {
@@ -35,7 +34,7 @@ export function saveState({ repo, engine }, uid, { prefs, views, collapsed }) {
     if (validTz(rest.tz)) rest.tz = validTz(rest.tz);
     patch.prefs = { ...repo.userState(uid).prefs, ...rest };
   }
-  if (views) patch.views = views;
+  if (views) patch.views = { ...repo.userState(uid).views, ...views };
   if (collapsed != null) patch.collapsed = collapsed;
   repo.saveUserState(uid, patch);
   // Show the person's local city on their profile, from their time-zone preference.
@@ -49,6 +48,14 @@ export function saveState({ repo, engine }, uid, { prefs, views, collapsed }) {
   }
 }
 
+/* The app says whose changes these are: a tab still showing someone who has since been replaced by
+   another sign-in in this browser mustn't save its queue or settings as the new person. */
+const OTHER_USER = { error: 'Someone else is signed in now.', code: 'other_user' };
+function otherUser(c) {
+  const expected = c.req.header('x-sudo-user');
+  return !!expected && expected !== c.var.auth.user?.id;
+}
+
 export function dataRoutes({ limit }) {
   const r = new Hono();
 
@@ -59,10 +66,7 @@ export function dataRoutes({ limit }) {
     requireAuth(),
     limit('sync', SYNCS_PER_MINUTE, 60_000, { keyOf: c => c.var.auth.member.id, message: 'You’re saving changes very fast. Wait a moment.' }),
     async c => {
-      // The app says whose changes these are: a tab still showing someone who has since been
-      // replaced by another sign-in in this browser mustn't save its queue as the new person.
-      const expected = c.req.header('x-sudo-user');
-      if (expected && expected !== c.var.auth.user?.id) return c.json({ error: 'Someone else is signed in now.', code: 'other_user' }, 409);
+      if (otherUser(c)) return c.json(OTHER_USER, 409);
       const b = await parseBody(c, z.object({ ops: z.array(z.looseObject({ c: z.string(), k: z.string() })).max(MAX_OPS) }));
       if (b.error) return b.error;
       const { results, links, changes, gone } = c.var.engine.apply(c.var.auth, b.data.ops, c.req.header('x-client-id'));
@@ -72,10 +76,12 @@ export function dataRoutes({ limit }) {
   );
 
   r.put('/me/state', requireAuth(), async c => {
+    if (otherUser(c)) return c.json(OTHER_USER, 409);
     const b = await parseBody(c, z.object({ prefs: z.looseObject({}).optional(), views: z.looseObject({}).optional(), collapsed: z.boolean().optional() }));
     if (b.error) return b.error;
     const { prefs, views, collapsed } = b.data;
-    if (JSON.stringify(prefs || {}).length > 32_000 || JSON.stringify(views || {}).length > 512_000)
+    const allViews = views && { ...c.var.repo.userState(c.var.auth.member.id).views, ...views };
+    if (JSON.stringify(prefs || {}).length > 32_000 || JSON.stringify(allViews || {}).length > 512_000)
       return c.json({ error: 'Settings are too large to save.' }, 413);
     saveState(c.var, c.var.auth.member.id, { prefs, views, collapsed });
     return c.json({ ok: true });

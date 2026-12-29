@@ -11,6 +11,7 @@ import { D, PREFS_KEY, S, saveHooks, task } from '../core/store.js';
 import { CLIENT_ID, api } from '../core/api.js';
 import { toast } from '../ui/toast.js';
 import { render } from './render.js';
+import { newView } from './view-engine.js';
 /* List and map fields (MERGED) are sent with the value they were edited from, so the server applies
    only this tab's changes to them: a stale edit can't undo someone else's. */
 import { MERGED, mergeField } from '../core/merge.js';
@@ -33,7 +34,6 @@ let inflight = [];
 let flushing = false;
 let retryT = null;
 let retryMs = 1000;
-let stateSent = '';
 /* Where commit() calls waiting for the queue collect the errors of refused changes. Each one gets
    every error (none can tell which changes are its own); with none waiting, errors are toasted. */
 const errSinks = new Set();
@@ -113,8 +113,9 @@ export function prime(data, kept = []) {
   // Then the changes the server hasn't confirmed yet: they stay queued and visible (and in the
   // shadow, as already sent), so reloading while some are still on their way loses none.
   for (const op of [...inflight, ...queue]) replay(data, op);
-  stateSent = JSON.stringify(stateBody());
-  knowPrefs();
+  stateKnown = new Map();
+  knowState(stateNow());
+  stateUnsent = false;
   syncState();
 }
 /* While a reload's bootstrap is loading, what the server saved meanwhile (as ops), for prime. */
@@ -177,6 +178,8 @@ export function stopSync() {
   gone.clear();
   crossed.clear();
   clearTimeout(retryT);
+  clearTimeout(stateT);
+  stateUnsent = false;
   disconnectLive();
 }
 export const pendingCount = () => queue.length + inflight.length;
@@ -187,7 +190,7 @@ export const changeCount = (ops = [...inflight, ...queue]) =>
   ops.length && Math.max(1, new Set(ops.filter(op => !op.read && op.c !== 'activity').map(op => keyOf(op.c, op.id))).size);
 /* <html data-sync="saving|saved|offline"> reflects whether every local change has reached the server. */
 function syncState() {
-  document.documentElement.dataset.sync = S.ui.offline ? 'offline' : queue.length || inflight.length || flushing ? 'saving' : 'saved';
+  document.documentElement.dataset.sync = S.ui.offline ? 'offline' : queue.length || inflight.length || flushing || stateUnsent ? 'saving' : 'saved';
   keepSoon();
 }
 
@@ -567,6 +570,7 @@ function online() {
     refresh();
     toast('Back online. All changes are synced.');
   }
+  if (stateUnsent) sendState();
 }
 /* Whether the person this tab belongs to is still the one signed in: someone else may have signed
    in on this browser meanwhile, and their session mustn't carry this person's changes. False (and
@@ -823,20 +827,76 @@ export async function takeKept(user) {
 }
 
 /* ---------- per-person UI state (prefs, view settings, sidebar) ---------- */
-const stateBody = () => ({ views: S.views, collapsed: !!S.ui.collapsed });
-/* Each preference as the server has it, as far as this tab knows: as loaded, or as last sent. Only
+/* Each preference, each view's settings and the sidebar, as [part, key, value]. Name and title are
+   the member record's, saved on their own. */
+const stateEntries = ({ prefs = {}, views = {}, collapsed }) => [
+  ...Object.entries(prefs).flatMap(([k, v]) => (k === 'name' || k === 'title' ? [] : [['prefs', k, v]])),
+  ...Object.entries(views).map(([k, v]) => ['views', k, v]),
+  ...(collapsed === undefined ? [] : [['collapsed', '', collapsed]]),
+];
+const stateNow = () => ({ prefs: S.prefs, views: S.views, collapsed: !!S.ui.collapsed });
+/* Each of them as the server has it, as far as this tab knows: as loaded, or as last saved. Only
    the ones changed here since are sent (the server merges them into what it has), so a setting
    changed elsewhere meanwhile (a time zone set with the CLI) isn't put back by this tab saving
    another. */
-let prefsKnown = new Map();
-const knowPrefs = () => (prefsKnown = new Map(Object.entries(S.prefs).map(([k, v]) => [k, JSON.stringify(v)])));
-function prefsChanged() {
-  /** @type {Record<string, unknown>} */
+let stateKnown = new Map();
+const knowState = state => stateEntries(state).forEach(([part, k, v]) => stateKnown.set(keyOf(part, k), JSON.stringify(v)));
+/* What this tab changed that the server hasn't confirmed, as the body to send; null when nothing.
+   A view only opened here, with nothing set in it, isn't a change. */
+export function unsentState() {
+  if (!shadow) return null;
+  /** @type {{ prefs?: Record<string, unknown>, views?: Record<string, unknown>, collapsed?: boolean }} */
   const out = {};
-  for (const [k, v] of Object.entries(S.prefs))
-    // Name and title are the member record's, saved on their own.
-    if (k !== 'name' && k !== 'title' && prefsKnown.get(k) !== JSON.stringify(v)) out[k] = v;
-  return out;
+  const untouched = JSON.stringify(newView());
+  for (const [part, k, v] of stateEntries(stateNow())) {
+    const was = stateKnown.get(keyOf(part, k));
+    const j = JSON.stringify(v);
+    if (was === j || (part === 'views' && was === undefined && j === untouched)) continue;
+    if (part === 'collapsed') out.collapsed = v;
+    else (out[part] ||= {})[k] = clone(v);
+  }
+  return Object.keys(out).length ? out : null;
+}
+/* Something in it waits to be sent: being sent, or kept until the server answers again. */
+let stateUnsent = false;
+let stateSending = false;
+let stateT = null;
+/* Send what's changed, one request at a time. What can't be sent now stays changed, and goes once
+   the tab is back online (see online) or, when only this request failed, a little later. */
+async function sendState() {
+  clearTimeout(stateT);
+  if (stateSending) return void (stateUnsent = true); // the loop below takes it along
+  const user = S.ui.me?.id;
+  stateSending = true;
+  try {
+    let body;
+    while (!ended && (body = unsentState())) {
+      stateUnsent = true;
+      syncState();
+      // Not while a bootstrap is loading, which may be from before it: hydrate lays what's unsent
+      // over that data, then sends it.
+      if (S.ui.offline || landed) return;
+      // Someone else signed in on this browser: their session mustn't save this person's settings.
+      if (!hooks.stillMe()) return void hooks.otherUser();
+      try {
+        await api('PUT', '/api/me/state', body, { headers: who() });
+      } catch (e) {
+        if (!shadow || S.ui.me?.id !== user) return;
+        if (e.status === 401) return void sessionEnded(e);
+        if (e.status === 409 && e.code === 'other_user') return void hooks.otherUser();
+        if (e.offline) return void offline();
+        if (e.status >= 500 || e.status === 429) return void (stateT = setTimeout(sendState, 10_000));
+        // Refused for good: reported, and not sent again until it's changed again.
+        toast(e.message, { kind: 'err' });
+      }
+      if (!shadow || S.ui.me?.id !== user || landed) return;
+      knowState(body);
+    }
+    stateUnsent = false;
+  } finally {
+    stateSending = false;
+    if (shadow) syncState();
+  }
 }
 /* Send the person's state now if it changed since it was last sent (save() does this after a pause). */
 export function saveState() {
@@ -847,20 +907,7 @@ export function saveState() {
   } catch {
     /* storage blocked: the server copy is the one that matters */
   }
-  if (!shadow) return;
-  const body = stateBody();
-  const prefs = prefsChanged();
-  const sent = Object.keys(prefs);
-  const j = JSON.stringify(body);
-  if (j === stateSent && !sent.length) return;
-  stateSent = j;
-  const before = new Map(sent.map(k => [k, prefsKnown.get(k)]));
-  for (const k of sent) prefsKnown.set(k, JSON.stringify(prefs[k]));
-  api('PUT', '/api/me/state', sent.length ? { ...body, prefs } : body).catch(() => {
-    stateSent = '';
-    // Not saved: send them again next time, unless changed again since.
-    for (const k of sent) if (prefsKnown.get(k) === JSON.stringify(prefs[k])) prefsKnown.set(k, before.get(k));
-  });
+  sendState();
 }
 
 saveHooks.onSave = () => {

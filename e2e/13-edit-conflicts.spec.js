@@ -281,6 +281,65 @@ test('the project and team windows also send only what was changed in them', asy
   expect(d.members.find(x => x.id === adaId).team).toBe('tmedt');
 });
 
+test('a cleared target date is saved with the rest of the window, and a new project can have none', async () => {
+  await sync(ada, [{ c: 'projects', id: 'pedit', k: 'patch', v: { due: day(40) } }]);
+  await visit(ada, '#project/edt/overview');
+  await ada.locator('[data-a="editProject"]').first().click();
+  await ada.locator('#p-name').fill('Edits EDT undated');
+  await ada.locator('#p-due').fill('');
+  await ada.locator('[data-a="submitProject"]').click();
+  await synced(ada);
+  let p = (await serverData(ada)).projects.find(x => x.id === 'pedit');
+  expect(p.name).toBe('Edits EDT undated');
+  expect(p.due).toBe(null);
+  await expect(ada.getByText('No target date')).toBeVisible();
+  await sync(ada, [{ c: 'projects', id: 'pedit', k: 'patch', v: { name: 'Edits EDT' } }]);
+
+  await visit(ada, '#projects');
+  await ada.locator('[data-a="newProject"]').first().click();
+  await ada.locator('#p-name').fill('Someday');
+  await expect(ada.locator('#p-due')).not.toHaveValue('');
+  await ada.locator('#p-due').fill('');
+  await ada.locator('.modal-f [data-a="submitProject"]').click();
+  await expect(ada.locator('.proj-h')).toContainText('Someday');
+  await synced(ada);
+  p = (await serverData(ada)).projects.find(x => x.name === 'Someday');
+  expect(p.due).toBe(null);
+  await sync(ada, [{ c: 'projects', id: p.id, k: 'del' }]);
+});
+
+test('saving an edit window whose task, project or team was deleted meanwhile says so and keeps what was typed', async () => {
+  const crashes = [];
+  const onError = e => crashes.push(e.message);
+  ada.on('pageerror', onError);
+  await sync(ada, [
+    project('pgone', 'GON'),
+    task('tgone', 'pedit', 'EDT-290', 'Soon gone'),
+    { c: 'teams', id: 'tmgone', k: 'put', v: { id: 'tmgone', name: 'Soon gone', icon: 'users', c: '#5A67D8', desc: '' } },
+  ]);
+  const gone = async (what, c, id, input, submit) => {
+    await ada.locator(input).fill('Typed too late');
+    // Deleted by another of Ada's sessions: this tab hears of it over the live stream.
+    await sync(ada, [{ c, id, k: 'del' }]);
+    await arrive(ada);
+    await ada.locator(submit).click();
+    await expect(ada.locator('#toasts .toast', { hasText: `This ${what} was deleted` })).toBeVisible();
+    await expect(ada.locator(input)).toHaveValue('Typed too late');
+  };
+  await visit(ada, '#project/edt/board');
+  await ada.locator('[data-drag-card="tgone"]').click({ button: 'right' });
+  await ada.locator('.mi[data-a="editTask"]').click();
+  await gone('task', 'tasks', 'tgone', '#f-title', '#f-submit');
+  await visit(ada, '#project/gon/overview');
+  await ada.locator('[data-a="editProject"]').first().click();
+  await gone('project', 'projects', 'pgone', '#p-name', '.modal-f [data-a="submitProject"]');
+  await visit(ada, '#team/tmgone');
+  await ada.locator('[data-a="editTeam"]').first().click();
+  await gone('team', 'teams', 'tmgone', '#tm-name', '.modal-f [data-a="submitTeam"]');
+  ada.off('pageerror', onError);
+  expect(crashes).toEqual([]);
+});
+
 test('Undo is not offered for what can’t be restored, and the dialogs say so', async () => {
   // A file.
   const up = await ada.request.post('/api/files?project=pedit&name=notes.txt', { headers: { ...headers, 'content-type': 'text/plain' }, data: 'hello' });

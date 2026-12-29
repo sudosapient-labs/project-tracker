@@ -32,7 +32,7 @@ export function formOf(m) {
   if (m?.type === 'team') return { f: m.form || S.ui.tform, k: `team:${m.edit || ''}`, field: 'tform' };
   if (m?.type === 'invite') return { f: m.form || S.ui.inviteForm, k: 'invite:', field: 'invite' };
   if (m?.type === 'saveView') return { f: m.form || S.ui.svform, k: `saveView:${m.pid || ''}`, field: 'saveView' };
-  if (m?.type === 'prompt' && !m.password) return { f: m.form || { value: m.value || '' }, k: `prompt:${m.title}`, field: 'prompt' };
+  if (m?.type === 'prompt' && !m.password) return { f: m.form || { value: m.value || '' }, k: `prompt:${m.edit || m.title}`, field: 'prompt' };
   return null;
 }
 /* Something was typed: a new window that isn't empty, an edit that changed something, including

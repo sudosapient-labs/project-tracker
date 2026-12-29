@@ -34,6 +34,7 @@ import {
   settled,
   stopSync,
   takeKept,
+  unsentState,
 } from '../shell/sync.js';
 import { A, EMAIL_RE, confirmDlg, focusAuth } from './actions.js';
 import { disablePushHere, onPushChange, refreshPush } from './push.js';
@@ -44,11 +45,19 @@ const changes = n => (n === 1 ? '1 change' : `${n} changes`);
 /* ---------- loading the workspace ---------- */
 /* `kept`: edits to send that this person left unsaved here earlier (see prime). */
 function hydrate(b, kept) {
+  const mine = unsentState();
   S.data = b.data;
   S.prefs = { ...DEFAULT_PREFS, ...b.prefs, tz: validTz(b.prefs?.tz) };
   S.views = b.views || {};
   S.ui.collapsed = !!b.collapsed;
   prime(S.data, kept);
+  // Settings and view changes the server doesn't have yet stay, over the fresh ones, and are sent.
+  if (mine) {
+    Object.assign(S.prefs, mine.prefs);
+    Object.assign(S.views, mine.views);
+    S.ui.collapsed = mine.collapsed ?? S.ui.collapsed;
+    saveState();
+  }
   if (!S.prefs.tz) adoptBrowserZone();
   setTimeZone(zoneOf(S.prefs, S.data.ws));
 }
@@ -698,10 +707,7 @@ async function finishSetup() {
   refreshPush();
 }
 const onbFinish = A.onbFinish;
-A.onbFinish = async () => {
-  onbFinish();
-  await finishSetup();
-};
+A.onbFinish = () => onbFinish(finishSetup);
 A.onbExit = async () => {
   await finishSetup();
   S.ui.auth = null;

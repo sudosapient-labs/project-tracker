@@ -57,20 +57,21 @@ export const FIELDS = {
 };
 /* A filter this version understands; anything else (an old or hand-edited saved view) is ignored. */
 export const validFilter = f => !!f && Object.hasOwn(FIELDS, f.f) && Array.isArray(f.v);
+/* The settings a view starts with, until the person changes something in it. */
+export const newView = () => ({
+  filters: [],
+  sort: { f: 'manual', dir: 1 },
+  group: 'status',
+  q: '',
+  hidden: ['start', 'created', 'deps'],
+  colW: {},
+  showDone: true,
+});
 export function viewOf(key) {
   const cur = S.views[key];
   if (cur && Array.isArray(cur.filters) && !cur.filters.every(validFilter)) cur.filters = cur.filters.filter(validFilter);
   else if (cur && !Array.isArray(cur.filters)) cur.filters = [];
-  if (!S.views[key])
-    S.views[key] = {
-      filters: [],
-      sort: { f: 'manual', dir: 1 },
-      group: key === 'tasks' || key === 'mytasks' ? 'status' : 'status',
-      q: '',
-      hidden: ['start', 'created', 'deps'],
-      colW: {},
-      showDone: true,
-    };
+  if (!S.views[key]) S.views[key] = newView();
   return S.views[key];
 }
 /* The one due-date group a task is listed under. Unlike the filter's ranges below, which overlap on
