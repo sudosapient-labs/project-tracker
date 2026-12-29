@@ -981,9 +981,35 @@ export function applyRemote(list) {
 
 /* Re-render for changes that came from elsewhere, without disturbing someone mid-edit or mid-drag. */
 let refreshT = null;
+/* The mouse button (or a finger) is down. Redrawing then would replace the button being pressed, and
+   the browser sends no click when the element released on isn't the one pressed. Pressing also takes
+   the focus from a text field, which is what a waiting refresh runs on. */
+let pressing = false;
+let pressWait = false;
+document.addEventListener(
+  'pointerdown',
+  e => {
+    if (e.isPrimary && e.button === 0) pressing = true;
+  },
+  true,
+);
+const released = () => {
+  pressing = false;
+  if (!pressWait) return;
+  pressWait = false;
+  // After the click, which comes right after the release.
+  setTimeout(refresh, 0);
+};
+for (const type of ['pointerup', 'pointercancel', 'dragend', 'contextmenu']) document.addEventListener(type, released, true);
+// In case the release itself was missed (it happened in another window).
+document.addEventListener('pointermove', e => pressing && !e.buttons && released(), true);
 let blurWait = null;
 export function refresh() {
   clearTimeout(refreshT);
+  if (pressing) {
+    pressWait = true;
+    return;
+  }
   const a = document.activeElement;
   const editing = a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) && a.type !== 'checkbox';
   if (editing) {

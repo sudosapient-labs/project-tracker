@@ -340,6 +340,26 @@ test('saving an edit window whose task, project or team was deleted meanwhile sa
   expect(crashes).toEqual([]);
 });
 
+test('a click on a menu option counts though a change arrived while its search box had the focus', async () => {
+  await sync(ada, [task('tmenu', 'pedit', 'EDT-291', 'Pick an owner')]);
+  await visit(kit, '#project/edt/list');
+  await openTask(kit, 'Pick an owner');
+  await kit.locator('.drawer [data-pop="assignee"]').first().click();
+  await expect(kit.locator('#pop-q')).toBeFocused();
+  // Ada's change waits, as Kit is in a text field.
+  await sync(ada, [{ c: 'tasks', id: 'tmenu', k: 'patch', v: { title: 'Pick an owner today' } }]);
+  await arrive(kit);
+  // A person holds the button for a moment, and pressing it takes the focus from the search box.
+  await kit.locator(`.pop [data-a="popPick"][data-v="${kitId}"]`).hover();
+  await kit.mouse.down();
+  await kit.waitForTimeout(150);
+  await kit.mouse.up();
+  await synced(kit);
+  expect((await serverTask(ada, 'tmenu')).assignee).toBe(kitId);
+  // The change that waited shows once the button is let go.
+  await expect(kit.locator('#d-title')).toHaveValue('Pick an owner today');
+});
+
 test('Undo is not offered for what can’t be restored, and the dialogs say so', async () => {
   // A file.
   const up = await ada.request.post('/api/files?project=pedit&name=notes.txt', { headers: { ...headers, 'content-type': 'text/plain' }, data: 'hello' });
