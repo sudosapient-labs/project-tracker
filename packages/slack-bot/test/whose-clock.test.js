@@ -317,7 +317,7 @@ describe('a waiting change keeps the moment it was asked for', () => {
     });
     const card = h.slack.of('chat.update').at(-1);
     expect(JSON.stringify(card.blocks)).toContain(`due ${token(DUBAI, '2026-11-10 5:00 PM GMT+4')}`);
-    await at(ASKED + 20 * 3_600_000, () => press(h, 'UBEA', cardId(card.blocks)));
+    await at(ASKED + 20 * 3_600_000, () => confirm(h, cardId(card.blocks), 'UBEA'));
     expect((await w.api.get(`/tasks/${bea.key}`)).subtasks.find(s => s.id === sub).due).toBe(DUBAI);
   });
 
