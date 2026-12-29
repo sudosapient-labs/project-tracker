@@ -73,6 +73,41 @@ describe('notification preferences', () => {
   });
 });
 
+describe('who a comment names', () => {
+  it('the longest name after the @ wins, for people and teams; every other form still reaches them', async () => {
+    const { t, ada, bob, notifs } = await pair();
+    const person = (id, name, team = '') => ({ id, name, email: `${id}@example.com`, role: 'Member', team, title: '', c: '#6B7280', status: 'active', tz: '' });
+    const team = (id, name) => ({ id, name, icon: 'code', c: '#3B82C4', desc: '' });
+    t.db.tx(() => {
+      for (const m of [person('msam', 'Sam', 'web'), person('msamuel', 'Samuel Lee', 'webops')]) t.repo.put('members', m);
+      t.repo.put('members', { ...person('mgone', 'Sam Stone'), status: 'invited' });
+      for (const x of [team('web', 'Web'), team('webops', 'Web Ops'), team('bobs', 'Bob Lee Fans')]) t.repo.put('teams', x);
+    });
+    await ada.sync([{ c: 'tasks', id: 't1', k: 'put', v: T('t1') }]);
+    let n = 0;
+    const reached = async text => {
+      t.db.run('DELETE FROM notifications');
+      const id = 'c' + ++n;
+      const r = await ada.sync([{ c: 'comments', id, k: 'put', v: { id, task: 't1', by: 'x', at: 1, text, re: {} } }]);
+      expect(r.body.results[0].ok).toBe(true);
+      return t.db.all('SELECT user_id FROM notifications ORDER BY user_id').map(x => x.user_id);
+    };
+    expect(await reached('@Samuel Lee please look')).toEqual(['msamuel']);
+    expect(await reached('@Web Ops please look')).toEqual(['msamuel']);
+    // Someone it can't reach yet, and a team named after a person, are still who is meant.
+    expect(await reached('@Sam Stone please look')).toEqual([]);
+    expect(await reached('@Bob Lee Fans please look')).toEqual([]);
+    // Both named, in either order; next to punctuation, inside a word, more than once.
+    expect(await reached('@Sam, @Samuel Lee')).toEqual(['msam', 'msamuel']);
+    expect(await reached('(@Samuel Lee/@Sam)')).toEqual(['msam', 'msamuel']);
+    expect(await reached('@@Sam’s and cc@Sam')).toEqual(['msam']);
+    expect(await reached('@Samuel')).toEqual(['msam']);
+    expect(await reached('@Web')).toEqual(['msam']);
+    expect(await reached('me@example.com')).toEqual([]);
+    expect(await notifs(bob)).toEqual([]);
+  });
+});
+
 describe('scheduled jobs', () => {
   it('reminds assignees the day before a task is due and once when it is overdue', async () => {
     const { t, ada, bob, notifs } = await pair();
