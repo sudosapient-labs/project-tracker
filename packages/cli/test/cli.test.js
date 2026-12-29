@@ -321,6 +321,30 @@ describe('whose clock', () => {
     expect(JSON.parse(t.db.get("SELECT data FROM tasks WHERE json_extract(data, '$.key') = 'WEB-201'").data).due).toBe('2026-11-09T20:30:00.000Z');
   });
 
+  it('stops when the person’s zone can’t be read, instead of using this computer’s clock', async () => {
+    process.env.TZ = 'America/Los_Angeles';
+    const { t, adaToken } = await team();
+    let down = true;
+    const fetch = async (url, init) =>
+      down && String(url).endsWith('/me/preferences')
+        ? new Response(JSON.stringify({ error: 'The server is restarting.' }), { status: 503, headers: { 'content-type': 'application/json' } })
+        : t.app.request(url, init);
+    const c = cli(null, { SUDO_URL: 'http://localhost', SUDO_API_KEY: adaToken }, { fetch });
+    const night = () => t.db.get("SELECT data FROM tasks WHERE json_extract(data, '$.title') = 'Night deploy'");
+    expect(await c('new', 'Night', 'deploy', '-p', 'WEB', '--due', '2026-11-10 02:00')).toMatchObject({
+      code: 1,
+      err: expect.stringContaining('The server is restarting.'),
+    });
+    expect(night()).toBeUndefined();
+    expect((await c('tasks')).code).toBe(1);
+    // --json shows no clock, so it needs none.
+    expect((await c('tasks', '--json')).code).toBe(0);
+    down = false;
+    expect((await c('new', 'Night', 'deploy', '-p', 'WEB', '--due', '2026-11-10 02:00')).code).toBe(0);
+    // Ada has no zone, nor has the workspace: UTC, not Los Angeles.
+    expect(JSON.parse(night().data).due).toBe('2026-11-10T02:00:00.000Z');
+  });
+
   it('shows history and events on the reader’s clock, not the writer’s', async () => {
     process.env.TZ = 'America/Los_Angeles';
     const t = setup();
