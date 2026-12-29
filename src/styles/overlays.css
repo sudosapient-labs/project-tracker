@@ -924,11 +924,13 @@
 .toast.out {
   animation: toastOut 0.16s ease both;
 }
+/* A toast is drawn on --text, the inverse of the page, so --green and --red (inks for the page)
+   don't show on it. Blue 60 reads on it in both themes. */
 .toast .i.ok {
-  color: var(--green);
+  color: var(--ss-blue-60);
 }
 .toast .i.bad {
-  color: var(--red);
+  color: var(--text-inv);
 }
 .toast .ta {
   color: var(--text-inv);

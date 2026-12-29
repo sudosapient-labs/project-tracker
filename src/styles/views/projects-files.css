@@ -257,8 +257,10 @@
   font-weight: 500;
   padding: 2px 5px;
   border-radius: var(--r-sm);
-  background: var(--c);
-  color: #fff;
+  /* The type's colour is the outline: the tones run from light to dark, so no one ink reads on all. */
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--c);
+  color: var(--text);
   text-transform: uppercase;
 }
 .fcard .fi {

@@ -48,6 +48,20 @@ export async function signOut(page) {
 /* Toast text appears in #toasts; wait for one containing `text`. */
 export const toastWith = (page, text) => expect(page.locator('#toasts .toast', { hasText: text }).first()).toBeVisible();
 
+/* WCAG contrast of an element's text (or an icon's ink) against the nearest background behind it. */
+export const contrast = el =>
+  el.evaluate(e => {
+    const rgba = c => c.match(/\d+(\.\d+)?/g).map(Number);
+    const lum = ([r, g, b]) => {
+      const f = v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    let on = e;
+    while (on.parentElement && rgba(getComputedStyle(on).backgroundColor)[3] === 0) on = on.parentElement;
+    const [a, b] = [lum(rgba(getComputedStyle(e).color)), lum(rgba(getComputedStyle(on).backgroundColor))];
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  });
+
 /* Every local change has reached the server (see <html data-sync>). */
 export async function synced(page) {
   await page.waitForTimeout(200);

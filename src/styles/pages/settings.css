@@ -128,9 +128,13 @@
   background: var(--c);
   display: grid;
   place-items: center;
-  color: #fff;
   box-shadow: 0 0 0 1px var(--border);
   transition: box-shadow var(--dur);
+}
+/* The tick sits on its own plate: a swatch can be any tone, light or dark. */
+.sw .i {
+  background: var(--surface);
+  color: var(--text);
 }
 .sw:hover {
   box-shadow: 0 0 0 1px var(--text-2);
