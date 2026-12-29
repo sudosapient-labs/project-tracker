@@ -1694,28 +1694,37 @@ A.share = el => {
   S.ui.shareQ = '';
   S.ui.errors.share = null;
   S.ui.pop = null;
-  openModal({ type: 'share', id });
+  openModal({ type: 'share', id, perm: 'Can edit' });
 };
 IN.shareQ = el => {
   S.ui.shareQ = el.value;
   if (S.ui.errors.share && el.value.trim()) S.ui.errors.share = null;
   render();
 };
+// The level for people added next. The dialog keeps it, as typing a name draws it again.
+IN.shareLevel = el => {
+  S.ui.modals[S.ui.modals.length - 1].perm = el.value;
+};
+/* List someone on a project with the level chosen in the share dialog (inside a mutate). */
+function listOn(p, mid, perm) {
+  p.members.push(mid);
+  p.perms = p.perms || {};
+  p.perms[mid] = perm;
+}
 A.shareAdd = el => {
   const p = proj(el.dataset.id);
   const m = mem(el.dataset.mid);
-  mutate(() => {
-    p.members.push(m.id);
-  });
+  const { perm } = S.ui.modals[S.ui.modals.length - 1];
+  mutate(() => listOn(p, m.id, perm));
   S.ui.shareQ = '';
   render();
-  toast(`${m.name} can now ${m.role === 'Guest' ? 'comment on' : 'edit'} ${p.name}`);
+  toast(`Shared with ${m.name}: ${perm}`);
 };
 A.shareInvite = () => {
   const m = S.ui.modals[S.ui.modals.length - 1];
   const p = proj(m.id);
   const v = ($('#share-in')?.value || '').trim();
-  const perm = $('#share-perm')?.value;
+  const { perm } = m;
   if (!v) {
     S.ui.errors.share = 'Enter a name or email';
     render();
@@ -1725,12 +1734,7 @@ A.shareInvite = () => {
   S.ui.errors.share = null;
   const ex = D().members.find(x => (x.email || '').toLowerCase() === v.toLowerCase() || x.name.toLowerCase() === v.toLowerCase());
   if (ex) {
-    if (!p.members.includes(ex.id))
-      mutate(() => {
-        p.members.push(ex.id);
-        p.perms = p.perms || {};
-        p.perms[ex.id] = perm;
-      });
+    if (!p.members.includes(ex.id)) mutate(() => listOn(p, ex.id, perm));
     S.ui.shareQ = '';
     render();
     toast(`Shared with ${ex.name}`);
@@ -1747,9 +1751,7 @@ A.shareInvite = () => {
   mutate(() => {
     const id = uid('m');
     D().members.push({ id, name: nm, email: v, role: 'Guest', team: p.team, title: 'Guest', c: '#6B7280', status: 'invited', last: null, tz: '—' });
-    p.members.push(id);
-    p.perms = p.perms || {};
-    p.perms[id] = perm;
+    listOn(p, id, perm);
   });
   S.ui.shareQ = '';
   render();

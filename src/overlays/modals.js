@@ -182,7 +182,7 @@ export function shareModal(m, H) {
     ${
       edit
         ? `<form class="col" style="gap:6px" data-submit="shareInvite"><div class="row" style="gap:6px"><div class="grow"><label class="sr" for="share-in">Invite by email</label><input class="input ${S.ui.errors.share ? 'is-error' : ''}" id="share-in" placeholder="Add people by name or email" value="${esc(S.ui.shareQ || '')}" data-in="shareQ" autofocus ${errAttrs('share-in', S.ui.errors.share)}></div>
-      <select class="select" id="share-perm" style="width:132px" aria-label="Permission">${PERMS.map(x => `<option ${x === 'Can edit' ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      <select class="select" id="share-perm" style="width:132px" data-in="shareLevel" aria-label="Permission">${PERMS.map(x => `<option ${x === m.perm ? 'selected' : ''}>${x}</option>`).join('')}</select>
       <button class="btn btn-primary" data-a="shareInvite" type="button">Invite</button></div>${fieldErr('share-in', S.ui.errors.share)}</form>`
         : ''
     }
