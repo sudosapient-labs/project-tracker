@@ -3,7 +3,6 @@ import { contrast, createMenu, openProject, ownerNow, signIn, toastWith, watchEr
 
 /* UI behaviour from the UI/UX audit (docs/audit/FINDINGS-ui-ux.md). Runs after the other journeys
    (the owner's password is whatever they left), or after 01-auth and 02-work alone. */
-test.describe.configure({ mode: 'serial' });
 
 test('a delete button reads at 4.5:1 or better, in light and in dark', async ({ page, request }) => {
   const errors = watchErrors(page);

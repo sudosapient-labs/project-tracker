@@ -7,9 +7,8 @@
    take (the bot can't edit that project, or the project already has a channel there: the table
    let several channels share a project) stays in the table and keeps working, until the channel is
    linked in the tracker or `/sudo project` changes it there. */
+import { seg } from '@sudosapient/client';
 import { SLACK_CHANNEL } from '@sudosapient/client/values';
-
-const seg = ref => encodeURIComponent(String(ref).trim());
 
 /* The key of the project `channel` is linked to, or null. */
 export async function channelProject(dir, store, channel) {
@@ -41,7 +40,7 @@ export async function linkChannel({ api, dir, store }, channel, project) {
    A channel whose alerts were off keeps them off (a link in the tracker turns them on). */
 export async function moveOldLinks({ api, dir, store, log = console }) {
   for (const { channel, project: key, kept } of store.channelLinks()) {
-    // Not the terminal chat's stand-in channel (chat.js), nor one offered before.
+    // Only real channels (not a DM), and not one offered before.
     if (kept || !SLACK_CHANNEL.test(channel)) continue;
     try {
       const projects = await dir.projects();

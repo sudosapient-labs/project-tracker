@@ -5,59 +5,17 @@
    REST API alike. */
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
-import { account, apiKey, keyClient, setup } from './helpers.js';
+import { account, apiKey, joinAs, keyClient, patch, project, put, setup, task as baseTask } from './helpers.js';
 import migrate from '../../server/migrations/013_repeat_links.js';
 import { fingerprint } from '../../server/sync/task-status.js';
 
-const project = (id, key, extra = {}) => ({
-  id,
-  key,
-  name: 'Project ' + key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const task = (id, pid, key, extra = {}) => ({
-  id,
-  key,
-  project: pid,
-  title: 'Water the plants',
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  due: null,
-  start: null,
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  estimate: null,
-  created: 1,
-  updated: 1,
-  order: 1,
-  recur: null,
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
+const task = (id, pid, key, extra) => baseTask(id, pid, { key, title: 'Water the plants', ...extra });
 
 /* Ada (Owner) and Bob (Member) on an open project WEB with a weekly task due Nov 20. */
 async function workspace() {
   const t = setup();
   const ada = await account(t);
-  await ada.c.sync([
-    put('members', { id: 'mbob', name: 'Bob Lee', email: 'bob@example.com', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' }),
-  ]);
-  const bob = (await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] })).c;
+  const bob = await joinAs(t, ada.c, 'mbob', 'Bob Lee', 'bob@example.com');
   await ada.c.sync([put('projects', project('pweb', 'WEB')), put('tasks', task('trec', 'pweb', 'WEB-201', { recur: 'Weekly', due: '2026-11-20' }))]);
   const key = async c => keyClient(t.app, await apiKey(c), { client: 'Test' });
   const get = id => t.repo.get('tasks', id);

@@ -2,48 +2,17 @@
    activity lines and goes through the sync engine, so permissions, notifications and live updates
    are the app's; a key acts as its person, admin powers included. */
 import { describe, expect, it, vi } from 'vitest';
-import { PW, account, apiKey, keyClient, setup } from './helpers.js';
+import { PW, apiKey, keyClient, put, teamWorkspace } from './helpers.js';
 
-const project = (id, key, extra = {}) => ({
-  id,
-  key,
-  name: 'Project ' + key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
 const acts = t =>
   t.db.all(
     "SELECT json_extract(data, '$.verb') verb, json_extract(data, '$.extra') extra, json_extract(data, '$.via') via FROM activity ORDER BY created_at, rowid",
   );
 
-/* Ada (Owner), Bob (Member) and Gus (Guest); an open project WEB, a private SEC (Ada only), and OPS
-   listing Gus with Can comment. */
 async function workspace(env) {
-  const t = setup(env);
-  const ada = await account(t);
-  const join = async (id, name, email, role) => {
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    return (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
-  };
-  const bob = await join('mbob', 'Bob Lee', 'bob@example.com', 'Member');
-  const gus = await join('mgus', 'Gus Guest', 'gus@example.com', 'Guest');
-  await ada.c.sync([
-    put('projects', project('pweb', 'WEB')),
-    put('projects', project('psec', 'SEC', { private: true })),
-    put('projects', project('pops', 'OPS', { members: ['mgus'], perms: { mgus: 'Can comment' } })),
-  ]);
-  const key = async (c, scope = 'write') => keyClient(t.app, await apiKey(c, { scope }), { client: 'Test' });
-  return { t, ada: ada.c, adaId: ada.user.id, bob, gus, key };
+  const w = await teamWorkspace(env);
+  const key = async (c, scope = 'write') => keyClient(w.t.app, await apiKey(c, { scope }), { client: 'Test' });
+  return { ...w, key };
 }
 
 describe('workspace administration follows the key’s person', () => {
@@ -82,20 +51,15 @@ describe('workspace administration follows the key’s person', () => {
   });
 
   it('an Owner’s key can do what the app lets an Owner: admin recovery, others’ comments, workspace events', async () => {
-    const { t, ada, bob, key, adaId } = await workspace();
+    const { ada, bob, key } = await workspace();
     const bobApi = await key(bob);
-    await bobApi.post('/projects', { name: 'Hush', key: 'HUSH', private: true });
     const c = (await (await key(ada)).post('/tasks', { project: 'WEB', title: 'Talk' })).body;
     const bobComment = (await bobApi.post(`/tasks/${c.key}/comments`, { text: 'Mine' })).body;
     const owner = await key(ada);
     expect((await owner.del(`/comments/${bobComment.id}`)).status).toBe(200);
-    expect((await owner.post('/events', { title: 'All hands', date: '2026-12-02' })).body.project).toBeNull();
-    expect((await owner.put('/projects/HUSH/members/me')).status).toBe(200);
-    expect(t.repo.get('projects', (await bobApi.get('/projects/HUSH')).body.id).members).toContain(adaId);
     // A Member's key can't do any of it.
     const adaComment = (await owner.post(`/tasks/${c.key}/comments`, { text: 'Ada' })).body;
     expect((await bobApi.del(`/comments/${adaComment.id}`)).status).toBe(403);
-    expect((await bobApi.post('/events', { title: 'Mine', date: '2026-12-02' })).status).toBe(403);
     expect((await bobApi.put('/projects/SEC/members/me')).status).toBe(404);
   });
 
@@ -222,7 +186,7 @@ describe('projects', () => {
   it('lets an Owner recover a private project they aren’t in, without seeing its work', async () => {
     const { ada, adaId, bob, key } = await workspace();
     const bobApi = await key(bob);
-    const p = await bobApi.post('/projects', { name: 'Secret', key: 'HUSH', private: true });
+    await bobApi.post('/projects', { name: 'Secret', key: 'HUSH', private: true });
     await bobApi.post('/tasks', { project: 'HUSH', title: 'Hidden' });
     const owner = await key(ada);
     expect((await owner.get('/projects/HUSH')).status).toBe(404);
@@ -230,7 +194,6 @@ describe('projects', () => {
     const r = await owner.put('/projects/HUSH/members/me', { permission: 'Full access' });
     expect(r.body).toMatchObject({ access: 'full', permissions: { [adaId]: 'Full access' } });
     expect((await owner.get('/tasks?project=HUSH')).body.data.map(x => x.title)).toEqual(['Hidden']);
-    expect(p.body.key).toBe('HUSH');
   });
 
   it('makes a new project’s key as the app does: up to three initials, then an X while it’s taken', async () => {

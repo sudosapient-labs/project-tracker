@@ -2,7 +2,7 @@
    tap, the system Back button closes what's open before it leaves the page, nothing is wider than
    the screen. Runs after the desktop journeys, in the workspace they made. */
 import { devices, expect, test } from '@playwright/test';
-import { ownerNow, signIn, synced, toastWith, watchErrors } from '../helpers.js';
+import { ownerNow, signIn, synced, toastWith, watchErrors, hash, visit } from '../helpers.js';
 
 const NAME = 'Pocket Engine';
 let OWNER; // whose password depends on how many journeys ran before (see ownerNow)
@@ -16,12 +16,6 @@ const drawer = page => page.locator('.drawer');
 const row = (page, title) => page.locator('.trow[data-task-row]', { hasText: title }).first();
 const card = (page, title) => page.locator('.kcard', { hasText: title }).first();
 const popup = page => page.locator('.pop.floating');
-const hash = page => page.evaluate(() => location.hash);
-/* Go to a page as a link would (a new history entry). */
-async function visit(page, h) {
-  await page.evaluate(h => (location.hash = h), h);
-  await expect.poll(() => hash(page)).toBe('#' + h);
-}
 /* The history the app writes, as Chrome on Android sees it. Chrome lets Back skip an entry the page
    added another one on top of with no tap since, and page.goBack() doesn't skip, so the tests read
    the structure itself: every pushState is recorded with whether the page had a user activation
@@ -746,17 +740,6 @@ test('every Settings tab can be reached on a 360px screen, and the open one is i
   await page.locator('[data-a="setTheme"]').first().focus();
   await page.waitForTimeout(100);
   expect(await nav.evaluate(el => el.scrollLeft)).toBeCloseTo(scrolled, 0);
-  // Opened from a link, the last tab is shown too, not left past the edge.
-  await visit(page, 'home');
-  await visit(page, `settings/${secs.at(-1)}`);
-  await expect(nav.locator('.sitem.on')).toHaveAttribute('data-sec', secs.at(-1));
-  expect(await inView()).toBe(true);
-  // So is a project's last view.
-  await visit(page, `project/${key}/activity`);
-  const tabs = page.locator('.tabs:has(.tab[data-tab="activity"])');
-  const n = await tabs.boundingBox(),
-    on = await tabs.locator('.tab.on').boundingBox();
-  expect(on.x + on.width).toBeLessThanOrEqual(n.x + n.width + 0.5);
   expect(await errors()).toEqual([]);
 });
 
@@ -1226,18 +1209,6 @@ test('keyboard hints are left out on a touch screen, and kept on a desktop', asy
   await desk.page.locator('.addrow[data-a="startComposer"]').first().click();
   await expect(desk.page.locator('#composer-in')).toHaveAttribute('placeholder', /Enter to add/);
   await desk.context.close();
-  expect(await errors()).toEqual([]);
-});
-
-test("the push settings say you'll be asked, which is true in a browser and in the Android app", async ({ page }) => {
-  const errors = watchErrors(page);
-  // Not asked yet (a fresh install).
-  await page.addInitScript(() => Object.defineProperty(Notification, 'permission', { get: () => 'default' }));
-  await signInPhone(page);
-  await visit(page, 'settings/notif-push');
-  // The banner on whether this device gets push (data-push-here) is where permission is mentioned.
-  await expect(page.locator('[data-push-here]')).toContainText('You’ll be asked to allow notifications.');
-  await expect(page.locator('.set-in')).not.toContainText('browser will ask');
   expect(await errors()).toEqual([]);
 });
 

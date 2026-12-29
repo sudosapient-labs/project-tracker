@@ -158,8 +158,7 @@ by id, email, full name, a unique first name, or `me`. 🔑 Owners and Admins on
 |               | `GET /activity`                                                                         | The activity feed (`project`), newest first                                                      |
 | Search        | `GET /search?q=`                                                                        | Tasks, projects and people                                                                       |
 
-People can be given as an id, an email, a full name, a unique first name, or `me`. A start or due
-is `YYYY-MM-DD` for all day, or an ISO 8601 date-time **with a zone** for a time of day
+A start or due is `YYYY-MM-DD` for all day, or an ISO 8601 date-time **with a zone** for a time of day
 (`2026-11-09T23:59+05:30` or `…Z`); a date-time without a zone is refused, since it would be a
 different moment on different clocks. Times are stored and returned in UTC
 (`2026-11-09T18:29:00.000Z`): show them in the reader's time zone, not by cutting the string. See

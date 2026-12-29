@@ -448,5 +448,5 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
   /* Shutting down: end every live-update stream so the HTTP server can close. */
   const closeAll = () => [...conns].forEach(k => k.close());
 
-  return { apply, removeAccount, publish, connect, disconnect, disconnectSession, closeAll, connections: () => conns.size };
+  return { apply, removeAccount, publish, connect, disconnect, disconnectSession, closeAll };
 }

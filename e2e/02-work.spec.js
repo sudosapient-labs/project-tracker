@@ -1,5 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET as OWNER, openProject, signIn, synced, toastWith, watchErrors, openMore, createMenu, expectProjectListed } from './helpers.js';
+import {
+  OWNER_AFTER_RESET as OWNER,
+  openProject,
+  signIn,
+  synced,
+  toastWith,
+  watchErrors,
+  openMore,
+  createMenu,
+  expectProjectListed,
+  project,
+  task,
+} from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -140,51 +152,11 @@ test('quick edit keeps descriptions intact: plain text decoded, formatting left 
   await signIn(page, OWNER);
   await expect(page.locator('.side')).toBeVisible();
   const headers = { 'x-requested-with': 'sudo-sapient' };
-  const now = Date.now();
-  const taskOp = (id, n, title, desc) => ({
-    c: 'tasks',
-    id,
-    k: 'put',
-    v: {
-      id,
-      key: `QE-${n}`,
-      project: 'pqe',
-      title,
-      status: 'todo',
-      assignee: null,
-      priority: 'none',
-      labels: [],
-      subtasks: [],
-      attachments: [],
-      deps: [],
-      desc,
-      created: now,
-      updated: now,
-      order: n,
-    },
-  });
   const RICH = '<ul><li>Gears</li><li>Levers &amp; <a href="https://example.com/cams">cams</a></li></ul>';
   const ops = [
-    {
-      c: 'projects',
-      id: 'pqe',
-      k: 'put',
-      v: {
-        id: 'pqe',
-        key: 'QE',
-        name: 'Quick edits',
-        icon: 'code',
-        color: 'teal',
-        status: 'active',
-        team: '',
-        lead: null,
-        members: [],
-        desc: '',
-        milestones: [],
-      },
-    },
-    taskOp('tqe1', 1, 'Plain ampersand', '<p>a &amp; b</p>'),
-    taskOp('tqe2', 2, 'Formatted list', RICH),
+    project('pqe', 'QE', { name: 'Quick edits' }),
+    task('tqe1', 'pqe', 'QE-1', 'Plain ampersand', { desc: '<p>a &amp; b</p>' }),
+    task('tqe2', 'pqe', 'QE-2', 'Formatted list', { desc: RICH, order: 2 }),
   ];
   expect((await page.request.post('/api/sync', { headers, data: { ops } })).ok()).toBe(true);
   const descOf = async id => (await (await page.request.get('/api/bootstrap')).json()).data.tasks.find(t => t.id === id).desc;

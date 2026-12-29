@@ -1,15 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { totpAt } from '../server/lib/crypto.js';
-import { OWNER_AFTER_RESET, signIn, signOut, synced, toastWith, watchErrors } from './helpers.js';
+import { OWNER_AFTER_RESET, signIn, signOut, synced, toastWith, watchErrors, openSettings } from './helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
 const OWNER = { ...OWNER_AFTER_RESET };
 const section = (page, sec) => page.locator(`.set-nav [data-sec="${sec}"]`).click();
-const openSettings = async (page, sec) => {
-  await page.locator('.side [data-r="settings"]').first().click();
-  await section(page, sec);
-};
 
 test('profile, workspace and preferences are saved to the account, not the browser', async ({ page, browser }) => {
   const errors = watchErrors(page);

@@ -5,7 +5,7 @@ import { LABELS, PRIOS, PSTAT, REACTIONS, RECUR, STATUSES } from '../core/consta
 import { D, S, canEdit, me, mem, pColor, people, proj, task, visibleProjects } from '../core/store.js';
 import { av, avStack, prIcon, seg, stIcon } from '../ui/helpers.js';
 import { focusKey, render } from '../shell/render.js';
-import { FIELDS, viewOf } from '../shell/view-engine.js';
+import { FIELDS, GROUPS, SORTS, viewOf } from '../shell/view-engine.js';
 import { TCOLS } from '../views/table.js';
 import { dayItems, startOfWeek } from '../views/calendar.js';
 import { ctxMenu } from './context-menu.js';
@@ -55,7 +55,7 @@ export function placePop() {
     h = el.offsetHeight;
   let x = p.x,
     y = p.y;
-  if (x + w > innerWidth - 8) x = Math.max(8, (p.right ? p.x : p.x + (p.w || 0)) - w);
+  if (x + w > innerWidth - 8) x = Math.max(8, p.x + (p.w || 0) - w);
   if (y + h > innerHeight - 8) y = Math.max(8, (p.top != null ? p.top - 4 : p.y) - h);
   el.style.left = x + 'px';
   el.style.top = y + 'px';
@@ -73,7 +73,7 @@ export function tgt(p) {
    moves or removes one. */
 export const popSub = p => task(p.id)?.subtasks.find(s => s.id === p.sid);
 /* Current value behind a date popover: a task start/due, a subtask due or a form field. */
-export function dateVal(p) {
+function dateVal(p) {
   return (p.field === 'subdue' ? popSub(p)?.due : tgt(p)?.[p.field]) || null;
 }
 /* What an open menu or Share dialog is about was deleted meanwhile, by someone else: close it, as
@@ -99,13 +99,13 @@ export function dpHead(p) {
   const state = dateDirty(p) ? `<span class="dp-state dirty">Unsaved</span>` : v ? `<span class="dp-state ok">${ic('check', 12)}Saved</span>` : '';
   return `<div class="dp-head"><span class="dp-sum trunc">${sum}</span>${state}</div>`;
 }
-export function popList(items, opt = {}) {
+function popList(items, opt = {}) {
   const q = (S.ui.pop.q || '').toLowerCase();
   const list = items.filter(it => !q || it.name.toLowerCase().includes(q));
   return `${opt.search ? `<div class="pin"><input data-pop-q data-in="popQ" id="pop-q" placeholder="${opt.search}" value="${esc(S.ui.pop.q || '')}" aria-label="${opt.search}"></div>` : ''}
     ${list.map(it => `<button class="mi" data-a="${it.act || 'popPick'}" data-v="${esc(it.id)}" role="menuitemradio" aria-checked="${!!it.on}">${it.html || ''}<span class="trunc">${esc(it.name)}</span>${it.kbd ? `<span class="r"><kbd>${it.kbd}</kbd></span>` : ''}${it.on ? `<span class="ck">${ic('check', 14)}</span>` : ''}</button>`).join('') || `<div class="mi faint" style="cursor:default">No matches</div>`}`;
 }
-export function miniCal(p, val) {
+function miniCal(p, val) {
   const m = parse(p.m);
   const first = new Date(m.getFullYear(), m.getMonth(), 1);
   const start = startOfWeek(first);
@@ -123,6 +123,20 @@ export function miniCal(p, val) {
       })
       .join('')}</div></div>`;
 }
+/* Who a task or subtask can be assigned to, `who` ticked. */
+const peopleOpts = who => [
+  { id: '', name: 'Unassigned', html: av(null, 'sm', false), on: !who },
+  ...people().map(m => ({ id: m.id, name: m.name + (m.id === D().me ? ' (you)' : ''), html: av(m.id, 'sm', false), on: who === m.id })),
+];
+/* The values filter `f` (the view's `i`th) can take, as checkboxes. */
+const valueBoxes = (key, i, f, style = '') =>
+  FIELDS[f.f]
+    .opts()
+    .map(
+      o =>
+        `<label class="mi" style="cursor:pointer${style}"><input type="checkbox" class="check" data-a="fToggleVal" data-key="${key}" data-i="${i}" data-v="${o.id}" ${f.v.includes(o.id) ? 'checked' : ''}>${o.html || ''}${esc(o.name)}</label>`,
+    )
+    .join('');
 export function popHtml(p) {
   let inner = '',
     cls = '',
@@ -136,13 +150,7 @@ export function popHtml(p) {
     case 'subassignee': {
       const sb = popSub(p);
       if (!sb) break;
-      inner = popList(
-        [
-          { id: '', name: 'Unassigned', html: av(null, 'sm', false), on: !sb.assignee },
-          ...people().map(m => ({ id: m.id, name: m.name + (m.id === D().me ? ' (you)' : ''), html: av(m.id, 'sm', false), on: sb.assignee === m.id })),
-        ],
-        { search: 'Assign subtask to…' },
-      );
+      inner = popList(peopleOpts(sb.assignee), { search: 'Assign subtask to…' });
       break;
     }
     case 'status':
@@ -152,13 +160,7 @@ export function popHtml(p) {
       inner = popList(PRIOS.map(x => ({ id: x.id, name: x.name, html: prIcon(x.id), on: t?.priority === x.id })));
       break;
     case 'assignee':
-      inner = popList(
-        [
-          { id: '', name: 'Unassigned', html: av(null, 'sm', false), on: !t?.assignee },
-          ...people().map(m => ({ id: m.id, name: m.name + (m.id === D().me ? ' (you)' : ''), html: av(m.id, 'sm', false), on: t?.assignee === m.id })),
-        ],
-        { search: 'Assign to…' },
-      );
+      inner = popList(peopleOpts(t?.assignee), { search: 'Assign to…' });
       break;
     case 'labels':
       inner = popList(
@@ -282,17 +284,8 @@ export function popHtml(p) {
       const v = viewOf(p.key);
       inner =
         `<div class="mh">Sort by</div>` +
-        [
-          ['manual', 'Manual'],
-          ['priority', 'Priority'],
-          ['due', 'Due date'],
-          ['start', 'Start date'],
-          ['title', 'Title'],
-          ['status', 'Status'],
-          ['assignee', 'Assignee'],
-          ['created', 'Created'],
-          ['updated', 'Last updated'],
-        ]
+        Object.entries(SORTS)
+          .filter(([k]) => k !== 'estimate' && k !== 'project')
           .map(
             ([k, n]) =>
               `<button class="mi" data-a="setSort" data-key="${p.key}" data-v="${k}">${n}${v.sort.f === k ? `<span class="ck">${ic('check', 14)}</span>` : ''}</button>`,
@@ -317,16 +310,9 @@ export function popHtml(p) {
       const v = viewOf(p.key);
       inner =
         `<div class="mh">Group by</div>` +
-        [
-          ['status', 'Status', 'circle-dot'],
-          ['priority', 'Priority', 'signal-high'],
-          ['assignee', 'Assignee', 'user'],
-          ['project', 'Project', 'folder'],
-          ['due', 'Due date', 'calendar'],
-          ['none', 'No grouping', 'minus'],
-        ]
+        Object.entries(GROUPS)
           .map(
-            ([k, n, i]) =>
+            ([k, [n, i]]) =>
               `<button class="mi" data-a="setGroup" data-key="${p.key}" data-v="${k}">${ic(i, 15)}${n}${v.group === k ? `<span class="ck">${ic('check', 14)}</span>` : ''}</button>`,
           )
           .join('');
@@ -354,15 +340,7 @@ export function popHtml(p) {
       const v = viewOf(p.key);
       const f = v.filters[p.i];
       if (!f) break;
-      inner =
-        `<div class="mh">${FIELDS[f.f].name} ${f.op === 'not' ? 'is not' : 'is'}</div>` +
-        FIELDS[f.f]
-          .opts()
-          .map(
-            o =>
-              `<label class="mi" style="cursor:pointer"><input type="checkbox" class="check" data-a="fToggleVal" data-key="${p.key}" data-i="${p.i}" data-v="${o.id}" ${f.v.includes(o.id) ? 'checked' : ''}>${o.html || ''}${esc(o.name)}</label>`,
-          )
-          .join('');
+      inner = `<div class="mh">${FIELDS[f.f].name} ${f.op === 'not' ? 'is not' : 'is'}</div>` + valueBoxes(p.key, p.i, f);
       break;
     }
     case 'daylist': {
@@ -418,7 +396,7 @@ export function popHtml(p) {
   if (!inner) return '';
   return `<div class="pop floating ${cls} ${S.ui.fx.pop ? 'enter' : ''}" role="menu" style="left:${p.x}px;top:${p.y}px;${style}" data-pop-root>${inner}</div>`;
 }
-export function filterBuilder(p) {
+function filterBuilder(p) {
   const v = viewOf(p.key);
   const rows = v.filters
     .map((f, i) => {
@@ -433,7 +411,7 @@ export function filterBuilder(p) {
       <select class="select" data-in="fOp" data-key="${p.key}" data-i="${i}" aria-label="Operator"><option value="is" ${f.op === 'is' ? 'selected' : ''}>is</option><option value="not" ${f.op === 'not' ? 'selected' : ''}>is not</option></select>
       <button class="valbtn" data-a="fEdit" data-i="${i}" aria-expanded="${open}"><span class="trunc grow">${names.length ? esc(names.join(', ')) : '<span class="faint">Select…</span>'}</span>${ic('chevron-down', 12)}</button>
       <button class="ibtn ibtn-xs" data-a="rmFilter" data-key="${p.key}" data-i="${i}" aria-label="Remove filter">${ic('trash-2', 13)}</button></div>
-      ${open ? `<div style="margin-left:50px;border:1px solid var(--border);border-radius:var(--r);padding:4px;max-height:200px;overflow:auto">${opts.map(o => `<label class="mi" style="cursor:pointer;min-height:28px"><input type="checkbox" class="check" data-a="fToggleVal" data-key="${p.key}" data-i="${i}" data-v="${o.id}" ${f.v.includes(o.id) ? 'checked' : ''}>${o.html || ''}${esc(o.name)}</label>`).join('')}</div>` : ''}`;
+      ${open ? `<div style="margin-left:50px;border:1px solid var(--border);border-radius:var(--r);padding:4px;max-height:200px;overflow:auto">${valueBoxes(p.key, i, f, ';min-height:28px')}</div>` : ''}`;
     })
     .join('');
   return `<div class="mh fb-h">Filter by${v.filters.length ? `<button class="btn btn-sm btn-ghost" data-a="clearFilters" data-key="${p.key}">Clear all</button>` : ''}</div>

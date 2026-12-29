@@ -3,7 +3,6 @@ import { ownerNow, signIn, watchErrors } from './helpers.js';
 
 /* UI behaviour from the UI/UX audit (docs/audit/FINDINGS-ui-ux.md). Runs after the other journeys
    (the owner's password is whatever they left), or after 01-auth alone. */
-test.describe.configure({ mode: 'serial' });
 
 test('the workspace activity feed lists days newest first, whatever order it arrives in', async ({ page, request }) => {
   const errors = watchErrors(page);

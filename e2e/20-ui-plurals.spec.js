@@ -3,7 +3,6 @@ import { ownerNow, signIn, watchErrors } from './helpers.js';
 
 /* UI behaviour from the UI/UX audit (docs/audit/FINDINGS-ui-ux.md). Runs after the other journeys
    (the owner's password is whatever they left), or after 01-auth alone. */
-test.describe.configure({ mode: 'serial' });
 
 test('a count of one reads in the singular: 1 member, 1 project', async ({ page, request }) => {
   const errors = watchErrors(page);

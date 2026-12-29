@@ -1,6 +1,6 @@
 /* The agent's tracker tools: LangChain tools over /api/v1, run as the person who asked.
 
-   Every tool the MCP server has (@sudosapient/mcp/tools, the same 39 as Claude or Cursor get) is
+   Every tool the MCP server has (@sudosapient/mcp/tools, the same 38 as Claude or Cursor get) is
    here, so the agent can do in Slack whatever the person could with the API: tasks with every field,
    subtasks and their notes, comments and reactions, projects (templates, milestones, sharing, the
    Slack channel), teams, members, files, events, views, notifications, settings, the workspace and
@@ -14,7 +14,7 @@
    only add what Slack needs on top: a private project's work is shown only in a DM, or in a private
    channel linked to that project (shownHere), and a refusal reads as one ("Not allowed: …").
 
-   Runtime context (passed per run by agent.js; see `contextSchema` there):
+   Runtime context (passed per run by agent.js):
      api        tracker client acting for the requester (Sudo-Acting-For), labelled "Slack" for
                 Activity ("Ada via Slack"), and set to the requester's time zone
      tz         the requester's time zone (clock.js): every date the model reads or sends is on it
@@ -27,16 +27,16 @@
      card       the card (a json-render spec) show_card set for the reply, if any */
 import { tool } from 'langchain';
 import * as z from 'zod';
+import { seg } from '@sudosapient/client';
 import { compareDue, label, parseZoned } from '@sudosapient/client/dates';
 import { STATUSES, ids } from '@sudosapient/client/values';
-import { TOOLS as MCP, Incomplete, checkArgs, fence, isAdmin as adminTool, isWrite, tzOf, useTimeZone } from '@sudosapient/mcp/tools';
+import { TOOLS as MCP, Incomplete, checkArgs, fence, isAdmin as adminTool, tzOf, useTimeZone } from '@sudosapient/mcp/tools';
 import { canManageProject } from '@sudosapient/client/access';
 import { COMMENT, EDIT, VIEW, isAdmin, level, shownHere } from './people.js';
 import { CARD_GUIDE, cardSpec, renderCard } from './slack/cards.js';
 import { DATE_ARGS } from './slack/format.js';
 
 const STATUS = ids(STATUSES);
-const seg = ref => encodeURIComponent(String(ref).trim());
 const compact = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && v !== false && !(Array.isArray(v) && !v.length)));
 
 /* A refusal the model should read and explain, not an error that stops the run. */
@@ -159,22 +159,9 @@ const footer = ctx => `\n\n—\nRequested by ${ctx.requester.name} in Slack${ctx
 /* ---------- the MCP tools, as they are ---------- */
 
 /* MCP tools with a Slack version above. */
-const SLACK_VERSIONS = new Set([
-  'search',
-  'get_task',
-  'list_tasks',
-  'list_projects',
-  'summarise_project',
-  'list_members',
-  'create_task',
-  'update_task',
-  'complete_task',
-  'assign',
-  'comment',
-]);
-/* Every write tool, and the ones only Owners and Admins are offered (agent.js hides them from
-   everyone else; the tracker refuses them anyway). */
-export const WRITE_TOOLS = Object.keys(MCP).filter(n => isWrite(MCP[n]));
+const SLACK_VERSIONS = new Set(['search', 'list_tasks', 'list_projects', 'list_members', 'create_task', 'update_task', 'complete_task', 'assign', 'comment']);
+/* The tools only Owners and Admins are offered (agent.js hides them from everyone else; the tracker
+   refuses them anyway). */
 export const ADMIN_TOOLS = new Set(Object.keys(MCP).filter(n => adminTool(MCP[n])));
 
 /* Reads across projects: what they return may come from any project the requester can open, so in a
@@ -236,8 +223,8 @@ async function runMcp(ctx, name, a) {
     ctx.touched.push(out.key);
   }
   if (name === 'edit_subtasks') ctx.touched.push(a.key);
-  // Projects, channel links, sharing and members change what the directory knows.
-  if (/project|share|member|team|bot|delete|duplicate|undelete|request_access/.test(name)) ctx.dir.refresh?.();
+  // Projects, channel links, sharing and members change what the directory knows (a summary only reads).
+  if (name !== 'summarise_project' && /project|share|member|team|bot|delete|duplicate|undelete|request_access/.test(name)) ctx.dir.refresh?.();
   return out;
 }
 
@@ -260,16 +247,6 @@ export const TRACKER_TOOLS = [
       note: hidden ? HIDDEN_HERE : null,
     });
   }),
-
-  make(
-    'get_task',
-    'A task with its description, subtasks, recent comments and activity.' + UNTRUSTED,
-    z.object({ key: z.string().describe('Task key, e.g. WEB-12') }),
-    async (ctx, { key }) => {
-      await taskFor(ctx, key);
-      return MCP.get_task.run(ctx.api, { key });
-    },
-  ),
 
   make(
     'list_tasks',
@@ -325,16 +302,6 @@ export const TRACKER_TOOLS = [
         }),
       );
   }),
-
-  make(
-    'summarise_project',
-    'Project health: counts by status, overdue, unassigned, next due.' + UNTRUSTED,
-    z.object({ project: z.string() }),
-    async (ctx, { project }) => {
-      const p = await projectFor(ctx, project);
-      return MCP.summarise_project.run(ctx.api, { project: p.key });
-    },
-  ),
 
   make('list_members', 'People in the workspace, to pick assignees.' + UNTRUSTED, z.object({}), async ctx => {
     const guest = ctx.requester.role === 'Guest';

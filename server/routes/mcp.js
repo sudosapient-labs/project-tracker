@@ -10,7 +10,7 @@ import { ACTING_FOR_HEADER, readKey } from '../api/keys.js';
 import { isAdminRole } from '../../src/core/access.js';
 
 const MIN = 60_000;
-export const HOSTED_RETRY = { retries: 2, maxDelay: 20_000, maxTotal: 20_000 };
+const HOSTED_RETRY = { retries: 2, maxDelay: 20_000, maxTotal: 20_000 };
 
 export function mcpRoutes({ request, limit }) {
   const r = new Hono();

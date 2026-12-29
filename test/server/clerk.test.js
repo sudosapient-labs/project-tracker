@@ -140,8 +140,7 @@ describe('signing in with Clerk', () => {
     expect(eve.status).toBe(201);
     expect(eve.body.user).toMatchObject({ id: 'meve', name: 'Eve', role: 'Admin', verified: true });
 
-    const link = (await ada.c.post('/api/workspace/invite-link')).body;
-    const join = String(link.link || link.url || '').split('#join/')[1];
+    const join = (await ada.c.post('/api/workspace/invite-link')).body.link.split('#join/')[1];
     const joe = await exchange(t.client(), clerkToken({ sub: 'user_joe' }), { join });
     expect(joe.status).toBe(201);
     expect(joe.body.user.role).toBe('Member');
@@ -177,8 +176,7 @@ describe('signing in with Clerk', () => {
   it('takes an unverified account from whoever signed up with the address before handing it over', async () => {
     const t = clerkSetup({ user_eve: { email: 'eve@example.com', first: 'Eve' } });
     const ada = await account(t.plain);
-    const link = (await ada.c.post('/api/workspace/invite-link')).body;
-    const join = String(link.link || link.url || '').split('#join/')[1];
+    const join = (await ada.c.post('/api/workspace/invite-link')).body.link.split('#join/')[1];
     // Before Clerk, someone with the join link signed up as eve@ with a password and never proved the address.
     const squatter = t.plain.client();
     const s = await squatter.post('/api/auth/signup', { name: 'Not Eve', email: 'eve@example.com', password: PW, join });
@@ -385,8 +383,7 @@ describe('Clerk mode', () => {
     const t = clerkSetup({ user_ada: { email: 'ada@example.com', first: 'Ada' }, user_joe: { email: 'joe@example.com' } });
     const ada = t.client();
     expect((await exchange(ada, clerkToken())).body.user.role).toBe('Owner');
-    const link = (await ada.post('/api/workspace/invite-link')).body;
-    const join = String(link.link || link.url || '').split('#join/')[1];
+    const join = (await ada.post('/api/workspace/invite-link')).body.link.split('#join/')[1];
     const joe = t.client();
     const j = await exchange(joe, clerkToken({ sub: 'user_joe', sid: 'sess_joe' }), { join });
     expect(j.body.user.role).toBe('Member');

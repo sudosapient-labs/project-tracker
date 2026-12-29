@@ -18,16 +18,18 @@ async function setup(channels = {}) {
   const w = await tracker();
   const slack = fakeSlack({ channels });
   const h = await harness(w, { slack });
-  const alerts = projectAlerts({
-    api: w.api,
-    store: h.store,
-    slack,
-    dir: directory(w.api, { ttl: 0 }),
-    reader: slackContext(slack, { botUserId: 'UBOT', botName: 'Sudo Tracker' }),
-    log: { error: e => Promise.reject(e) },
-  });
+  const start = () =>
+    projectAlerts({
+      api: w.api,
+      store: h.store,
+      slack,
+      dir: directory(w.api, { ttl: 0 }),
+      reader: slackContext(slack, { botUserId: 'UBOT', botName: 'Sudo Tracker' }),
+      log: { error: e => Promise.reject(e) },
+    });
+  const alerts = start();
   const posts = () => slack.of('chat.postMessage').filter(m => !m.thread_ts);
-  return { w, h, slack, alerts, posts };
+  return { w, h, slack, alerts, start, posts };
 }
 
 describe('project alerts', () => {
@@ -144,21 +146,13 @@ describe('project alerts', () => {
   });
 
   it('pick up where they left off after a restart, without repeating', async () => {
-    const { w, h, slack, posts } = await setup();
+    const { w, h, start, posts } = await setup();
     await run(h, 'project ops');
     await run(h, 'alerts on');
-    const again = () =>
-      projectAlerts({
-        api: w.api,
-        store: h.store,
-        slack,
-        dir: directory(w.api, { ttl: 0 }),
-        reader: slackContext(slack, { botUserId: 'UBOT', botName: 'Sudo Tracker' }),
-      });
     await w.api.post('/tasks', { project: 'OPS', title: 'First' });
-    await again().tick();
+    await start().tick();
     await w.api.post('/tasks', { project: 'OPS', title: 'Second' });
-    await again().tick();
+    await start().tick();
     expect(posts().map(p => p.text.includes('First'))).toEqual([true, false]);
     expect(posts()[1].text).toContain('Second');
   });

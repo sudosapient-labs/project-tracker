@@ -47,7 +47,6 @@ export async function api(method, url, body, { keepalive = false, signal = undef
 }
 export const get = url => api('GET', url);
 export const post = (url, body = {}) => api('POST', url, body);
-export const put = (url, body = {}) => api('PUT', url, body);
 export const patch = (url, body = {}) => api('PATCH', url, body);
 export const del = url => api('DELETE', url);
 

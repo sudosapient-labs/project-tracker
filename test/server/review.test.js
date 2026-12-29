@@ -1,102 +1,50 @@
 /* Regression tests for the security and production-readiness review (H1–H3, M1–M7, L1–L13). */
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
-import { PW, account, code, setup } from './helpers.js';
+import {
+  PW,
+  account,
+  boot,
+  code,
+  del,
+  joinAs,
+  listen,
+  oks as res,
+  oldDb,
+  patch,
+  project as baseProject,
+  put,
+  setup,
+  task as baseTask,
+  tokenOf,
+  upload,
+} from './helpers.js';
 import { loadConfig } from '../../server/config.js';
 import { openDb } from '../../server/db.js';
 import { createApp } from '../../server/app.js';
 import { createMailer } from '../../server/lib/mailer.js';
 import { housekeep, runDigests } from '../../server/jobs.js';
 
-const project = (id, extra = {}) => ({
-  id,
-  key: id.toUpperCase().replace(/\d/g, d => 'ABCDEFGHIJ'[d]),
-  name: 'Project ' + id,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
+const project = (id, extra) =>
+  baseProject(
+    id,
+    id.toUpperCase().replace(/\d/g, d => 'ABCDEFGHIJ'[d]),
+    { name: 'Project ' + id, ...extra },
+  );
 let n = 500;
-const task = (id, pid, extra = {}) => ({
-  id,
-  key: `X-${++n}`,
-  project: pid,
-  title: 'Task ' + id,
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
-const del = (c, id) => ({ c, id, k: 'del' });
-const res = r => r.body.results.map(x => x.ok);
-const boot = async c => (await c.get('/api/bootstrap')).body.data;
-const tokenOf = (link, kind) => link.split(`#${kind}/`)[1];
+const task = (id, pid, extra) => baseTask(id, pid, { key: `X-${++n}`, ...extra });
 const MIN = 60_000;
 
 /* Ada (Owner), Bob (Member), Cat (Admin) and Gus (Guest), all signed in. */
 async function people(env = {}, deps = {}) {
   const t = setup(env, deps);
   const ada = await account(t);
-  const join = async (id, name, email, role) => {
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    return (await account(t, { name, email, invite: tokenOf(t.lastLink(email), 'invite') })).c;
-  };
+  const join = (...who) => joinAs(t, ada.c, ...who);
   const bob = await join('mbob', 'Bob Lee', 'bob@example.com', 'Member');
   const cat = await join('mcat', 'Cat Admin', 'cat@example.com', 'Admin');
   const gus = await join('mgus', 'Gus Guest', 'gus@example.com', 'Guest');
   return { t, ada: ada.c, adaId: ada.user.id, bob, cat, gus };
-}
-async function upload(t, c, q, body = 'bytes', type = 'text/plain') {
-  const r = await t.app.request(`/api/files?${new URLSearchParams(q)}`, {
-    method: 'POST',
-    headers: { 'x-requested-with': 'sudo-sapient', 'content-type': type, cookie: c.cookie },
-    body,
-    ...(body instanceof ReadableStream ? { duplex: 'half' } : {}),
-  });
-  return { status: r.status, body: await r.json() };
-}
-function listen(t, ...uids) {
-  const seen = Object.fromEntries(uids.map(u => [u, []]));
-  for (const uid of uids)
-    t.engine.connect(
-      { uid, sessionId: 's-' + uid, clientId: 'tab-' + uid },
-      (e, d) => e === 'changes' && seen[uid].push(...d),
-      () => {},
-    );
-  return seen;
-}
-/* A database file with the migrations before `upto` applied, ready for rows written the old way. */
-function oldDb(upto) {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ss-mig-')), 'db.sqlite');
-  const migs = path.resolve('server/migrations');
-  const raw = new DatabaseSync(file);
-  raw.exec('CREATE TABLE schema_migrations (name TEXT PRIMARY KEY, applied_at INTEGER NOT NULL)');
-  for (const f of fs.readdirSync(migs).filter(f => f < upto)) {
-    raw.exec(fs.readFileSync(path.join(migs, f), 'utf8'));
-    raw.prepare('INSERT INTO schema_migrations VALUES (?, 0)').run(f);
-  }
-  return { file, raw };
 }
 
 const HOSTILE =

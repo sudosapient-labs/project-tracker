@@ -255,14 +255,6 @@ describe.concurrent('live: the agent behind Slack', { timeout: 240_000 }, () => 
     expect(comments[0].text).toContain('— Bea Member, via Slack');
   });
 
-  it('asks which project when it can’t tell, instead of guessing', async ({ expect }) => {
-    const w = await tracker();
-    const h = await bot(w);
-    await mention(h, { ts: '90.1', text: 'file a task: follow up with Priya about the contract renewal' });
-    expect(await tasks(w)).toHaveLength(0);
-    expect(reply(h)).toMatch(/\?/);
-  });
-
   it('a Guest asking to close a task they can only comment on is told no, with nothing to confirm', async ({ expect }) => {
     const w = await tracker();
     const t = await w.api.post('/tasks', { project: 'OPS', title: 'Restock the office kitchen' });

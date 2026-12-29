@@ -1,6 +1,3 @@
-/* =====================================================================
-   SETTINGS · AUTH · ONBOARDING · DESIGN SYSTEM · SYSTEM STATES
-   ===================================================================== */
 import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
 import { APP_NAME, timeZones, tzCity } from '../core/constants.js';
@@ -16,7 +13,7 @@ import { pushHere, pushPermission, pushSupport, wantsPush } from '../actions/pus
 /* The day a moment (Unix ms: a key made, a key that expires) falls on, on the reader's clock. */
 const when = ms => (ms ? fmtDate(dayKey(ms)) : '');
 
-export const SET_NAV = [
+const SET_NAV = [
   [
     'General',
     [
@@ -67,7 +64,7 @@ export const SET_NAV = [
    row's title (its `data-row-label` becomes aria-labelledby), so a screen reader says "Mentions",
    not the setting's key. */
 let rows = 0;
-export function srow(t, d, ctl) {
+function srow(t, d, ctl) {
   const id = `srow-${++rows}`;
   const named = ctl.replace(/ data-row-label\b/g, ` aria-labelledby="${id}"`);
   return `<div class="srow"><div><div class="t"${named === ctl ? '' : ` id="${id}"`}>${t}</div>${d ? `<div class="d">${d}</div>` : ''}</div><div class="row">${named}</div></div>`;
@@ -136,8 +133,8 @@ function pushDevice(np) {
     `<button class="btn btn-primary btn-sm" data-a="pushHere" ${pushHere.busy ? 'disabled' : ''}>${ic('bell', 14)}Turn on push on this device</button>`,
   );
 }
-export const tog = (k, on, src = 'pref') => `<input type="checkbox" class="toggle" data-in="${src}Toggle" data-k="${k}" ${on ? 'checked' : ''} data-row-label>`;
-export const sel = (k, opts, v) =>
+const tog = (k, on, src = 'pref') => `<input type="checkbox" class="toggle" data-in="${src}Toggle" data-k="${k}" ${on ? 'checked' : ''} data-row-label>`;
+const sel = (k, opts, v) =>
   `<select class="select" style="width:auto;min-width:180px" data-in="prefSel" data-k="${k}" data-row-label>${opts
     .map(o => {
       const [val, n] = Array.isArray(o) ? o : [o, o];
@@ -146,7 +143,7 @@ export const sel = (k, opts, v) =>
     .join('')}</select>`;
 /* A time zone picker: the common zones, then every other one. `v` is listed even if this browser
    doesn't know it; `none` labels an empty first choice. */
-export function zoneSel(attrs, v, none = '') {
+function zoneSel(attrs, v, none = '') {
   const all = timeZones();
   const opt = z => `<option value="${esc(z.id)}" ${z.id === v ? 'selected' : ''}>${esc(z.name)}</option>`;
   const unknown = v && !all.some(z => z.id === v) ? [{ id: v, name: tzCity(v) }] : [];
@@ -165,7 +162,7 @@ const setNav = () => (S.ui.clerk ? SET_NAV.map(([g, items]) => [g, items.filter(
 const clerkAccount = () =>
   `<div class="sblock" style="margin-top:0"><h2>Sign-in and security</h2><p class="muted" style="font-size:13px">You sign in with <b>${esc(me().email)}</b>. Change your email or password, set up two-factor authentication, and see where you're signed in.</p><button class="btn btn-secondary" data-a="openClerkProfile" id="clerk-profile">${ic('user-cog', 14)}Manage sign-in and security</button></div>`;
 export function pageSettings() {
-  const sec = S.ui.params.sec || S.ui.settings || 'appearance';
+  const sec = S.ui.params.sec || 'appearance';
   const title = SET_NAV.flatMap(g => g[1]).find(x => x[0] === sec) || ['appearance', 'Appearance'];
   return `<div class="set">
     <nav class="set-nav" aria-label="Settings" data-keep="set-nav">${setNav()
@@ -177,7 +174,7 @@ export function pageSettings() {
     <div class="set-body" data-keep="set:${esc(sec)}"><div class="set-in">${settingsBody(sec, title[1])}</div></div>
   </div>`;
 }
-export function settingsBody(sec, title) {
+function settingsBody(sec, title) {
   const P = S.prefs;
   const d = D();
   const np = d.notifPrefs;
@@ -558,9 +555,8 @@ function apiSection() {
   }
   <form data-submit="createApiKey" class="sblock" style="margin-top:0"><h2>New key</h2><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
     <div class="field" style="flex:1;min-width:200px"><label class="label" for="api-name">Name</label><input class="input ${err ? 'is-error' : ''}" id="api-name" ${errAttrs('api-name', err)} data-in="apiName" placeholder="e.g. Laptop CLI, Claude" maxlength="60" value="${esc(S.ui.apiName || '')}">${fieldErr('api-name', err)}</div>
-    <div class="field"><label class="label" for="api-scope">Access</label><select class="select" id="api-scope" style="width:auto;min-width:150px"><option value="write">Read and write</option><option value="read">Read only</option></select></div>
-    ${S.ui.clerk ? '' : `<div class="field" style="min-width:170px"><label class="label" for="api-pw">Your password</label><input type="password" class="input ${S.ui.errors.apiPw ? 'is-error' : ''}" id="api-pw" ${errAttrs('api-pw', S.ui.errors.apiPw)} data-hold autocomplete="current-password">${fieldErr('api-pw', S.ui.errors.apiPw)}</div>`}
-    <div class="field"><label class="label" for="api-exp">Expires</label><select class="select" id="api-exp" style="width:auto;min-width:120px"><option value="90">In 90 days</option><option value="30">In 30 days</option><option value="365">In a year</option><option value="">Never</option></select></div>
+    ${keyOpts('api')}
+    ${pwField('api-pw', S.ui.errors.apiPw)}
     <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="btn btn-primary" data-a="createApiKey" id="api-create">${ic('plus', 14)}Create key</button></div>
   </div></form>
   <div class="sblock"><h2>Your keys</h2>${

@@ -4,11 +4,19 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { account, apiKey, bot, setup } from '../../../test/server/helpers.js';
-import { parseDue, run, sameOrigin } from '../src/cli.js';
+import { run, sameOrigin } from '../src/cli.js';
 import { safeFileName } from '../src/commands.js';
 import { plainHttpRemote } from '@sudosapient/client';
 import { dayOf, parseWhen } from '@sudosapient/client/dates';
 import { saveConfig } from '@sudosapient/client/config';
+
+/* The project most cases use, as a sync change. */
+const WEB = {
+  c: 'projects',
+  id: 'pweb',
+  k: 'put',
+  v: { id: 'pweb', key: 'WEB', name: 'Website', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] },
+};
 
 /* Runs the CLI with captured output and its own config directory. */
 function cli(t, env = {}, extra = {}) {
@@ -62,27 +70,6 @@ describe('arguments', () => {
     expect((await c('--version')).out.trim()).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
-  it('reads everyday due dates in local time', () => {
-    const fri = new Date(2026, 10, 6, 15, 0); // Friday 6 November 2026
-    expect(parseDue('today', fri)).toBe('2026-11-06');
-    expect(parseDue('tomorrow', fri)).toBe('2026-11-07');
-    expect(parseDue('friday', fri)).toBe('2026-11-06');
-    expect(parseDue('mon', fri)).toBe('2026-11-09');
-    expect(parseDue('+3d', fri)).toBe('2026-11-09');
-    expect(parseDue('2w', fri)).toBe('2026-11-20');
-    expect(parseDue('next week', fri)).toBe('2026-11-09');
-    expect(parseDue('2027-01-31', fri)).toBe('2027-01-31');
-  });
-
-  it('reads a time with the day, on the given clock, as the moment in UTC', () => {
-    const fri = Date.parse('2026-11-06T09:30:00Z'); // Friday 6 November 2026, 3:00 PM in India
-    expect(parseDue('today 11:59pm', fri, 'Asia/Kolkata')).toBe('2026-11-06T18:29:00.000Z');
-    expect(parseDue('mon 9am', fri, 'Asia/Kolkata')).toBe('2026-11-09T03:30:00.000Z');
-    expect(parseDue('2026-11-20 17:00', fri, 'Europe/London')).toBe('2026-11-20T17:00:00.000Z');
-    expect(parseDue('2026-11-20T17:00+05:30', fri, 'Europe/London')).toBe('2026-11-20T11:30:00.000Z');
-    expect(() => parseDue('fri 25:00', fri, 'Asia/Kolkata')).toThrow(/Can't read the date/);
-  });
-
   it('treats only plain http to another machine as insecure', () => {
     for (const u of ['http://app.test', 'http://10.0.0.5:8787', 'http://sudo.example.com/']) expect(plainHttpRemote(u), u).toBe(true);
     for (const u of ['https://sudo.example.com', 'http://localhost:5173', 'http://127.0.0.1:8787', 'http://[::1]:8787', 'http://app.localhost'])
@@ -94,26 +81,7 @@ describe('against a workspace', () => {
   it('logs in, captures, lists, comments, assigns, completes and opens, with --json for scripts', async () => {
     const t = setup();
     const ada = await account(t);
-    await ada.c.sync([
-      {
-        c: 'projects',
-        id: 'pweb',
-        k: 'put',
-        v: {
-          id: 'pweb',
-          key: 'WEB',
-          name: 'Website',
-          icon: 'globe',
-          color: 'indigo',
-          status: 'active',
-          team: '',
-          lead: null,
-          members: [],
-          desc: '',
-          milestones: [],
-        },
-      },
-    ]);
+    await ada.c.sync([WEB]);
     const token = await apiKey(ada.c, { name: 'Laptop' });
     const c = cli(t);
 
@@ -189,26 +157,7 @@ describe('against a workspace', () => {
     const t = setup();
     const ada = await account(t);
     const b = await bot(ada.c, { role: 'Member' });
-    await ada.c.sync([
-      {
-        c: 'projects',
-        id: 'pweb',
-        k: 'put',
-        v: {
-          id: 'pweb',
-          key: 'WEB',
-          name: 'Website',
-          icon: 'globe',
-          color: 'indigo',
-          status: 'active',
-          team: '',
-          lead: null,
-          members: [],
-          desc: '',
-          milestones: [],
-        },
-      },
-    ]);
+    await ada.c.sync([WEB]);
     const c = cli(t, { SUDO_URL: 'http://localhost', SUDO_API_KEY: b.token });
     expect((await c('whoami')).out).toBe('Release Bot (bot) · Member in http://localhost · write key “GitHub Actions”\n');
     expect((await c('new', 'Release', '1.4', '-p', 'WEB')).out).toMatch(/^Created WEB-201 Release 1\.4/);
@@ -243,26 +192,7 @@ describe('whose clock', () => {
     process.env.TZ = 'America/Los_Angeles';
     const t = setup();
     const ada = await account(t);
-    await ada.c.sync([
-      {
-        c: 'projects',
-        id: 'pweb',
-        k: 'put',
-        v: {
-          id: 'pweb',
-          key: 'WEB',
-          name: 'Website',
-          icon: 'globe',
-          color: 'indigo',
-          status: 'active',
-          team: '',
-          lead: null,
-          members: [],
-          desc: '',
-          milestones: [],
-        },
-      },
-    ]);
+    await ada.c.sync([WEB]);
     const c = cli(t, { SUDO_URL: 'http://localhost', SUDO_API_KEY: await apiKey(ada.c) });
     // Ada has no zone of her own; the workspace is in India.
     expect((await c('workspace', 'edit', '--tz', 'Asia/Kolkata')).code).toBe(0);
@@ -296,26 +226,7 @@ describe('whose clock', () => {
       const { timeZone, timeZoneSource, ...old } = await res.json();
       return new Response(JSON.stringify(old), { status: res.status, headers: { 'content-type': 'application/json' } });
     };
-    await ada.c.sync([
-      {
-        c: 'projects',
-        id: 'pweb',
-        k: 'put',
-        v: {
-          id: 'pweb',
-          key: 'WEB',
-          name: 'Website',
-          icon: 'globe',
-          color: 'indigo',
-          status: 'active',
-          team: '',
-          lead: null,
-          members: [],
-          desc: '',
-          milestones: [],
-        },
-      },
-    ]);
+    await ada.c.sync([WEB]);
     const c = cli(null, { SUDO_URL: 'http://localhost', SUDO_API_KEY: token }, { fetch });
     expect((await c('new', 'Night', 'deploy', '-p', 'WEB', '--due', '2026-11-10 02:00')).code).toBe(0);
     expect(JSON.parse(t.db.get("SELECT data FROM tasks WHERE json_extract(data, '$.key') = 'WEB-201'").data).due).toBe('2026-11-09T20:30:00.000Z');
@@ -356,24 +267,7 @@ describe('whose clock', () => {
         k: 'put',
         v: { id: 'mbob', name: 'Bob Lee', email: 'bob@example.com', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' },
       },
-      {
-        c: 'projects',
-        id: 'pweb',
-        k: 'put',
-        v: {
-          id: 'pweb',
-          key: 'WEB',
-          name: 'Website',
-          icon: 'globe',
-          color: 'indigo',
-          status: 'active',
-          team: '',
-          lead: null,
-          members: [],
-          desc: '',
-          milestones: [],
-        },
-      },
+      WEB,
     ]);
     const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
     await ada.c.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
@@ -431,7 +325,6 @@ describe('rate limits', () => {
   it('waits out the rate limit in a bulk run instead of failing part of it', async () => {
     const t = setup({ DISABLE_RATE_LIMIT: 'false', API_RATE_LIMIT: '4' });
     const ada = await account(t);
-    const project = { id: 'pweb', key: 'WEB', name: 'Website', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '' };
     const tasks = Array.from({ length: 6 }, (_, i) => ({
       id: `t${i}`,
       key: `WEB-${201 + i}`,
@@ -448,7 +341,7 @@ describe('rate limits', () => {
       updated: 1,
       order: i,
     }));
-    await ada.c.sync([{ c: 'projects', id: 'pweb', k: 'put', v: { ...project, milestones: [] } }, ...tasks.map(v => ({ c: 'tasks', id: v.id, k: 'put', v }))]);
+    await ada.c.sync([WEB, ...tasks.map(v => ({ c: 'tasks', id: v.id, k: 'put', v }))]);
     const token = await apiKey(ada.c);
     // The limiter counts per minute of wall time: "waiting" moves the clock on instead.
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -616,20 +509,7 @@ async function team() {
     },
   ]);
   const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
-  const project = {
-    id: 'pweb',
-    key: 'WEB',
-    name: 'Website',
-    icon: 'globe',
-    color: 'indigo',
-    status: 'active',
-    team: '',
-    lead: null,
-    members: [],
-    desc: '',
-    milestones: [],
-  };
-  await ada.c.sync([{ c: 'projects', id: 'pweb', k: 'put', v: project }]);
+  await ada.c.sync([WEB]);
   const as = token => cli(t, { SUDO_URL: 'http://localhost', SUDO_API_KEY: token });
   const adaToken = await apiKey(ada.c);
   return {

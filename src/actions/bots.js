@@ -3,13 +3,14 @@
    ===================================================================== */
 import { $, esc } from '../core/utils.js';
 import { D, S, me } from '../core/store.js';
+import { isAdminRole } from '../core/access.js';
 import { api, del, get, patch } from '../core/api.js';
 import { withClerkToken } from './clerk.js';
 import { toast } from '../ui/toast.js';
 import { render, renderErrors } from '../shell/render.js';
 import { A, busy, confirmDlg } from './actions.js';
 
-const admin = () => ['Owner', 'Admin'].includes(me()?.role);
+const admin = () => isAdminRole(me());
 const put = b => {
   D().bots = (D().bots || []).map(x => (x.id === b.id ? b : x));
 };

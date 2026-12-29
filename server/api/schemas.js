@@ -7,7 +7,9 @@ import { PCOLORS, PICONS, PRIOS, PSTAT, REACTIONS, RECUR, ROLES, STATUSES, valid
 import { PERMS } from '../../src/core/access.js';
 import { FILTER_FIELDS, FILTER_OPS, LABELS, VIEW_TYPES, ids, slackChannelOf } from '../../packages/client/values.js';
 import { TEMPLATES, TEMPLATE_IDS } from '../../packages/client/templates.js';
+import { EMAIL_RE } from '../../src/core/credentials.js';
 import { FILE_TYPES } from '../../src/core/file-types.js';
+import { COLOR_RE } from '../sync/schemas.js';
 import { DEFAULT_NOTIF_PREFS } from '../notify.js';
 import { checkWhen } from '../../packages/client/dates.js';
 
@@ -134,7 +136,7 @@ export const Revoked = named(
   'The key that made the request is revoked and no longer works.',
 );
 
-export const Subtask = named(
+const Subtask = named(
   'Subtask',
   z.object({
     id: z.string(),
@@ -578,20 +580,13 @@ export const TeamCreate = z.strictObject({
   name: z.string().trim().min(1, 'Give the team a name').max(60),
   description: z.string().max(500).optional(),
   icon: z.string().max(40).optional(),
-  color: z
-    .string()
-    .regex(/^#[0-9A-Fa-f]{6}$/, 'A colour is #RRGGBB')
-    .optional(),
+  color: z.string().regex(COLOR_RE, 'A colour is #RRGGBB').optional(),
   members: z.array(ref).max(1000).optional().describe('Exactly who is on the team (ids, emails or names); replaces it'),
 });
 export const TeamUpdate = TeamCreate.partial();
 
 export const MemberInvite = z.strictObject({
-  email: z
-    .string()
-    .trim()
-    .max(254)
-    .regex(/^\S+@\S+\.\S+$/, 'Enter a valid email address'),
+  email: z.string().trim().max(254).regex(EMAIL_RE, 'Enter a valid email address'),
   name: z.string().trim().min(1).max(80).optional().describe('Defaults to the part of the email before @'),
   role: z.enum(['Admin', 'Member', 'Guest']).optional().describe('Default Member; only Owners and Admins invite Admins'),
   team: ref.nullable().optional(),
@@ -610,7 +605,7 @@ export const MeUpdate = z
     name: z.string().trim().min(1).max(80),
     title: z.string().max(80),
     team: ref.nullable(),
-    color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'A colour is #RRGGBB'),
+    color: z.string().regex(COLOR_RE, 'A colour is #RRGGBB'),
   })
   .partial();
 export const PreferencesUpdate = z.strictObject({
@@ -629,7 +624,7 @@ export const BotUpdate = BotCreate.partial();
 export const WorkspaceUpdate = z
   .strictObject({
     name: z.string().trim().min(1).max(80),
-    color: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'A colour is #RRGGBB'),
+    color: z.string().regex(COLOR_RE, 'A colour is #RRGGBB'),
     brand: z.boolean(),
     timeZone: tz.nullable().describe('IANA time zone for people who haven’t set their own; null unsets it'),
   })

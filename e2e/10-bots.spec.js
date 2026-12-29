@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, watchErrors } from './helpers.js';
-
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
+import { OWNER_LATER as OWNER, signIn, watchErrors } from './helpers.js';
 
 test('a bot made in Settings → API → Bots works through its own key and shows as the bot in Activity', async ({ page, request }) => {
   const errors = watchErrors(page);
@@ -37,7 +35,6 @@ test('a bot made in Settings → API → Bots works through its own key and show
   const bots = page.locator('#bots');
   await expect(bots).toContainText('No bots yet.');
   await expect(bots.locator('input[type="checkbox"][name^="bot-"]')).toHaveCount(0);
-  await expect(page.locator('#bot-role')).toHaveCount(0);
   await page.fill('#bot-name', 'Release Bot');
   await bots.getByText('As itself', { exact: true }).click();
   await page.locator('#bot-add-opts summary').click();

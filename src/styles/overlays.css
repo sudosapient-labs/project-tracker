@@ -69,9 +69,6 @@
   padding: 12px 16px;
   border-top: 1px solid var(--border);
 }
-.modal-f .sp {
-  flex: 1;
-}
 @keyframes modalIn {
   from {
     opacity: 0;
@@ -473,7 +470,6 @@
   animation: popIn 0.16s var(--ease) both;
 }
 .pop .pin {
-  padding: 4px 4px 6px;
   border-bottom: 1px solid var(--divider);
   margin: -4px -4px 4px;
   padding: 8px;

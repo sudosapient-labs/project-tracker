@@ -3,8 +3,6 @@
 import { expect, test } from '@playwright/test';
 import { ownerNow, signIn, watchErrors } from '../helpers.js';
 
-test.describe.configure({ mode: 'serial' });
-
 let OWNER;
 test.beforeEach(async ({ request }) => {
   OWNER ??= await ownerNow(request);

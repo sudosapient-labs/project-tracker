@@ -5,48 +5,23 @@
    value's day with value.slice(0, 10) gets wrong. */
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
-import { account, apiKey, keyClient, setup } from './helpers.js';
+import { account, apiKey, joinAs, keyClient, project, put, setup, task } from './helpers.js';
 import { runReminders } from '../../server/jobs.js';
 import migrate from '../../server/migrations/012_canonical_dates.js';
 
-const P = { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] };
-const T = (id, extra = {}) => ({
-  id,
-  key: 'WEB-' + (200 + Number(id.slice(1))),
-  project: 'p1',
-  title: 'Task ' + id,
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-  ...extra,
-});
+const P = project('p1', 'WEB', { name: 'Web' });
+const T = (id, extra) => task(id, 'p1', { key: 'WEB-' + (200 + Number(id.slice(1))), ...extra });
 
 async function workspace() {
   const t = setup();
   const ada = await account(t);
   await ada.c.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
-  await ada.c.sync([
-    {
-      c: 'members',
-      id: 'mbob',
-      k: 'put',
-      v: { id: 'mbob', name: 'Bob Lee', email: 'bob@example.com', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' },
-    },
-    { c: 'projects', id: 'p1', k: 'put', v: P },
-  ]);
-  const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
-  await bob.c.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
+  await ada.c.sync([put('projects', P)]);
+  const bob = await joinAs(t, ada.c, 'mbob', 'Bob Lee', 'bob@example.com');
+  await bob.put('/api/me/state', { prefs: { tz: 'Asia/Kolkata' } });
   const api = keyClient(t.app, await apiKey(ada.c));
   const notifs = async c => (await c.get('/api/bootstrap')).body.data.notifs;
-  return { t, ada: ada.c, bob: bob.c, api, notifs };
+  return { t, ada: ada.c, bob, api, notifs };
 }
 
 describe('due times through the API', () => {

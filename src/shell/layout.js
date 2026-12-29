@@ -38,7 +38,7 @@ export function renderShell() {
     ${renderBottomNav()}
   </div>`;
 }
-export function renderPage() {
+function renderPage() {
   const r = S.ui.route;
   try {
     const P = {
@@ -71,7 +71,7 @@ export function renderPage() {
   }
 }
 
-export function crumbs() {
+function crumbs() {
   const u = S.ui,
     r = u.route,
     out = [];
@@ -99,7 +99,7 @@ export function crumbs() {
   } else out.push(c(ROUTE_NAMES[r] || 'Not found', '', true));
   return out.join('<span class="sep">/</span>');
 }
-export function renderTopbar() {
+function renderTopbar() {
   return `<header class="topbar">
     <button class="ibtn" data-a="openMnav" aria-label="Open navigation" style="display:none" id="mnav-btn">${ic('menu', 17)}</button>
     <style>@media(max-width:900px){#mnav-btn{display:inline-flex!important}}</style>
@@ -111,7 +111,7 @@ export function renderTopbar() {
     <button class="ibtn hide-m" data-a="pop" data-pop="user" aria-label="Account menu" style="width:auto;padding:0 2px">${av(D().me, 'md', false)}</button>
   </header>`;
 }
-export function renderBottomNav() {
+function renderBottomNav() {
   const r = S.ui.route;
   const unread = D().notifs.some(n => !n.read);
   const b = (route, label, icon, extra = '') =>

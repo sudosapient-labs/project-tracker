@@ -104,3 +104,12 @@ export function slackChannelOf(input) {
   const id = /\/archives\/([A-Z0-9]+)/.exec(s)?.[1] ?? s;
   return SLACK_CHANNEL.test(id) ? id : undefined;
 }
+
+/* The name for someone invited by email: the part before @, words capitalised. */
+export const nameFromEmail = email =>
+  email
+    .split('@')[0]
+    .replace(/[._-]+/g, ' ')
+    .replace(/\b\w/g, ch => ch.toUpperCase())
+    .trim()
+    .slice(0, 80) || email;

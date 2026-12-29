@@ -2,6 +2,7 @@
    and the create-task modal. Everything other people wrote (titles, names) is escaped, so it can't
    become a link, a mention or formatting. */
 import { isTimed, label, parseWhen } from '@sudosapient/client/dates';
+import { PRIORITIES, STATUSES } from '@sudosapient/client/values';
 
 /* Slack's three control characters. */
 export const esc = s =>
@@ -60,8 +61,9 @@ export function when(v, tz) {
   return `<!date^${Math.floor(Date.parse(v) / 1000)}^{date_short_pretty} {time}|${label(v, tz, { time: '12', zone: true })}>`;
 }
 
-const STATUS = { backlog: 'Backlog', todo: 'To do', progress: 'In progress', review: 'In review', done: 'Done' };
-const PRIORITY = { urgent: 'Urgent', high: 'High', medium: 'Medium', low: 'Low' };
+const names = list => Object.fromEntries(list.map(x => [x.id, x.name]));
+const STATUS = names(STATUSES);
+const PRIORITY = { ...names(PRIORITIES), none: undefined };
 export const statusName = s => STATUS[s] || s;
 
 const button = (text, action_id, value, style) => ({ type: 'button', text: { type: 'plain_text', text }, action_id, value, ...(style ? { style } : {}) });
@@ -118,7 +120,7 @@ export const taskKeyOf = ({ name, args = {} }) => args.key || ((name === 'delete
 
 /* A change waiting for Confirm, in words, with everything it would set in full: what's left out here
    is confirmed unseen. `tz`: the clock of the person who asked. */
-export function describeAction({ name, args }, titles = {}, tz) {
+function describeAction({ name, args }, titles = {}, tz) {
   const key = taskKeyOf({ name, args });
   // What a field is set to: text as it is, dates as dates wherever they are, the rest as JSON.
   const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v);

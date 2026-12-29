@@ -2,6 +2,7 @@
 import { ago, esc, plural } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { ROLES } from '../core/constants.js';
+import { isAdminRole } from '../core/access.js';
 import { tone } from '../core/tone.js';
 import { D, S, TM, allTasks, canSee, isOver, me, mem, progressOf, team, teamsList, visibleProjects } from '../core/store.js';
 import { av, avStack, botBadge, empty, emptyLine, pIcon, progBar, pStatus, seg, tabs } from '../ui/helpers.js';
@@ -17,7 +18,7 @@ export function pageMembers() {
   const q = (u.memQ || '').toLowerCase();
   const role = u.memRole || 'all';
   const ms = D().members.filter(m => (role === 'all' || m.role === role) && (!q || m.name.toLowerCase().includes(q) || (m.email || '').includes(q)));
-  const isAdmin = ['Owner', 'Admin'].includes(me().role);
+  const isAdmin = isAdminRole(me());
   const tab = u.membersTab;
   return `<div class="page wide" style="max-width:1200px">
     <div class="ph"><div><h1>Members</h1><p>${plural(D().members.length, 'person', 'people')} in ${esc(D().ws.name)} · ${D().members.filter(m => m.status === 'invited').length} pending</p></div><div class="acts"><button class="btn btn-primary" data-a="invite">${ic('user-plus', 14)}Invite member</button></div></div>

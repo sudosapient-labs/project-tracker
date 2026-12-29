@@ -13,20 +13,15 @@ import { GONE, currentAuthSamePassword, requireAuth } from '../auth.js';
 import { isAdminRole } from '../../src/core/access.js';
 import { parseBody } from '../lib/http.js';
 import { confirmIdentity, currentPassword } from './auth.js';
-import { MAX_KEYS, createKey, revokeKey } from '../api/keys.js';
+import { MAX_KEYS, createKey, keyFields, keyLimit, revokeKey, tooManyKeys } from '../api/keys.js';
 import { BOT_ROLES, MAX_BOTS, createBot, getBot, listBots, updateBot } from '../api/bots.js';
 
-const HOUR = 3_600_000;
-const KEYS_MESSAGE = 'You’ve created a lot of keys. Try again in an hour.';
 const id = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
 const name = z.string().trim().min(1, 'Name the bot, e.g. “Slack bot”').max(80, 'Keep the name under 80 characters');
 const role = z.enum(BOT_ROLES, { error: 'A bot can be a Member or a Guest.' });
 const projects = z.array(id).max(1000);
-const keyName = z.string().trim().min(1, 'Name the key, e.g. “GitHub Actions”').max(60, 'Keep the name under 60 characters');
-const keyFields = {
-  name: keyName,
-  scope: z.enum(['read', 'write']),
-  expiresInDays: z.union([z.literal(30), z.literal(90), z.literal(365)]).nullable(),
+const botKeyFields = {
+  ...keyFields,
   // Lets the key act for people (keys.js actingFor): Owners only.
   actsForPeople: z.boolean().default(false),
 };
@@ -58,7 +53,7 @@ export function botRoutes({ limit }) {
     if (!isAdminRole(c.var.auth.member)) return c.json({ error: 'Only owners and admins can manage bots.', code: 'forbidden' }, 403);
     return next();
   });
-  /* The bot named in the path, or a 404 response. */
+  /* The bot named in the path, or null. */
   const bot = c => {
     const m = c.var.repo.get('members', c.req.param('id'));
     return m?.kind === 'bot' ? m : null;
@@ -70,7 +65,7 @@ export function botRoutes({ limit }) {
 
   // Making keys, personal or a bot's, shares one budget per admin (routes/keys.js). Adding a bot
   // counts too: Settings always makes its first key with it.
-  const keyLimit = limit('api-key', 20, HOUR, { keyOf: c => c.var.auth.member.id, message: KEYS_MESSAGE });
+  const limitKeys = keyLimit(limit);
   /* Make a key for bot `botId`, inside a transaction: the admin's session, password and role, and
      the bot, re-checked as they are now (see routes/keys.js). Throws Refused when it can't. */
   const mintKey = (c, botId, opts) => {
@@ -80,7 +75,7 @@ export function botRoutes({ limit }) {
     if (!isAdminRole(a.member)) throw new Refused('forbidden');
     if (opts.actsForPeople && a.member.role !== 'Owner') throw new Refused('owners');
     if (repo.get('members', botId)?.kind !== 'bot') throw new Refused('gone');
-    if (db.get('SELECT COUNT(*) n FROM api_keys WHERE user_id = ?', botId).n >= MAX_KEYS) throw new Refused('full');
+    if (tooManyKeys(db, botId)) throw new Refused('full');
     return createKey(db, botId, { ...opts, createdBy: a.member.id });
   };
   /* Run `fn` in a transaction; a Refused rolls it back and becomes its response. */
@@ -99,14 +94,14 @@ export function botRoutes({ limit }) {
   /* Create a bot. With `key` it's the one-step install Settings uses: a workspace-wide bot and its
      first key together, which needs the admin's password (or Clerk's re-verification) as any key
      does, and answers like POST /:id/keys. Without `key`, just the bot. */
-  r.post('/', keyLimit, async c => {
+  r.post('/', limitKeys, async c => {
     const b = await parseBody(
       c,
       z.object({
         name,
         role: role.default('Member'),
         projects: projects.default([]),
-        key: z.object(keyFields).optional(),
+        key: z.object(botKeyFields).optional(),
         password: z.string().max(200).optional(),
       }),
     );
@@ -154,8 +149,8 @@ export function botRoutes({ limit }) {
     return c.json(listBots(db, repo));
   });
 
-  r.post('/:id/keys', keyLimit, async c => {
-    const b = await parseBody(c, z.object({ ...keyFields, password: currentPassword(c) }));
+  r.post('/:id/keys', limitKeys, async c => {
+    const b = await parseBody(c, z.object({ ...botKeyFields, password: currentPassword(c) }));
     if (b.error) return b.error;
     const { db, repo } = c.var;
     const m = bot(c);

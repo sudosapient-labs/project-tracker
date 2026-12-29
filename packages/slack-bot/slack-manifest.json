@@ -3,7 +3,7 @@
   "display_information": {
     "name": "Sudo Tracker",
     "description": "File, find and update Sudo Tracker tasks from Slack.",
-    "long_description": "Mention @Sudo Tracker in a thread or DM it to turn conversations into tasks, update them, and ask about your work. It acts in Sudo Tracker as its own bot member, only within what you could see and change in the app, and asks you to confirm before changing existing tasks.",
+    "long_description": "Mention @Sudo Tracker in a thread or DM it to turn conversations into tasks, update them, and ask about your work. It acts in Sudo Tracker as you, only within what you could see and change in the app, and asks you to confirm before changing existing tasks.",
     "background_color": "#1f2937"
   },
   "features": {

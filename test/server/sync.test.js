@@ -1,61 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { account, setup } from './helpers.js';
+import { account, del, joinAs, patch, project as baseProject, put, setup, task as baseTask } from './helpers.js';
 
-const project = (id, extra = {}) => ({
-  id,
-  key: 'WEB',
-  name: 'Website',
-  icon: 'globe',
-  color: 'indigo',
-  status: 'planning',
-  team: '',
-  lead: null,
-  due: '2026-12-01',
-  start: '2026-11-01',
-  fav: false,
-  members: [],
-  desc: '',
-  milestones: [],
-  last: 0,
-  ...extra,
-});
-const task = (id, pid, extra = {}) => ({
-  id,
-  key: 'WEB-201',
-  project: pid,
-  title: 'Write copy',
-  status: 'todo',
-  assignee: null,
-  priority: 'medium',
-  due: null,
-  start: null,
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  estimate: null,
-  created: Date.now(),
-  updated: Date.now(),
-  order: 1,
-  fav: false,
-  recur: null,
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
-const del = (c, id) => ({ c, id, k: 'del' });
+const project = (id, extra) =>
+  baseProject(id, 'WEB', { name: 'Website', status: 'planning', due: '2026-12-01', start: '2026-11-01', fav: false, last: 0, ...extra });
+const task = (id, pid, extra) => baseTask(id, pid, { title: 'Write copy', priority: 'medium', fav: false, ...extra });
 
 /* Owner plus an invited, signed-up teammate with the given role. */
 async function team(role = 'Member') {
   const t = setup();
   const owner = await account(t);
-  const m = { id: 'mbob', name: 'Bob Lee', email: 'bob@example.com', role, team: '', title: '', c: '#6B7280', status: 'invited', last: null, tz: '' };
-  await owner.c.sync([put('members', m)]);
-  if (role === 'Guest' || role === 'Member') await owner.c.sync([patch('members', 'mbob', { role })]);
-  const token = t.lastLink('bob@example.com').split('#invite/')[1];
-  const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: token });
-  return { t, owner: owner.c, ownerId: owner.user.id, bob: bob.c };
+  const bob = await joinAs(t, owner.c, 'mbob', 'Bob Lee', 'bob@example.com', role);
+  return { t, owner: owner.c, ownerId: owner.user.id, bob };
 }
 
 describe('projects and tasks', () => {

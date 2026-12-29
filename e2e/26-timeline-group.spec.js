@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openProject, ownerNow, signIn, watchErrors } from './helpers.js';
 
-test.describe.configure({ mode: 'serial' });
-
 test('inside a project the timeline’s group label reads what it uses, and the workspace keeps Project', async ({ page, request }) => {
   const errors = watchErrors(page);
   await signIn(page, await ownerNow(request));

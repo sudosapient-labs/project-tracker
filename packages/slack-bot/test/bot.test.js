@@ -6,17 +6,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it, vi } from 'vitest';
-import { SLACK_USERS, call, fakeSlack, harness, tracker } from './helpers.js';
+import { SLACK_USERS, call, cardId, fakeSlack, harness, mention, project, put, toolResults, tracker } from './helpers.js';
 import { level } from '../src/people.js';
 import { esc, mrkdwn } from '../src/slack/format.js';
 import { openStore } from '../src/store.js';
 
-const mention = (h, { user = 'UADA', channel = 'C1', ts = '100.000001', thread_ts, text = '<@UBOT> file this for me' } = {}) =>
-  h.handlers.onMention({ event: { type: 'app_mention', user, channel, ts, thread_ts, text } }).then(() => h.handlers.idle());
-
 const lastUpdate = h => h.slack.of('chat.update').at(-1);
-/* The confirmation card's id (its buttons' value) in a message's blocks. */
-const cardId = blocks => blocks?.find(b => b.block_id === 'pending')?.elements[0].value;
 /* The agent's thread for a person's conversation in a Slack thread. */
 const convo = (h, channel, threadTs, user) => h.store.conversation(`${channel}:${threadTs}:${user}`).threadId;
 const allText = blocks => JSON.stringify(blocks || []);
@@ -199,13 +194,7 @@ describe('mentions', () => {
         [],
       ],
     });
-    const results = [];
-    const orig = h.agent.graph.invoke.bind(h.agent.graph);
-    h.agent.graph.invoke = async (...a) => {
-      const r = await orig(...a);
-      results.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${m.content}`));
-      return r;
-    };
+    const results = toolResults(h);
     await mention(h, { user: 'UBEA' });
     const out = results.join('\n');
     expect(out).toContain(`get_task: Not allowed: There's no task "${secret.key}" that Bea Member can open.`);
@@ -233,17 +222,10 @@ describe('mentions', () => {
     /* Bea is listed on open project LVL with `permission` (none: the default, edit for a Member). */
     async function listed(permission, turns) {
       const w = await tracker();
-      const v = { id: 'plvl', key: 'LVL', name: 'Levels', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, desc: '', milestones: [] };
-      await w.ada.sync([{ c: 'projects', id: v.id, k: 'put', v: { ...v, members: ['mbea'], perms: permission ? { mbea: permission } : {} } }]);
+      await w.ada.sync([put('projects', project('plvl', 'LVL', { members: ['mbea'], perms: permission ? { mbea: permission } : {} }))]);
       const t = await w.api.post('/tasks', { project: 'LVL', title: 'Ship it' });
       const h = await harness(w, { confirm: 'none', turns: [turns(t), []] });
-      const results = [];
-      const orig = h.agent.graph.invoke.bind(h.agent.graph);
-      h.agent.graph.invoke = async (...a) => {
-        const r = await orig(...a);
-        results.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${m.content}`));
-        return r;
-      };
+      const results = toolResults(h);
       await mention(h, { user: 'UBEA' });
       return { w, t, out: results.join('\n') };
     }
@@ -488,28 +470,19 @@ describe('private projects in channels', () => {
     const w = await tracker();
     const secret = await w.api.post('/tasks', { project: 'SEC', title: 'Rotate root keys' });
     const turns = [[call('get_task', { key: secret.key }), call('list_projects', {})], []];
-    const results = [];
-    const watch = h => {
-      const orig = h.agent.graph.invoke.bind(h.agent.graph);
-      h.agent.graph.invoke = async (...a) => {
-        const r = await orig(...a);
-        results.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${m.content}`));
-        return r;
-      };
-    };
     const pub = await harness(w, { turns });
-    watch(pub);
+    const inPublic = toolResults(pub);
     await mention(pub, { user: 'UADA', channel: 'C1', ts: '460.1' });
-    let out = results.splice(0).join('\n');
+    let out = inPublic.join('\n');
     expect(out).toContain("get_task: Not allowed: That's in a private project");
     expect(out).not.toContain('Rotate root keys');
     expect(out).not.toMatch(/list_projects: .*SEC/s);
 
     const dm = await harness(w, { turns });
-    watch(dm);
+    const inDm = toolResults(dm);
     await dm.handlers.onDirectMessage({ event: { channel_type: 'im', user: 'UADA', channel: 'D1', ts: '460.2', text: 'what is it?' } });
     await dm.handlers.idle();
-    out = results.splice(0).join('\n');
+    out = inDm.join('\n');
     expect(out).toContain('Rotate root keys');
     expect(out).toMatch(/list_projects: .*SEC/s);
   });
@@ -520,13 +493,7 @@ describe('private projects in channels', () => {
     const slack = fakeSlack({ channels: { G1: { name: 'sec-team', is_private: true }, G2: { name: 'other', is_private: true } } });
     const h = await harness(w, { slack, turns: [[call('get_task', { key: secret.key })], []] });
     h.store.setChannelProject('G1', 'SEC', 'x');
-    const results = [];
-    const orig = h.agent.graph.invoke.bind(h.agent.graph);
-    h.agent.graph.invoke = async (...a) => {
-      const r = await orig(...a);
-      results.push(...r.messages.filter(m => m.getType() === 'tool').map(m => String(m.content)));
-      return r;
-    };
+    const results = toolResults(h);
     await mention(h, { user: 'UADA', channel: 'G1', ts: '470.1' });
     expect(results.join('\n')).toContain('Rotate root keys');
 
@@ -582,7 +549,7 @@ describe('task cards', () => {
     expect((await w.api.get(`/tasks/${t.key}`)).assignee).toBe('mbea');
     await click(h, { action_id: 'task_status', selected_option: { value: `${t.key}|review` } }, 'UBEA', message);
     expect((await w.api.get(`/tasks/${t.key}`)).status).toBe('review');
-    expect(allText(lastUpdate(h).blocks)).toContain('moved to In review');
+    expect(allText(lastUpdate(h).blocks)).toContain('moved to Review');
   });
 
   it('a Guest can’t change tasks from a card', async () => {

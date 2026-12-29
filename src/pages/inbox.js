@@ -68,7 +68,7 @@ function notifIcon(n) {
   const i = n.type === 'update' && n.project ? 'triangle-alert' : 'clock';
   return `<span class="av md" style="--c:${n.project ? 'var(--red)' : 'var(--amber)'}">${ic(i, 13)}</span>`;
 }
-export function inboxItem(n, on) {
+function inboxItem(n, on) {
   const t = n.task ? task(n.task) : null;
   const p = n.project ? proj(n.project) : t ? proj(t.project) : null;
   const typeIc = { mention: 'at-sign', assign: 'user-plus', comment: 'message-square', update: 'refresh-cw' }[n.type];
@@ -83,7 +83,7 @@ export function inboxItem(n, on) {
     <button class="ibtn ibtn-xs" data-a="toggleRead" data-id="${n.id}" data-tip="${n.read ? 'Mark as unread' : 'Mark as read'}" aria-label="${n.read ? 'Mark as unread' : 'Mark as read'}">${ic(n.read ? 'mail' : 'mail-open', 13)}</button>
   </div>`;
 }
-export function inboxPreview(n) {
+function inboxPreview(n) {
   const t = n.task ? task(n.task) : null;
   const p = n.project ? proj(n.project) : t ? proj(t.project) : null;
   if (!t)

@@ -1,48 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { PW, account, setup } from './helpers.js';
+import { PW, account, joinAs, project, put, setup, task } from './helpers.js';
 
-const P = (id, extra = {}) => ({
-  id,
-  key: id.toUpperCase(),
-  name: id,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const T = (id, project, extra = {}) => ({
-  id,
-  key: 'X-' + id.slice(1),
-  project,
-  title: 'Task ' + id,
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
+const P = (id, extra) => project(id, id.toUpperCase(), { name: id, ...extra });
+const T = (id, pid, extra) => task(id, pid, { key: 'X-' + id.slice(1), ...extra });
 
 async function pair() {
   const t = setup();
   const ada = await account(t);
-  await ada.c.sync([
-    put('members', { id: 'mbob', name: 'Bob Lee', email: 'bob@example.com', role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' }),
-  ]);
-  const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
-  return { t, ada: ada.c, adaId: ada.user.id, bob: bob.c };
+  const bob = await joinAs(t, ada.c, 'mbob', 'Bob Lee', 'bob@example.com');
+  return { t, ada: ada.c, adaId: ada.user.id, bob };
 }
 
 describe('E24 changing your email', () => {

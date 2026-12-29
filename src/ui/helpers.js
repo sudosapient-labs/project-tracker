@@ -78,8 +78,8 @@ export function dueHtml(t, withIcon = true) {
 export function progBar(v, cls = '') {
   return `<span class="prog ${cls}" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><i style="--p:${v / 100}"></i></span>`;
 }
-export function empty(icon, title, text, btn = '', cls = '', level = 2) {
-  return `<div class="empty-state ${cls}"><div class="glyph">${ic(icon, 20)}</div><h${level} class="es-h">${esc(title)}</h${level}><p>${esc(text)}</p>${btn}</div>`;
+export function empty(icon, title, text, btn = '', cls = '') {
+  return `<div class="empty-state ${cls}"><div class="glyph">${ic(icon, 20)}</div><h2 class="es-h">${esc(title)}</h2><p>${esc(text)}</p>${btn}</div>`;
 }
 /* The one-line version, for a short list inside a panel or a settings block ("No keys yet."). */
 export const emptyLine = text => `<p class="empty-line">${esc(text)}</p>`;
@@ -164,8 +164,8 @@ export function filePrev(f) {
    moving between tabs (actions/keyboard.js). A tab strip switches which content is shown; a segment
    sets an option or filter. */
 const attr = (k, v) => (v ? ` ${k}="${esc(v)}"` : '');
-export const seg = (label, opts, { cls = '', style = '' } = {}) =>
-  `<div class="seg${cls ? ' ' + cls : ''}" role="group"${attr('aria-label', label)}${attr('style', style)}>${opts
+export const seg = (label, opts, { style = '' } = {}) =>
+  `<div class="seg" role="group"${attr('aria-label', label)}${attr('style', style)}>${opts
     .map(o => `<button type="button" class="${o.on ? 'on' : ''}" aria-pressed="${!!o.on}" ${o.attrs || ''}>${o.html}</button>`)
     .join('')}</div>`;
 export const tabs = (label, opts, { cls = 'tabs', tab = 'tab', style = '' } = {}) =>

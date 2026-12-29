@@ -6,18 +6,12 @@
    send() delivers one Slack event (a DM, or an @mention in a channel), presses Confirm or Cancel on
    any confirmation card the bot shows, and returns what the person saw, which tools the model
    called, the cards it asked to confirm, the model turns and the wall time. */
-import { MemorySaver } from '@langchain/langgraph';
-import { createSudoAgent, chatModel } from '../../src/agent.js';
+import { chatModel } from '../../src/agent.js';
 import { loadConfig } from '../../src/config.js';
-import { directory, people } from '../../src/people.js';
-import { openStore } from '../../src/store.js';
-import { slackContext } from '../../src/slack/context.js';
-import { createHandlers } from '../../src/slack/handlers.js';
-import { fakeSlack } from '../../test/helpers.js';
+import { fakeSlack, harness } from '../../test/helpers.js';
 import { SLACK_USERS, ZONE } from './seed.js';
 
 const textOfBlocks = u => {
-  if (!u) return '';
   // Every bit of text a person would see: section text, fields, table cells, buttons' labels.
   const SKIP = new Set(['type', 'block_id', 'action_id', 'value', 'style', 'url', 'image_url', 'emoji', 'verbatim']);
   const parts = [];
@@ -30,27 +24,13 @@ const textOfBlocks = u => {
   return parts.length ? parts.join('\n') : u.text || '';
 };
 
-export async function botHarness(w, { confirm = 'edits' } = {}) {
-  const slack = fakeSlack({ users: SLACK_USERS });
-  const config = {
-    ...loadConfig({ ...process.env, SLACK_BOT_CONFIRM: confirm, SLACK_BOT_TIMEZONE: ZONE }),
-    tracker: { url: 'http://app.test', key: w.botToken },
-  };
-  const store = openStore(':memory:');
-  const model = await chatModel(config.model);
-  const agent = await createSudoAgent({ config, store, model, checkpointer: new MemorySaver() });
-  const dir = directory(w.botApi, { ttl: 0 });
-  const who = people({ slack, store, dir, home: { team: 'T1' }, fallbackTz: config.timezone });
-  const handlers = createHandlers({
-    config,
-    store,
-    agent,
-    dir,
-    people: who,
-    slack,
-    reader: slackContext(slack, { botUserId: 'UBOT', botName: config.name, memberOf: async u => (await who.resolve(u)).member || null }),
-    fetch: w.fetch,
-  });
+export async function botHarness(w) {
+  const env = { ...process.env, SLACK_BOT_CONFIRM: 'edits', SLACK_BOT_TIMEZONE: ZONE };
+  const model = await chatModel(loadConfig(env).model);
+  const { config, store, agent, handlers, slack } = await harness(
+    { ...w, token: w.botToken, api: w.botApi },
+    { slack: fakeSlack({ users: SLACK_USERS }), env, model },
+  );
 
   let clock = 100;
   const nextTs = () => `${++clock}.000100`;
@@ -104,8 +84,8 @@ export async function botHarness(w, { confirm = 'edits' } = {}) {
     const ai = msgs.filter(m => m.getType?.() === 'ai');
     const tools = ai.flatMap(m => (m.tool_calls || []).map(c => ({ name: c.name, args: c.args })));
     const results = msgs.filter(m => m.getType?.() === 'tool').map(m => ({ name: m.name, content: String(m.content) }));
-    return { ts, thread: root, reply, tools, results, confirmations, turns: ai.length, ms, slackCalls: calls.map(c => c.method) };
+    return { reply, tools, results, confirmations, turns: ai.length, ms };
   }
 
-  return { send, slack, store, agent, config };
+  return { send, config };
 }

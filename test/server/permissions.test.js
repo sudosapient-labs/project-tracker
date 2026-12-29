@@ -1,86 +1,28 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
-import { account, setup } from './helpers.js';
+import { account, boot, del, joinAs, listen, oks, oldDb, patch, project as baseProject, put, setup, task as baseTask, upload } from './helpers.js';
 import { openDb } from '../../server/db.js';
 import { runReminders } from '../../server/jobs.js';
 
-const project = (id, extra = {}) => ({
-  id,
-  key: id.toUpperCase().replace(/\d/g, d => 'ABCDEFGHIJ'[d]),
-  name: 'Project ' + id,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: 'Secret plans for ' + id,
-  milestones: [{ name: 'Launch', date: '2026-12-01' }],
-  ...extra,
-});
+const project = (id, extra) =>
+  baseProject(
+    id,
+    id.toUpperCase().replace(/\d/g, d => 'ABCDEFGHIJ'[d]),
+    { name: 'Project ' + id, desc: 'Secret plans for ' + id, milestones: [{ name: 'Launch', date: '2026-12-01' }], ...extra },
+  );
 let n = 200;
-const task = (id, pid, extra = {}) => ({
-  id,
-  key: `X-${++n}`,
-  project: pid,
-  title: 'Negotiate Acme price',
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-  ...extra,
-});
+const task = (id, pid, extra) => baseTask(id, pid, { key: `X-${++n}`, title: 'Negotiate Acme price', ...extra });
 const comment = (id, tid, text = 'hello') => ({ id, task: tid, by: 'x', at: Date.now(), text, re: {} });
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
-const del = (c, id) => ({ c, id, k: 'del' });
-const oks = r => r.body.results.map(x => x.ok);
 
 /* Ada (Owner), Bob and Dan (Members), Cat (Admin) and Gus (Guest), all signed in. */
 async function people() {
   const t = setup();
   const ada = await account(t);
-  const join = async (id, name, email, role) => {
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    return (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
-  };
+  const join = (...who) => joinAs(t, ada.c, ...who);
   const bob = await join('mbob', 'Bob Lee', 'bob@example.com', 'Member');
   const dan = await join('mdan', 'Dan Day', 'dan@example.com', 'Member');
   const cat = await join('mcat', 'Cat Admin', 'cat@example.com', 'Admin');
   const gus = await join('mgus', 'Gus Guest', 'gus@example.com', 'Guest');
   return { t, ada: ada.c, adaId: ada.user.id, bob, dan, cat, gus };
-}
-const boot = async c => (await c.get('/api/bootstrap')).body.data;
-async function upload(t, c, q) {
-  const res = await t.app.request(`/api/files?${new URLSearchParams(q)}`, {
-    method: 'POST',
-    headers: { 'x-requested-with': 'sudo-sapient', 'content-type': 'text/plain', cookie: c.cookie },
-    body: 'bytes',
-  });
-  return { status: res.status, body: await res.json() };
-}
-/* Live-update listeners for the given member ids. */
-function listen(t, ...uids) {
-  const seen = Object.fromEntries(uids.map(u => [u, []]));
-  for (const uid of uids)
-    t.engine.connect(
-      { uid, sessionId: 's-' + uid, clientId: 'tab-' + uid },
-      (e, d) => e === 'changes' && seen[uid].push(...d),
-      () => {},
-    );
-  return seen;
 }
 
 describe('A1 share-dialog privacy', () => {
@@ -100,15 +42,7 @@ describe('A1 share-dialog privacy', () => {
   });
 
   it('the migration makes projects saved with access "private" actually private, and aligns access everywhere', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-mig-'));
-    const file = path.join(dir, 'db.sqlite');
-    const migs = path.resolve('server/migrations');
-    const raw = new DatabaseSync(file);
-    raw.exec('CREATE TABLE schema_migrations (name TEXT PRIMARY KEY, applied_at INTEGER NOT NULL)');
-    for (const f of fs.readdirSync(migs).filter(f => f < '005')) {
-      raw.exec(fs.readFileSync(path.join(migs, f), 'utf8'));
-      raw.prepare('INSERT INTO schema_migrations VALUES (?, 0)').run(f);
-    }
+    const { file, raw } = oldDb('005');
     const ins = raw.prepare('INSERT INTO projects (id, data, created_at, updated_at) VALUES (?, ?, 0, 0)');
     ins.run('p1', JSON.stringify(project('p1', { access: 'private' })));
     ins.run('p2', JSON.stringify(project('p2', { private: true })));

@@ -1,15 +1,10 @@
 /* Tap targets on a phone (Pixel 7): small controls take a tap about 18px from their centre (a 40px
    area), and a tap just off one control never lands on the control beside it. */
 import { expect, test } from '@playwright/test';
-import { ownerNow, signIn, watchErrors } from '../helpers.js';
+import { watchErrors, phoneProjectKey, visit } from '../helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
-const hash = page => page.evaluate(() => location.hash);
-async function visit(page, h) {
-  await page.evaluate(h => (location.hash = h), h);
-  await expect.poll(() => hash(page)).toBe('#' + h);
-}
 const box = async el => /** @type {{ x: number, y: number, width: number, height: number }} */ (await el.boundingBox());
 /* Whether a tap at (x, y) reaches `el` (the element there is it or inside it). */
 const hits = (el, x, y) => el.evaluate((el, [x, y]) => el.contains(document.elementFromPoint(x, y)), [x, y]);
@@ -52,21 +47,9 @@ async function apartV(a, b) {
   expect(await hits(a, q.x + q.width / 2, q.y - 0.5), 'just above the lower one').toBe(false);
 }
 
-let key = '';
-async function signInPhone(page, request) {
-  await signIn(page, await ownerNow(request));
-  await expect(page.locator('.bottomnav')).toBeVisible();
-  if (key) return;
-  await page.evaluate(() => (location.hash = 'projects'));
-  // The first project the owner can open (a restricted one has no tabs).
-  await page.locator('.pcard', { hasNotText: 'Restricted' }).locator('.popen').first().tap();
-  await expect.poll(() => hash(page)).toMatch(/^#project\//);
-  key = (await hash(page)).split('/')[1];
-}
-
 test('project header icons, list checkboxes and the drawer’s fields take a near tap, and never the neighbour’s', async ({ page, request }) => {
   const errors = watchErrors(page);
-  await signInPhone(page, request);
+  const key = await phoneProjectKey(page, request);
   await visit(page, `project/${key}/list`);
 
   await takes18(page.locator('.proj-h [data-a="toggleFavProj"]'));
@@ -97,7 +80,7 @@ test('project header icons, list checkboxes and the drawer’s fields take a nea
 
 test('calendar Previous/Next and segments, a card’s menu, the Inbox’s Mark all read and Settings switches', async ({ page, request }) => {
   const errors = watchErrors(page);
-  await signInPhone(page, request);
+  const key = await phoneProjectKey(page, request);
 
   await visit(page, `project/${key}/calendar`);
   const prev = page.locator('.cal [data-a="calNav"][data-d="-1"]'),

@@ -10,8 +10,8 @@ import { RICH_ATTRS, RICH_SCHEMES, RICH_TAGS } from '../../src/core/rich-text.js
 /* The longest description that can be stored (the task schema's limit), and how deeply its tags may
    nest. The editor never nests more than a few levels; parsing gets superlinear with depth, so both
    are checked before any parsing happens. */
-export const RICH_MAX = 100_000;
-export const RICH_MAX_DEPTH = 64;
+const RICH_MAX = 100_000;
+const RICH_MAX_DEPTH = 64;
 /* The longest link kept. sanitize-html's link check (launder's cleanHref) strips `<!-- -->` pairs
    one at a time, which is quadratic in the length of an href full of them; no real link is this long. */
 export const HREF_MAX = 2048;

@@ -8,7 +8,7 @@ import { hideLinkTokens } from './links.js';
 
 const HOST = 'tracker.sudosapient.dev';
 const KEY = 'phc_ykBw5zrzn6ruuNKhJPkowanqZW6GaFrAsChGfWqSBgTk';
-export const POSTHOG_API = 'https://us.i.posthog.com';
+const POSTHOG_API = 'https://us.i.posthog.com';
 
 let ph = null;
 let lastPage = '';

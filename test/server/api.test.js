@@ -2,50 +2,11 @@
    limits and the OpenAPI contract. */
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { PW, account, apiKey, keyClient, setup } from './helpers.js';
+import { PW, account, apiKey, boot, keyClient, patch, project, put, setup, teamWorkspace as workspace } from './helpers.js';
 import { sha256 } from '../../server/lib/crypto.js';
 import * as S from '../../server/api/schemas.js';
 import { compareDue, instant } from '../../packages/client/dates.js';
 
-const project = (id, key, extra = {}) => ({
-  id,
-  key,
-  name: 'Project ' + key,
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  due: null,
-  start: null,
-  members: [],
-  desc: '',
-  milestones: [],
-  ...extra,
-});
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
-const boot = async c => (await c.get('/api/bootstrap')).body.data;
-
-/* Ada (Owner), Bob (Member) and Gus (Guest), with an open project WEB, a private project SEC (Ada
-   only) and a project OPS that lists Gus with "Can comment". */
-async function workspace(env) {
-  const t = setup(env);
-  const ada = await account(t);
-  const join = async (id, name, email, role) => {
-    await ada.c.sync([put('members', { id, name, email, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' })]);
-    return (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
-  };
-  const bob = await join('mbob', 'Bob Lee', 'bob@example.com', 'Member');
-  const gus = await join('mgus', 'Gus Guest', 'gus@example.com', 'Guest');
-  const r = await ada.c.sync([
-    put('projects', project('pweb', 'WEB')),
-    put('projects', project('psec', 'SEC', { private: true })),
-    put('projects', project('pops', 'OPS', { members: ['mgus'], perms: { mgus: 'Can comment' } })),
-  ]);
-  expect(r.body.results.every(x => x.ok)).toBe(true);
-  return { t, ada: ada.c, adaId: ada.user.id, bob, gus };
-}
 const as = async (t, c, opts = {}) => keyClient(t.app, await apiKey(c, opts), opts);
 
 describe('personal API keys', () => {
@@ -581,7 +542,6 @@ describe('API conventions', () => {
 });
 
 describe('long discussions', () => {
-  const range = (from, to) => Array.from({ length: Math.abs(to - from) + 1 }, (_, i) => (from <= to ? from + i : from - i));
   /* A WEB task with `n` comments ("Comment 1" oldest) and `n` activity entries ("step 1" oldest). */
   async function busy(n) {
     const w = await workspace();
@@ -614,7 +574,7 @@ describe('long discussions', () => {
     expect(rest.data.map(c => c.text)).toEqual(['Comment 5', 'Comment 4', 'Comment 3', 'Comment 2', 'Comment 1']);
     const pages = (await api.get(`/tasks/${task.key}/comments?order=newest&limit=10&cursor=n16`)).body;
     expect(pages).toMatchObject({ nextCursor: 'n6', total: 26 });
-    expect(pages.data.map(c => c.text)).toEqual(range(16, 7).map(i => `Comment ${i}`));
+    expect(pages.data.map(c => c.text)).toEqual(Array.from({ length: 10 }, (_, i) => `Comment ${16 - i}`));
     // Each order takes only its own cursors.
     expect((await api.get(`/tasks/${task.key}/comments?cursor=n6`)).body).toMatchObject({ code: 'invalid_request', field: 'cursor' });
     expect((await api.get(`/tasks/${task.key}/comments?order=newest&cursor=x6`)).body).toMatchObject({ code: 'invalid_request', field: 'cursor' });

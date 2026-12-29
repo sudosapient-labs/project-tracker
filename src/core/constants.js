@@ -5,7 +5,6 @@ import * as V from '../../packages/client/values.js';
 /** The product's name (packages/client/values.js). */
 export const APP_NAME = V.APP_NAME;
 
-/* ---------- vocab ---------- */
 /* ---------- time zones ----------
    Any IANA time zone the JavaScript engine knows. Whose clock a start or due is read on is decided
    in one place: server/lib/clock.js on the server and src/core/clock.js in the app (the person's

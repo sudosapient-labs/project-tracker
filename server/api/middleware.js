@@ -20,8 +20,8 @@ const CODES = {
 
 /* File uploads (POST /api/v1/files) stream their body to disk, so it isn't buffered here, and is
    checked again in the transaction that records the file (routes/files.js). */
-export const UPLOAD_PATH = '/api/v1/files';
-export const isUpload = c => c.req.method === 'POST' && c.req.path.replace(/\/+$/, '') === UPLOAD_PATH;
+const UPLOAD_PATH = '/api/v1/files';
+const isUpload = c => c.req.method === 'POST' && c.req.path.replace(/\/+$/, '') === UPLOAD_PATH;
 const KEY_ERRORS = {
   invalid_key: 'That API key isn’t valid. It may have been revoked; create a new one in Settings → API.',
   expired_key: 'That API key has expired. Create a new one in Settings → API.',
@@ -37,7 +37,7 @@ const printable = s =>
     .replace(/[^\p{L}\p{N} ._()-]/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
-export function viaLabel(c, key) {
+function viaLabel(c, key) {
   let raw = c.req.header('x-sudo-client') || '';
   try {
     raw = decodeURIComponent(raw);
@@ -94,7 +94,7 @@ export const bearer =
 
 /* A key revoking itself (DELETE /api/v1/me/key, v1.js): allowed for any scope, since it only takes
    access away, and it can never name another key. */
-export const SELF_REVOKE = '/api/v1/me/key';
+const SELF_REVOKE = '/api/v1/me/key';
 const revokingItself = c => c.req.method === 'DELETE' && c.req.path.replace(/\/+$/, '') === SELF_REVOKE;
 
 /* Read keys may only read (or revoke themselves). What a write key may do is its person's role. */

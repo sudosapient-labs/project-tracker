@@ -10,10 +10,9 @@
    ===================================================================== */
 import { D, S } from '../core/store.js';
 import { get, post } from '../core/api.js';
-import { PUSH_KEYS, wantsPush as wants } from '../core/push-prefs.js';
+import { wantsPush as wants } from '../core/push-prefs.js';
 import { toast } from '../ui/toast.js';
 
-export { PUSH_KEYS };
 const NUDGE_KEY = 'ss-push-nudge-dismissed';
 /* How long to wait for the service worker to be registered and ready before saying push isn't on (a
    worker that failed to install never becomes ready, and `navigator.serviceWorker.ready` never

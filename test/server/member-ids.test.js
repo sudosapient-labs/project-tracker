@@ -3,54 +3,18 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
-import { PW, account, setup } from './helpers.js';
+import { PW, account, invite as baseInvite, joinAs, patch, project as baseProject, put, setup, task as baseTask } from './helpers.js';
 import { migrate } from '../../server/db.js';
 
-const put = (c, v) => ({ c, id: v.id, k: 'put', v });
-const patch = (c, id, v) => ({ c, id, k: 'patch', v });
-const invite = (id, email) =>
-  put('members', { id, name: email.split('@')[0], email, role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' });
-const project = {
-  id: 'p1',
-  key: 'WEB',
-  name: 'Web',
-  icon: 'globe',
-  color: 'indigo',
-  status: 'active',
-  team: '',
-  lead: null,
-  start: null,
-  due: null,
-  desc: '',
-  members: [],
-  milestones: [],
-};
-const task = {
-  id: 't1',
-  key: 'WEB-1',
-  project: 'p1',
-  title: 'Budget',
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-};
+const invite = (id, email) => baseInvite(id, email.split('@')[0], email);
+const project = baseProject('p1', 'WEB', { name: 'Web' });
+const task = baseTask('t1', 'p1', { key: 'WEB-1', title: 'Budget' });
 
 /* Ada (Owner), Bob (who comments, then leaves) and Dan, both Members. */
 async function workspace() {
   const t = setup();
   const ada = await account(t);
-  const join = async (id, name, email) => {
-    await ada.c.sync([invite(id, email)]);
-    return (await account(t, { name, email, invite: t.lastLink(email).split('#invite/')[1] })).c;
-  };
+  const join = (...who) => joinAs(t, ada.c, ...who);
   const bob = await join('mbob', 'Bob Lee', 'bob@example.com');
   const dan = await join('mdan', 'Dan Day', 'dan@example.com');
   await ada.c.sync([put('projects', project), put('tasks', task)]);

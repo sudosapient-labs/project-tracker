@@ -481,14 +481,6 @@
     font-size: 16px !important;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']) {
-    --reduce: 1;
-  }
-}
-:root[data-motion='reduce'] {
-  --reduce: 1;
-}
 @keyframes fadeOnly {
   from {
     opacity: 0;
@@ -506,9 +498,6 @@
   .tab.on::after {
     animation-name: fadeOnly !important;
     animation-duration: 0.12s !important;
-  }
-  .btn:active:not(:disabled) {
-    transform: none;
   }
   .prog > i,
   .toggle::after,
@@ -528,9 +517,6 @@
 :root[data-motion='reduce'] .tab.on::after {
   animation-name: fadeOnly !important;
   animation-duration: 0.12s !important;
-}
-:root[data-motion='reduce'] .btn:active:not(:disabled) {
-  transform: none;
 }
 :root[data-motion='reduce'] .prog > i,
 :root[data-motion='reduce'] .toggle::after {

@@ -19,7 +19,7 @@ export const TCOLS = [
   ['created', 'Created', 112],
   ['project', 'Project', 156],
 ];
-export function tcell(t, c) {
+function tcell(t, c) {
   const ed = S.ui.editCell && S.ui.editCell.id === t.id && S.ui.editCell.f === c;
   switch (c) {
     case 'title':

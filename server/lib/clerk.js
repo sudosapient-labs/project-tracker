@@ -1,7 +1,7 @@
 // @ts-check
 /* Clerk (clerk.com) signs people in: passwords, email verification, resets and multi-factor are
    Clerk's. The app checks a Clerk session token here and opens its own session from it
-   (routes/clerk.js), so everything that hangs off a session (live updates, push, re-checks inside
+   (routes/auth.js), so everything that hangs off a session (live updates, push, re-checks inside
    writes) works the same whichever way someone signed in.
 
    `createClerk(config.clerk)` is null when Clerk isn't configured. */

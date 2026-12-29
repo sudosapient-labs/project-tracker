@@ -108,10 +108,6 @@
 .inbox-tabs .tab {
   padding: 0;
 }
-.inbox-tabs .tab.on::after {
-  left: 0;
-  right: 0;
-}
 
 /* Data tables (Home, Overview, Projects, Files, Members). Cells stay on one line; when the table is
    wider than its box (a phone), the .dtable-wrap around it scrolls sideways, not the page. */

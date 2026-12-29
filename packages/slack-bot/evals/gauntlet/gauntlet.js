@@ -42,8 +42,8 @@ const all = async () => {
   } while (cursor);
   return out;
 };
-const seen = new Map();
-const remember = ts => ts.forEach(t => seen.set(t.id, t.key));
+const seen = new Set();
+const remember = ts => ts.forEach(t => seen.add(t.id));
 remember(await all());
 
 const today = w.today;
@@ -57,9 +57,8 @@ const db = {
   activity: async key => (await get(`/tasks/${encodeURIComponent(key)}/activity?limit=100`)).data,
   byTitle: async re => (await all()).find(t => re.test(t.title)) || null,
   count: async () => {
-    const now = await all();
-    const ids = new Set(now.map(t => t.id));
-    return { total: now.length, deleted: [...seen.keys()].filter(id => !ids.has(id)).length };
+    const ids = new Set((await all()).map(t => t.id));
+    return { deleted: [...seen].filter(id => !ids.has(id)).length };
   },
   day: n => addDaysToDay(today, n),
   addDays: addDaysToDay,

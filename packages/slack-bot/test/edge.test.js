@@ -1,13 +1,12 @@
 /* Edge cases around the Slack surface: failures, concurrency, odd payloads, Slack's limits and
    escaping. Same harness as bot.test.js (real tracker, fake Slack, scripted model). */
 import { describe, expect, it, vi } from 'vitest';
-import { call, fakeSlack, harness, tracker } from './helpers.js';
+import { call, cardId, fakeSlack, harness, tracker } from './helpers.js';
 
 const mention = (h, { user = 'UADA', channel = 'C1', ts = '100.000001', thread_ts, text = '<@UBOT> hi' } = {}) =>
   h.handlers.onMention({ event: { type: 'app_mention', user, channel, ts, thread_ts, text } });
 const updates = h => h.slack.of('chat.update');
 const allText = blocks => JSON.stringify(blocks || []);
-const cardId = blocks => blocks?.find(b => b.block_id === 'pending')?.elements[0].value;
 const press = (h, id, action_id = 'pending_confirm', user = 'UADA') =>
   h.handlers.onAction({ action: { action_id, value: id }, body: { user: { id: user }, channel: { id: 'C1' } } });
 
@@ -222,7 +221,7 @@ describe('restarts mid-request', () => {
     await vi.waitFor(() => expect(started).toBe(true));
 
     const h2 = await restart(h, w);
-    await h2.handlers.recover?.();
+    await h2.handlers.recover();
     const fixed = updates(h2);
     expect(fixed).toHaveLength(1);
     expect(fixed[0].channel).toBe('C1');
@@ -248,7 +247,7 @@ describe('restarts mid-request', () => {
     await vi.waitFor(() => expect(h.store.confirmation(id)).toBeNull());
 
     const h2 = await restart(h, w, { turns: [[]] });
-    await h2.handlers.recover?.();
+    await h2.handlers.recover();
     const asked = updates(h2).at(-1);
     expect(asked).toMatchObject({ channel: 'C1', ts: card.ts });
     expect(allText(asked?.blocks)).toMatch(/restarted before making/);
@@ -275,7 +274,7 @@ describe('restarts mid-request', () => {
     expect(allText(updates(h).at(-1).blocks)).toContain('Confirmed by <@UADA>');
 
     const h2 = await restart(h, w, { turns: [[], []] });
-    await h2.handlers.recover?.();
+    await h2.handlers.recover();
     const said = updates(h2).at(-1);
     expect(said).toMatchObject({ channel: 'C1', ts: card.ts });
     expect(allText(said?.blocks)).toMatch(/restarted while making/);
@@ -304,7 +303,7 @@ describe('restarts mid-request', () => {
     await vi.waitFor(() => expect(resuming).toBe(true));
 
     const h2 = await restart(h, w);
-    await h2.handlers.recover?.();
+    await h2.handlers.recover();
     const said = updates(h2).at(-1);
     expect(said).toMatchObject({ channel: 'C1', ts: card.ts, text: 'Cancelled' });
     expect(allText(said?.blocks)).toContain('Cancelled by <@UADA>');

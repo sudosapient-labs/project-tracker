@@ -28,7 +28,6 @@ export async function chatSession(config, { as, project = null, decide, log = co
   const requester = await dir.byEmail(as);
   if (!requester) throw new Error(`No active tracker member has the email ${as}.`);
   const store = openStore(':memory:');
-  if (project) store.setChannelProject('terminal', project, requester.id);
   const mcp = await mcpTools(config.mcpServers, { log });
   const agent = await createSudoAgent({ config, store, tools: mcp.tools, checkpointer: new MemorySaver() });
   const threadId = `terminal:${Date.now()}`;

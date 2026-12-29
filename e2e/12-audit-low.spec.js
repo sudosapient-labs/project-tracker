@@ -1,48 +1,26 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, emailLink, signIn, signOut, synced, toastWith, watchErrors, openMore } from './helpers.js';
+import {
+  OWNER_LATER as OWNER,
+  emailLink,
+  signIn,
+  signOut,
+  synced,
+  toastWith,
+  watchErrors,
+  openMore,
+  project,
+  serverData,
+  serverTask,
+  sync,
+  task,
+  setDesc,
+} from './helpers.js';
 
-// 05-settings changes the owner's password to this.
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 // A teammate this journey invites (03-team's Grace was removed, 07-access's Charles left).
 const LIN = { name: 'Lin Mei', email: 'lin@example.com', password: 'abacus-beads-1234' };
 const headers = { 'x-requested-with': 'sudo-sapient' };
 test.describe.configure({ mode: 'serial' });
 
-const project = (id, key, extra = {}) => ({
-  c: 'projects',
-  id,
-  k: 'put',
-  v: { id, key, name: `Audit ${key}`, icon: 'code', color: 'teal', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [], ...extra },
-});
-const task = (id, pid, key, title, extra = {}) => {
-  const now = Date.now();
-  return {
-    c: 'tasks',
-    id,
-    k: 'put',
-    v: {
-      id,
-      key,
-      project: pid,
-      title,
-      status: 'todo',
-      assignee: null,
-      priority: 'none',
-      labels: [],
-      subtasks: [],
-      attachments: [],
-      deps: [],
-      desc: '',
-      created: now,
-      updated: now,
-      order: 1,
-      ...extra,
-    },
-  };
-};
-const sync = async (page, ops) => expect((await page.request.post('/api/sync', { headers, data: { ops } })).ok()).toBe(true);
-const serverData = async page => (await (await page.request.get('/api/bootstrap')).json()).data;
-const serverTask = async (page, id) => (await serverData(page)).tasks.find(t => t.id === id);
 const day = n => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 /* What an /api/sync request carried, one `collection:fields` per op. */
 const shape = route =>
@@ -60,13 +38,6 @@ const openTask = async (page, title) => {
   await page.locator('[data-a="openTask"]', { hasText: title }).first().click();
   await expect(page.locator('#d-title')).toHaveValue(title);
 };
-/* Replace the drawer's description as typing would (an input event on the editor). */
-const setDesc = (page, html) =>
-  page.evaluate(h => {
-    const ed = document.querySelector('#d-desc');
-    ed.innerHTML = h;
-    ed.dispatchEvent(new Event('input', { bubbles: true }));
-  }, html);
 
 test('completing a repeating task again after Undo or reopening schedules one next occurrence', async ({ page }) => {
   const errors = watchErrors(page);

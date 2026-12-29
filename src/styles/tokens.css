@@ -79,7 +79,6 @@
   --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
   --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
   --focus: var(--ss-blue-60);
-  --link: var(--ss-blue-60);
   /* semantic. The brand has no status hues: success is blue, warning is gray, error is the
      strongest ink (black on Paper, white on Void) and is marked by shape (a heavier rule, ✕). The
      names are kept so feature code needs no change. */
@@ -115,7 +114,6 @@
   --tone-7: var(--ss-blue-50);
   --tone-8: var(--ss-gray-90);
   /* elevation: on Paper shadows may mark floating layers; resting surfaces use a rule */
-  --shadow-sm: none;
   --shadow-card: 0 0 0 1px var(--border);
   --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--border);
   --shadow-drag: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--accent);
@@ -151,7 +149,6 @@
   --fs-xl: 20px; /* heading-02 */
   --fs-2xl: 24px; /* heading-03 */
   /* component sizes */
-  --h-xs: 22px;
   --h-sm: 28px;
   --h-md: 32px; /* small button */
   --h-lg: 40px; /* field */
@@ -190,25 +187,20 @@
     --text: var(--ss-gray-10);
     --text-2: var(--ss-gray-40);
     --text-3: var(--ss-gray-50);
-    --text-4: var(--ss-gray-60);
     --text-inv: #000000;
     --accent: var(--acc-d);
     --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
     --focus: #ffffff;
-    --link: var(--ss-blue-40);
     --green: var(--ss-blue-40);
     --amber: var(--ss-gray-40);
     --red: #ffffff;
     --on-red: #000000;
-    --blue: var(--ss-blue-50);
     --violet: var(--ss-blue-30);
     --teal: var(--ss-blue-60);
     --rose: var(--ss-gray-30);
     --orange: var(--ss-gray-60);
-    --gray: var(--ss-gray-60);
     --st-backlog: var(--ss-gray-70);
     --st-todo: var(--ss-gray-40);
-    --st-progress: var(--ss-blue-50);
     --st-review: var(--ss-blue-30);
     --st-done: var(--ss-blue-40);
     --tone-1: var(--ss-blue-50);
@@ -219,8 +211,6 @@
     --tone-6: var(--ss-gray-60);
     --tone-7: var(--ss-blue-40);
     --tone-8: var(--ss-gray-20);
-    --shadow-sm: none;
-    --shadow-card: 0 0 0 1px var(--border);
     --shadow-pop: 0 0 0 1px var(--border-strong);
     --shadow-drag: 0 0 0 1px var(--accent);
     color-scheme: dark;
@@ -245,25 +235,20 @@
   --text: var(--ss-gray-10);
   --text-2: var(--ss-gray-40);
   --text-3: var(--ss-gray-50);
-  --text-4: var(--ss-gray-60);
   --text-inv: #000000;
   --accent: var(--acc-d);
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
   --focus: #ffffff;
-  --link: var(--ss-blue-40);
   --green: var(--ss-blue-40);
   --amber: var(--ss-gray-40);
   --red: #ffffff;
   --on-red: #000000;
-  --blue: var(--ss-blue-50);
   --violet: var(--ss-blue-30);
   --teal: var(--ss-blue-60);
   --rose: var(--ss-gray-30);
   --orange: var(--ss-gray-60);
-  --gray: var(--ss-gray-60);
   --st-backlog: var(--ss-gray-70);
   --st-todo: var(--ss-gray-40);
-  --st-progress: var(--ss-blue-50);
   --st-review: var(--ss-blue-30);
   --st-done: var(--ss-blue-40);
   --tone-1: var(--ss-blue-50);
@@ -274,8 +259,6 @@
   --tone-6: var(--ss-gray-60);
   --tone-7: var(--ss-blue-40);
   --tone-8: var(--ss-gray-20);
-  --shadow-sm: none;
-  --shadow-card: 0 0 0 1px var(--border);
   --shadow-pop: 0 0 0 1px var(--border-strong);
   --shadow-drag: 0 0 0 1px var(--accent);
   color-scheme: dark;

@@ -251,9 +251,6 @@
 .kcard:hover {
   transform: translateY(-1px);
 }
-.stat .v {
-  font-variant-numeric: tabular-nums;
-}
 @media (prefers-reduced-motion: reduce) {
   .fx-route > .page > *,
   .fx-route > .fullstate,

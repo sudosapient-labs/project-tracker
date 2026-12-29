@@ -81,7 +81,7 @@ export function pageProject() {
     <div class="pbody${S.ui.fx.tab ? ' fx-tab' : ''}">${body}</div>
   </div>`;
 }
-export function taskViewBody(type, ts, key, p) {
+function taskViewBody(type, ts, key, p) {
   const v = viewOf(key);
   const addBtn = `<button class="btn btn-primary btn-sm" data-a="newTask" data-project="${p.id}">${ic('plus', 13)}New task</button>`;
   const noTasks = !tasksOf(p.id).length;

@@ -1,44 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { account, apiKey, keyClient, setup } from './helpers.js';
+import { account, apiKey, joinAs, keyClient, patch, project, put, setup, task } from './helpers.js';
 import { runDigests, runReminders } from '../../server/jobs.js';
 import { migrate } from '../../server/db.js';
 
-const P = { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] };
-const T = (id, extra = {}) => ({
-  id,
-  key: 'WEB-' + (200 + Number(id.slice(1))),
-  project: 'p1',
-  title: 'Task ' + id,
-  status: 'todo',
-  assignee: null,
-  priority: 'none',
-  labels: [],
-  subtasks: [],
-  attachments: [],
-  deps: [],
-  desc: '',
-  created: 1,
-  updated: 1,
-  order: 1,
-  ...extra,
-});
+const P = project('p1', 'WEB', { name: 'Web' });
+const T = (id, extra) => task(id, 'p1', { key: 'WEB-' + (200 + Number(id.slice(1))), ...extra });
 
 async function pair() {
   const t = setup();
   const ada = await account(t);
-  await ada.c.sync([
-    {
-      c: 'members',
-      id: 'mbob',
-      k: 'put',
-      v: { id: 'mbob', name: 'Bob Lee', email: 'bob@example.com', role: 'Member', team: 'eng', title: '', c: '#6B7280', status: 'invited', tz: '' },
-    },
-    { c: 'projects', id: 'p1', k: 'put', v: P },
-  ]);
-  const bob = await account(t, { name: 'Bob Lee', email: 'bob@example.com', invite: t.lastLink('bob@example.com').split('#invite/')[1] });
+  await ada.c.sync([put('projects', P)]);
+  const bob = await joinAs(t, ada.c, 'mbob', 'Bob Lee', 'bob@example.com');
+  await ada.c.sync([patch('members', 'mbob', { team: 'eng' })]);
   const mails = to => t.db.all('SELECT subject, body_text, link FROM outbox WHERE to_addr = ? ORDER BY id', to);
   const notifs = async c => (await c.get('/api/bootstrap')).body.data.notifs;
-  return { t, ada: ada.c, adaId: ada.user.id, bob: bob.c, mails, notifs };
+  return { t, ada: ada.c, adaId: ada.user.id, bob, mails, notifs };
 }
 
 describe('notification preferences', () => {

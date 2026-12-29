@@ -15,7 +15,7 @@ import { mrkdwn, onHost } from './format.js';
 /* The components the model may use. Card is redefined without imageUrl (an image block would load
    any URL the model wrote); Actions, Button, LinkButton and Image aren't here at all, so a spec
    using them is rejected ("unknown component"). */
-export const COMPONENTS = {
+const COMPONENTS = {
   Card: { ...std.Card, props: z.object({ title: z.string().nullish(), subtitle: z.string().nullish() }) },
   Section: std.Section,
   Text: std.Text,
@@ -28,7 +28,7 @@ export const COMPONENTS = {
 
 /* Slack's limits per message (docs.slack.dev data_visualization and data_table), enforced here so
    the model gets an error to fix instead of the adapter quietly drawing an ASCII table. */
-export const LIMITS = {
+const LIMITS = {
   tables: 1,
   charts: 2,
   fields: 10,
@@ -129,7 +129,7 @@ export function unsafeIn(blocks, text, hosts) {
 // Not the offset in a zone's name (GMT+5:30).
 const TIME = /(?<![+\-\d:])\b([01]?\d|2[0-3]):[0-5]\d(?:\s?[AaPp]\.?[Mm]\b\.?)?/g;
 const ZONE_NEXT = /^\s*(?:(?:GMT|UTC)(?:[+-]\d{1,2}(?::\d{2})?)?|[A-Z]{2,5})\b/;
-export const zonelessTime = s => {
+const zonelessTime = s => {
   for (const m of String(s ?? '').matchAll(TIME)) if (!ZONE_NEXT.test(s.slice(m.index + m[0].length))) return m[0];
   return null;
 };
@@ -223,4 +223,4 @@ The card is flat: "root" is the key of the Card, and "elements" lists every elem
 
 Example: { "root": "card", "elements": [
   { "key": "card", "type": "Card", "props": { "title": "Ada's open work", "subtitle": "4 tasks, 1 overdue" }, "children": ["tasks"] },
-  { "key": "tasks", "type": "Table", "props": { "caption": "Open tasks", "headers": ["Task", "Title", "Status", "Due"], "rows": [["WEB-12", "Fix login loop", "In progress", "Nov 3 (overdue)"], ["WEB-15", "Pricing page copy", "To do", "Nov 14, 17:00 GMT+4"]] }, "children": [] } ] }`;
+  { "key": "tasks", "type": "Table", "props": { "caption": "Open tasks", "headers": ["Task", "Title", "Status", "Due"], "rows": [["WEB-12", "Fix login loop", "In Progress", "Nov 3 (overdue)"], ["WEB-15", "Pricing page copy", "To Do", "Nov 14, 17:00 GMT+4"]] }, "children": [] } ] }`;

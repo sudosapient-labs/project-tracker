@@ -16,13 +16,13 @@
    Starts, dues and times are on the person's clock (their time zone setting) both ways: results
    say '2026-11-20' or '2026-11-20 17:00', and dates sent in that form (or 'fri 5pm') are read on
    it, so a model never works out UTC offsets. The rules are @sudosapient/client/dates'. */
+import { seg } from '@sudosapient/client';
 import { compareDue, dayOf, isOverdue, label, modernZone, parseZoned, timeOf, validZone } from '@sudosapient/client/dates';
 import * as V from '@sudosapient/client/values';
 import { TEMPLATE_IDS } from '@sudosapient/client/templates';
 
 /** @typedef {ReturnType<typeof import('@sudosapient/client').createClient>} Api */
 
-const seg = ref => encodeURIComponent(String(ref).trim());
 const str = (description, extra = {}) => ({ type: 'string', ...(description ? { description } : {}), ...extra });
 const obj = (properties, required = []) => ({ type: 'object', properties, ...(required.length ? { required } : {}) });
 const arr = (items, description) => ({ type: 'array', items, ...(description ? { description } : {}) });

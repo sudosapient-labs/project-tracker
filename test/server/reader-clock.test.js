@@ -4,7 +4,7 @@
    8:30 in Dubai. The suite runs with the machine on Pacific time, which must never show through. */
 import { DatabaseSync } from 'node:sqlite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { account, apiKey, keyClient, setup } from './helpers.js';
+import { account, apiKey, invite, keyClient, project, setup } from './helpers.js';
 import { dayOf } from '../../packages/client/dates.js';
 import migrate from '../../server/migrations/015_event_moments.js';
 
@@ -17,13 +17,7 @@ afterAll(() => {
   else process.env.TZ = machineTz;
 });
 
-const P = { id: 'p1', key: 'WEB', name: 'Web', icon: 'globe', color: 'indigo', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [] };
-const invite = (id, name, email) => ({
-  c: 'members',
-  id,
-  k: 'put',
-  v: { id, name, email, role: 'Member', team: '', title: '', c: '#6B7280', status: 'invited', tz: '' },
-});
+const P = project('p1', 'WEB', { name: 'Web' });
 
 /* Ada (Owner) in India, Bob in Dubai, Lia in London, each with their zone saved; project WEB. */
 async function workspace() {

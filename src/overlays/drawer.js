@@ -54,7 +54,7 @@ function overdueText(due) {
   const n = -diffD(parse(due), today());
   return n >= 1 ? `Overdue by ${plural(n, 'day')}` : `Overdue since ${fmtTime(due)}`;
 }
-export function drawerHtml(t) {
+function drawerHtml(t) {
   const p = proj(t.project);
   const u = S.ui;
   const cs = commentsOf(t.id);

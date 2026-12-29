@@ -6,7 +6,7 @@ import { go, render } from '../shell/render.js';
 import { A, KEY } from './actions.js';
 import { closeTop } from './back.js';
 
-export let gPending = 0;
+let gPending = 0;
 document.addEventListener('keydown', e => {
   const mod = e.metaKey || e.ctrlKey;
   const t = e.target;

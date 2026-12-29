@@ -6,8 +6,8 @@ import { newId, sha256, token } from './lib/crypto.js';
 import { clockOf } from './lib/clock.js';
 import { actingFor } from './api/keys.js';
 
-export const COOKIE = 'ss_sid';
-export const DEVICE_COOKIE = 'ss_dev';
+const COOKIE = 'ss_sid';
+const DEVICE_COOKIE = 'ss_dev';
 const DAY = 86_400_000;
 const DEVICE_MS = 365 * DAY;
 const REMEMBER_MS = 30 * DAY;
@@ -168,7 +168,7 @@ export const csrfGuard = async (c, next) => {
   return next();
 };
 
-export function describeAgent(ua = '') {
+function describeAgent(ua = '') {
   const os = /iPhone/.test(ua)
     ? 'iPhone'
     : /iPad/.test(ua)
@@ -197,7 +197,7 @@ export function describeAgent(ua = '') {
 }
 
 /* How long ago a session was used; past a week, the day on `tz`'s calendar. */
-export function relTime(ts, now = Date.now(), tz = 'UTC') {
+function relTime(ts, now, tz) {
   const m = Math.round((now - ts) / 60000);
   if (m < 5) return 'Active now';
   if (m < 60) return `${m} minutes ago`;

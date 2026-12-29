@@ -15,11 +15,10 @@ const STATUSES = V.ids(V.STATUSES);
 const PRIORITIES = V.ids(V.PRIORITIES);
 const PROJECT_STATUSES = V.ids(V.PROJECT_STATUSES);
 const LABELS = V.ids(V.LABELS);
-const { RECUR, ROLES } = V;
+const { FILTER_FIELDS, RECUR, ROLES } = V;
 /* `--perm view|comment|edit|full`: short names for the permission levels, lowest first. */
 const PERMS = Object.fromEntries(['view', 'comment', 'edit', 'full'].map((k, i) => [k, V.PERMS[i]]));
 const REACTIONS = { thumbsup: '👍', '+1': '👍', tada: '🎉', heart: '❤️', eyes: '👀', rocket: '🚀', check: '✅' };
-const FILTER_FIELDS = ['status', 'assignee', 'priority', 'due', 'project', 'labels', 'created', 'updated'];
 const TYPES = {
   pdf: 'application/pdf',
   png: 'image/png',
@@ -39,7 +38,7 @@ const TYPES = {
   xls: 'application/vnd.ms-excel',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
-export const contentType = file => TYPES[path.extname(file).slice(1).toLowerCase()] || 'application/octet-stream';
+const contentType = file => TYPES[path.extname(file).slice(1).toLowerCase()] || 'application/octet-stream';
 
 /* A file name the server sent, made safe to create in a directory: its last path part, without
    control characters, never "", "." or "..". */
@@ -1255,7 +1254,7 @@ function botBody(x) {
 /* `react` / `unreact`: emoji or its name. */
 export function reaction(x, v) {
   const e = REACTIONS[String(v).toLowerCase()] || v;
-  if (!Object.values(REACTIONS).includes(e)) x.usage('Reactions are 👍 🎉 ❤️ 👀 🚀 ✅ (or thumbsup, tada, heart, eyes, rocket, check).');
+  if (!V.REACTIONS.includes(e)) x.usage('Reactions are 👍 🎉 ❤️ 👀 🚀 ✅ (or thumbsup, tada, heart, eyes, rocket, check).');
   return e;
 }
 

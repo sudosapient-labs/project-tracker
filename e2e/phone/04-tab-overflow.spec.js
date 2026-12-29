@@ -2,15 +2,10 @@
    screen fades out on the side that has more (data-more, see markStrip in src/shell/render.js), the
    hint follows the scroll, and the open tab is in view when a late one is opened. */
 import { expect, test } from '@playwright/test';
-import { ownerNow, signIn, watchErrors } from '../helpers.js';
+import { watchErrors, phoneProjectKey, visit } from '../helpers.js';
 
 test.describe.configure({ mode: 'serial' });
 
-const hash = page => page.evaluate(() => location.hash);
-async function visit(page, h) {
-  await page.evaluate(h => (location.hash = h), h);
-  await expect.poll(() => hash(page)).toBe('#' + h);
-}
 /* The fade on each side, as the mask's gradient stops say it. */
 const fades = strip =>
   strip.evaluate(el => {
@@ -27,21 +22,9 @@ const inView = el =>
     return r.left >= s.left - 1 && r.right <= s.right + 1;
   });
 
-let key = '';
-async function signInPhone(page, request) {
-  await signIn(page, await ownerNow(request));
-  await expect(page.locator('.bottomnav')).toBeVisible();
-  if (key) return;
-  await page.evaluate(() => (location.hash = 'projects'));
-  // The first project the owner can open (a restricted one has no tabs).
-  await page.locator('.pcard', { hasNotText: 'Restricted' }).locator('.popen').first().tap();
-  await expect.poll(() => hash(page)).toMatch(/^#project\//);
-  key = (await hash(page)).split('/')[1];
-}
-
 test('project tabs: more on the right at the start, none after scrolling to the end; a late tab opens in view', async ({ page, request }) => {
   const errors = watchErrors(page);
-  await signInPhone(page, request);
+  const key = await phoneProjectKey(page, request);
   await visit(page, `project/${key}/overview`);
   const strip = page.locator('nav.tabs[aria-label="Project views"]');
   await expect(strip).toHaveAttribute('data-more', 'right');
@@ -63,7 +46,7 @@ test('project tabs: more on the right at the start, none after scrolling to the 
 
 test('Settings sections: more on the right at the start, none after scrolling to the end; a late section opens in view', async ({ page, request }) => {
   const errors = watchErrors(page);
-  await signInPhone(page, request);
+  await phoneProjectKey(page, request);
   await visit(page, 'settings/workspace');
   const strip = page.locator('nav.set-nav');
   await expect(strip).toHaveAttribute('data-more', 'right');

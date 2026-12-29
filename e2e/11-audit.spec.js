@@ -1,43 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, signIn, signOut, synced, toastWith, watchErrors } from './helpers.js';
+import { OWNER_LATER as OWNER, signIn, signOut, synced, toastWith, watchErrors, project, serverTask, task } from './helpers.js';
 
-// 05-settings changes the owner's password to this.
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 const headers = { 'x-requested-with': 'sudo-sapient' };
 test.describe.configure({ mode: 'serial' });
-
-const project = (id, key, extra = {}) => ({
-  c: 'projects',
-  id,
-  k: 'put',
-  v: { id, key, name: `Audit ${key}`, icon: 'code', color: 'teal', status: 'active', team: '', lead: null, members: [], desc: '', milestones: [], ...extra },
-});
-const task = (id, pid, key, title) => {
-  const now = Date.now();
-  return {
-    c: 'tasks',
-    id,
-    k: 'put',
-    v: {
-      id,
-      key,
-      project: pid,
-      title,
-      status: 'todo',
-      assignee: null,
-      priority: 'none',
-      labels: [],
-      subtasks: [],
-      attachments: [],
-      deps: [],
-      desc: '',
-      created: now,
-      updated: now,
-      order: 1,
-    },
-  };
-};
-const serverTask = async (page, id) => (await (await page.request.get('/api/bootstrap')).json()).data.tasks.find(t => t.id === id);
 
 test('edits queued while saving fails survive a reload the live stream asks for', async ({ page }) => {
   const errors = watchErrors(page);

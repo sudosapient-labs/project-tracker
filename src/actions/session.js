@@ -36,7 +36,8 @@ import {
   takeKept,
   unsentState,
 } from '../shell/sync.js';
-import { A, EMAIL_RE, confirmDlg, focusAuth } from './actions.js';
+import { EMAIL_RE, PASSWORD_HINT, strongPassword } from '../core/credentials.js';
+import { A, busy, confirmDlg, focusAuth } from './actions.js';
 import { disablePushHere, onPushChange, refreshPush } from './push.js';
 import { SIGNED_OUT_SCREENS as AUTH_SCREENS, authScreen, isClerkRoute, isClerkScreen, signedOutScreen } from '../core/clerk.js';
 import { clerkSignOut, onClerkReauth, onClerkSignIn } from './clerk.js';
@@ -75,7 +76,7 @@ function adoptBrowserZone() {
 let reloading = null;
 let again = false;
 /* Re-read everything from the server (after reconnecting, or when access changed). */
-export function reload() {
+function reload() {
   // Asked again while one is loading: its data may be from before what this one is for (a change
   // missed while the live stream was down), so another follows it.
   if (reloading) {
@@ -370,19 +371,6 @@ export async function boot() {
 }
 A.retryBoot = () => boot();
 
-/* ---------- busy buttons ---------- */
-async function busy(id, fn) {
-  const b = document.getElementById(id);
-  b?.classList.add('is-loading');
-  b?.setAttribute('aria-busy', 'true');
-  try {
-    return await fn();
-  } finally {
-    const n = document.getElementById(id);
-    n?.classList.remove('is-loading');
-    n?.removeAttribute('aria-busy');
-  }
-}
 /* Show an API error on the form: next to its field when the server names one, else as an alert. */
 function formError(e, fieldMap, fallbackKey) {
   if (!(e instanceof ApiError)) throw e;
@@ -452,7 +440,7 @@ A.doSignup = async () => {
   S.ui.af.email = em;
   if (!nm) e.name = 'Enter your name';
   if (!EMAIL_RE.test(em)) e.email = 'Enter a valid work email';
-  if (pw.length < 10 || !/[0-9\W]/.test(pw)) e.pw = 'Use at least 10 characters, including a number or symbol';
+  if (!strongPassword(pw)) e.pw = PASSWORD_HINT;
   if (Object.keys(e).length) {
     renderErrors();
     $('#s-email').value = em;
@@ -481,7 +469,7 @@ A.doSignup = async () => {
   }
 };
 
-export function startResend() {
+function startResend() {
   S.ui.resendT = 30;
   clearInterval(startResend._i);
   startResend._i = setInterval(() => {
@@ -563,7 +551,7 @@ A.doReset = async () => {
   const a = $('#r-pw').value,
     b = $('#r-pw2').value;
   const e = (S.ui.errors = {});
-  if (a.length < 10 || !/[0-9\W]/.test(a)) e.pw = 'Use at least 10 characters, including a number or symbol';
+  if (!strongPassword(a)) e.pw = PASSWORD_HINT;
   if (a !== b) e.pw2 = "Passwords don't match";
   if (Object.keys(e).length) {
     renderErrors();

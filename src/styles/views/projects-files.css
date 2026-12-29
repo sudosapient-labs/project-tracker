@@ -15,9 +15,6 @@
   gap: 12px;
   cursor: pointer;
   background: var(--card);
-  transition:
-    border-color var(--dur),
-    box-shadow var(--dur);
   text-align: left;
   position: relative;
 }
@@ -52,7 +49,6 @@
   border-top: 1px solid var(--divider);
 }
 .picon {
-  --pc: color-mix(in srgb, var(--c) var(--pc-mix, 100%), var(--text));
   --sz: 28px;
   width: var(--sz);
   height: var(--sz);
@@ -60,12 +56,11 @@
   display: grid;
   place-items: center;
   background: color-mix(in srgb, var(--c) 14%, transparent);
-  color: var(--pc, var(--c));
+  color: var(--c);
   flex-shrink: 0;
 }
 .picon.lg {
   --sz: 36px;
-  border-radius: var(--r-sm);
 }
 .pcard .more {
   position: absolute;

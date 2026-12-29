@@ -59,11 +59,6 @@
   background: var(--sunken);
   cursor: default;
 }
-.tl-row.sub {
-  padding-left: 34px;
-  color: var(--text-2);
-  font-size: var(--fs-xs);
-}
 .tl-months,
 .tl-days {
   display: flex;
@@ -162,7 +157,6 @@
   align-items: center;
   gap: 6px;
   padding: 0 8px;
-  font-size: var(--fs-xs);
   color: var(--text);
   cursor: grab;
   overflow: hidden;

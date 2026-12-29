@@ -4,6 +4,7 @@
 import http from 'node:http';
 import { parseArgs } from 'node:util';
 import { createClient, plainHttpRemote } from '@sudosapient/client';
+import { isAdminRole } from '@sudosapient/client/access';
 import { loadConfig } from '@sudosapient/client/config';
 import { createMcp, VERSION } from '../src/protocol.js';
 import { serveStdio } from '../src/stdio.js';
@@ -64,7 +65,7 @@ async function connectWith(key, label) {
   const onRetry = ({ delay, method, path }) => console.error(`sudo-mcp: rate limited on ${method} ${path}; retrying in ${Math.ceil(delay / 1000)} s`);
   const api = createClient({ url, key, client: label, onRetry });
   const me = await api.get('/me');
-  return { api, scope: me.key.scope, admin: me.role === 'Owner' || me.role === 'Admin' };
+  return { api, scope: me.key.scope, admin: isAdminRole(me) };
 }
 
 if (o.http) {

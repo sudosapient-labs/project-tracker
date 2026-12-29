@@ -82,48 +82,15 @@ Checklist for the open tab (nothing reloaded):
 ## MCP context budget
 
 What an assistant loads before doing anything: `tools/list`, plus resources and the one-line server
-instructions. Characters ÷ 4 ≈ tokens.
-
-The measurements below are from the first release, when the server had 11 tools (6 for a Read only
-key). It now has 38; [the MCP README](../packages/mcp/README.md) has today's sizes, and
+instructions. Characters ÷ 4 ≈ tokens. [The MCP README](../packages/mcp/README.md) has today's sizes, and
 `node packages/mcp/scripts/budget.js [--read-only | --admin]` measures them.
-
-**Trim pass.** The first working version already had one-line descriptions. The pass then removed
-per-property prose that repeated across tools ("Task key, e.g. WEB-12" on six tools, "Project key" on
-three, "Name, email or me" on two) in favour of one sentence in the server instructions, and
-shortened four descriptions.
-
-| Tool                      | Before (chars) | After (chars) | After ≈ tokens |
-| ------------------------- | -------------: | ------------: | -------------: |
-| `search`                  |            208 |           190 |             48 |
-| `get_task`                |            268 |           209 |             53 |
-| `list_my_work`            |            260 |           260 |             65 |
-| `list_projects`           |            177 |           161 |             41 |
-| `list_members`            |            148 |           148 |             37 |
-| `summarise_project`       |            269 |           233 |             59 |
-| `create_task`             |            440 |           374 |             94 |
-| `update_task`             |            526 |           476 |            119 |
-| `complete_task`           |            186 |           148 |             37 |
-| `assign`                  |            261 |           185 |             47 |
-| `comment`                 |            236 |           198 |             50 |
-| **`tools/list`**          |      **3,001** |     **2,604** |       **≈651** |
-| + resources, instructions |    ≈838 tokens |   ≈741 tokens |                |
-
-Read-only keys see 6 tools: 1,218 chars ≈ 305 tokens (≈395 with resources and instructions).
-
-**Since audit M7** every tool carries all four annotations (≈100 chars each) and read tools end with
-a 45-character untrusted-output warning: `tools/list` is now 3,805 chars ≈ 952 tokens (≈1,072 with
-resources and instructions; read-only, 1,896 chars ≈ 474 tokens). Each result also gains a constant
-≈156-character fence (the results table below includes it).
-
-For comparison, a generic generator making one tool per OpenAPI operation, with the full request
-schemas, would load 15 tools and 8,395 chars (≈2,099 tokens): 3.2 times as much.
 
 **Results** matter more than descriptions, since they're paid on every call. Tools return compact
 JSON: task keys and people's names instead of ids, empty fields dropped, comments and activity as
 one line each, descriptions cut at 2,000 characters, at most 10 to 30 items. On the demo workspace (49
 tasks, 9 comments, 8 people), against the raw REST responses a generic bridge would pass through
-(including the `/members` lookup needed to name people):
+(including the `/members` lookup needed to name people). The tool results include the ≈156-character
+untrusted-content fence:
 
 | Tool                | Raw REST chars | Tool result chars | Smaller by |
 | ------------------- | -------------: | ----------------: | ---------: |

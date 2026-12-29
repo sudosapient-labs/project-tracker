@@ -3,19 +3,12 @@
    lasts 10 minutes, and a search in a channel says when it hid private results instead of
    implying they don't exist. Through the bot's own handlers, with a scripted model. */
 import { describe, expect, it } from 'vitest';
-import { call, harness, tracker } from './helpers.js';
+import { call, cardId, confirm, harness, mention, project, put, tracker } from './helpers.js';
 
-const cardId = blocks => blocks?.find(b => b.block_id === 'pending')?.elements[0].value;
-const mention = (h, { user, channel = 'C1', ts }) =>
-  h.handlers.onMention({ event: { type: 'app_mention', user, channel, ts, text: '<@UBOT> do it' } }).then(() => h.handlers.idle());
 const toolResults = async (h, channel, ts, user, name) => {
   const st = await h.agent.graph.getState({ configurable: { thread_id: h.store.conversation(`${channel}:${ts}:${user}`).threadId } });
   return st.values.messages.filter(m => m.getType() === 'tool' && m.name === name).map(m => String(m.content));
 };
-const confirm = (h, id, user) =>
-  h.handlers
-    .onAction({ action: { action_id: 'pending_confirm', value: id }, body: { user: { id: user }, channel: { id: 'C1' } } })
-    .then(() => h.handlers.idle());
 
 describe('changes a person may not make are refused before Confirm', () => {
   it('a Guest who can only comment asking to delete a task: refused, no card, task kept', async () => {
@@ -57,26 +50,7 @@ describe('changes a person may make still get their card', () => {
   it('a Member who leads a project (full access, not an admin) gets the delete card', async () => {
     const w = await tracker();
     const bea = (await w.api.get('/members', { limit: 100 })).data.find(m => m.email === 'bea@example.com');
-    const r = await w.ada.sync([
-      {
-        c: 'projects',
-        id: 'pbea',
-        k: 'put',
-        v: {
-          id: 'pbea',
-          key: 'BEA',
-          name: 'Bea’s project',
-          icon: 'globe',
-          color: 'indigo',
-          status: 'active',
-          team: '',
-          lead: bea.id,
-          members: [],
-          desc: '',
-          milestones: [],
-        },
-      },
-    ]);
+    const r = await w.ada.sync([put('projects', project('pbea', 'BEA', { lead: bea.id }))]);
     expect(r.status).toBe(200);
     const h = await harness(w, { turns: [[call('delete', { kind: 'project', ref: 'BEA' })], []] });
     await mention(h, { user: 'UBEA', ts: '209.1' });

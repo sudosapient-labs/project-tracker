@@ -1,15 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { ownerNow, signIn, watchErrors } from './helpers.js';
+import { ownerNow, signIn, watchErrors, openSettings } from './helpers.js';
 
 /* A settings form that fails marks the field (aria-invalid), points it at the message under it
    (aria-describedby, only while the message is there), and moves focus to the first such field.
    Runs after the other journeys, or after 01-auth and 02-work alone. */
 test.describe.configure({ mode: 'serial' });
-
-const openSettings = async (page, sec) => {
-  await page.locator('.side [data-r="settings"]').first().click();
-  await page.locator(`.set-nav [data-sec="${sec}"]`).click();
-};
 
 /** The text of the element the field's aria-describedby names, or null when it names none. */
 const describedText = field =>

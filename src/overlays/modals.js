@@ -89,10 +89,10 @@ export function modalHtml(m) {
   }
   return '';
 }
-export function formChip(pop, html, label) {
+function formChip(pop, html, label) {
   return `<button class="pillbtn bordered" data-a="pop" data-pop="${pop}" data-id="__form" ${pop === 'date' ? `data-field="${label}"` : ''} aria-label="${esc(label)}">${html}</button>`;
 }
-export function taskModal(m, H) {
+function taskModal(m, H) {
   const f = S.ui.form;
   const p = proj(f.project);
   const err = S.ui.errors.title;
@@ -134,7 +134,7 @@ function slackField(p, f) {
   const off = me().role === 'Guest';
   return `<div class="field"><label class="label" for="p-slack">Slack channel</label><input class="input ${err ? 'is-error' : ''}" id="p-slack" data-in="pform" data-f="slack" value="${esc(f.slack || '')}" placeholder="Channel link or id, e.g. C0123ABCD" ${off ? 'disabled' : ''} aria-invalid="${!!err}" aria-describedby="p-slack-hint">${err ? `<span class="err" role="alert">${ic('circle-alert', 12)}${esc(err)}</span>` : ''}<span class="hint" id="p-slack-hint">New tasks, status changes, assignments and comments are posted there, and the Slack bot files tasks from it into this project. Copy the channel’s link from Slack, and invite the bot to the channel.${p.private ? ' This project is private, so the bot only posts to a private channel.' : ''}</span></div>`;
 }
-export function projectModal(m, H) {
+function projectModal(m, H) {
   const f = S.ui.pform;
   const err = S.ui.errors.pname;
   // None for a new project, nor once someone deleted the one being edited (see submitProject).
@@ -174,7 +174,7 @@ export function projectModal(m, H) {
 }
 /* Who can open a project and what they can do. Only people with full access (and Owners/Admins)
    change it; everyone else sees it read-only. */
-export function shareModal(m, H) {
+function shareModal(m, H) {
   const p = proj(m.id);
   const edit = canManage(p);
   const priv = !!p.private;
@@ -227,11 +227,11 @@ export function shareModal(m, H) {
   </div>
   <div class="modal-f">${canSee(p) ? `<button class="btn btn-secondary" data-a="copyLink" data-pid="${p.id}">${ic('link', 14)}Copy link</button>` : ''}<span class="sp"></span><button class="btn btn-primary" data-a="closeModal">Done</button></div>`;
 }
-export function inviteModal(m, H) {
+function inviteModal(m, H) {
   const err = S.ui.errors.invite;
   return `${H('Invite to ' + esc(D().ws.name), 'Invited people get an email with a link to join.')}
   <form class="modal-b" data-submit="submitInvite">
-    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" ${errAttrs('inv-emails', err)} data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus>${esc((S.ui.inviteForm?.emails ?? S.ui.inviteDraft) || '')}</textarea>${fieldErr('inv-emails', err) || '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
+    <div class="field"><label class="label" for="inv-emails">Email addresses</label><textarea class="textarea ${err ? 'is-error' : ''}" id="inv-emails" ${errAttrs('inv-emails', err)} data-in="inviteForm" data-f="emails" placeholder="name@company.com, another@company.com" rows="3" autofocus>${esc(S.ui.inviteForm?.emails || '')}</textarea>${fieldErr('inv-emails', err) || '<span class="hint">Separate multiple addresses with commas.</span>'}</div>
     <div class="row" style="gap:12px"><div class="field grow"><label class="label" for="inv-role">Role</label><select class="select" id="inv-role" data-in="inviteForm" data-f="role">${['Member', 'Admin', 'Guest'].map(r => `<option ${r === (S.ui.inviteForm?.role || 'Member') ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
     <div class="field grow"><label class="label" for="inv-team">Team</label><select class="select" id="inv-team" data-in="inviteForm" data-f="team">${teamsList()
       .map(t => `<option value="${t.id}" ${t.id === S.ui.inviteForm?.team ? 'selected' : ''}>${esc(t.name)}</option>`)
@@ -240,7 +240,7 @@ export function inviteModal(m, H) {
   </form>
   <div class="modal-f">${isAdminRole(me()) ? `<button class="btn btn-ghost" data-a="copyInviteLink">${ic('link', 14)}Copy invite link</button>` : ''}<span class="sp"></span><button class="btn btn-secondary" data-a="closeModal">Cancel</button><button class="btn btn-primary" data-a="submitInvite" id="inv-submit">Send invites</button></div>`;
 }
-export function confirmModal(m) {
+function confirmModal(m) {
   const needs = m.typeName;
   const ok = !needs || (S.ui.confirmText || '') === needs;
   return `<div class="modal-b" style="padding-top:18px;gap:10px">
@@ -291,10 +291,10 @@ export const SHORTCUTS = [
     ],
   ],
 ];
-export function shortcutsModal(H) {
+function shortcutsModal(H) {
   return `${H('Keyboard shortcuts')}<div class="modal-b" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px">${SHORTCUTS.map(([g, list]) => `<div><div class="eyebrow" style="margin-bottom:6px">${g}</div>${list.map(([n, k]) => `<div class="row" style="height:30px;font-size:13px;border-bottom:1px solid var(--divider)"><span class="grow">${n}</span>${k.map((x, i) => `${i && k[0] === 'G' ? '<span class="faint" style="font-size:11px">then</span>' : ''}<kbd>${x}</kbd>`).join('')}</div>`).join('')}</div>`).join('')}</div>`;
 }
-export function filePreviewModal(m, H) {
+function filePreviewModal(m, H) {
   const f = m.file;
   const t = ftOf(f.type);
   const url = fileUrl(f);

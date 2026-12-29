@@ -7,7 +7,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createClient } from '@sudosapient/client';
 import { apiKey, keyClient } from '../../../test/server/helpers.js';
-import { PerPerson, SLACK_USERS, call, fakeSlack, harness, saveZone, tracker, workspaceZone } from './helpers.js';
+import { PerPerson, SLACK_USERS, call, cardId, confirm, fakeSlack, harness, saveZone, toolResults, tracker, workspaceZone } from './helpers.js';
 
 const unix = iso => Date.parse(iso) / 1000;
 const token = (iso, fallback) => `<!date^${unix(iso)}^{date_short_pretty} {time}|${fallback}>`;
@@ -15,16 +15,6 @@ const INDIA = '2026-11-10T11:30:00.000Z'; // 17:00 on Nov 10 in India
 const DUBAI = '2026-11-10T13:00:00.000Z'; // 17:00 on Nov 10 in Dubai
 
 const mention = (h, user, ts) => h.handlers.onMention({ event: { type: 'app_mention', user, channel: 'C1', ts, text: '<@UBOT> due tomorrow 5pm' } });
-const toolResults = h => {
-  const out = [];
-  const orig = h.agent.graph.invoke.bind(h.agent.graph);
-  h.agent.graph.invoke = async (...a) => {
-    const r = await orig(...a);
-    out.push(...r.messages.filter(m => m.getType() === 'tool').map(m => `${m.name}: ${m.content}`));
-    return r;
-  };
-  return out;
-};
 /* The text of the last task card shown for `key`. */
 const cardText = (h, key) =>
   h.slack
@@ -242,12 +232,6 @@ describe('without a saved zone', () => {
 });
 
 describe('confirmations keep the asker’s clock', () => {
-  const press = (h, user, id) =>
-    h.handlers
-      .onAction({ action: { action_id: 'pending_confirm', value: id }, body: { user: { id: user }, channel: { id: 'C1' } }, respond: async () => {} })
-      .then(() => h.handlers.idle());
-  const cardId = blocks => blocks?.find(b => b.block_id === 'pending')?.elements[0].value;
-
   it('a Confirm pressed later makes the change on the clock it was asked on, and the card shows it with a date token', async () => {
     const { w, bea } = await team();
     const h = await harness(w, {
@@ -259,7 +243,7 @@ describe('confirmations keep the asker’s clock', () => {
     expect(JSON.stringify(card.blocks)).toContain(`due → ${token(DUBAI, '2026-11-10 5:00 PM GMT+4')}`);
     // She flies to India before pressing Confirm.
     await saveZone(w, 'bea', 'Asia/Kolkata');
-    await press(h, 'UBEA', cardId(card.blocks));
+    await confirm(h, cardId(card.blocks), 'UBEA');
     expect((await w.api.get(`/tasks/${bea.key}`)).due).toBe(DUBAI);
     expect(blocksOf(h, card.ts)).toContain('Confirmed by <@UBEA>');
     expect(blocksOf(h, card.ts)).toContain(token(DUBAI, '2026-11-10 5:00 PM GMT+4'));
@@ -287,17 +271,12 @@ describe('confirmations keep the asker’s clock', () => {
     const asked = h2.slack.of('chat.update').at(-1);
     expect(cardId(asked.blocks)).toBe(id);
     expect(JSON.stringify(asked.blocks)).toContain(token(DUBAI, '2026-11-10 5:00 PM GMT+4'));
-    await press(h2, 'UBEA', id);
+    await confirm(h2, id, 'UBEA');
     expect((await w.api.get(`/tasks/${bea.key}`)).due).toBe(DUBAI);
   });
 });
 
 describe('a waiting change keeps the moment it was asked for', () => {
-  const press = (h, user, id) =>
-    h.handlers
-      .onAction({ action: { action_id: 'pending_confirm', value: id }, body: { user: { id: user }, channel: { id: 'C1' } }, respond: async () => {} })
-      .then(() => h.handlers.idle());
-  const cardId = blocks => blocks?.find(b => b.block_id === 'pending')?.elements[0].value;
   // Monday Nov 9, 10:00 in Dubai; "tomorrow 5pm" is Tuesday Nov 10, 17:00 there.
   const ASKED = Date.parse('2026-11-09T06:00:00Z');
   const at = async (ms, fn) => {
@@ -322,7 +301,7 @@ describe('a waiting change keeps the moment it was asked for', () => {
     // Saved with the card as the value, not the words.
     expect(h.store.confirmation(id).data.pending[0].args.due).toBe(DUBAI);
     // Pressed the next morning (Tuesday 06:00 in Dubai, within the card's day): still Nov 10.
-    await at(ASKED + 20 * 3_600_000, () => press(h, 'UBEA', id));
+    await at(ASKED + 20 * 3_600_000, () => confirm(h, id, 'UBEA'));
     expect((await w.api.get(`/tasks/${bea.key}`)).due).toBe(DUBAI);
     expect(blocksOf(h, card.ts)).toContain(token(DUBAI, '2026-11-10 5:00 PM GMT+4'));
   });
@@ -338,7 +317,7 @@ describe('a waiting change keeps the moment it was asked for', () => {
     });
     const card = h.slack.of('chat.update').at(-1);
     expect(JSON.stringify(card.blocks)).toContain(`due ${token(DUBAI, '2026-11-10 5:00 PM GMT+4')}`);
-    await at(ASKED + 20 * 3_600_000, () => press(h, 'UBEA', cardId(card.blocks)));
+    await at(ASKED + 20 * 3_600_000, () => confirm(h, cardId(card.blocks), 'UBEA'));
     expect((await w.api.get(`/tasks/${bea.key}`)).subtasks.find(s => s.id === sub).due).toBe(DUBAI);
   });
 
@@ -355,7 +334,7 @@ describe('a waiting change keeps the moment it was asked for', () => {
     const id = cardId(h.slack.of('chat.update').at(-1).blocks);
     const h2 = await harness(w, { store: h.store, checkpointer: h.checkpointer, model: new PerPerson(() => []), confirm: 'all' });
     await h2.handlers.recover();
-    await at(ASKED + 20 * 3_600_000, () => press(h2, 'UBEA', id));
+    await at(ASKED + 20 * 3_600_000, () => confirm(h2, id, 'UBEA'));
     expect((await w.api.get('/tasks')).data.find(t => t.title === 'Later').due).toBe(DUBAI);
   });
 });
@@ -388,7 +367,7 @@ describe('cards for everyone in the channel', () => {
     h.store.setChannelProject('C1', 'WEB', 'x');
     await h.handlers.onCommand({ command: { text: 'new From Dubai', user_id: 'UBEA', channel_id: 'C1', trigger_id: 'trig' }, respond: async () => {} });
     const { view } = h.slack.of('views.update').at(-1);
-    expect(view.blocks.find(b => b.block_id === 'due_time').element.timezone).toBe('Asia/Dubai');
+    expect(view.blocks.find(b => b.block_id === 'due_time').element).toMatchObject({ type: 'timepicker', timezone: 'Asia/Dubai' });
     const state = {
       values: {
         title: { v: { value: 'From Dubai' } },

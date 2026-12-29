@@ -7,10 +7,21 @@
    A bot key an Owner made with `actsForPeople` may also act for a person: a request that names
    them in the Sudo-Acting-For header runs as them (actingFor below), so a bot shared by a team (the
    Slack bot) gets each person's own access on every request, never more. */
+import { z } from 'zod';
 import { newId, sha256, token } from '../lib/crypto.js';
 
-export const KEY_PREFIX = 'ssk_';
+const KEY_PREFIX = 'ssk_';
 export const MAX_KEYS = 25;
+/* What a new key takes, and the budget personal and bot keys share. */
+export const keyFields = {
+  name: z.string().trim().min(1, 'Name the key, e.g. “Laptop CLI”').max(60, 'Keep the name under 60 characters'),
+  scope: z.enum(['read', 'write']),
+  expiresInDays: z.union([z.literal(30), z.literal(90), z.literal(365)]).nullable(),
+};
+export const keyLimit = limit =>
+  limit('api-key', 20, HOUR, { keyOf: c => c.var.auth.member.id, message: 'You’ve created a lot of keys. Try again in an hour.' });
+export const tooManyKeys = (db, uid) => db.get('SELECT COUNT(*) n FROM api_keys WHERE user_id = ?', uid).n >= MAX_KEYS;
+const HOUR = 3_600_000;
 const DAY = 86_400_000;
 const TOUCH_MS = 60_000;
 

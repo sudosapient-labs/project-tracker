@@ -1,71 +1,16 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_AFTER_RESET, emailLink, synced } from './helpers.js';
+import { OWNER_LATER as OWNER, emailLink, synced, project as baseProject, serverData, serverTask, sync, task, setDesc } from './helpers.js';
 
 /* Two people working on the same task at once: neither one's save may silently undo the other's.
    Runs on its own (it then creates the workspace) or after the other journeys. */
 
-// 05-settings changes the owner's password to this; on its own, this journey signs up with it.
-const OWNER = { ...OWNER_AFTER_RESET, password: 'jacquard-loom-42' };
 const KIT = { name: 'Kit Marlowe', email: 'kit@example.com', password: 'quill-and-ink-2026' };
 const headers = { 'x-requested-with': 'sudo-sapient' };
 test.describe.configure({ mode: 'serial' });
 
 let ada, kit, adaId, kitId;
 const day = n => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
-const sync = async (page, ops) => {
-  const r = await page.request.post('/api/sync', { headers, data: { ops } });
-  expect(r.ok()).toBe(true);
-  const { results } = await r.json();
-  expect(results.filter(x => !x.ok)).toEqual([]);
-  return results;
-};
-const serverData = async page => (await (await page.request.get('/api/bootstrap')).json()).data;
-const serverTask = async (page, id) => (await serverData(page)).tasks.find(t => t.id === id);
-const project = (id, key, extra = {}) => ({
-  c: 'projects',
-  id,
-  k: 'put',
-  v: {
-    id,
-    key,
-    name: `Edits ${key}`,
-    icon: 'code',
-    color: 'teal',
-    status: 'active',
-    team: '',
-    lead: null,
-    members: [adaId, kitId],
-    desc: '',
-    milestones: [],
-    ...extra,
-  },
-});
-const task = (id, pid, key, title, extra = {}) => {
-  const now = Date.now();
-  return {
-    c: 'tasks',
-    id,
-    k: 'put',
-    v: {
-      id,
-      key,
-      project: pid,
-      title,
-      status: 'todo',
-      assignee: null,
-      priority: 'none',
-      labels: [],
-      subtasks: [],
-      attachments: [],
-      deps: [],
-      desc: '',
-      created: now,
-      updated: now,
-      order: 1,
-      ...extra,
-    },
-  };
-};
+const project = (id, key, extra) => baseProject(id, key, { name: `Edits ${key}`, members: [adaId, kitId], ...extra });
 /* Open a page fresh (a reload: no drawer or dialog left over from the previous test). */
 const visit = async (page, hash) => {
   await page.goto('/' + hash);
@@ -142,14 +87,6 @@ test('saving the Edit window sends only what was changed there, so a change made
   const kits = (await serverData(ada)).activity.filter(a => a.task === 'tedit1' && a.by === kitId).map(a => a.verb);
   expect(kits).toEqual(['moved']);
 });
-
-/* Replace the drawer's description as typing would (an input event on the editor). */
-const setDesc = (page, html) =>
-  page.evaluate(h => {
-    const ed = document.querySelector('#d-desc');
-    ed.innerHTML = h;
-    ed.dispatchEvent(new Event('input', { bubbles: true }));
-  }, html);
 
 test('typing in a description someone else just changed keeps both texts and lets me choose', async () => {
   await sync(ada, [task('tdesc1', 'pedit', 'EDT-202', 'Write the intro', { desc: '<p>First draft</p>' })]);

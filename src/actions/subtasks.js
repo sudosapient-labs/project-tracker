@@ -8,7 +8,7 @@ import { mutate, toast } from '../ui/toast.js';
 import { render } from '../shell/render.js';
 import { A, BLUR, IN, createTask } from './actions.js';
 
-export const subOf = (t, sid) => t && t.subtasks.find(s => s.id === sid);
+const subOf = (t, sid) => t && t.subtasks.find(s => s.id === sid);
 A.openSub = el => {
   S.ui.subOpen = { tid: el.dataset.id, sid: el.dataset.sid };
   S.ui.pop = null;
@@ -20,7 +20,7 @@ A.closeSub = () => {
   S.ui.subOpen = null;
   render();
 };
-export const _rmSub = A.rmSub;
+const _rmSub = A.rmSub;
 A.rmSub = el => {
   if (S.ui.subOpen?.sid === el.dataset.sid) {
     S.ui.subOpen = null;

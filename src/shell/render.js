@@ -101,7 +101,7 @@ let seq = 0;
 export const entryId = () => `${Date.now().toString(36)}.${(++seq).toString(36)}.${Math.random().toString(36).slice(2, 6)}`;
 export const pageEntry = () => ({ page: true, id: entryId() });
 /* The hash for what's shown: the page, and the task open over it. */
-export const urlHash = () => withTask(hashFor(S.ui.route, S.ui.params), S.ui.drawer ? task(S.ui.drawer)?.key : null);
+const urlHash = () => withTask(hashFor(S.ui.route, S.ui.params), S.ui.drawer ? task(S.ui.drawer)?.key : null);
 function writeHash(route, params, replace) {
   const h = '#' + hashFor(route, params);
   if (location.hash === h) return;
@@ -151,7 +151,6 @@ export function go(route, params = {}, opt = {}) {
   S.ui.editCell = null;
   if (!opt.keepDrawer && S.ui.drawer && innerWidth < 900) S.ui.drawer = null;
   // Pages render instantly; motion (not a fake wait) carries the transition.
-  clearTimeout(go._t);
   S.ui.loading = false;
   if (!same) fxSet(opt.tab ? { tab: true, tabs: true } : { route: true, tabs: true });
   render();
@@ -166,7 +165,7 @@ export function fxSet(o) {
 }
 export const fxc = (kind, id) => (S.ui.fx && S.ui.fx[kind] === id ? ' fx-' + kind : '');
 /* Focus survives full re-renders: every control is addressable by its data-* identity. */
-export const FKEYS = ['a', 'id', 'r', 'tab', 'pop', 'ctx', 'k', 'v', 'sec', 'i', 'field', 'sid', 'key', 'e', 'f', 'dragCard', 'taskRow'];
+const FKEYS = ['a', 'id', 'r', 'tab', 'pop', 'ctx', 'k', 'v', 'sec', 'i', 'field', 'sid', 'key', 'e', 'f', 'dragCard', 'taskRow'];
 export function focusKey(el) {
   if (!el || el === document.body || !el.tagName) return null;
   if (el.id) return '#' + CSS.escape(el.id);
@@ -174,7 +173,7 @@ export function focusKey(el) {
   const parts = FKEYS.filter(k => d[k] != null).map(k => `[data-${k.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}="${CSS.escape(d[k])}"]`);
   return parts.length ? el.tagName.toLowerCase() + parts.join('') : null;
 }
-export function tryFocus(key) {
+function tryFocus(key) {
   if (!key) return false;
   let el;
   try {
@@ -188,7 +187,7 @@ export function tryFocus(key) {
   }
   return false;
 }
-export function pageTitle() {
+function pageTitle() {
   const u = S.ui;
   if (u.auth) return APP_NAME;
   let t = ROUTE_NAMES[u.route] || 'Not found';
@@ -201,7 +200,7 @@ export function pageTitle() {
    Not a tap area (`data-tap-area`): a bigger target for a button inside it, which a keyboard and a
    screen reader use instead (a board card and its title). Made a button, it would hide its other
    buttons from a screen reader. */
-export function makeFocusable() {
+function makeFocusable() {
   for (const el of document.querySelectorAll(
     '[data-a]:not(button):not(a):not(input):not(label):not(select):not(textarea):not([tabindex]):not([data-tap-area])',
   )) {
@@ -316,7 +315,7 @@ export function afterRender() {
   if ((S.ui.route === 'project' && S.ui.params.tab === 'timeline') || S.ui.route === 'timeline') tlAfter();
 }
 /* Headline numbers count up once when a dashboard is entered. */
-export function countUp() {
+function countUp() {
   for (const el of document.querySelectorAll('.fx-route .stat .v')) {
     const m = el.textContent.match(/^(\d+)(%?)$/);
     if (!m) continue;
