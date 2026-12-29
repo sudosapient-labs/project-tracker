@@ -33,3 +33,10 @@ apps/android/store_icon.png
 *.pfx
 *.pass
 *.pass.txt
+# iOS app (apps/ios): Xcode build products and per-user state. The generated project is committed.
+apps/ios/out/
+apps/ios/build/
+apps/ios/DerivedData/
+**/xcuserdata/
+*.ipa
+*.xcarchive

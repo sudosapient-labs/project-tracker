@@ -97,6 +97,21 @@ Building, signing and installing the app is in [apps/android](../apps/android/RE
 `apps/android/build.sh` prints both values for the APK it builds. A staging build is a separate app,
 `dev.sudosapient.app.staging`, so on the staging service `ANDROID_PACKAGE_NAME` is that.
 
+### The iOS app
+
+To let links to this host open in the iOS app, set `IOS_BUNDLE_ID` (e.g. `dev.sudosapient.app`) and
+`IOS_TEAM_ID` (the 10-character Apple Developer Team ID of the signing certificate) on the service,
+and redeploy. A malformed value stops the new deployment from starting, so check its logs. Then:
+
+```sh
+curl -si https://<your-domain>/.well-known/apple-app-site-association
+```
+
+should answer `200` with `Content-Type: application/json` and `TEAMID.bundle.id`, with no redirect
+in between. A `404` means one of the two variables isn't set. See
+[configuration](configuration.md#ios-app). Building and installing the app is in
+[apps/ios](../apps/ios/README.md). A simulator build needs no Team ID; a phone build does.
+
 ### Backups on Railway
 
 A Railway service has a single volume, so `BACKUP_DIR` can't be a second volume on the same service.

@@ -1,0 +1,41 @@
+name: SudoTracker
+options:
+  bundleIdPrefix: dev.sudosapient
+  deploymentTarget:
+    iOS: '16.0'
+  createIntermediateGroups: true
+  xcodeVersion: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    TARGETED_DEVICE_FAMILY: '1,2'
+    IPHONEOS_DEPLOYMENT_TARGET: '16.0'
+    TRACKER_ORIGIN: https://tracker.sudosapient.dev
+    TRACKER_DISPLAY_NAME: Sudo Tracker
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: 0.1.0
+targets:
+  SudoTracker:
+    type: application
+    platform: iOS
+    sources:
+      - SudoTracker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.sudosapient.app
+        PRODUCT_NAME: Sudo Tracker
+        INFOPLIST_FILE: SudoTracker/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SudoTracker/SudoTracker.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+        TARGETED_DEVICE_FAMILY: '1,2'
+schemes:
+  SudoTracker:
+    build:
+      targets:
+        SudoTracker: all
+    run:
+      config: Debug
+    archive:
+      config: Release

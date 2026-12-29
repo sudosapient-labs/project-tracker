@@ -1,5 +1,5 @@
-/* /.well-known/assetlinks.json for the Android app, and every other /.well-known path a 404 rather
-   than the app's HTML, with and without static serving. */
+/* /.well-known/assetlinks.json for the Android app, apple-app-site-association for the iOS app,
+   and every other /.well-known path a 404 rather than the app's HTML, with and without static serving. */
 import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +10,7 @@ import { setup } from './helpers.js';
 const A = Array.from({ length: 32 }, (_, i) => (i * 7 + 16).toString(16).toUpperCase().padStart(2, '0')).join(':');
 const B = Array.from({ length: 32 }, () => 'AB').join(':');
 const ANDROID = { ANDROID_PACKAGE_NAME: 'dev.sudosapient.app', ANDROID_CERT_FINGERPRINTS: A };
+const IOS = { IOS_BUNDLE_ID: 'dev.sudosapient.app', IOS_TEAM_ID: 'A1B2C3D4E5' };
 
 /* A built client to serve: what `pnpm build` leaves in dist/, reduced to what the fallback needs. */
 function staticDir() {
@@ -99,6 +100,66 @@ describe('assetlinks.json', () => {
     ];
     for (const env of bad) expect(() => setup({ ...ANDROID, ...env }), JSON.stringify(env)).toThrow(/ANDROID_(PACKAGE_NAME|CERT_FINGERPRINTS) must be/);
     expect(loadConfig({ NODE_ENV: 'test' }).android).toEqual({ packageName: '', fingerprints: [] });
+  });
+});
+
+describe('apple-app-site-association', () => {
+  for (const [name, env] of [
+    ['without static serving', {}],
+    ['with static serving', staticDir()],
+  ])
+    describe(name, () => {
+      it('is a 404, not the app, while the iOS app is not configured', async () => {
+        for (const partial of [{}, { IOS_BUNDLE_ID: 'dev.sudosapient.app' }, { IOS_TEAM_ID: 'A1B2C3D4E5' }]) {
+          const res = await get(setup({ ...env, ...partial }), '/.well-known/apple-app-site-association');
+          expect(res.status).toBe(404);
+          expect(res.headers.get('content-type')).toMatch(/^application\/json/);
+          expect(await res.json()).toEqual({ error: 'Not found.' });
+        }
+      });
+
+      it('lists the Team ID and bundle id, without a session, redirect or long cache', async () => {
+        const res = await get(setup({ ...env, ...IOS }), '/.well-known/apple-app-site-association');
+        expect(res.status).toBe(200);
+        expect(res.headers.get('location')).toBeNull();
+        expect(res.headers.get('content-type')).toMatch(/^application\/json/);
+        expect(res.headers.get('cache-control')).toBe('no-cache');
+        expect(res.headers.get('set-cookie')).toBeNull();
+        expect(await res.json()).toEqual({
+          applinks: { apps: [], details: [{ appIDs: ['A1B2C3D4E5.dev.sudosapient.app'], components: [{ '/': '/*' }] }] },
+          webcredentials: { apps: ['A1B2C3D4E5.dev.sudosapient.app'] },
+        });
+      });
+
+      it('answers HEAD like GET', async () => {
+        const t = setup({ ...env, ...IOS });
+        const res = await get(t, '/.well-known/apple-app-site-association', 'HEAD');
+        expect(res.status).toBe(200);
+        expect(res.headers.get('content-type')).toMatch(/^application\/json/);
+      });
+    });
+
+  it('serves the Team ID in upper case, trimmed', async () => {
+    const t = setup({ IOS_BUNDLE_ID: ' dev.sudosapient.app ', IOS_TEAM_ID: ' a1b2c3d4e5 ' });
+    const res = await get(t, '/.well-known/apple-app-site-association');
+    expect((await res.json()).webcredentials.apps).toEqual(['A1B2C3D4E5.dev.sudosapient.app']);
+  });
+
+  it('a malformed bundle id or Team ID stops the server from starting', () => {
+    const bad = [
+      { IOS_BUNDLE_ID: 'sudosapient' },
+      { IOS_BUNDLE_ID: 'dev.sudosapient.app/' },
+      { IOS_BUNDLE_ID: 'dev.sudo_sapient.app' },
+      { IOS_TEAM_ID: 'SHORT' },
+      { IOS_TEAM_ID: 'A1B2C3D4E5X' },
+      { IOS_TEAM_ID: 'A1B2-C3D4E' },
+    ];
+    for (const env of bad) expect(() => setup({ ...IOS, ...env }), JSON.stringify(env)).toThrow(/IOS_(BUNDLE_ID|TEAM_ID) must be/);
+    expect(loadConfig({ NODE_ENV: 'test' }).ios).toEqual({ bundleId: '', teamId: '' });
+    expect(loadConfig({ NODE_ENV: 'test', IOS_BUNDLE_ID: 'dev.sudosapient.app-test', IOS_TEAM_ID: 'A1B2C3D4E5' }).ios).toEqual({
+      bundleId: 'dev.sudosapient.app-test',
+      teamId: 'A1B2C3D4E5',
+    });
   });
 });
 

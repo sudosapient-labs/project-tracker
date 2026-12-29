@@ -123,6 +123,18 @@ server from starting, like a short `SECRET_KEY`, rather than serving a file Andr
 | `ANDROID_PACKAGE_NAME`      | none    | The app's package name (application id): `dev.sudosapient.app` in production, `dev.sudosapient.app.staging` on staging ([apps/android](../apps/android/README.md#test-builds)).                                                                                                                          |
 | `ANDROID_CERT_FINGERPRINTS` | none    | SHA-256 fingerprints of the certificates the app is signed with, comma separated, as `keytool -list -v` prints them (32 hex bytes separated by `:`). Either case is fine, and so are spaces around each one (not inside it); they are served in upper case. List both while moving to a new signing key. |
 
+## iOS app
+
+The iOS app is a WKWebView shell around the same web app. Universal Links open a
+`https://<host>/…` URL in the app only if `/.well-known/apple-app-site-association` names
+`TEAMID.bundle.id`. The server builds that file from these two variables. Until both are set it
+answers `404`. A malformed value stops the server from starting, like a short `SECRET_KEY`.
+
+| Variable        | Default | Meaning                                                                                                                                                   |
+| --------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `IOS_BUNDLE_ID` | none    | The app's bundle id: `dev.sudosapient.app` ([apps/ios](../apps/ios/README.md)).                                                                           |
+| `IOS_TEAM_ID`   | none    | The Apple Developer Team ID (10 letters and digits) of the certificate the installed app is signed with. Either case is fine; it is served in upper case. |
+
 ## Development and test only
 
 | Variable             | Default            | Meaning                                                                                              |

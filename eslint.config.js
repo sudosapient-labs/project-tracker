@@ -3,7 +3,18 @@ import globals from 'globals';
 
 export default [
   // apps/android/app and out: the generated Android project and its build output, not our JavaScript.
-  { ignores: ['dist/', 'data/', 'test-results/', 'playwright-report/', 'apps/android/app/', 'apps/android/out/'] },
+  {
+    ignores: [
+      'dist/',
+      'data/',
+      'test-results/',
+      'playwright-report/',
+      'apps/android/app/',
+      'apps/android/out/',
+      'apps/ios/out/',
+      'apps/ios/SudoTracker.xcodeproj/',
+    ],
+  },
   js.configs.recommended,
   {
     files: ['**/*.js'],
