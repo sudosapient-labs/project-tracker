@@ -1,5 +1,6 @@
 /* ---------- SEARCH RESULTS ---------- */
 import { ago, esc } from '../core/utils.js';
+import { htmlToText } from '../core/rich-text.js';
 import { ic } from '../core/icons.js';
 import { D, S, allTasks, canSee, memName, pColor, proj, task, visibleProjects } from '../core/store.js';
 import { av, empty, ftOf, hl, pIcon, pStatus, stIcon, tabs } from '../ui/helpers.js';
@@ -10,7 +11,7 @@ export function searchAll(q) {
   const has = s => (s || '').toLowerCase().includes(q);
   return {
     tasks: allTasks()
-      .filter(t => has(t.title) || has(t.key) || has(t.desc.replace(/<[^>]+>/g, '')))
+      .filter(t => has(t.title) || has(t.key) || has(htmlToText(t.desc)))
       .slice(0, 30),
     projects: visibleProjects().filter(p => has(p.name) || has(p.desc)),
     people: D().members.filter(m => has(m.name) || has(m.email) || has(m.title)),

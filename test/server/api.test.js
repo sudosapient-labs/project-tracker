@@ -406,6 +406,28 @@ describe('API conventions', () => {
     expect((await api.patch(`/tasks/${made.key}`, { labels: ['Backend'] })).body.labels).toEqual(['backend']);
   });
 
+  it('finds text whatever its letter case, also outside A to Z, and in what a description says, not its markup', async () => {
+    const { t, ada } = await workspace();
+    const api = await as(t, ada);
+    await api.post('/tasks', { project: 'WEB', title: 'Über plan' });
+    await api.post('/tasks', { project: 'WEB', title: 'Release', description: 'ÉCLAIRS & tea for <all>' });
+    await api.post('/tasks', {
+      project: 'WEB',
+      title: 'Notes',
+      descriptionHtml: '<p>un<strong>believ</strong>able <a href="https://example.com/x">page</a></p>',
+    });
+    const search = async q => (await api.get('/search?q=' + encodeURIComponent(q))).body.tasks.map(x => x.title);
+    const list = async (q, more = '') => (await api.get(`/tasks?q=${encodeURIComponent(q)}${more}`)).body.data.map(x => x.title);
+    for (const q of ['über', 'Über', 'ÜBER P']) {
+      expect(await search(q)).toEqual(['Über plan']);
+      expect(await list(q)).toEqual(['Über plan']);
+      expect(await list(q, '&sort=due')).toEqual(['Über plan']);
+    }
+    for (const q of ['éclairs & tea', 'for <ALL>']) expect(await search(q)).toEqual(['Release']);
+    expect(await search('unbelievable page')).toEqual(['Notes']);
+    for (const q of ['strong', 'href', 'example.com', 'amp;', '<p>']) expect(await search(q)).toEqual([]);
+  });
+
   it('paginates with cursors and filters', async () => {
     const { t, ada } = await workspace();
     const api = await as(t, ada);

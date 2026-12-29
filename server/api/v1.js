@@ -10,7 +10,7 @@ import { PR, ST, validTz } from '../../src/core/constants.js';
 import { clockOf as memberClock } from '../lib/clock.js';
 import { checkWhen, dayOf, instant, isAllDay, isCanonical, label, timeOf } from '../../packages/client/dates.js';
 import { actExtra, whenAct } from '../../src/core/activity.js';
-import { textToHtml } from '../../src/core/rich-text.js';
+import { htmlToText, textToHtml } from '../../src/core/rich-text.js';
 import { newId } from '../lib/crypto.js';
 import { PERMS, isAdminRole, projectLevel } from '../../src/core/access.js';
 import { canSee, memberFor } from '../sync/rules.js';
@@ -27,17 +27,6 @@ export class ApiFail extends Error {
 }
 const notFound = (what, field) => new ApiFail(404, `No ${what} with that id or key, or you can’t open it.`, 'not_found', field);
 
-/* ---------- text ---------- */
-const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' };
-export const htmlToText = html =>
-  String(html || '')
-    .replace(/<li[^>]*>/gi, '- ')
-    .replace(/<\/(p|h\d)>/gi, '\n\n')
-    .replace(/<\/li>|<br\s*\/?>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ENT[e])
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
 /* The caller's clock: what the API words or turns into a day for whoever is asking (activity "to
    Nov 9, 11:59 PM", `date` and `time` on events, `sort=due`, "today", an event's day and time sent
    in words). The key's person's clock, except that a client acting for someone else (the Slack bot,
@@ -539,7 +528,7 @@ export function v1Routes({ limit, uploads }) {
         args.push(findMember(x, q.assignee, 'assignee').id);
       }
       if (q.q) {
-        where.push("(instr(lower(json_extract(data, '$.title')), ?) > 0 OR json_extract(data, '$.key') = ?)");
+        where.push("(instr(fold(json_extract(data, '$.title')), ?) > 0 OR json_extract(data, '$.key') = ?)");
         args.push(q.q.toLowerCase(), q.q.toUpperCase());
       }
       if (q.updatedSince) {
@@ -763,8 +752,8 @@ export function v1Routes({ limit, uploads }) {
       const tasks = x.db
         .all(
           `SELECT data FROM tasks WHERE project_id IN (SELECT value FROM json_each(?)) AND COALESCE(json_extract(data, '$.archived'), 0) = 0
-             AND (json_extract(data, '$.key') = ? OR instr(lower(json_extract(data, '$.title')), ?) > 0 OR instr(lower(json_extract(data, '$.desc')), ?) > 0)
-           ORDER BY json_extract(data, '$.key') = ? DESC, instr(lower(json_extract(data, '$.title')), ?) > 0 DESC, updated_at DESC LIMIT ?`,
+             AND (json_extract(data, '$.key') = ? OR instr(fold(json_extract(data, '$.title')), ?) > 0 OR html_has(json_extract(data, '$.desc'), ?))
+           ORDER BY json_extract(data, '$.key') = ? DESC, instr(fold(json_extract(data, '$.title')), ?) > 0 DESC, updated_at DESC LIMIT ?`,
           JSON.stringify(x.visible.map(p => p.id)),
           q.toUpperCase(),
           q,
