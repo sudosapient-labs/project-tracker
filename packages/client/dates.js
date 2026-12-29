@@ -237,6 +237,27 @@ export function shiftDays(v, n, tz) {
   if (!isTimed(v)) return addDaysToDay(v.slice(0, 10), n);
   return fromWallClock(addDaysToDay(dayOf(v, tz), n), timeOf(v, tz), tz);
 }
+/** The same day of the next month, or that month's last day when it's shorter (Jan 31 → Feb 28). */
+const sameDayNextMonth = (/** @type {string} */ day) => {
+  // 31 days after a 1st is always in the next month.
+  const next = (/** @type {string} */ d) => addDaysToDay(d.slice(0, 8) + '01', 31).slice(0, 8);
+  const same = next(day) + day.slice(8);
+  return realDay(same) ? same : addDaysToDay(next(next(day)) + '01', -1);
+};
+/* Days between occurrences; Monthly goes by the calendar instead. */
+const REPEAT_DAYS = /** @type {Record<string, number>} */ ({ Daily: 1, Weekly: 7, 'Every 2 weeks': 14 });
+/**
+ * A repeating task's value (its due, a subtask's due) in the next occurrence, keeping its shape and,
+ * for a timed one, its wall-clock time in `tz`. Monthly is the same day next month.
+ * @param {string} v
+ * @param {string} recur one of RECUR (values.js)
+ * @param {string} tz
+ */
+export function nextRepeat(v, recur, tz) {
+  if (recur !== 'Monthly') return shiftDays(v, REPEAT_DAYS[recur] || 7, tz);
+  const day = sameDayNextMonth(dayOf(v, tz));
+  return isTimed(v) ? fromWallClock(day, timeOf(v, tz), tz) : day;
+}
 
 /* ---------- words ---------- */
 /**
