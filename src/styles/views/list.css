@@ -285,3 +285,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* ============================================================
+   ROWS NOT DRAWN YET (shell/rows.js): --n of them
+   ============================================================ */
+.tlist .rest {
+  height: calc(var(--n) * var(--row-h));
+}
+.bcol-b .rest {
+  height: calc(var(--n) * 96px);
+  flex-shrink: 0;
+}
+.tbl .rest td {
+  height: calc(var(--n) * 36px);
+  padding: 0;
+  border: 0;
+}
+.only-m > .rest {
+  height: calc(var(--n) * 84px);
+}

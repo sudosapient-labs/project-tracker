@@ -2,15 +2,16 @@
 import { esc, plural } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { PR, STATUSES } from '../core/constants.js';
-import { S, commentsOf, memName, pColor, proj, roAttr } from '../core/store.js';
+import { S, commentCounts, commentsOf, memName, pColor, proj, roAttr } from '../core/store.js';
 import { av, dueHtml, errAttrs, fieldErr, lbl, prIcon, progBar, stIcon } from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
+import { drawRows } from '../shell/rows.js';
 
 /* A board card. A tap anywhere on it opens the task (the card's data-a); for a keyboard or a screen
    reader the title is the button that opens it, beside the card's other buttons. The card isn't a
    button itself: a button's contents are read as one name, so the controls inside would be lost. */
 export function kcard(t, opt = {}) {
-  const cc = commentsOf(t.id).length;
+  const cc = opt.comments ? opt.comments.get(t.id) || 0 : commentsOf(t.id).length;
   const ac = t.attachments.length;
   const sd = t.subtasks.filter(s => s.done).length;
   const p = proj(t.project);
@@ -32,6 +33,7 @@ export function kcard(t, opt = {}) {
   </div>`;
 }
 export function boardHtml(ts, key, opt = {}) {
+  const comments = commentCounts();
   return `<div class="board" data-keep="board:${key}">${STATUSES.map(s => {
     const col = ts.filter(t => t.status === s.id).sort((a, b) => a.order - b.order);
     const ck = key + ':' + s.id;
@@ -42,7 +44,7 @@ export function boardHtml(ts, key, opt = {}) {
       <div class="bcol-h">${stIcon(s.id)}<span>${s.name}</span><span class="cnt">${col.length}</span>
         <span class="acts"><button class="ibtn ibtn-xs" data-a="startComposer" data-ctx="${key}" data-group="${s.id}" data-gb='${JSON.stringify({ status: s.id, ...(opt.project ? { project: opt.project } : {}) })}' data-tip="Add task" aria-label="Add task to ${s.name}">${ic('plus', 14)}</button><button class="ibtn ibtn-xs" data-a="ctxBtn" data-ctx="column" data-id="${s.id}" data-key="${key}" aria-label="Column options">${ic('ellipsis', 14)}</button></span></div>
       <div class="bcol-b" data-col-body="${s.id}">
-        ${col.map(t => kcard(t, { showProj: !opt.project })).join('')}
+        ${drawRows(`board:${ck}`, col, t => kcard(t, { showProj: !opt.project, comments }))}
         ${
           comp
             ? `<div class="composer">${fieldErr('composer-in', S.ui.errors.composer)}<textarea id="composer-in" class="${S.ui.errors.composer ? 'is-error' : ''}" data-in="composer" data-key-enter="commitComposer" placeholder="Task name" rows="2" aria-label="New task name" ${errAttrs('composer-in', S.ui.errors.composer)}>${esc(S.ui.composer.text || '')}</textarea><div class="row"><span class="faint khint" style="font-size:11px">Enter to add · Esc to cancel</span><span class="sp"></span><button class="btn btn-sm btn-ghost" data-a="cancelComposer">Cancel</button><button class="btn btn-sm btn-primary" data-a="commitComposer">Add</button></div></div>`

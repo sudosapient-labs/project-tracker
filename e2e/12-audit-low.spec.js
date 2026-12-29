@@ -260,14 +260,19 @@ test('closing the tab sends one keepalive request, however many changes are queu
   const many = Array.from({ length: 210 }, (_, i) => task(`tmany${i}`, 'pmany', `MANY-${300 + i}`, `Bulk ${i}`, { order: i }));
   await sync(page, [project('pmany', 'MANY'), ...many]);
   await page.goto('/#project/many/list');
-  await expect(page.locator('[data-task-row]', { hasText: 'Bulk 209' })).toBeVisible();
+  // A list this long draws its last rows as they're scrolled to; Select all takes every one.
+  await expect(page.locator('[data-task-row]').first()).toBeVisible();
   await page.locator('[data-a="selAll"]').first().click();
   await expect(page.locator('.bulkbar')).toContainText('210 selected');
   await page.locator('.bulkbar [data-pop="bulk-priority"]').click();
 
+  // Not answered until it's counted: once it is, the page (still here, in this test) may send the rest.
   let requests = 0;
-  await page.route('**/api/sync', route => {
+  let answer;
+  const counted = new Promise(r => (answer = r));
+  await page.route('**/api/sync', async route => {
     requests++;
+    await counted;
     return route.continue();
   });
   // The change and the tab going away in one go, before the save delay sends anything: 420 ops.
@@ -277,6 +282,7 @@ test('closing the tab sends one keepalive request, however many changes are queu
   });
   await page.waitForTimeout(1000);
   expect(requests).toBe(1);
+  answer();
   // Back: the rest is sent, in order.
   await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
   await expect

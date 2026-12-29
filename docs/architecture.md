@@ -368,6 +368,9 @@ endpoints, `sync/` the bootstrap and sync engine, and `lib/` the pieces with no 
 - **Rendering:** each page or view is a function that returns an HTML string from the store (`S`).
   `render()` rebuilds the shell and keeps focus and scroll positions. Everything people type is
   escaped when rendered (`esc`); task descriptions, the one rich-text field, go through DOMPurify.
+- **Long lists:** every redraw pays for each row on the page, so lists, boards and tables draw the
+  rows near the screen and the rest as they're scrolled to (`shell/rows.js`). Anything that acts on
+  a whole list (Select all, counts) reads the data, never the rows on the page.
 - **Interactions:** elements declare `data-a="actionName"`. `actions/events.js` delegates the click
   to `A.actionName`. Inputs use `data-in`, blur handlers use `data-blur`. A `data-a` element that
   isn't a native control is given a button (or link) role and a tab stop (`makeFocusable` in

@@ -89,6 +89,8 @@ export const S = {
     composer: null,
     editCell: null,
     openTasks: {},
+    // rows drawn so far of each long list on this page (shell/rows.js)
+    rows: {},
     collapsedGroups: {},
     calDate: iso(today()),
     calMode: 'month',
@@ -157,6 +159,12 @@ export const tasksOf = pid => D().tasks.filter(t => t.project === pid && !t.arch
 export const allTasks = () => D().tasks.filter(t => !t.archived && canSee(proj(t.project)));
 export const isOver = t => t.status !== 'done' && isPast(t.due);
 export const commentsOf = tid => D().comments.filter(c => c.task === tid);
+/* How many comments each task has, for drawing many tasks: one pass, not one per task. */
+export function commentCounts() {
+  const n = new Map();
+  for (const c of D().comments) n.set(c.task, (n.get(c.task) || 0) + 1);
+  return n;
+}
 export function progressOf(pid) {
   const ts = tasksOf(pid);
   if (!ts.length) return 0;

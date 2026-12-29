@@ -102,6 +102,9 @@ test('in Tasks the due and the project name aren’t clipped, and the Table matc
 
   await page.goto('/#tasks');
   await page.locator('[data-a="setViewMode"][data-v="list"]').click();
+  // By now Tasks has more than fit the screen, and rows further down aren't drawn yet: search finds both.
+  const search = page.getByRole('textbox', { name: 'Search tasks' });
+  await search.fill('print');
   const list = await listDues(page);
   const name = page.locator('.tlist [data-task-row]', { hasText: TITLE }).first().locator('.c-project .trunc');
   await expect(name).toHaveText(PROJECT);
@@ -110,6 +113,7 @@ test('in Tasks the due and the project name aren’t clipped, and the Table matc
 
   await page.locator('[data-a="setViewMode"][data-v="table"]').click();
   expect(await tableDues(page)).toEqual(list);
+  await search.fill('');
   // Back to the List, so later journeys find Tasks as they left it.
   await page.locator('[data-a="setViewMode"][data-v="list"]').click();
   expect(await errors()).toEqual([]);

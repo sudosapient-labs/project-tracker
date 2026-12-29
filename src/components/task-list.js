@@ -5,9 +5,10 @@ import { ago, esc, fmtDateTime, relDate, touchUI } from '../core/utils.js';
 import { actExtra } from '../core/activity.js';
 import { ic } from '../core/icons.js';
 import { PR, ST } from '../core/constants.js';
-import { D, S, commentsOf, isOver, mem, pColor, proj, roAttr, task } from '../core/store.js';
+import { D, S, commentCounts, commentsOf, isOver, mem, pColor, proj, roAttr, task } from '../core/store.js';
 import { av, botBadge, dueHtml, empty, errAttrs, fieldErr, lbl, prIcon, prPill, stIcon, stPill } from '../ui/helpers.js';
 import { fxc } from '../shell/render.js';
+import { FIRST_ROWS, drawRows, rowsShown } from '../shell/rows.js';
 
 /* ---------- shared list renderer ---------- */
 /* Where a list row opened from `el` can move by its menu on a touch screen, which can't drag it: the
@@ -57,7 +58,7 @@ export function taskRow(t, cols, tpl, opt = {}) {
   const sel = S.ui.sel.has(t.id);
   const open = S.ui.openTasks[t.id];
   const editing = S.ui.editCell && S.ui.editCell.id === t.id && S.ui.editCell.f === 'title';
-  const cc = commentsOf(t.id).length;
+  const cc = opt.comments ? opt.comments.get(t.id) || 0 : commentsOf(t.id).length;
   const sd = t.subtasks.filter(s => s.done).length;
   return `<div class="trow ${t.status === 'done' ? 'done' : ''} ${sel ? 'sel' : ''}${fxc('done', t.id)}${fxc('added', t.id)}" style="--cols:${tpl}" data-task-row="${t.id}" ${roAttr(proj(t.project))} data-group="${opt.group || ''}" data-lkey="${opt.key || ''}" data-ctx="task" data-id="${t.id}">
     <div class="handle" draggable="${opt.drag !== false}" data-drag-row="${t.id}" aria-hidden="true">${opt.drag !== false ? ic('grip-vertical', 14) : ''}</div>
@@ -79,6 +80,9 @@ export function taskRow(t, cols, tpl, opt = {}) {
   </div>
   ${open ? `<div class="subrows">${t.subtasks.map(s => `<div class="subrow ${s.done ? 'done' : ''}"><input type="checkbox" class="check" ${s.done ? 'checked' : ''} data-a="toggleSub" data-id="${t.id}" data-sid="${s.id}" aria-label="Complete subtask"><span>${esc(s.title)}</span></div>`).join('')}</div>` : ''}`;
 }
+/* The tasks in each list on the page, in its open groups (Select all): most may not be drawn yet. */
+const listed = new Map();
+export const listedIds = key => listed.get(key) || [];
 export function listHtml(groups, key, opt = {}) {
   const cols = opt.cols || ['status', 'assignee', 'priority', 'due', 'labels'];
   const tpl = `18px 30px minmax(220px,1fr) ${cols.map(c => LCOLS[c][1]).join(' ')} 40px`;
@@ -96,6 +100,19 @@ export function listHtml(groups, key, opt = {}) {
       )
     );
   const v = S.views[key];
+  const comments = commentCounts();
+  const isColl = g => S.ui.collapsedGroups[key + ':' + g.key] ?? (g.collapsed || false);
+  listed.set(
+    key,
+    groups.filter(g => !isColl(g)).flatMap(g => g.tasks.map(t => t.id)),
+  );
+  let budget = FIRST_ROWS;
+  const rows = g => {
+    const id = `list:${key}:${g.key}`;
+    const html = drawRows(id, g.tasks, t => taskRow(t, cols, tpl, { group: g.key, drag: opt.drag, complete: opt.complete, key, comments }), { budget });
+    budget = Math.max(0, budget - rowsShown(id, g.tasks.length, budget));
+    return html;
+  };
   return `<div class="tlist" role="table" aria-label="Tasks">
     <div class="thead" style="--cols:${tpl}" role="row">
       <div></div>
@@ -107,7 +124,7 @@ export function listHtml(groups, key, opt = {}) {
     ${groups
       .map(g => {
         const gk = key + ':' + g.key;
-        const coll = S.ui.collapsedGroups[gk] ?? (g.collapsed || false);
+        const coll = isColl(g);
         const comp = S.ui.composer && S.ui.composer.ctx === key && S.ui.composer.group === g.key;
         return `${
           groups.length > 1 || g.key !== 'all'
@@ -118,7 +135,7 @@ export function listHtml(groups, key, opt = {}) {
         </div>`
             : ''
         }
-        ${coll ? '' : g.tasks.map(t => taskRow(t, cols, tpl, { group: g.key, drag: opt.drag, complete: opt.complete, key })).join('')}
+        ${coll ? '' : rows(g)}
         ${coll || opt.noAdd ? '' : comp ? `<div>${fieldErr('composer-in', S.ui.errors.composer)}<div class="addrow" style="background:var(--surface-2)">${ic('plus', 14)}<input class="inline-in" id="composer-in" data-in="composer" data-key-enter="commitComposer" placeholder="${touchUI() ? 'Task name' : 'Task name — press Enter to add, Esc to cancel'}" value="${esc(S.ui.composer.text || '')}" aria-label="New task name" ${errAttrs('composer-in', S.ui.errors.composer)}></div></div>` : `<button class="addrow" data-a="startComposer" data-ctx="${key}" data-group="${g.key}" data-gb="${esc(JSON.stringify(g.set || {}))}">${ic('plus', 14)}Add task</button>`}`;
       })
       .join('')}
