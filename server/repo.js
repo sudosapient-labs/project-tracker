@@ -17,6 +17,12 @@ export const COLLS = {
   notifs: { table: 'notifications', scope: 'user_id' },
 };
 
+/* SQL for the numbers (`n`) of the task keys starting with `prefix` ('WEB-'), apart from task `exceptId`. */
+export const keyNumbers = (prefix, exceptId = '') => ({
+  sql: "SELECT CAST(substr(json_extract(data, '$.key'), ?) AS INTEGER) n FROM tasks WHERE json_extract(data, '$.key') >= ? AND json_extract(data, '$.key') < ? AND id != ?",
+  args: [prefix.length + 1, prefix, prefix.slice(0, -1) + '.', exceptId],
+});
+
 const parse = r => (r ? JSON.parse(r.data) : null);
 
 export function createRepo(db) {
@@ -58,6 +64,17 @@ export function createRepo(db) {
           now,
         );
       return obj;
+    },
+    /* The highest manual order of any task (0 with none); a new task goes after it (index tasks_order). */
+    topOrder() {
+      return db.get("SELECT MAX(json_extract(data, '$.order')) n FROM tasks")?.n || 0;
+    },
+    /* The highest number among a project's task keys (0 with none), apart from task `exceptId`. Keys
+       are PROJECT-123, and '.' is the character after '-', so this range is every key that starts with
+       `prefix` ('WEB-'), read from the index on keys (LIKE can't use it). */
+    topKeyNumber(prefix, exceptId = '') {
+      const { sql, args } = keyNumbers(prefix, exceptId);
+      return db.get(`SELECT MAX(n) n FROM (${sql})`, ...args)?.n || 0;
     },
     del(coll, id) {
       return db.run(`DELETE FROM ${T(coll).table} WHERE id = ?`, id).changes > 0;
