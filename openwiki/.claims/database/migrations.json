@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4cbdc3fc23c56faafcedde1ae3567feba51c0ae03c589a5d2b6cb8bf2f84ac8b",
+  "claims": [
+    {
+      "id": "claim_94562669f3af4b1fa58c8d57c6faf6f2",
+      "statement": "Opening a database with openDb applies pending migrations, so they run on server start and when the demo seed script runs.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L14-L22",
+          "version": "repo-lines-v1:sha256:e489ce6687279e91c748ca9c93b2531f6147f4f5c0acc878ff7c4806ad121e7b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhkODdlOWQwNjQwNGNiY2E2YjQ3Y2IwMmJiNzliZDAwZWZlZGEzNWQ4NTI0YzcxZWVjOTQ1ZGRkNDRhYjhmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzYyZTQzMjQwMDA3Yjg2Njg3MGM0M2VjMzZjNjkyOTcyY2U1OTUxYzA3YzMxODE3OWU2ZmU5MDRhNGJjMjZhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhlYmQ3NzY2YTJkZWExMjU1NjExYmNhZDlhYmNjNGZlNThlMjBiYWRjYTUxYzc2MWQ0ZjEyMjYxNDMyMjhkYSJ9"
+        },
+        {
+          "resource": "repo://server/index.js#L17-L18",
+          "version": "repo-lines-v1:sha256:2f6d44d28cf8ddc01516fa2b373d0315e1e1d65d4e7bfe7ccb1a2df5e3f48794:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZjYmIxZTFhNTM3ZmZlMmFhZTJhZjQwYzE0YWRiNDg4YmU3YmVmOTEwOGVlYzkzYzk5MDY5ZjY0ZWE1MjYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ2OGUxNWQwNjk1MTdiMDg4MzQzODFiYmZiZmNlYjhiZmUzMDg5ZDM5NzdiMGRiMzA0MzMxNTc4OTBmZGMxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJjYjE3ZTY1MTdhZDU5ZWI1MjE5NjU2YzRmOTBiMzlhYjgxNGYyMzYzNmVjNjFlNTFjYTg5MWZlZDU4ZGYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWIyMGYxNDE2ZGUzNmJjMTk4NjkxMDNlYzVhYTI3NjEzZDRjZGRiZDM5ZjVmY2MwYTQwZmVmZjY4MmNhMWRjOSJ9"
+        },
+        {
+          "resource": "repo://server/scripts/seed-demo.js#L21-L21",
+          "version": "repo-lines-v1:sha256:dd68e15d069517b08834381bbfbfceb8bfe3089d3977b0db30433157890fdc1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ2OGUxNWQwNjk1MTdiMDg4MzQzODFiYmZiZmNlYjhiZmUzMDg5ZDM5NzdiMGRiMzA0MzMxNTc4OTBmZGMxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ2OGUxNWQwNjk1MTdiMDg4MzQzODFiYmZiZmNlYjhiZmUzMDg5ZDM5NzdiMGRiMzA0MzMxNTc4OTBmZGMxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmI5YjgzM2I5ZDVjYTdiNWNiNTllOWIyYjliMjY4OTQ2YjYwYmFmMWFiMmQ2YzNlMzZmYTc2MGUzMGZlNmVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQxZTRkNzQ0Y2IyYTY3NTMwODNmM2MxYzQ2M2JiOWM4YWFmNTlhOTRjM2YzZGQ2NzQxYzhhMGQyYTczMDY2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc69e01e7ccf46a2b0bf474d2c119899",
+      "statement": "The backup script opens the database directly and read-only rather than through openDb, so it does not run migrations.",
+      "evidence": [
+        {
+          "resource": "repo://server/scripts/backup.js#L5-L13",
+          "version": "repo-lines-v1:sha256:2f011fcc85a48fb9ecb225878add06edecc0aeea9df405d098798353bed6cb9d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JiYWEyMGQxNjU3NDcyN2QxNjZmYjRlYTc3MDMyNjY3NDAzNzk1ZGJjZTNlOTgzZmUyNWU0YThlYTAxZDNiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlMTBmMGZjZWE5OWY5N2FiZGY2MDFjOTVjM2FkNzY4Y2QxZDBiYWQxYjljZWM1ZGVhNWYzMzE5MzdmOTU4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJhNGYwYzMyZDk2ZmM4MjhiMzhkNTk4MDViZWRmNThlZGVkMDAyMjZjYjA4Zjk5ZDE1MjllNDQxZDk3MzFlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZiY2IyMTRiYjk1YTdhYWY0OWYxYjgzNmJjNWNiZjYzZjY1YmE5NjczYmQwOTRiYjFhOGJhMTVlNDExZjE0ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ec4c9b6036043b2ba6008ab5fcb6f84",
+      "statement": "package.json defines no separate migrate command.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L8-L25",
+          "version": "repo-lines-v1:sha256:50938f8229b06329e71cf31a6369ad7e5e639912b0b2f79d483290bcae9ae329:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhY2RkN2VlZmI1MTBkMGVhZTJhMGMxYTExYTc4NmFmMDk4OTdjMDE0MjhmY2I5Njc1NTlmYjBhMmVhYmMxOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNzJlMGM2ZjYwMzNiODNiOTY2ZWM3YTQ0MWRjOTIwZDQwMzliMzkwOTdiNWNiNzFkZjlmMzJkYWQwYzdhMzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d413ad3734954872af0f915d42221307",
+      "statement": "The runner takes .sql and .js files in string-sorted name order and skips any whose full file name is already in schema_migrations; it records only the name and applied_at, with no checksum.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L29-L43",
+          "version": "repo-lines-v1:sha256:9314270ce737a2ffaa2ee28274538cc3f41aa48db896b37e98c171dc28daed48:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1Yzc4YzBiZWMwYTRhMzcxOWNkNmU2ODA3YjA4NjczOGQyMDE4MTY1MmRmMmE1NzE5NDE2YjU1ZmQ4NDBmODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWQ4NTg1YjMwMzE1ZjI3NjA4ZTlkMThjMmU5YTcyNThmMzc4ZTg3NGM0MDdiOWUxZTA4Mjc0YjE4ODRiNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YmNmMmUwZTI1N2EwMWFlNjZiOTRjN2JhOWM5YjA3YTdmOGNhYTZjMzU4NTkzY2ZhMGVmODZlNmIyZjVjNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NWJiOGRhMDBkZDE0NDZkZGNjODg1NmI1ZWZhNzhlNDZlYzY0MjNlNzcyZDY0MzI2YzMyYTNjNTA3Y2RjMmYifQ"
+        },
+        {
+          "resource": "repo://server/db.js#L51-L51",
+          "version": "repo-lines-v1:sha256:65ff2d49a49debba0754be571d2a6e7bf7a254a306d2d146e2071c4e3cb130a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVmZjJkNDlhNDlkZWJiYTA3NTRiZTU3MWQyYTZlN2JmN2EyNTRhMzA2ZDJkMTQ2ZTIwNzFjNGUzY2IxMzBhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVmZjJkNDlhNDlkZWJiYTA3NTRiZTU3MWQyYTZlN2JmN2EyNTRhMzA2ZDJkMTQ2ZTIwNzFjNGUzY2IxMzBhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdiNjgxYWExYjY4NmVjOGNiMDdkZGZiNDQ2ODQ4ZmI0ZmI3MjcxZjU0Y2QyYjNlYzRiZDM2MDg1NjZkNmY2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY1NzVlZTQ3N2YxMTBhMmViNzRkMmFkYTI5NzNmYmNhYTM1YjRmYWM0NmM1MzNiZDE4MmZhODI3MTk5NTljMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_01c015f78c6547e6aeca2cbddf14089c",
+      "statement": "Each migration runs in its own transaction, which also commits its schema_migrations row, so earlier files in a run stay applied when a later one fails.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L41-L60",
+          "version": "repo-lines-v1:sha256:692b5e3143c1b590038035823b28ebf37e1fde17f325526e5b9f4f40ae7241de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZTliMDc2NTNiYmE1OGZmZTM4NjZiYmE3ZDg0YTc5ZGJhZWI1ZjU5NDljYWQxNjVkODFkNTcxY2IxYTVmYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxNzViMjg2ZTY3YzZlMDJmNGZkZWE2YzRkMzQ4ZjA4ZDM1NTgxMTExZGU5MGI4NjVjODJlNTJmY2YxOWZmYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhN2Y5YTE5NzBmZjk2ODNjNzgxMjQyM2QyYzA5MGI5MmNiMjU5OWNjNGQ0N2M1NTM4ZjZkYTJhMDlkZWUxZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcfbd8c916f142ee928071355fa20dd7",
+      "statement": "Foreign keys are switched off before each migration's transaction begins, so rebuilding a table does not cascade-delete rows that reference it, and are switched back on afterwards whether it succeeds or fails.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L24-L28",
+          "version": "repo-lines-v1:sha256:7975926c34e595f15a190ef502c79237af954d338574241bdbc04b465f9210a8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU0MTNkY2VjMDRmYmRjOGI3NjM3Zjc3MzU1NjQ1ZjE5MWJlYjg5YTEzYjNiNjNlMmIyNzAyNTk0MjI4NzUxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODJmMzZkNzgyNWUxOTc5MTI1YzRmNTkwYmY1ZTY5NWEzNzAwZTk1ZTRjNTZkNjU1ZDJkMjlkNTYxYTM5ZDU2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc3NjJhMWI0YmQyZTI2MGQ0YzkxZTE3NDUxOGFhMjlmZWY3ODUzNGNkODRkZDgyZmEwMDQ5MDBjNzE3YzM0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI2YWYxOGY4MTI5Y2U2MDIxNjVlZWY1Y2QwYmFiODA4OTQxNTg2YmYxODQ3ZjQxN2U5YjVjYWJjYmNkM2VhNyJ9"
+        },
+        {
+          "resource": "repo://server/db.js#L43-L58",
+          "version": "repo-lines-v1:sha256:f49b4d4c474db0c4e3b318b5770df727cd6ac7513ad853687ed2da3dda4f1b89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWQ4NTg1YjMwMzE1ZjI3NjA4ZTlkMThjMmU5YTcyNThmMzc4ZTg3NGM0MDdiOWUxZTA4Mjc0YjE4ODRiNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4ZTZjMGIxY2QwMGQ0MzZmMGVlZWRkMmJkYWM1NDYyYjdlZDg4ZmFiODM0YjY5Njk5MjM3NDViZmRjMGIxZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
+        },
+        {
+          "resource": "repo://test/server/audit-low.test.js#L273-L285",
+          "version": "repo-lines-v1:sha256:950cf865c4ee7f0921fd0631d740082021cbe73d43a52c55628e79ffd09612cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMDRjMGFiZWFmZjc2MjYzY2ZhNzUzY2RiMWUxMjU2YTE5MTAxYWZlY2U3YTc4MjNiNzRmZTg4NjJmYmZhMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjMjA1ODljYzZhODZmNmMxMWNkZTJhZDc0NDFiZDFhMTNjMjI4NmI4ODQ2OWEyZTY0Y2YwMjlmOTk2MmFjNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwN2I4MjE1NmVlZTFmMWFhZDlmMzNjOGQ5OWVhMTRlYWY1YjIzODY2NGIzNmYyOGNhMzc3NGM0ZjUwMDgyYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4d874aabfec4c248a3f27a90cecf794",
+      "statement": "Before committing, the runner executes PRAGMA foreign_key_check, and any broken reference fails and rolls back the migration without recording it.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L49-L55",
+          "version": "repo-lines-v1:sha256:5b04794f1b32479f0eba86add7762095274bb5bda36a2451c99b3059c072842d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRmOTQwZWY0MDNlYTA4NDA4NGUxMjQ5MzRjZWQwMjA5MDk5MzEyZjFkZDg0Yjk0Yzg5MWFkMDJhYmY1ODRlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4M2VhNzczZjU2MzU0MjgyZWI2YWUzYWI3OGRjNjU1MDExM2RhOTRkZjg1ODRlZTcwMTE5NDNiY2YxYTU1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJkNWQyM2I0YTBkZjk0Mjc5MDM1OGY5ODk5OThmZGRhMTVmN2JjYjY1ZDQ3YjQ3ZDAyZjY5NWZhMmIyNGE0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmRhODE2ZDU3NTlkNmIzOWE5ODdlZTZiMDM2OTI0NzM0OGVmYzllYjdmN2I3ODU1MTFjZTRiNjQ0Y2YxZjZhYSJ9"
+        },
+        {
+          "resource": "repo://test/server/audit-low.test.js#L287-L294",
+          "version": "repo-lines-v1:sha256:6ee5349b1f99d705809318aeece8fd858b81cbbd6a9a6b036d5ac2a98dbd211e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI5N2M1M2ViYzI5NDgxOThmYTBiOWI2MzcwZDBkMzc2Njg2OTM2MzY0YWFmMDM5MzBjMmJmZTY3MWMwZTE4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYyYzcwYzkyNDRlMTE1MWU3YzE0ZGYwNmYzODllMzhjYjEyMjNjOWY0ZDFjMzMzZTExMmRkZGJkOTQ5Nzk1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVmY2YxZGQyNmFhNTZhYTdjMTNhMzA2MmNiMzg5NDM2MDNiZjg4YjQ4M2Q3NzdhMTNkNDk3MzY0Nzk1Y2I5NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6dadcb36579e4630bc3c2f24a3a000ee",
+      "statement": "A failed migration is rolled back and rethrown as 'Migration <name> failed', which stops the server from starting because the database is opened before the HTTP server is created.",
+      "evidence": [
+        {
+          "resource": "repo://docs/deployment.md#L118-L121",
+          "version": "repo-lines-v1:sha256:aac733e004f48df9f1e474b178b27050b6dac89d19fe30506f737729a356ef25:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJlMmRmZTIwMGRhNmJiMWY5ZTIzMWMzMWZkODE3YzlkMzkxZDdiMDY1ZmFkNjEyYmZjNjQwMDNkMjkxNzM2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU3ODU0NzI2YmZhZGY4Mzk5YmViZDUxOTk2MDc3N2NiODk3MWU5MTBjMmJhNDA3Y2I3ZDQxNDdkMjNjNjljNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA4NGRiNTBiNWJlOGMzMzJmNWQ3OWViODkxYWNhN2FmYTVmZDg2ODJlN2QwN2EyYWJmZmNkNzI0YjdhYTEwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZhYjc2ZDcwMjljNTZkZTI0MTc2ZGRmMjU1YjIzMzQxNDE2NWJhMjVjYTJlZjI0YWZkYzQ0ZDJlODA5NmY0NSJ9"
+        },
+        {
+          "resource": "repo://server/db.js#L54-L57",
+          "version": "repo-lines-v1:sha256:2c93c0fc112035986caeae6453d7932fe2ebe8c145c0b90270682f8666b79728:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYwN2UzYmNlZDY3YWFlMzBjYWQyNTE0MDUwN2IxNjQ3Y2EwZTA3ZWY2MTI2NTRiNDg0MTZkNGZiMjQ3M2E5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODdjYjY0NjEyOTMzNjU1NTM4YWI3OGYzZTVkMWZmN2I2MjVjNTlmZjFhZDljNTZkMWNhMzcyODdkZjRjNWIyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBiZTVjZWVjNmZkOGNiNzQyMGNiZWQ1Y2ZkMTRkYWIzYmQzMDBhMTljYTllODY3NGY1MzYzOTY5NDMzZjA4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUwZjcyOTNkMTU2YTZkMTI1MjhkYjEyOTMzNzllNTJhNWY4MzY3MDQ0Mjk3YjIyODJiOTdmZjJjODYwNDM4ZCJ9"
+        },
+        {
+          "resource": "repo://server/index.js#L17-L23",
+          "version": "repo-lines-v1:sha256:c6c34bb7d21478129f53649ea0e127e59a47ab7ddfc259d292a4a82354a80bad:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZjYmIxZTFhNTM3ZmZlMmFhZTJhZjQwYzE0YWRiNDg4YmU3YmVmOTEwOGVlYzkzYzk5MDY5ZjY0ZWE1MjYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBmZDQ3MzU4MGIzMGRjYWExNGZmOTg3NTE1Nzg2YjNjNDVmNzUyZmZmMjNiMTEzNDM0MzE3ODRhZDBjOTMzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJjYjE3ZTY1MTdhZDU5ZWI1MjE5NjU2YzRmOTBiMzlhYjgxNGYyMzYzNmVjNjFlNTFjYTg5MWZlZDU4ZGYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRjOGQzMTViM2JmMjdlYmJkYzliYTNjNzE2YzQxNjUyZjJiZWU0ZDY0M2RmYmY5MDVkM2UxNTBhZWNjMzY1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_082ab06b022f4f88aaa4dd6c4fdda1fc",
+      "statement": "The runner only applies files forward and has no down-migration mechanism.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L29-L62",
+          "version": "repo-lines-v1:sha256:3661f8ff24111405a632de7c3469b55413005d0d6e8a70af1d673fcd4eb18e6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1Yzc4YzBiZWMwYTRhMzcxOWNkNmU2ODA3YjA4NjczOGQyMDE4MTY1MmRmMmE1NzE5NDE2YjU1ZmQ4NDBmODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYjA3MTM1MDQ2MDNlYjI5Njc3Y2Y3ZTQzNWU2MGYyNGJhNTVlMTEzNjc3N2E5MzY3ODk1NmMzY2FlOTdlNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YmNmMmUwZTI1N2EwMWFlNjZiOTRjN2JhOWM5YjA3YTdmOGNhYTZjMzU4NTkzY2ZhMGVmODZlNmIyZjVjNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NjVhMjBkMmViNjRhMDAwMDdjYjkyYWVkYjBlZWU1Y2M2ZjcwY2YxZDg3YjkwZjJjYTEyYTdjNTllMmJlNDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b1df8f354054188bfdb6a8255186f5f",
+      "statement": "A .sql migration is executed whole with db.exec, while a .js migration's default export is called synchronously with the raw DatabaseSync inside the open transaction and its result is not awaited.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L46-L49",
+          "version": "repo-lines-v1:sha256:d54104fc70b7d7c087761792584d29218058a60aa8966dd966cd5d9e4cab9dd3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q1NWI3Y2JhMWNhZDA2OWQzN2Q0NTI2OGNhMzMzN2VhY2VlN2Q3MGM0NjdmYTc3NTI0MTZkZTJlMWE4ZGNkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRmOTQwZWY0MDNlYTA4NDA4NGUxMjQ5MzRjZWQwMjA5MDk5MzEyZjFkZDg0Yjk0Yzg5MWFkMDJhYmY1ODRlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzkwZDY4ZWIxNGMzZTYzMzNkZDVjYjRlZTJhY2UyY2I1YzM0MTY2ZjQ5YjI2NjQ3MGM5YTk3OGJiMWU1YTAxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjJiYzE0NWY0MjExNjEzMjIxMjBmNmVhNDFhN2ZmOWVhYzFkZGE0YTRlNTBlMmIyMzc4MTdkZmJjOTIyOGI3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cd7d0baa2274901b3da57934078e085",
+      "statement": "Migration 001 creates the 17 initial tables: users, sessions, auth_tokens, workspace, members, teams, projects, tasks, comments, activity, files, events, saved_views, notifications, favorites, user_state and outbox.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/001_init.sql#L4-L174",
+          "version": "repo-lines-v1:sha256:76592c7bb88996b34a4a20781d7e826436b2f88a6e176e6c37272459cff2caad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5ZWJlNjg2OWRhNDRlZTQ2ZGRjZDk2MDFjZjgzMTVjNzM3ZWNmZTc2NTFjYTRhZWY2MDk5MWMxZmEzNWMyN2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0OTk2N2VjMWVkMzgzNmY4ZWIxN2FmZjE3MmI1YmZlZjdkZTYwNDg1YTQzOWM2Y2ExMWM1OTFlMTc1NTczOWFlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjOGUyMDgyYmY2Nzk3NGFlMGJlYjNmNGM4ZmViNTExYzc5ZmJiMzYyMjhmMGE4M2YxY2MwZDkxM2UwYWEyMzZmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea016571706b48fab650d6c25b7b4d84",
+      "statement": "Migration 002 rebuilds auth_tokens to allow the join token kind.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/002_join_links.sql#L1-L14",
+          "version": "repo-lines-v1:sha256:5ded27bd86ecd3c6b2b43786f6b6d339989984a51a0f148f8065c0365730e540:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZDgzMWQxZjg0ODhkNGU3YWJhYTI2N2ExY2ZmZTdkOTZjYWE5ZmY1MGM1MDI0YzAxMGNmNTllMDcwOGNmNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOWJmYjkyNjRhM2RiYjlmYjU1MThiNDhmNjVmMDVjYTg3YTMwNTUwYzU2NmMzM2JiZTZhZGM3YjdiNjAxMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14d841f30c32414c890d428cd25674c3",
+      "statement": "Migration 003 creates reminders and adds user_state.last_digest.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/003_reminders.sql#L1-L11",
+          "version": "repo-lines-v1:sha256:57516cf99a1c921c9031249076ffa3e83a03ed123e00a8fc9f9c1f2c120269cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNzQ5ZWNiMTVkMjRmMzBjNGVjN2VkZGM3MTRmOWVhMmEzMzIxM2FhOTllYTY5MTNiYzA2NjU0NDZiMjg0YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZWE3YzFlM2FhZWM0NDg4ZDhjYjY4ZTM4YmVmYTc3MTZiNDU2MTFkZWI3Y2Y4YWRiZDYxNWE1NTk2ZTk1MmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4e76f49f0774129887da117ee857f88",
+      "statement": "Migration 004 creates push_subscriptions and server_keys.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/004_push.sql#L1-L16",
+          "version": "repo-lines-v1:sha256:3afe370fdbf0024cf648ce04dab3f8d65ae7876a7dc1fb5e231f1106cc10ce3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzODUwNDMzMTA2Mzg2ZjBmNTgzMjRiZThhNmYyYzgzNWMyYzgyYzEwZDg2YmQ1ZWU2NjMzZWQ0YzdiYWYzMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcf5ebdbb5e24cf68aef431363d1b5f9",
+      "statement": "Migration 005 rebuilds auth_tokens to allow the email kind, adds users.totp_last_step and sessions.failed_2fa, and aligns project private and access so a project marked private by either is private.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/005_hardening.sql#L1-L28",
+          "version": "repo-lines-v1:sha256:157307cad9414bb4d0b1cd2218056a32209b44e203738d4f312c304e1299eef2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZDMxOTQ4MzdmMTE5OWI0YWFjZTlkYzgyYmUzNTIyYjZhOGU1ZjQyMTRlZjgyYTUzOTAwYWM1OTc0YTY3Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a14f33a473604544ac844e8ebb921d60",
+      "statement": "Migration 006 deletes all push subscriptions before tying them to sessions with a cascading session_id, adds three users.tfa_* columns, and creates devices.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/006_sessions_devices.sql#L1-L23",
+          "version": "repo-lines-v1:sha256:23d4994ba95dbca3c67fa85cdb36b83441724256fa3ca0acd470d1fd424ba589:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3Y2JjY2Q5M2RiMDkwMzI2ZTUwZGEyZDEzZWJkNDFmNjNiOWJhNTc2ZjM4YTYxMTZmZDg0NDA2ODI1ZWQ0MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYWFlYWE0NTNkYTJiZTVjMzAzZjI4MWJjZWJjOTExNGIwNTZhODRjZGJkNmUzMDRjYjM3NTc0NTk5YmY1Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dd32513083644798ba2ae7bccc805ef",
+      "statement": "Migration 007 sanitises saved task descriptions, sets unsupported repeat values to null and missing or malformed event times to an empty string, drops comment reactions outside the picker's emoji or whose value is not a list, and writes an empty re object where re is missing or not an object.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/007_clean_user_content.js#L14-L49",
+          "version": "repo-lines-v1:sha256:3bb703b92dd8ac68c4b314a73c2bd283cef4a7e6b9a8c14ee5eb42ccce28a461:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYmRkYWNmMGU2NzlmNjI2OTVmZjdmOWIyMGNhNThiZTZmNWI1MjlkMTZhYzRmZWU4YzNiNjRmNDBkZWI4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzZDhmNzNmZmZlODY1NmU3OGVmYmIxMTFhZjdjOWIwNDliM2E1OGUyZDFmZjhkMDEwZjQzZGU0YzRiODBkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a977b5322a5c40a1a71f4d344d7d0e16",
+      "statement": "Migration 008 creates api_keys and api_idempotency.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/008_api_keys.sql#L1-L25",
+          "version": "repo-lines-v1:sha256:a5c48de7e14834269b86345332b4aeec9b9556d2fa821d779398c28bc3b4613b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0N2MwMDM3YzY4OTQ3YjFhMGUxZWYxMjlkMTk3NzY2OTZmOWY3NWRiNWZiYmI0ZmFhMTNmZDg1MTRmMTY3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4762627d72e64323bb68f5085962728d",
+      "statement": "Migration 009 adds users.kind, limited to person or bot, and api_keys.created_by with ON DELETE SET NULL.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/009_bots.sql#L5-L9",
+          "version": "repo-lines-v1:sha256:7093369f39a80f5aaadf1a4af40301a338941ae6dfb41d3237c45687e92c2c19:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ3ZTU4OTFhZDBjYWQ5ZTc3MjY2MjFmN2YxYWNkOWUwYjhlMGM4M2Q4NjJlZjNmZTUxNGFlYTM0NTY0YWVhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDExMzZjOWQwMjkxM2MxN2JmNDc0YjdjZDg4ODlhMTdiNzdkY2I4ODk4M2VkMzAzYmNlYzNmOWFmYmI3M2I0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzdmNDI0MDE3MTU3YzFiZjAyNDkyZjJlZjdmYTM3MWI1NGIyNmZkZjIzOGJjMGEwNGQ3NTQ2YWVlMmU3YmUzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_405339e1a8914bb49c89490e1d6192e6",
+      "statement": "Migration 010 creates recent_deletes to support Undo.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/010_recent_deletes.sql#L1-L12",
+          "version": "repo-lines-v1:sha256:808f2964af28d4720fc2377e0ae311c533af6e8c81c2e1023b4cc305fe8ee674:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3Zjk4NDZmYzcyYjA5NWExZWM5MzBjZDA0OWYzZThkZmFmMTAxYmI4NzViZTUyYTFlNGJlZDZkMDMxODA3NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MTc3YWNkNTg0ZGQyMmIxZDBhNmNiZDUwM2RkOTljMDZkN2QyMjYwMzllYmM1OWI5NGJkNDBlZjQ0MTY1YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc3c944d706949d5aeb6316d74a09624",
+      "statement": "Migration 011 rebuilds reminders with assignee in the primary key, crediting old rows to the task's current assignee or an empty string, and adds user_state.last_digest_at.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/011_reminders_assignee.sql#L1-L18",
+          "version": "repo-lines-v1:sha256:03676977b21b363c16b06089a3bb00c5cf423ac4f84cd265687f70a1eadbbfe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZWNkYmExZGI2ZWIyNWQ3N2UyMDk4YTdhODBkNmI4MmJjYzAzZTMzYWJiOGFjMmUwZWZkYTcwZDI2MzgzOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMDk3YTNiMmRjOTI2YjE5M2FlOTM5YjZlY2MzMTJkYzJmZDIzNzQ2NmViODZkNGI2NGExZWFkZmYyMmNmNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0734f93484784cdda8341e42dc6f8377",
+      "statement": "Migration 012 makes task, subtask, project and milestone dates canonical, reading zoneless date-times as UTC and setting unreadable values to null, while leaving empty strings as they are.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/012_canonical_dates.js#L8-L38",
+          "version": "repo-lines-v1:sha256:dd266322303a6dd0ebfea7a85001644d910f429029489ffbe3ab92b47faec3ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MjQxYzY3ZTMxZmM2NGU1MTM5MDYzYjMxMjMwZmE3MDEwMmFlODkyYzQzNTY0NThlOTE5MzZjYzJmNGJkZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMDc4YTQyZmY2MGEzMGZiNzc4OTVjNDJhMjJiZDMxYzZkNzZkYTNmMGNiM2MwYWE5ZGRkYTE3NzNlN2YwMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36bfd63a74d249bb95bba55684064874",
+      "statement": "Migration 013 links repeating task occurrences both ways, drops invalid nextId links and client-written repeatOf values, removes completedAt and prevStatus from tasks that are not done, and removes an unknown prevStatus from tasks that are done.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/013_repeat_links.js#L18-L47",
+          "version": "repo-lines-v1:sha256:42ee54ae17bc1818fa8a62822cb7ce556a849611980fd4dcedee94cac13e46f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NDJhN2Y4Mjk4ZDEyMDI2NWRlZjQxN2UwYTRkMDA1OTI5ZGM3MWE0YWNiN2ZmZWRmYjU0MmFmZjVhODBmYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMTg0MDUwMjc4ODg4NTg4NDBmMjVkOGVmZjhjZDY4ZWNjYzA2MDdlMDIzMDNlM2UzM2QwZDU4YTYxZjQzNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ada8b9ea58484ab7ad8230eb357ff86d",
+      "statement": "Migration 014 replaces a missing or invalid workspace time zone with the valid one most current members saved, breaking ties by earliest updated_at and then user_id, and leaves the workspace unchanged if no current member saved a valid zone.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/014_workspace_time_zone.js#L13-L34",
+          "version": "repo-lines-v1:sha256:d62ff91a848872c5b78a06577466a507b7bd2644b17c58e6ec323a02fe950889:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYmRkYWNmMGU2NzlmNjI2OTVmZjdmOWIyMGNhNThiZTZmNWI1MjlkMTZhYzRmZWU4YzNiNjRmNDBkZWI4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NTE4MmQ1NWQ2NjcwNjY4YzdkZjY2MTRmNWFlNmZjOGNiMGEzNDg5NzQwZmRlM2NmODM5OTY5MzUzOTAwMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fedac87916204c248a58d7ba7ff4675b",
+      "statement": "Migration 015 adds when to events by reading date and time on the workspace zone that migration 014 may have set, else UTC; an event without a valid time becomes all-day, the old fields are kept, and events with an invalid day or an already valid when are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/015_event_moments.js#L1-L22",
+          "version": "repo-lines-v1:sha256:0ea43f1d6b63593574f790dfc402ace1b30bc77757b27e249d48d58057b2b910:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWQ0MDhhZDE0NzUzN2Q2ODI0NmNjNWJiNTBmNTFjZTMzMmU2OWU3Y2IzMjFkMGIzNDQ4NWJlMThlY2JiZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41f39fce213e4d419069b12eebc11371",
+      "statement": "Migration 016 creates retired_members and fills it with author ids in comments, activity, files and notifications that no longer belong to a member.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/016_retired_members.sql#L1-L17",
+          "version": "repo-lines-v1:sha256:7608a6e158fea2e09cde6c05693fa0e3174a84a61c5c6f72679a9dba3262cc0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YTExMGU0YjVlZWZkNTI1MzYxMjc0NmUxOGIzOWEwYTBhNzYzOWZjOGVkMjU4YmY5OTNiZTE3ZTFlMDM1ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ODM5MDA0MzZmZjkwYWNmM2VlYWU0Yzk4MThlMmZkYmU2OWNlNmNjM2U1YzRjY2E2ZDExNWJhMjM2OGY3MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97d43e06cb004c21bccbe5e1ae0f2da8",
+      "statement": "Migration 017 adds six lookup indexes on activity, files, favorites and notifications.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/017_hot_path_indexes.sql#L1-L8",
+          "version": "repo-lines-v1:sha256:be459859e66d7697cd70d68330a555ef80ff7770f2c22a4bab3677190943a494:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU3OWFlMmFlOGZjNmJiMDRlODVkY2VkNDQ2ZjJjZmIzMzg0MjYxZTFhMzE0MDY1YmFjMzMyMjljNTZiNTMxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA2YTVkNzEyYTIxY2VhNTgxYWI5Y2RjZTJiYWVjMTJlYzRiN2JlYTE3MTY4YzIxZjRjZDBiNWVhNDE3MTY0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cff53d36b7344d17a23d599d84bde777",
+      "statement": "Migration 018 adds users.clerk_user_id with a partial unique index and sessions.clerk_session_id with a partial index.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/018_clerk_identity.sql#L4-L7",
+          "version": "repo-lines-v1:sha256:e951c1d9e51776541b81f29724204d91aaecea21ba083b73fb3013a7d2b1cfd6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM5MTdmM2FhYjM1NjAyMzc3OGIwNmZkMGY4ZGVlODY4ZWU0MDRjYWFiZWU2ZDY0ZjU5NzcxNGYxZDIzMDA4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y4ZTU0YWZmZmMyNjhmMjVkMDA5ODMyNTQ3ZjNkYzBjYTUyOWQ0MjYzOWU3NWNlMTU1YjU2MTMwMzlkZTg0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQwMTFmMWE2Mjg1ZTExZjIwYzcyZDllZWI0MjA0ZjVmYjU2ODNhZjYzMjhmNWIwNGE5NDEzNzNkMjM4MmQ5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e432e0685234c09a66b1e234d6f7553",
+      "statement": "Migration 019 deletes bot keys whose maker is gone or no longer an Owner or Admin, explicitly deleting their api_idempotency rows first because cascades do not fire during migrations.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/019_bot_keys_follow_admin.sql#L1-L14",
+          "version": "repo-lines-v1:sha256:092afd42d8354d8da6e4e8686e58e371a2a0d7ece39b417baf7b2eeb1a905e39:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZGJiNDA2ZjE0MjM5NTIyNWJjOWY2NWUwMjUyM2U4OGNlZjNkMGM2MzcyNTFhYjEzYTdkMTFiMDAzZGVlYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhOTMzNGM3ZWE0YWMyZTU3MTFkNzBjZjZhM2Q0YTY3ZDM0MWIyZWQyNTdjN2NlNDg4NTNkN2FiYmExN2RiMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be533c9cff9149259eb86caa29782c76",
+      "statement": "Migration 020 marks existing access-request notifications with access true, finding them by type update, no task, and text starting with 'requested access to '.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/020_access_request_notifs.sql#L1-L8",
+          "version": "repo-lines-v1:sha256:1374141870ffb28fcd24cd4e4e02cc5423417b3b024a1e794c450297132ed476:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUwOGZiZmQ0ZmI5YmJmYzMyYTI5ZTRiMTMzOWI2N2I0NjhhYjk0ZjkwM2FlNGIyYWZmYzI3MjcxN2I2ZjEzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkwMDVmOWZlMGI1Y2MwOGUxMTZjZGIwZDA2OGYwYjY4YTA0NWYxNzdhYTllZDAyODAzOWY4ZGNkMzJhOWY1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f743ea3a8c71466babb52aeec6c295a6",
+      "statement": "Migration 021 removes repeated people from each emoji's saved reaction list.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/021_unique_reactions.js#L1-L10",
+          "version": "repo-lines-v1:sha256:1a682bf7fd8a67440353ebeb445c9209b6f64a277b0f7bddfed3b0d51c5f7b26:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMDU3MDNlMGE2MmNiMTQ4NzY1MjFjOWM4Zjc2MGE3NDMyZTA2OWQwNDMwYzQ1MzVmZDU1OWVjOGQ3MjEwMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38eb3f9b0708406a8b928a81252129c5",
+      "statement": "Migration 022 removes every non-null project slackChannel value before adding a partial unique index on it; explicit JSON null values stay and the index ignores them.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/022_project_slack_channel.sql#L1-L7",
+          "version": "repo-lines-v1:sha256:193fe4556816192cf9f99eb726e5b1f32dda21453fbc2dc406e018ae936c90ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzZTJmYmEwZjZmNjlhNzA2MmU4ZjVkYzhhNDY5N2MwMWJhOWMxN2VhNzFhNjkyY2IyNDM5NWFmZmE4NTFmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFjNDU3MGExMWFlZTgyZTYwZWUwNDRmZjg3NmFkZGZhNGVkMzZiNGVlNDk0NTQ5MzFiMjhiYmZjMTJlMzRkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_957b2544faf945c282ef3de6eb5800e0",
+      "statement": "Migration 023 adds api_keys.acts_for_people with default 0, so no existing key may act for others; api_keys also holds people's own keys, which act as the person who made them.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/008_api_keys.sql#L1-L5",
+          "version": "repo-lines-v1:sha256:96bfcde05b9af046d5a497697de8cbe2bff66b9563f23a8d0d7996ac52885617:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3YzAwMzdjNjg5NDdiMWEwZTFlZjEyOWQxOTc3NjY5NmY5Zjc1ZGI1ZmJiYjRmYWExM2ZkODUxNGYxNjc4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgzMWY1MGRlMzI5Y2E5ZTVhZDk4NmVjNGYyNmE3MWM4MmNkOGY1YjAxNmZhMDY3OTQ2OTdhODEyOTQxZjdmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGIwMmM3ZTIyZDcyYzI5M2E5MGQ4MDhkMzlmOTIyZjVmYmE0Mzk1ZDNjODUwMWY0NjhiNGZhMzM2N2RiMWI5YiJ9"
+        },
+        {
+          "resource": "repo://server/migrations/023_bot_keys_act_for_people.sql#L1-L5",
+          "version": "repo-lines-v1:sha256:f6de9cf6ea1a2e3acda246f69c62ceac07e816b648bb7959bb47ed4da787bb1b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcwZTA2NWZlOTc3OTNmZDEyZWY3MjJmMjM5MDUwYzgxMjMzMTRmNzk1MGYyZDAxZWY5ZjFiYTlhZjQ5MzdiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE0YmEwMzgwN2M2ODMzYjEzMGUwMDc4NTIwMTZlMjFjZGMyZTgwYTkwMzIzMThhYzhkODIzZGUxYzM5MTYwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cf249bc12bc4d188a77be82fcdcfea6",
+      "statement": "Table rebuilds in this repository create a _new table, copy rows, drop the old table and rename the new one; indexes must then be recreated, as 002 does.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/002_join_links.sql#L2-L14",
+          "version": "repo-lines-v1:sha256:bf042ae0449cdebcb93869181ea636d01828cc1ffd90b0eada7791900254cdff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MzYwMTMzZGQ0NGExNDVlNzg2NTc2NzNmODBjOGJhM2JhY2Q4YjVjNzY5NTQzZTI2OGQxYzc4N2Q1Yjg2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOWJmYjkyNjRhM2RiYjlmYjU1MThiNDhmNjVmMDVjYTg3YTMwNTUwYzU2NmMzM2JiZTZhZGM3YjdiNjAxMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZDgzMWQxZjg0ODhkNGU3YWJhYTI2N2ExY2ZmZTdkOTZjYWE5ZmY1MGM1MDI0YzAxMGNmNTllMDcwOGNmNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://server/migrations/011_reminders_assignee.sql#L3-L15",
+          "version": "repo-lines-v1:sha256:c059bae07c36c58ff5cdc1706a947da1f1b4b8f63fe7ca0dcf20cb28c75e66ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwN2Q2NTUyMzBlOTY4ODM3NWExZmZjODYxMGJiNzU1ZDU0N2Q1MWUzMjcxMzVmN2M3MDE4OTZmNDg2NjcyZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZmYzM2IxZTNjZTQ2NTY2MDEyN2RkMWIyYWI3YWI4YzgyNDdmM2M3Y2NhODRkMGFmNGRiYzJkYWMyNzFjNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMTFkNTdkMzQ2YmNiZGY0OGQyOGYyZTVmOTQ2ZTE3NmIyMDllZTllNzY3NDNiZmVkZWQ4ZTM4MDZkNGJjOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjOTExOWI0NTc4M2VmYjdkYWJlYjY1YjMzZWFiMjE4ZjExYjIxY2VlZTNiNTViNDc0M2EzMWYzNTQyZDJiYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a249b699e474127a1fbbf2deca1f289",
+      "statement": "Several .js migrations import live shared helpers, so changing a helper can change what a migration does on a database that has not run it yet.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/007_clean_user_content.js#L5-L6",
+          "version": "repo-lines-v1:sha256:2c1847adf73baa6c40e4a4e13e8d507b1fc4769ab6c8affb0e3460839e584feb:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ5MTE0NGIyZTRmNzlkNjRjZjUxNjc4ZGYxMDg3MDc2MGI5YTA4Mjk4ZmRmMzU3M2FmYWNkYjZhZDI2NzU4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU5NjY1Zjc1NjUyMjA3ZjU4YmEyMWFlYTg2YTFjYWQ0Y2VhZGNkYzFlZjdkNmJkNGRkMWY3Y2VmMjdhNDAzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE4NDY5NTgzYmI1MmQ0NGY4NmVkMDM1YWYwZDU3MGJjZDJkZmMwNzIxZjE4NTBhMWVkNmJjZmY1MzU1NTk4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU0MDc4YjAwOTU3NmZlOWI3ZmIyMDAxYjgyNzgxMjhlNjVkMmNmODk1NmFjOTg2NTQzNjMyZWE5NDY1YTNkYiJ9"
+        },
+        {
+          "resource": "repo://server/migrations/012_canonical_dates.js#L6-L6",
+          "version": "repo-lines-v1:sha256:13ad1ab73b0641c5b4e5b97b267847ae202aa4e8eca5fe122501ac4142224a12:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNhZDFhYjczYjA2NDFjNWI0ZTViOTdiMjY3ODQ3YWUyMDJhYTRlOGVjYTVmZTEyMjUwMWFjNDE0MjIyNGExMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNhZDFhYjczYjA2NDFjNWI0ZTViOTdiMjY3ODQ3YWUyMDJhYTRlOGVjYTVmZTEyMjUwMWFjNDE0MjIyNGExMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM0YmJmMTQ3YmIwNWM5NjMyMGI1YjYyMDRkMDVlMGY0MDBjZDJjYTNkMDk4MjQwODM2NGZjZDkwZGQ4YWQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM1ZDBjYzFiOTZiZTA5MDQzNzZmYThiNzJiZjAyMjA3ZGQ3ZmFlNTljZTQ0ZWQ3Mjc2OWFhNzJhOTg5MDQwNiJ9"
+        },
+        {
+          "resource": "repo://server/migrations/013_repeat_links.js#L15-L16",
+          "version": "repo-lines-v1:sha256:c28057eb0b2f0db16e325d1e858b45ee99400de39aba64c813c86b43ac71c4ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwMjJmNDhhODFmMTcyNGI2YWM0Y2NiMDI1MzgwNjI1MTkwYmIwNWFkNjg0YzYzMjhmNTgzYjA0NGQyZTdmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q0ZDg2MjNlNjViNTZhYTM3Yzg0N2EyOGM3NjQxMzk5ZDY1YTRlYmY2MGQ2ZjdmZmJiZTE3ZjYzYmY1ZDk3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZjOGE5OWQxMzFiODUzMzQwODg4NjQ1YzQ5ZjkzYmFjYzMxY2Y4YzQ4NzUyMzlkNDBmOTBkMTgxM2UzZTVkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg5MzI0YWUyYzYzMTJhMWZhY2MwY2NkODhmMjllZTRkMWE5ZDhmM2QwNzAzZDUxZGQ2ZDQzZDRiM2RiNWI4NCJ9"
+        },
+        {
+          "resource": "repo://server/migrations/015_event_moments.js#L9-L10",
+          "version": "repo-lines-v1:sha256:de79075c972fa29288f8130918728495f7c687a6a1fb694055696b91f8587133:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiZTdiOGE2OWQ3NzU3NDgzZTFjYWQyNTViMTJiNmE2MDhhZDNjOWVlNDJmNzgxN2MyNWIwNGFjYjMzMzI5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI5YjQ1NzEyZDFkZWNiM2NkZTZiMGVlN2MwYTVmZTZhMzNiNmVkZGQ3YmYzNTlmZGMwN2IwNGRiOTg2YTMxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE0NzY3YmFlMmFjODFhYTA4ODMyNDc4ZTA4Nzc3MWM3MzFiZGU2ZmQ5NjU0MzM5ZjcyNjc2MzJiNTUwMWY0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YxMjNiNmYxMTVmZjA2Yjg2NTU2NTYzYjAwOTA0MzQwMzIyNmVmYzE4NmU1YzBlNmI1YTFhZTFkNDNmYjkxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaaa29f74fcb41d49232597e6220ff9d",
+      "statement": "A migration can be tested from an older schema by calling migrate with a directory of links to the earlier files, inserting old rows, then calling migrate with the default directory.",
+      "evidence": [
+        {
+          "resource": "repo://test/server/member-ids.test.js#L85-L111",
+          "version": "repo-lines-v1:sha256:64d26fd356c027e38c80d910d44e2f03baf1c9a30e7fb48cda272e44f89dfe09:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YzViMWI0OTgyYTRjYTAyZDFmMTA1N2Q0NjU5YzBiODY1OTIyNzMxOGQyMWQ2OTdkZGNkNGM4Y2VlNzA5NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzMDAxNzFiYjNmYjExOWNhNmMxMGE2Y2QxMjhjMjlkMWIyODhjNzU4ZGQwZTY1OGU2ZTQ4ODFiMmI5N2ViNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2dda545109b44dd1a030ea9203ad8d72",
+      "statement": "The oldDb test helper executes every earlier migration file as SQL, so it cannot be used past the first .js migration.",
+      "evidence": [
+        {
+          "resource": "repo://test/server/review.test.js#L89-L100",
+          "version": "repo-lines-v1:sha256:989c782f93d02a81c6327befe60efad8368b005818dd7adf23f0d105637b5d9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YTE1ZWQyMDQ2NThmMWNhYzQ2YzY4ZTJlYzcwY2M2OWExM2UxMGI0ZDJiMDA2YTZlYzRmYWQyOGEzMDNkZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlNTM0NWY3YjAyMjkwMjE5ZDJkNDNiZTM1YjNhNTNhODJkY2I4MzIwMGQyZmNlZjA1ZmE2ZmYwZmNhNDUwMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZDEzZDg3ZmFhZmI4NzdkOTIyM2Q4MTg3N2RlYzNiZGFhMTRiNjNkMjRiNmViMTFmMGI0NjI3OGNjZmE4ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1fe95ec596641da822eb3f5761fa0ef",
+      "statement": "A repeatable data migration can be tested by deleting its schema_migrations row and calling migrate again, as the test for 021 does.",
+      "evidence": [
+        {
+          "resource": "repo://test/server/sync-guards.test.js#L116-L120",
+          "version": "repo-lines-v1:sha256:9ce998f00e82ba0ddc1bff882838053e7edd8f0a5e1454a6bebb799e406fd36e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E4MzI0ZDExYTVjNzY4MWI2MTRkYTU5OWIyZGQ4NWMwNzJmOWRhYzE0ZGQ0NzZjZWMyZmRiZmNmODQ1M2JiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEyY2NhZWEzMmZjYmJmZTM4ODUzM2I4NGVhYWZmMDhlMjFjNzlkZGM5YmRhZGY1ZTNkM2YyNTA0NGU1YjZlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWIwNzgzYjU0MTE2NmQ0NWM3YWJlMjExNThjNmY4ZDdlNzIwNjY1ZjA3YWQzODQwN2JlYjc5YWE4ZGY5MmYxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDgxN2ZiYjczYzkyYjM2ZDVlNDg5NmZmNTFjMWI1OGVlYzMzMGJiZTk2MWJhMDVmYzYyMDVmODY3ZWExYmNmNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13a7aca58c7f4285a984f8788953886e",
+      "statement": "AGENTS.md requires a migration for already saved values when what a field can hold changes, and lists the other surfaces that must be handled.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L8-L23",
+          "version": "repo-lines-v1:sha256:2fd28ae4699c48713b107fa7f6995c7932e3af8e4d88a9fb28055212753cb42a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNGNjMTNlMjI5MmZlN2NjMmI4MDExZjcyNjkzZDA3NWNhMzlkYmYxNzY1Yjg2NDA0NzE5MmQ0Y2U4ODYyNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMGYwODQ4MjJjZDA5ZWE0M2FlYTQ5MmNkY2YwZTdjNTQzYTg5NmYyM2E0NmEyNGNlYWU2MTNjZTYzOWIwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNDhiZjgzMjYxNWU4ZjIzMDQ4ZDNiMjdmMjY4MGI2ZWVhOTA0ZDc4ODhkYzEyMjMxYzczNjUxODE4ZTY2MzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_863927b4c8c64b92988e37c1c07a1fae",
+      "statement": "A .js migration can be tested without the runner by importing its default export and calling it on a small hand-made in-memory database, as the tests for migrations 012, 013, 014 and 015 do.",
+      "evidence": [
+        {
+          "resource": "repo://test/server/due-times.test.js#L170-L207",
+          "version": "repo-lines-v1:sha256:a08efff43dd3f7879d4853435c1b4bbb1047a9ecf1ad03f765d8e23ab6031df3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDgzMzQzMTM1MTFiMmI1MzMxMDhjMTI2ZThlOWI5OWRmZDUzNDRmY2E0NmNjM2NkMDlkYmZlMzRjYzA3YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/server/reader-clock.test.js#L288-L321",
+          "version": "repo-lines-v1:sha256:39b845cc99639dfdd0f3f87d60555339ddcb4d68a9b2f7db2a72bd029bf3796d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNjM4ODVhNTVmMzI4MjIxZGUyMjc3NjY1NmQ0ZDc1NjFhZDkyNTZkNWVjMThkZjgyOTY0ODQyOTIyMWYwNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiODlmOGZiNWE0YTg1MDhkZTUwNmRkNzMwYWVlMzg4OGQ5YWQ1MWEzYTdjNDYzN2NmZmZhNDNjZGUzYWZkZTQifQ"
+        },
+        {
+          "resource": "repo://test/server/task-status.test.js#L191-L220",
+          "version": "repo-lines-v1:sha256:07eabcba831c7ebff85fce62c8ad4fca3fa5383191454f2109f63d9db1d73bd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YmI5YmM0ZDkwZTk2NTdiMjBmYzhhOTM2YzE0ODRkNWU3NjMzMjNiNDcwNzMzMDQzODkxMjZhNjljY2Q2M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/server/time-zones.test.js#L286-L341",
+          "version": "repo-lines-v1:sha256:791937fc033d78368a2908e2b7910f535c71e6db9acd0b8fd827862db3c87fb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZmY5NDEzYTM2NTVjYTk4NTQwMTFhZTlkMzk4ODlmZGNhMTNiY2VkMDc0YzMxMTMxOGJjYWFhYmM0ODA5N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8174052f2e7a4eee88794a58b73d3ff0",
+      "statement": "Existing .js migrations avoid needless writes in two ways: 012, 013 and 021 compare the value before and after, while 014 and 015 skip values that are already valid.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/012_canonical_dates.js#L20-L25",
+          "version": "repo-lines-v1:sha256:a7d9d7fb9cf1b209a302822bc5112797f00425e0d521235fd1c7c0dd8f82b741:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg4MmRiYjI3NTMwMjIzNWY1M2EzZTBhYjc2ZTBjNWFhNTU4NDRlMTJiZTVkZjYyYjU5OGQ3NzhkN2VmOTBmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ1ZTVjOGY4OWM1MjEzMjI3ZGE1ZDM5N2RiM2Y4MzVhMTMyMGQ2ZThkZGNiM2E3YWMyNGQ2NzFkMGNlZDVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThlOGJlZGNhOTk0YzFhMWVjYzE5NzEwZTJkYzhkMjc5MzNkMGZhZThiZTlhNzI5Nzc2ZjVhNTE5ZDNlNzBkOSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/013_repeat_links.js#L42-L46",
+          "version": "repo-lines-v1:sha256:ec2f00148cb03431046f5f95bd1c1570cb0a17d0f4575ce99db947ee5f8c8ada:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI4NjgzNGZmYzE2MDAxMjA5M2NmN2VlOWFlZmZiODYyNjI3OWVjNjlkOTFhM2UxMTViZDc2YTc2NDFmZjZmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZkZTEzYTQ0ODY2MDQzMzZmODkwODgwOTEwYzNiOGMyNTNhYmQ2ZGI3ODVhOGUzMTc5ZGNmODM2MjAzZDQxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/014_workspace_time_zone.js#L16-L17",
+          "version": "repo-lines-v1:sha256:20c92431c8ce281618f04667213655bbb290cdccead9aa40bee77d40dbbbcbbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM2YWI3NDFkNjI0Y2Y2ZGI5NDA5NjQxN2ExODI2NjU1MTk5NGRmMjg4ZjQxNTBmMzQ2MzdkNTczODc5YjU1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ0MWY5Mjg1OWNkOGJmM2VkN2ExODQ1YTQ0Mjc2NDRhY2I4ZjQyMGIyNmZiNDAyMDcwYzJlMWVkYmU5YmE2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ0NjU1Mjc0ZjBkNGM5MDE2NTgwOGY4MTk1NDUyN2Y3NDYxNzg2ZjllZWFlN2IwZmM0NmJiZjJkY2MxYjZhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc0MzljNjdjNDNkNDJkZTIyY2FmZWQzMDM3NTQ2ODlmZjg2Nzk3MGU5Y2U4NTExZTk5ODNhNGViZTE5NzI2ZCJ9"
+        },
+        {
+          "resource": "repo://server/migrations/015_event_moments.js#L18-L18",
+          "version": "repo-lines-v1:sha256:7f02a728c59b81a5a5f023257e7cc025de5839eb1389c32d253c4671c8f8ba93:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YwMmE3MjhjNTliODFhNWE1ZjAyMzI1N2U3Y2MwMjVkZTU4MzllYjEzODljMzJkMjUzYzQ2NzFjOGY4YmE5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YwMmE3MjhjNTliODFhNWE1ZjAyMzI1N2U3Y2MwMjVkZTU4MzllYjEzODljMzJkMjUzYzQ2NzFjOGY4YmE5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFkYmZlYjMzNzRlNjY3NjA1OTQ4YWUxM2NiMjNiZjM0MzBkODAxZWRlOWZhZjIxZWZjZGM3NTFiZDE0ODUwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTlkMmZiMjg0NWUzNzAwZTQ2OGI2YTY1ZDQ5Mzg5Nzc3MWJlNzIxOWE3MDMxMGY1YjAxMTU3NWQ2N2FmZTBjZSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/021_unique_reactions.js#L5-L9",
+          "version": "repo-lines-v1:sha256:deaa4ecc6dedf5711ca50d0b403e2aeb1810b6218acfb95c2859ce20fa37ce7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI0NjI3NTJiYWI0YmE1OWQ3OWIwOTYxMTVkNzkyMzUwZDJhYTI4ZTI1MWY5MjU3ZjhiNjQ4MWM2YWJjNjY5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFmYzdkNjMwNzRjNjE0NjcxM2RjNmRhYzcyODEyNTcwZDg0OWYyMjAyOGJlM2E0OGY0OWYyZjIxY2M3ZDEyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:18:17.420Z"
+  }
+}

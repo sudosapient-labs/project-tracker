@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b69cd0f4e1a207a9d323ce12e9fb127905d198a77368663320a8e9daefb1986e",
+  "claims": [
+    {
+      "id": "claim_81717dfb5e264d46907121504b54ce9c",
+      "statement": "The Android app is a Trusted Web Activity that opens the production website, so site changes reach it without a new APK; only shell changes need one.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/README.md#L3-L7",
+          "version": "repo-lines-v1:sha256:832ead94fe3d18c73b2f25e3fc3ee34ea0ab27419d4ca53e47f69f60e682e62d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJmZDZjN2M2NWE5ZDgwMGI5YzlkMWZhNjRhNjkzMDAzZDBlNDNkZmY3NmIxNzFjNWU1ZjQyOGRkNzIyMGU5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNmN2JhYTI4NTJkNDNkNWYwYzI5NTk2M2ZjMDcyZGVhZDhjZGM5MjdjODNhYTgzY2M4NWY4NTlhYzQxMThkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJkNzBmZDU5NWIxOTZmMWI1N2Q1NjgzZmFhMzFmOTI4YTdhZTcyNjdjODQ4ZWUyMGE5ZDIzYWU4OTZlZDA4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJlZTA5NzJhMDk5NTQ1MTg3OTM4ODhhODkyZjAzNzNhYWZkNTVhODE5NTk2ZTJmYjFkZDE2YmU0Y2NkNDliMSJ9"
+        },
+        {
+          "resource": "repo://apps/android/twa-manifest.json#L2-L15",
+          "version": "repo-lines-v1:sha256:77f12c09d4bdbac2e069e891474d6c2855b53ac1963a141eb543808df6a3d535:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNTlhMjAxMmQ5ZjkzMjE4ZjUxZjdmN2JhMTFiYzQ0OGM0ZWYyNzY3ZTAwYTA3MjM0ZmEzOWFlNGM3N2MzYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTc1NDU5ZGE5Y2RmYTJkOTk3Yjk1NTFmZDg1Y2IzNzQyNWY1ZjAzNTgzMTRlNTU0MzliMTAwM2E0Nzk1MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNGQ3Zjk2ZmFhYmM0NzBmNDA5ZWVhZjJiNTgxNTMwY2M5YjliNDIzNzhkYWQ3MWU0Njc5NGYxMjk0YmUxZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9dbe4f73965748578aee38e15dce0989",
+      "statement": "The web manifest declares a standalone app starting at / with regular, maskable and monochrome icons and Inbox and My Tasks shortcuts.",
+      "evidence": [
+        {
+          "resource": "repo://public/manifest.webmanifest#L6-L21",
+          "version": "repo-lines-v1:sha256:1ae77ee58c5af37fb509ef8aeae7f16314bc13ecb176ce3e1442c5795186f8f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZDY5NThiOGI1YWZiZjE2OWIwNDE0MWIyYWE2YTcyZmUyYTQzMTQ0OWRlNjc5ZmUwOTA3ZWQyNmQ3OWRhMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjQ4Zjc3ZmQ1YTljNjNiM2NkZDBhZjQ5ZGFhMTI5OTIyMGI3NTQxZTg4Y2ExN2VmZTFhNmExMTRiOWZmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxOWNjNThiNjBhNzZhNDAyNzQ1MTZkMmI1Y2M5Y2MzZGY1NjkyNzYyYzFlOTQzYTQ4YmIwOGI5MWUwYmI1NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed307bea2ea4473a8df5b7a6d1e27a7f",
+      "statement": "Changes to the web manifest do not reach the Android project on their own; applicable values must be copied into twa-manifest.json.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/README.md#L244-L245",
+          "version": "repo-lines-v1:sha256:3b567dc081f7ec5c6d56738f9064af79fc161471cb5cb18c9fc13bb6dd3b4dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYyMThlZWU3MDUxNmNmMjIwNDkzYzQ1YmI1MTA4NDEzOGIxZjEyMmViYjk4N2JmZDI2MGU2ZDFmZWViNzYwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFhZDk3OGMyMjRkNmExZTQyMWZhYjllMmY1M2VlM2I0MTBkOTA5YmU0ZTljZWE1NWQxZGIwOTVhOWQ0YWVlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQxZjQ0MjIyYTBmNDY2YmNiOTVmM2YyMjZkZDQ2ZjE0MzY1OGUyMTg1ZjQ0OGVhMGExM2NjZTVlZTJmMGJiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmMzMjk2ZWVhOWEwOGVjZjEwNTNjNTVmZWUyOWFjY2QyNTY1ZGQxN2Q1OWY4NTI5MDBiNjhkNjBiYTlmN2ZiNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a305bdd119804bf9853084873c2e0487",
+      "statement": "When serving the built client, the server sends the service worker and manifest with no-cache and /assets/* as immutable for one year.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L217-L236",
+          "version": "repo-lines-v1:sha256:a10d54b0dad118fceef930b6c497e70851e62ac1a563582e8bbafd961e5adac3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYmU1NjkyZGU5ODZhN2UwODk3MjUxOTkzODZiZWVhNDMzNjg0NGQyNzZkNzUyNDY2OTdmMjdiMWMzYjZiMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MmI5MjkwMzY4OWUyN2Q0N2YwOGVkYzhjNWY3NmNhZGNjMTQ0NGZjMTBiNGI0ZTY2OGQyZjRlNjk4YTgxNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkMTk2MzQ4OTIwMjIzMGYyYTM4ZWFmMzQ1YzQ4YWFmOTBiYWZkMjNiZDJlZWI2ZWRhYmE1MDk5Njg3NWZkNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1efa3e8e87854ee699bdb6aa5ba20e5a",
+      "statement": "The service worker never intercepts or caches /api/ requests, non-GET requests or other origins, so an offline launch shows a cannot-reach screen rather than stored data.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/06-pwa.spec.js#L38-L53",
+          "version": "repo-lines-v1:sha256:83e4e73e264dbf1380aae03199960cbd12b551bbb4297a62c6adca8b73e4768b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMjRiOWE5MmEzOTEzMTgwMGZhNDg4MDRiMzU5OTk1NjZiNWIwZTQ4ZTZhNDQ5MjI3Y2VhZGIzZGEwYzdjYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyY2Y5MWJlY2YxMmY4ZTY0NzcxNWNiZDU5ZjgwMzViMjk4NTVmNDI0MWI3OWJkNmNhMDk1MTAwODE0YTZiNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYmU3YWIyMWMxMzI5ZTRmNjNlZGM3YTdjZjA4ZGNkZWU4NmQ1NzVmYjQyNWY4NGU4MjI0ZjY1ZWQzZmQwNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NDYxMjNlYjY5MmUwODhhZWI3MjUwMDcxZGQ3OWRhMTUxZGEyYTRmMWY3YzJkNTg3ZDI3M2VhZWQ1MWU1MGMifQ"
+        },
+        {
+          "resource": "repo://public/sw.js#L32-L36",
+          "version": "repo-lines-v1:sha256:2cadff9248b217c629f7b129ec34231b5b31c737ca333e7abbe3b6c1fd5e0afa:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI4Y2ViZjZiOWVhOTc4ZjI4N2NjMDNjY2E5MTg3MDAwODY2OTUyODc3ODI0MTIwMGUxMzdlZDUyZGZlMWNjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBiNzZlMmI5ZGQxZGQ5NzU5MDJiZWQ4ZGQzYWQwNDg0YWYwNGIwOGY3NDQ4MDA4NmRmMjQwYmIzYjU4NDIxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNkYzAzNTE4ZGJhMGQxZWE5MzU2MzJjNzk3N2JmNDJlMDIzNzFiYzE4MWNkNjExNGUwNGRiZTliMzc4ODllNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM0MmFjNTU1MDMyYzEwMmEwODcwYjVhYjk1MTcwMjRjM2M3NzQwM2ZiMmNkMzFjZGQ2NjQ2Mzg3ODQ5NzU3ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2618a66c3fd44ce1b390dd63adcaa66a",
+      "statement": "Navigations are network first with the cached shell as fallback, and only a successful, non-redirected HTML response for / refreshes that shell.",
+      "evidence": [
+        {
+          "resource": "repo://public/sw.js#L37-L52",
+          "version": "repo-lines-v1:sha256:ace02e8b39a72584dd8ced61f9f446589a2c56a94cfc11cb1fccbd9f1f9c5b6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4NjdhYmNjZDEzZDY4MzRkODQxYzkyYmIxMWRiN2FiN2M3MzNkNDFhZWYyMDk3MmI0NTJmZWVkZTMwZTVkNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4OTAxYjg1NDUzNDRhNWFlNGQ3Njg2M2JmYmM1MWFjYzc0OWE4NzNjYTA3MmYxZmZjYTNkMDQ1ODE1MWNiNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZGExYmViOGI5MGQyYjkxZmQ3MTJiYWY1ZjQzMmI4ZmZlMGNkOWRmZTc4YzRiOGVmNGZkZmI0MDg5MDg1NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3621cceb554541ff86473d152e9db27e",
+      "statement": "Assets under /assets/ are served cache first and the asset cache is trimmed to 80 entries.",
+      "evidence": [
+        {
+          "resource": "repo://public/sw.js#L24-L30",
+          "version": "repo-lines-v1:sha256:892b2d1ce8cf4bb1fb3147815baf5bb37557b7d0a9d6ff3086b200f4dc7514c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE2MjMyZDBhYjMyMWQ0OTFmZTRjY2RlNDZkNmU0NDI1N2YxYzI2MTRmOGU2YTI4YzZhMDI0YmE0MWNlODM2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgwZDJkZDRmMjg5ZDI2ZGM3NTdjMmI2NWEwNmMzOTIyN2E2NzE3YzRiNDhiNWEzOTc5MmM5ZjExZTQxYWVhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU5MmJjMDY3OTkzMDc1ODRhZDA1NTI2ZTcyYmNmYmEzNzFkOTYyNjRiYzMxMWFiNDc2NTVmMTBiYmI0NDZlZSJ9"
+        },
+        {
+          "resource": "repo://public/sw.js#L53-L63",
+          "version": "repo-lines-v1:sha256:3f14eb0c1b4841bccdf6505a8a68ba2ac027f8a41664debb0e37dacefb28cad5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYWM0MjhmMDVmZjNjYTQxZGY5NWYzYWYwOWUzYjI2OGNlOTNlMWJlZTk3ZDMwMTU4MTljZGUwMWMyMDRhYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzZDExNGUyYWM1MDkxYzNmMDJiYzJjMWE2NzYyYzA3N2MxZGFiZDJkYjMzZWMxNjIzZDA3M2IyNmQ1NzZiMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZjBjNmNkN2JjNjE0MTY4Y2M4NmYyMmYzZDI2OTExMzI0ZTRjNGFhNjA3NWY2NzJhNzQ3YjJiYjI0NjQwNjYifQ"
+        },
+        {
+          "resource": "repo://public/sw.js#L7-L7",
+          "version": "repo-lines-v1:sha256:e35d76a1d88b080c6e9137c947bfaa3e8579e480bdbb55170dff3ea4ea428ac4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM1ZDc2YTFkODhiMDgwYzZlOTEzN2M5NDdiZmFhM2U4NTc5ZTQ4MGJkYmI1NTE3MGRmZjNlYTRlYTQyOGFjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM1ZDc2YTFkODhiMDgwYzZlOTEzN2M5NDdiZmFhM2U4NTc5ZTQ4MGJkYmI1NTE3MGRmZjNlYTRlYTQyOGFjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTMzYmNjMWU2MTg0MDkwZTU2NWE1NzViOTIyNjkxNzRiNWYyNTc4OWU0YzRiMjc5ZjA4ZDAyYmI5MmIxNGYyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNiNDA3MDAzMzBiN2Q4OGQ4NjI4NjQwOGM5OTExNjY1YWUyYzBkNTVjOWIyYWFhNzgyZTZhZjA5MWI0M2Q5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cbc2033fba54c0f8627810046b7403d",
+      "statement": "A new service worker precaches the shell, skips waiting, deletes caches with other names and claims open clients.",
+      "evidence": [
+        {
+          "resource": "repo://public/sw.js#L10-L22",
+          "version": "repo-lines-v1:sha256:44bd819f5f42e9e31b1f30d51af7f36270d1d02ef656fdd7c1a3ac3fa077ff32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZWJhZDAzY2ZmODZiMmNmMGNhOTFiZTAwMzU2ZGZkM2Q2NDlkODE5YmZiZjgzYmRlYWY1ZWZlMjM0NDJjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MGY4ZmExZDc4N2U2MjhiNDZjYzk2NzM1MDRkMGViY2M2MjBhMWM1ZDYyM2YwMTBmNzU0OGQ4N2RlYzk3MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ZDdiNTI3NmExNzEzOGEyNDM4M2NhZWM4YjI4NmFlNmJkNmE4ZjRmMjEwMTkwYjQ5NDc3YjU0YmE4YTJkYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e276e1e663e14a87bd6171698d30e503",
+      "statement": "In development the worker is registered as /sw.js?dev and leaves requests alone.",
+      "evidence": [
+        {
+          "resource": "repo://public/sw.js#L32-L33",
+          "version": "repo-lines-v1:sha256:72450e581778e202c7e7ce268e30d051c214a8fc9374b738bbc3e59e3376cb8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI4Y2ViZjZiOWVhOTc4ZjI4N2NjMDNjY2E5MTg3MDAwODY2OTUyODc3ODI0MTIwMGUxMzdlZDUyZGZlMWNjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDRmZjlmNDExNTE4ZGUwYTFmYWNjOGQ5MTRiYTZjNjM4NmFiMjE3YWZiMjc0MDZmNzliZTE4YjQ0ZTBjMDVlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNkYzAzNTE4ZGJhMGQxZWE5MzU2MzJjNzk3N2JmNDJlMDIzNzFiYzE4MWNkNjExNGUwNGRiZTliMzc4ODllNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg5MDFiODU0NTM0NGE1YWU0ZDc2ODYzYmZiYzUxYWNjNzQ5YTg3M2NhMDcyZjFmZmNhM2QwNDU4MTUxY2I3MCJ9"
+        },
+        {
+          "resource": "repo://public/sw.js#L8-L11",
+          "version": "repo-lines-v1:sha256:71aa89da498b83bea97d84c9ed64aab749a7f95500943bf5c9b6a76e49af443d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAyY2ExZGI1ODA0YzdhOGQ1OWE5NWI5NjZmOWZiNGM0MGFjYjdiOGMxY2M0OTljNTlmMzRjYTQ4ZDA1Zjg5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZmNmQxYzEwZWQzOWJhN2NmM2UwMzMyM2E0ZWFiMmRiNDkzYmEwNGU0MjVlYTMxNzlhYzQ5Yjg0M2Y2MmE2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIxNWFjODE4NGFmMjc5MjZhNDlkYTg1NmE0OWVkZjEwMGI3NGVlN2E3OWFkMTZhMjE3NmZhZDgwYTVjN2YzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdhMjk4NmJhOGY3MmY4ZTJkNzRlMjlmMDQyZmU0ODU5NTU5MjlmNDMxYzQ5Mjg2NGM0M2Q3Y2I3ZWJhMmZlNCJ9"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L52-L60",
+          "version": "repo-lines-v1:sha256:c6152edd0c739adffcf1fb90a08d49f212b9fe0c911ab94842b52f3dcea68b12:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ3ZDVhMjVhMzQ0ZGZjZjFlMDU2ZDBmMDE5OGUwNDMzN2UzYjE2MWRhZDhhN2Y1MzZmZDY0YThkMWEzYzI5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGYwN2NlNTBiNjI4M2ZiYWQ5MTBiMzA5MTUyYjMzM2E0ZmMwMGE2MDM5N2U0NGFmYjczNjVmMjYzZWE3ZGMyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAxNWE3MGNhNjk1YzI2OTQ0YTQ4MTQxYjZiZjM0MDlhNWU0Y2JjMzc4ZjJiNGM2MjU0YzM5ZDYyMmJlYjZiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5ca4ccce77346e6a8b64b813e19f545",
+      "statement": "Push preferences belong to the account and are shared by client and server; an unsaved preference counts as on, and nothing is pushed when all four are off.",
+      "evidence": [
+        {
+          "resource": "repo://src/core/push-prefs.js#L2-L8",
+          "version": "repo-lines-v1:sha256:a605dcc18f5730d3237e3f587263cc59796d282a6d0e7a52cb803559bead50ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDVlNDE1ZTAxMDkyMjRlOGQwM2M4MDVhZTk2OTJiZjUxY2Y3NGYzZDA5NGZmY2ZiYWMzODk0NDQyZWYzZjY1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEwY2ZiZWI4ZGMwOGZlMTlkYWVlN2VhODdlYzEzM2E4YzM5NDVmYTc5OTBhY2Q4Y2YyY2Q5NWZhZjBmZGM5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDMwNTI0ZGM0MjIxYjE1MmE2MjVmNTk1ZWMxMmE3OGZjYzE3YTAyMWY0Y2VkYmI3ZmQxMzZmMDQ5ZDUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_47c037e1cf2a4844b7067f805fd6341a",
+      "statement": "pushHere.subscribed is null until known, true only after the server has accepted this browser's subscription in the current page load, and false otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/push.js#L114-L158",
+          "version": "repo-lines-v1:sha256:ae3d879d4bdcfd2f9ec83d3439c3c5258c1effaada4f8fd2d1554811c393f4b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNGJkYTY4ODdhM2IxZGVmNmRkYzdmNjRmODRhM2MyYzkwMDc5ZGRjODkwZmUxYjRlNTczMWU0NDJjMjgwODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OGRkODNiM2JmOGM1NGNmNjQ3NDRjNjhkZjNlOGE0NWFiZmMxODMzMjlmMTIwYWNmZGJjYzE0ODNiZTE2MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZTI5MGU3M2U3ODRmYTVhNThjNmQzZjgyY2VmY2EyNmUxOTkwNjc4ZjA1MTVlOTRlNzFlYjRiM2IwMjE1NTgifQ"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L39-L42",
+          "version": "repo-lines-v1:sha256:804e0b3dfd25ce8dfa033a4fbbf367114ff34e220c827d640fd087c4e2792d28:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVlNDIxNDA5MmI4ZTY0M2ZmNTY0NzIzNDQ4NGIzZGIwMDg5ZmU0YzVkYTY4MjQxNzgyZWY5MjM0ZmQ1NDFjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQxYThiMzg0NzE0OGJlNzk5OWUwMGJmNjc1YWQ3MTQxZmI5MzcwMTI3NzE1NTZkZTEwNzE0MzFiZjMwZWJmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTU0MThjMTkzMGUwODBmZWUxNjBlNDQ0MmQ5ZWNjOGJkYTQxZTEwMmYxNjZmZTQ2OTE1YTczYTUxNjk5M2I2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzE5ZTNhYzZmZDgyMzg5ZDhmNGFhMjRmY2E4YzNkZDc0YzcwZmUzOTBhYzg0NjJhOTBjYTA0NGMxODI3YjY1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b881bdf1f39f49f2a6e5050ac3ab91e1",
+      "statement": "refreshPush never prompts: it subscribes when permission is granted and the account wants push, and runs on every signed-in load, after sign-in or setup, on a browser permission change while signed in, after a failed sign-out and from Check again in Settings.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/actions.js#L2267-L2267",
+          "version": "repo-lines-v1:sha256:f93895f2cf2fcb05e40a5f39c025905ebcc8ed8fe92f602dce2f1eb459b5cb98:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjkzODk1ZjJjZjJmY2IwNWU0MGE1ZjM5YzAyNTkwNWViY2M4ZWQ4ZmU5MmY2MDJkY2UyZjFlYjQ1OWI1Y2I5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjkzODk1ZjJjZjJmY2IwNWU0MGE1ZjM5YzAyNTkwNWViY2M4ZWQ4ZmU5MmY2MDJkY2UyZjFlYjQ1OWI1Y2I5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWIxZWRlNjkyNGEyODkwNWYxYmU0MDEzMzdiNmEwY2Y2OTgwNjNlNTdlNzhkOTBlMjAzNGI4ZWRmYjUyNzNmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQxZTQzZTljZmMxNGM5ZjEzNGE3NDljNDg5OWQ4ZmFhNGM1MjJiYzhlZjA2NjcxY2ZkMTU3M2FhY2E4MmQwYSJ9"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L151-L158",
+          "version": "repo-lines-v1:sha256:9aeb7a40b04dd7bb86365585ac520aefe5f3fc2b14bd4d26884dbb6a4317eda9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkOTMzNWMwN2MzZGYxNzYzNTg1M2E5YzA5NzdlOTM0MmFhODgxZTlhYmMwYTZkN2Q1ZTc0OTI3OTg1NThmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFlMjkwZTczZTc4NGZhNWE1OGM2ZDNmODJjZWZjYTI2ZTE5OTA2NzhmMDUxNWU5NGU3MWViNGIzYjAyMTU1OCJ9"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L62-L70",
+          "version": "repo-lines-v1:sha256:cc41f05499e7ac04780ea636aed73983ca81cbc5e7eb79430f6fe9f257ed1533:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhiMmIyYmM4MTc1ZjhlNTJjZjVhNTc3ZTVjYmE2Yzk1NTMyZWEyYzljOGJmYTQ4ZDRmYzYxODMxN2Y0NDhkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM5YTZiY2RiNDU0YjI0MWZlMjI2ODBhMDU4NTEzNGZhYjgxMjNkNGQxOGRjYTAxNzEwNzFiNmQ2Yzc5NjRlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTA3ZTZlNjU1MjAwODU5MjcyYzliYjk0OGI1Y2Q2ZTZjZWMyYTE2NTRlMWVhOWQ0NmNjOTIxMjhlOTRlYzMzYSJ9"
+        },
+        {
+          "resource": "repo://src/actions/session.js#L117-L153",
+          "version": "repo-lines-v1:sha256:9140297019c4e521c4990bbfeff44a1b8c55ec4b51d9f8e0dd9a3ecfe8a30b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MjNkYTFlYTNmODRhY2Q5OGI2M2IyY2Q2NzJmZjkxZWE3NjI4ZjQzY2E5MWQ3NDRjZjVkMzdmM2QzNTJlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMDRhYTEwOTA1ZTZmYTkwYzZkNWIyNzgwNTJjMmE5MDZkYzQ5YTk4MmQ1OTU3ODc0YzlkM2UwOTA4ZDM3YTEifQ"
+        },
+        {
+          "resource": "repo://src/actions/session.js#L636-L651",
+          "version": "repo-lines-v1:sha256:85026cf42f5f070aefc3e47cdcf4be284afe704365d7a8c30d875523226ae86a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZGJmYjA3M2E2MTc1NTIzMDhhNTVjMGE3NzIwMWJhMDI0ZDExYWUzODkyMjg1NDM1NDQ1MzcxZWFjZGI5MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNGI2MTUzNjY1MGQyNjk4ZDQzNzM0MjUwZmYyZGRmNzY1OTY0MWNiMjU1YzRiNDMxMjI1ZjgzYmQ5NDMyNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkYzY5OGI4MzY2ZTIxMGU1MTVhM2VmMjFkM2RkZGIxNDJhZmM3NzEwNmI5MTQzZDhkMzAyNmZkYzMyNzNiYzEifQ"
+        },
+        {
+          "resource": "repo://src/actions/session.js#L692-L699",
+          "version": "repo-lines-v1:sha256:1d35f4664db6483b168a4c3e0f97893eee4db5430c73944d0c34d939852f71a5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5NzViYjA1YmRjMmEwODNiMzgxZGZmMTM0ZTM3ZjQyZGIyNjViMDg0ZjM0NzRlMDQ3NTNhYTYwZWE5ZDQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQ4MTY4ZDE4ZjAzNWQzZDdiZmZmOGFhMWU5YTUwOTNjZWYyODBlNTFmZmM4M2ZhMTZhNGY2MjM2NmMwNmVmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNlMmY0MGMxMDI1ODE2MmI1NjE1NDlhZmViNTJlM2JhMzBjMDA4NjJmN2M3N2M2ZDMyOTQ5ZmE3NmIwYTE5MyJ9"
+        },
+        {
+          "resource": "repo://src/pages/settings.js#L105-L112",
+          "version": "repo-lines-v1:sha256:ba09ccd0b2fd07ce89a08de2905106d53f1251f891ea7d4d0f92b1824749b79c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBiZGJkMmU4YjkzMTFjNWFiZTBmYjU0MjQ1MjE5N2E4Yzc1ZDBmNmMyZjk3OTZjMDRkMWNjNjY2NzcyMzkxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkxZjQ3MzNkMWJjY2NhOTUyMTFhNzI3ZDgyNDViODQ3NzgxMTY0YzY0OThkY2RiZDg3OWVkODBlMzZkOGVmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I5ZDZjYjk4OWY1Yzc5YmJiOTgyOWM5Y2RmOTYxZWUzOWZkM2MwMjg5NmU4ZGNmZDZlOGYwOTAxNDUzNGNhMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_32a26c5a26504476ac34e368867248d6",
+      "statement": "The client waits at most 10 seconds for a ready service worker before reporting that push is not on, and a later attempt can register again.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/push.js#L18-L21",
+          "version": "repo-lines-v1:sha256:05dda82ccd62f473a2a41db6c218b543479e64c6f6822a6aef7610c1bde5be2c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGYyMzA0NWQwMjM4MWMxN2U0NjE1NzVlNzJhZWEwMzE5NDU4YTQ0YjNjYzFlNTU5MmIzMzRlOWE2ZDhjNjZiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE4ZjE0MTE1Mjc5ODA2NmQwNmNhM2VmMDAxODI5YmUxYmVjMjRlODNlNTQ5YTQ1OGIxMzIzMTg4NTIyNGQ5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBmOWFlZjNhNDgzZWFmNzFhMjg4ZDdiNzAyNDMxMzhmNjIwNDU0NmQ0MTgwYzE0NzZiNzU5ZmVkNTgzYWVkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY2Yjc0ZWUwZDJkOTc4YWEyZjIyYzg5YTQ2NTcxMDQxMDUyMzQ5NjRkZTdiNGEzZjQ2ZjU3NzdiMjI4ZDMxOCJ9"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L72-L96",
+          "version": "repo-lines-v1:sha256:f535336781f47ae4a82019558890514d28bb6ab7107bd4e67dc9dd3f84b52fe7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYWE0NDcxNGQ4OGMzNjMzNmRjZWEzMmRlNGUzMDgzMjY0ZjYxNjIyOTdjYWY2YzE2YTlmZGQxMmI2ODQzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NDczODM1ZmJiNzhkNGIzMTMwNTMwZWRhY2UwODhjYjEzODNkMzBhNDRlNjk4NzA2ZjU1YmUxN2ZmZDkwNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMGM2MzY4NTEyMTk1NGYzOTY3Yjc4NmEwNjk5NmEwNGQyOTk5NmY2Mjc1ZDMzNDQ2ZWFjZDA1NWU1N2NhNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmMTUzNTM2ZDI4MzdiZmIyNGI1YzM4OTI1NjdkNjNlZWZhMmU2MGExNDU0NjNjOWNkMTQ0ZjNlM2QyMTBiMWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3b557c8696d4ade964a3c35dcd530b8",
+      "statement": "A browser subscription made with a different VAPID key is unsubscribed and replaced instead of being sent to the server.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/push.js#L102-L109",
+          "version": "repo-lines-v1:sha256:ce2510b93854f3dcde2e7e43f0074f8bbcf79c131f91ee369745694d6c8f5c91:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlYWI2M2Q2YTBmOTU5OTk3MDNmZGYwM2E3NDc4MmRhNDg3Nzc4Njc1MzI0NDY0MzIyMWM4YjhiY2RjY2RjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQwZjI2YWEzNmRhMWJlNzRlZTMyZjY0MzIwY2VlNmFkYWU3ODE1NGYyNmFmM2JlMTNkZDBlOTY5ZTFiNjBmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdhNDBkZTk3OWFlMTkxNmI4YjIyZDRlNGU5OTdhNGZjZTg4NzFlNjdlMTUzZTRmODZjNDdhNWY3OGQ0YjQwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVjZjI1YTJlY2I4ZGU3OGU1MWQwMTI1NGUzYTk4NTMxOTY5MzllZTU5OGRjMjUxZjRiNDE4NDhkNmUyN2Q5NyJ9"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L133-L145",
+          "version": "repo-lines-v1:sha256:19cbdc06269cb99dab5c3988595f66d61674e3b55b7a7cb0ec3ec11396fa5128:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNDc0NDIxOWE2NGFlMDljZjY5ZDk1NTM2NzdkMTljZjhiYmU2ZTM2Y2YyMWEzOGY4NDlhZDUzNDc2NGYyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzODIxZDRhM2Q0ODc0YzE1MTY3MzI4MTlhNjJhMjk4YjRjOTU1N2JiNjQzNTQxYjQxNzNjODUxNTVkZWY5YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZTcwZDcwYTBiNzg1YjE3N2RhNzk1ZjgyNDA0NTIxOTUxOWMyYTIxMDY1N2RkMDljMTQ2MDY4NjhmZjk0ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhMWVmMDUwNTE1NmY0NzU3NjA2NzlkNDcwNTNhNWU4M2Q4Yjg0ODhlYjI3ODIxZWMxZmFiN2ViOTU0NDg1MTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28765fc6626c4cf5a49ae4acb85b21cd",
+      "statement": "On pushsubscriptionchange the service worker registers the replacement itself, retrying network and 5xx failures after 1, 4 and 15 seconds and treating other refusals as final.",
+      "evidence": [
+        {
+          "resource": "repo://public/sw.js#L82-L126",
+          "version": "repo-lines-v1:sha256:220c6d2c13c1c329ccd61c505a4873b20ddfbee380f5e1a979831ab123d10726:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMDA5ZGZjZjZkZDc5ZjI5YjA0ODk2Y2M3YThlM2E0YzM5NmExMjNjMTY5MmQ1NWFhNzIzYzJlMDk1N2VhNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1Y2RiNmMxY2ZjNDVlMTlkYjMwM2Q4OGM2ZGY4OTVlZDdkZTYwNjEyNzdiNmQwNmMzODM2ODRhNmIxMTNmZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2MmI5ODBiYmJlYTZmMzBkY2U0Y2I1NTkwOGM5Yjc0ZmU1YzU4MTMwMmFkNmMwZWQxODllMDhmZmQ4ODFiMWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_012c93dec40d4d429517e0a991fbfb45",
+      "statement": "Signing out unsubscribes the browser, and the server also deletes a subscription when the session that made it ends.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/push.js#L35-L50",
+          "version": "repo-lines-v1:sha256:ace685a4a418172c3941f3bc02264c0bf36e8acaaad07bfd0ba9748078ee6897:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNjRkMzk1MDEwZWUxYjAwYjQ5MTU2MDU0YzRjNTRkMzZjMWMxODMxNWMzOTFiMDgxYjliMjhkNDExMjM4ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhZTU4ZmIzOGNiOWYxYjdmMTdhZTgxZjdkMjg4NDkwOTdhY2UyOGY2ZjVjYjhiOGRlMWZjMzgyYjExNTE5ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiN2NmMTQzYTM1MzFmNDVjNjEyYjA3YzhiNzdmZDRmMWUzMWMxOTIwYzBjZjJjMzk2MmI4NzE0YTBhNTczY2UifQ"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L203-L213",
+          "version": "repo-lines-v1:sha256:f583fc0410bc5879965f0ecb4c5d0af8a97734dff781aa1e3ae9c453b16d6e90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMDkwNDVhMWY3NTE0MjIyMDFhOWEyMWE4NjllYTc5ZmM0NzRiZjJmZDY0N2EwNDkwNjFiZmNlY2I2ZTBmYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/actions/session.js#L636-L640",
+          "version": "repo-lines-v1:sha256:5720273c44d124aae4b3cff8fb9ff57e6cc47e641d48ee30c6c8c10aaf9c9f98:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFkYmZiMDczYTYxNzU1MjMwOGE1NWMwYTc3MjAxYmEwMjRkMTFhZTM4OTIyODU0MzU0NDUzNzFlYWNkYjkyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJhMzQwNjkyYzZhZmIzN2M4MWExMjNmYThlZGI1OTE4Y2I4Mzc5NmY3ZGMwMTBlN2JjMGY1YzA2MTRhZmZkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzA0YjYxNTM2NjUwZDI2OThkNDM3MzQyNTBmZjJkZGY3NjU5NjQxY2IyNTVjNGI0MzEyMjVmODNiZDk0MzI0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQzYzJjNjRhN2NlNjgzNmEzMGM2OTE0NmFkYTg4Yzc2YWMwZGMyNWMzNTNhZWY4MWFhYjBkODE3YTU0ZWQyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee982007e61c46fcbe596edc0d7d62cc",
+      "statement": "Safari on iPhone and iPad offers push only to an app opened from the Home Screen, which the client reports as a separate unsupported state.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/push.js#L29-L36",
+          "version": "repo-lines-v1:sha256:d3a67f99b85f8b474ef285ae12ff173dd8869fde2b78503c4790e3b552039331:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk5ODlhYzFlZDNiMDlkMWU2ZTQyZTJlNDE0YjM0ZjNiNzg1M2YwOTA0MjVkMzE5MThhZGIwNTBiYzdlZTU2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFhYmQwYjNhNmZkZDMyMDljZWZhNGE1Y2Q4M2Y1NDU2Y2NiMmQ1YTkxNGZhNTIzYjZhZTU1NDQ5YTkxYTBkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI5MzEwYTIyNzYwMjkxMzJiMGJiYTBiYzVkZGU3ZWM3NjIxZDhkZDY2YTMxM2JhM2VjMTJiNWVhOTY4YjBkZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef5c866e0694417eb949ccc8ac4179c6",
+      "statement": "Clicking a notification focuses an open same-origin tab and posts it the URL, or opens a new window when there is none.",
+      "evidence": [
+        {
+          "resource": "repo://public/sw.js#L128-L142",
+          "version": "repo-lines-v1:sha256:b75c9c0363c91da029213702fab1ad35caa531aad0f0ad6572fb29da67d716b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMThkNzJiNzUwOTI3MzczZTgxOTBhNGY1YTMyNTZiMTY4MTJkYjVmMzdkYWNkMWFiMDg0MDI2Mzg5NzI0YzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZjA4ZDg5ODExOTU3ZDdhNjBlNGI2NGFjMmQ0NTUwOTAwNDk4NmI5ZTFlYmZlYjM5OGQ5MDBlZmFlN2Y3MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_903683ee65ba47ca8fe26aece3324209",
+      "statement": "The Android shell declares POST_NOTIFICATIONS and enables a delegation service so web push can be shown by the app.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/README.md#L49-L53",
+          "version": "repo-lines-v1:sha256:b60beb7b09280faa5f64ce7685f609364726e262bdb8ad90f25088beb059b611:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZThmNzNmMTg2MzFiNDU5ZWRjNGJmOGRiOTA0YzMwNzY3OTgwMGE5NGY3YzBiNTRhY2RmNTRhZDNjYzM2MTJkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIwZjI0M2UzMTQ5YWQ4MmY1ZWVmODNhMzJjMmZiNWYyYjEzOTBkZGU0NWJkMjJkY2JiNzEyNzc4MmRhMGRkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI0YTQzZWI2ZjhjZDJjNDY1ODI2N2YyZGRhYjczNGY3NDU4MWI0YTRjNDhjNTdiMTEyNzkxMjBjM2M5ZDUwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTYwNTM1MTM3ZTEwODM5YzZkY2JlYTkzOTJkNmQxOWY4MzY2MTkzOTY2MmMwMTRhOWQxNWM0MWQ4NTNkYzU5MCJ9"
+        },
+        {
+          "resource": "repo://apps/android/app/src/main/AndroidManifest.xml#L173-L188",
+          "version": "repo-lines-v1:sha256:8e50936b83db275a7722c6c8ec63e5975b3c6dbdac7019aac5cc7bb5ec82e8a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZjQ3NTRhMjVjM2Y0MWQ1MDBmOGQzNTU5OGUwY2I2YmU4YjU2N2JmOTllMGVjYTNkZGI1YzBlZDg5MWNlZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNmNlYzQzM2I2M2Q2ZTdhZTg1ODk3ZDVlOGZiNDJlNmU1YjJhMWYyZDhiNDEwODI3NWViNzkwYWE1MGFhY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZTdjMjc2NzA2ZDAxOGQ5OTNmYzU5ODZjYmEyMDgwNWU2MWEyYTQ0YTg2N2QwMmIyZGU4NmE3ZTEzNTJkYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwODJjMmU1NDU2MTVkNTFmODdlMjFmZGNkMmM2YmM0YmIyZmQwZmUxMmVlMGEwZTQ1MmU0ODAzOTgyNDRjNmYifQ"
+        },
+        {
+          "resource": "repo://apps/android/app/src/main/AndroidManifest.xml#L26-L26",
+          "version": "repo-lines-v1:sha256:5477056c2590ffc198193ec4e5e694372b2c6f315b9eed9e63614dd9b366c5a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ3NzA1NmMyNTkwZmZjMTk4MTkzZWM0ZTVlNjk0MzcyYjJjNmYzMTViOWVlZDllNjM2MTRkZDliMzY2YzVhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ3NzA1NmMyNTkwZmZjMTk4MTkzZWM0ZTVlNjk0MzcyYjJjNmYzMTViOWVlZDllNjM2MTRkZDliMzY2YzVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjIyNmQxNTRhMTgxZTYzYmQwNjgzNjhiOGUwZTBjYjdiN2RjOTg2YjZmNDY2OTA0MzhhMjMzMGQzZTZhN2VkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUyMjZlZGFjZTBlMjllZWRmYzgyZjkxMjQyZWE1ZjY4Nzc5NmFjMWRiNDY4MjhhZGQwNjk5YmI5Y2I2MTZjZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c502462b72f43999ac659cca89cf675",
+      "statement": "The generated AndroidManifest.xml, not twa-manifest.json, declares the autoVerify intent filter, which claims https links only for the host name set in app/build.gradle.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/app/build.gradle#L80-L82",
+          "version": "repo-lines-v1:sha256:fefd600128f231219613c722142a0e759b9a34bbbea85c79dbac4ac159c1412c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJiNTRkYjcwYjdjZGQ5Y2I5ZGE3OTMyNzkzZTk4MjcyNDZiY2YxMDlhNTJmYzJhMzhiZTQ1ZjcyYWE2ZDlhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI4MDRjOTAzYjAyMTUwNmMyZDU4ZDdkNDljMjg0MmViZTY1MTJhOGJiNWQ2YzhkNGUwMTQ5YzQ5M2I4OWQ0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGU5NTFhMzdhZDBiMGNkZGY2ZjNkM2U3N2YyN2M1NmIwZDRmOTJhZTQ5MjA4OGZhMjcwY2IwMDRkNjQ1NWVlMCJ9"
+        },
+        {
+          "resource": "repo://apps/android/app/src/main/AndroidManifest.xml#L143-L151",
+          "version": "repo-lines-v1:sha256:c86637ef40fb5cb093fcf1c5caab554536d72dff5decf174c7dc62c9ebef1c33:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJlODkwMDllNDEzNTA5YTgxMjhiZDU0YzA2ZTgxOTAzODExOGNlNzUwYjMwZDQ3Y2QxZjdkMzViZTlkZTJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY3YzU0NWUzMTVjM2JhMDQ3N2MyNzY5N2FkM2U0MDgxYmY3OTk2NjQ3ZTUwODY2YTc3ZTNlZjljZGZkYzlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTBjMjZlMzAwZjI1MTE5ODc4Y2M2NGMzNzhjZGMxYTIwYzc0YmMxMzYyYzczNGRlNjQyNjUxNjMzNWIzZjFiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ5M2MyOTk0YmE4ZTVhZDYzYmY0Y2YwNTcwODA3YzdjYWJjNzlmZWNiMDYxZWU4NmEzM2U3YjYyMDVjMzQxMiJ9"
+        },
+        {
+          "resource": "repo://apps/android/twa-manifest.json#L1-L52",
+          "version": "repo-lines-v1:sha256:0194c7733e12b8cbcb6f2c2bd77e18e51233b52fb8a1c8354868a9affaca096c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd02d8d0224a4789a7c6abdb844f1101",
+      "statement": "twa-manifest.json sets the Custom Tab fallback and minimum SDK 24, while target SDK 36 is set only in the generated app/build.gradle.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/app/build.gradle#L58-L59",
+          "version": "repo-lines-v1:sha256:24c3051e9ed0af6f6d3df813cee7baf662de3c83f48379d1fab0d1b39215c4ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4OWU2MDJiZGNmZjdiYzc2MGMxZmEzYjlmNmIzYTE2ZGI5YWJhNGFkYmI3MzkxZDU4OWZiYTIwOTU4OTQ1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMxNWZiOTZkMGViYzYwNTI3ZTI3MjNjZDM3NGE0NDVlNGYwYzc0MjNlNTE5YTk1ZGQyM2YxYWQ1MmYyZDM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRmYzBmNDAxMjQyYzgxYTA0MmZmOWY0NTIzYWM4YTM4MzI4ZWYwZmJhYzkyMjE5OTdkYTkzMmVkMDU4NDBjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQ4MGU4OTcyNWM1OGRiNGViMjg2MDNiZmNhMTJlMDU0ZWE3ZTJiYWVjZTc3ZjQwNjIzY2MwNWNjNzE4YzllOSJ9"
+        },
+        {
+          "resource": "repo://apps/android/twa-manifest.json#L40-L48",
+          "version": "repo-lines-v1:sha256:b5e5973a8e820601de77a24399baccf5066838096fdc010668e2e201e304122f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYwNDhhZmFjYmUwYTU1ODNlZTM0NjcxNGZkNmE1YTVhMmFhOTk4NTRjNmNhYjM0NzE3MTA3ZjE2NzZiZDY2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgwNjViOWQ3ZTllYzNlZDUxNWExODRhMzU5NDg0ZWYyMTZlMmYyMDU1NDhiMTBmNmI2YzRjZmU4YWRkYWNhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjMjUzMWY4MWUyZWM5ZGM4MjgyYjRkOWY5YTI4NWI1MmQ5ZGRiMTY5MDQ3ZjE2ZDQzOTliYjkwNjk2NGFmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBjNzE5MTAzMzdkY2U1ODdiYWNjYTg1MWE5ZjYzMzdiMTgwMDgxZWFhZjU3YWUyNDI2MjBlOGIxZTQ1MWNlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b39e86bb48d942d3871b96667de2a340",
+      "statement": "generate.js runs a pinned Bubblewrap version against this checkout's public/ icons, then pins the Gradle checksum and adds a dark splash colour.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/generate.js#L26-L28",
+          "version": "repo-lines-v1:sha256:0cef392d76023b0c5875116196830a70e2ce6f27eb20c6b7ca45bfe139219040:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY5ZDE5YjZjZjVlYmZhODgxY2M0NGUwYmFlMDk2NjQyMTY0ODFiMzU5ZjU4MjBhOTk1M2E0ZjM3MGVlMTcxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE0MWU2MzlhNmVhMWNmZjMxODZhMzFmNmFkMDVkYmU4OWI3MjRlYzQ3MGM4MWY3ZjQyNzRhMjM4NGUyY2E5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIxMDE2YTU2NjJmODQxMzQ4ZTViMGZjYzc5ZTc2ZWVkNTIxNDYyYWRmNjJmNTIwNzIzN2IyZDJmZjNjZjJkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I2MTZlMGMwYjMzZDA3ZjdkNTQ4NTg0MWQ3NmFjNTI0YTMyMmFhNjg5ZTJmNDExM2JlYWI2MzI0NGFiMDI3ZCJ9"
+        },
+        {
+          "resource": "repo://apps/android/generate.js#L61-L67",
+          "version": "repo-lines-v1:sha256:671a5be88bd63ebb819826622846ca79ad6ff2dac12e8ca77a99f1cbc2eb3d34:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQzZjJiZGFkNmNlNzFiYzc0YWQwNTliZDAzNjQ3MzJjOWQyMjg0M2U3NTY0OTRkZDUxZGFlM2JlMTU2ODJhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVlZjQwM2MyNzY1YjQ5NTJlNTZkMzQ2OGY3YjJjOGJkNjgyNmMzYmExM2FkOTY4YjhiZTQxN2Y3N2JjNzUwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRiNzJjN2Y0ZDhiMTMzYTVmNjZkMmEyYTc3NWVmOTRjNzYzMmYwMTc4M2E2MzA2OWY5ZDcwNjQxM2MxMDQ3NyJ9"
+        },
+        {
+          "resource": "repo://apps/android/generate.js#L99-L130",
+          "version": "repo-lines-v1:sha256:5ccd5c48b0c45bcbace4cf33ac7eedb747e3dc043e82ed1c62e480e2afd2b3c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YTVjNjU2NWU0NTdkNDliNGU4ODI0NTM1MTc3ZjI0NmI0ZGUzZTc3YjJkNDFhNWJjOGI1OTBkMGU2NjE0N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2M2ExNzQ3MTgwNTYxYzMxNjg2M2RhY2FlYjI1NTE2MDNlODEzODI4ZDFmYjZlYzE4NTliNmFlNTNlNjdjMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MzYwNDM3OTUxYWIzOTgwOGFhYTU0ZjNlMDFiNDNjNDQwY2E5YWY5ZTRhMWNkYmRkNmQzMTJkMzhkNTVjODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6f50db7365241dfa006b54e166240f6",
+      "statement": "A production build compiles the committed project and stops if its package id, host, start URL, versions, names, colours, fallback, orientation, notifications setting or shortcut URLs differ from twa-manifest.json; icons, minSdkVersion, splash fade and shortcut names are not compared and at most trigger a file-time or uncommitted-changes warning.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/build.sh#L100-L131",
+          "version": "repo-lines-v1:sha256:ff58a0065f2fb746bba780b8f5694eed7db622f46d879ea15c6338681012a283:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZmE3YzhkZWIwNDFmMDEwMTRjYTUxZGU0MDQxMTkxZWQyMzIxZWM1MWQwMzMwMzgxYjA2M2M2ODdhZjVjMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNzAzNjYwNzg3Mzg3MTVmZTI4NjA4YzgyNzcxNDg1NjRmZTBmOTU2NzM1NzM5NTIzNjI3NDgzMGM4MTFjMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMDVmMDZlMzNjMGZhNDIwM2RmYWZlMmQzMTc3MGNjMzZhY2E0NmNjZDQ2NjkwOTZmYTI2OTcyOWU0MTMyMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0YjliY2Y4ZjJhYzNjMGViYjlmMzcyOWExMWYzMTg0MDNlNzk2NjRkYzkxYzgyNjRiNDEyNzM5ZTAzZmQ5NTMifQ"
+        },
+        {
+          "resource": "repo://apps/android/build.sh#L133-L143",
+          "version": "repo-lines-v1:sha256:82b75490338dc53f7073284b24b7ae2bbe26cfc0c4698162e8464bd16a319e51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNDM0M2ViYjJhNDcwYTBiODY4Yjk1MTAzYTFmMmY1NTNmOTc1ZTBkYmQzY2MzMGYxOGRiODhmN2M2MmMzZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkY2UzNWM4MmYxNGNkNzFlOWIwZGNiODczOGQ5ZTMyN2E0ZWMyNTM4Mjc2MTM4ZTBkNjMzYmE4NThiMzI3MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1OGEyOTBkNTdmMzEzY2YyMjdmNDI3YjgwYjQ2NDZlYmE1NzZhZTRjN2FkYmExMGUzYTg2YTY2NWFmYWQyZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNWVkZTY4ZmJkNzI4NTVlMDEwZmI4MzA1N2I3NjAzMjhiZDg0YWQ5ZDlkMWExYWE3ZWI1YWU4MDEyMjI2OTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c718d616c2b417188664b3c1c981f7d",
+      "statement": "Staging and other-host builds are regenerated as separate apps whose identity --package-id and --name can override; production refuses those options and test builds refuse the production package id.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/build.sh#L141-L149",
+          "version": "repo-lines-v1:sha256:a836a89dd3bde5ea76a9bd574f495c0d2d557c83459f7dd247ff52750c4d7d6f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkxMTBmZGQwZGFhNTIwNDEwYjZlNmM2MWMxNGM5NWI5M2EwYzYxNmJjMGVkZjc2YTZmMmMzODY5YjY3NDg1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI5N2U5NjMxMjg5NDM2ZjIxOTQ2MGFkNWM2ODg5NGZmMTE5M2E1NmQ0MTNiNzZiNThjZWJjOTUwOTYzNzEyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFhOWJjMmNiYmY5ZmU4MThhMTljNDNkZjQxYjkzZmFjMWQ3ZWRjZjc4YWY4NTdmZGQ0YzBhYjUzMTFkMDEwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZhYzdlNjk5MGFjZDIwOTJmMGRiNzNhY2FkYjA0NGY5N2Y2NzIyNWQ3M2ZlZWExN2Q4NzFjYTIzYTQ4NmIxNiJ9"
+        },
+        {
+          "resource": "repo://apps/android/build.sh#L55-L73",
+          "version": "repo-lines-v1:sha256:d36600ac41cbd82e01b5c1fdfe8c5023bedf386d5adafc69f3f8731206d36f3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZmY0NGYyZjNlYzI5MDEyNzc2ZTc2NTUxOTk5YTk5ZDNmZmYyMTczOTM0NzMxZjQyNTUxYTg0N2E4NDQwNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkM2RmN2ZjNjc3ZWFhN2Q1ZDY4MTZhYzdkMTIzODA0ZDNhMWVlMjg3MjJlMWQ4ZjU4MTViOGJkZjQ5YzI0NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MzFlMTk5NDgyYzIxNWFlOTI3NzlhMTdiNmIzZGU4NjNmNTg1YzQxMWIyNDlmYzM3Y2UzOGRkYTkyNWY1OWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a310e4019d7a4cec86850c397acae405",
+      "statement": "build.sh requires ANDROID_KEYSTORE and ANDROID_KEYSTORE_PASS_FILE, defaults ANDROID_KEY_ALIAS to sudo-sapient and ANDROID_KEY_PASS_FILE to the keystore password file, and refuses key or password files inside the repository.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/build.sh#L37-L38",
+          "version": "repo-lines-v1:sha256:85a89a7d8e187ecbd1bb86f1efa2ad932e57481ec82a14785e38d0f6f18636a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJlOWVjNWY4YzFkODFjMzRmNDIzMWY0MzgxYjg4MmQ4OTVkMTg1NzIxNzdmYzhkODZjOTgwOGMxZDk4ZDY5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlZTQwMWYyYzZjYzI3M2ZkM2UwM2QwYjAxMTliYmRhYWUzMDY3NzdiMjI1ZDRkZTBlYWEyNzQ1MWFjNjkzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg0OTc3YmMyOTAyZmNiNjcxYTk2YzUwZjkxMGNkNTY1ZDk0YWIyMDVjYTU2Yzc1OWQzNjAyYTVjMTg3MTg3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU2OTQ1ZTMyNTRhY2VkMTgwNGFmMjRmZjU0ZTA0MGM3OGIwMTY1MzBhMTdjZTRkNzY5OGNlYzg3NjY2MDUzNSJ9"
+        },
+        {
+          "resource": "repo://apps/android/build.sh#L75-L84",
+          "version": "repo-lines-v1:sha256:2411bb6035c5b2e617c0d05ed2ba71ddd86f8772ff2ab88873e2617c6b41a24b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZTRlYzczZjk1ZWJjMDAyODIzZGY0M2ZjNDkyNzQ3MjgxMTdhN2FjMTNlODM5Y2FiNzdkZWUzODFmMDhlODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlODA3N2UzNTFiMDZiNTlmNzdlOGE4YWRlZTNkMzQyY2QzYTkwOTA4MmRjNTRhNzI3MTAxZGUwMjRkOGNhNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1Y2RjZGJiM2E2MThjNTZkNjQ1ZDE4MjFiYWQxMDZlYTUxMmZhOWIxOTkyYWMyNzMwYWRlNzQwNzJiMTc2ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYjE0YWZmOWVkNDczZTI0YTg2MDM5YWQ5NTQ5ZjY1YWM4MmM2MjdhNGExZDJmMGFkZTJiZmZiZDJkM2M1N2EifQ"
+        },
+        {
+          "resource": "repo://apps/android/build.sh#L9-L13",
+          "version": "repo-lines-v1:sha256:71aaa6f07ad4dce436403080a0bb97f26aec34c72b7548c1e9052b26057be4b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdmMjMyNjY2MzAzNWRkODYyM2Y3N2M2NzFhMTJhNzkwZTE5NDg3MmFjZGIyYzQ1ZDZiODcwNGY0ZjI4NzdkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA0MmIwYjQ1MjEwNGE0OTAzYjIzZmNjYzQ4YWMzNzk1NThmMmJlZmQ0MjE3MzczODIwMDE0ODA4OGFlOWRkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjE3ZTNkNDdlZWRjYTlmOWU4MTgxNDVjZDFjNGFkNWZhZDQ1MWJmOGEzZmRiNzZlYjA0NGMwMWYxMDk0MWI5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdiYjYxZDY0NTIxNzVmNGI0YTAwN2YwMTg2YTIxZmY4M2E3YTQ4ZWRhYmZhZjc2MzhmY2JjZWQwZTI1YzU5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac7dd5f7e11345f188c95035a40a63bb",
+      "statement": "APK updates must use the same signing key and a raised appVersionCode; losing the key means installed apps can never be updated.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/README.md#L224-L229",
+          "version": "repo-lines-v1:sha256:844574c584fe5d0e5a239ec13d25f7168d1fd4757860ba7f4ab2ba1dcb8c86a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgxMDRmYWRjNmYxYTEyMmQwMWI2NDgxOTdiMjA4NDcyOWNmOWQxMTU3YTMxNGY2YWUyMDlkYjg5ZGFlYjExNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVhZTBkYWU3YWEzYTU5ODQ2ODkzYWUxYmQ1ZTZkMzdiODM1MWJhNmQ3MGE3M2ZkMmE0MzlhOGNlZTE3YTc5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYyZTMxZjkzYmViNDJhMmUxMTBlOTgyMWYxOWZjY2M2YzU4OTZkZDZjM2U3YjAzODFhYzU3MTQ2YzM4NDVlNyJ9"
+        },
+        {
+          "resource": "repo://apps/android/README.md#L91-L93",
+          "version": "repo-lines-v1:sha256:b523870cf082851885896cc24534f4e9bf27fccdfc33121ca035a277ee7f6215:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYwOWIwNmJmZjgxYWQyYzE2YjI5MjljOTQxYTk2NjVmMWE0MzYwMGU0Y2YzZTJjNjZmNmRiYThhMjhlNDBlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY5YTRiODA2ZTc5ZDdkYTMwY2E0YjQzMDVkNjc0OWExM2JlZDAwNmQxNTNjNTUyMGUzOGY3OWRiZTU1NjQxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGYyMmNhY2NlOGE3MmYyNjVkMjcyYWRjNGNlYmFmNzNjOTVmYzdhNGEzMTliOTEwYTNmNTAwYTNmNGExMzkzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzg3MGYxZDM0ZjdlNjZiNDNhOGE2NGFhYTEzNjFhOGI2ZmI2YjgwNjkwZjE3ZTA1YjQwMjRhYWMzMDFhNzY3ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a10f54a393e845a1bb19ac2924c0c3b7",
+      "statement": "The server builds assetlinks.json from ANDROID_PACKAGE_NAME and ANDROID_CERT_FINGERPRINTS, answering no-cache JSON when both are set and 404 otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L193-L208",
+          "version": "repo-lines-v1:sha256:2cec0ec16fc0acc861839d9884e0025d9ed2b1143a076b788b5cc9f44cdd3796:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YmFjOTYxZTBlMGE5ZmE2OGUyNzU0M2YyYmRhMTg2MGNjN2JlM2EzMGM3Y2I2Y2I3ZGQyMGU0NGQ0ZTY1MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1MjY5YzcwODI5Nzg3Zjc4MWRjMjljZGI4MmI0Mzg4NWRiYjViNTRlMTQ2MzQ3ZDEwNGUyNzMzYzY3NjEyN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3NzMyYjY0ZWVhNzQzNTIxNGEzNDJmYTg3NDA2MTRkNWFjNTE5YTEyOTkzOWY1NWE1MzVhMzc4MDBiODg1NDYifQ"
+        },
+        {
+          "resource": "repo://server/config.js#L19-L38",
+          "version": "repo-lines-v1:sha256:9bafa23c499713ad44d6e96308401bfc0aa6f130b32afb2ed71baac4e3950649:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YjZlNWJkNmU5MWIxMmE5MTIyOTAyNWNhM2E0NzE0MTRiZjJiZWRiZDlmMGQ2Y2VlZGEwYTA1OGEyMGNlNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMjFiNWQ1NDU3MTZlNGYwNDZlMGNhMjJkNWU4ZjE2NmI0YTY2MWY3NzgyOGE2Zjg0MjRlZThhZDJmZDc4MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYzZkNDFiNzgwOWI2ZGZjNDgxZjU2ZGMwMzY4MDczMWJjMWEzOGU0NmJlMjMwZjE3NTQwNjAzMWY0ZWQ1ZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe3a282f2f9a4c48b3b4477a5bd10839",
+      "statement": "Fingerprints are normalised to upper case without duplicates, and a malformed package name or fingerprint stops the server from starting.",
+      "evidence": [
+        {
+          "resource": "repo://server/config.js#L13-L38",
+          "version": "repo-lines-v1:sha256:d305316f566a262cfe1bda39330335aed42f574500fe1a4124f889bc05c6c6d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjY2I5NDQ4ZTQ0OGVmYjllMTJlZTRhOTBiMmI3NGU5N2JlODY2N2FmMTI3NGI1Y2U3Y2U5MjFhMmMzZjMxYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiOGYxZjhkNDEzYThiOTlhODA5YTBhY2E0MmMwNGI3MTEwOTllYTgwY2E0YmMxY2Y0ZTFkMGQwNDkyZmMzMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYzZkNDFiNzgwOWI2ZGZjNDgxZjU2ZGMwMzY4MDczMWJjMWEzOGU0NmJlMjMwZjE3NTQwNjAzMWY0ZWQ1ZTcifQ"
+        },
+        {
+          "resource": "repo://test/server/assetlinks.test.js#L78-L101",
+          "version": "repo-lines-v1:sha256:8916554a12fa9bad6775100aa2fdd45da2c5d512ac03d9b66a0c44f30cbb262a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODBhMWQxYjczZjZhMDJiODkwYmYzMDlkOWNiOTI5ZDMxMmZhOWI5NWY1OTI4YzU4NjkyMzJkOGM2NTEyZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZTRiNTZlZDVmZGVhNmE2NjdjNTVkYzY5NzlmMTQ0MWZmOGQ5NGJkNjcxYTc1MWQ4MjE0MzQwYzE0NzkyMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_46873b9c0e924c9d9498e3bea3f4931a",
+      "statement": "The server warns at startup when only one of the two Android variables is set.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L32-L35",
+          "version": "repo-lines-v1:sha256:24655fad5ee5eea41cf59892aa524daaa14e568db900cb19b81dbc458ad14872:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM5ZTQ0NTdmMmNhNWYxZGZhOGJjMTUxZmE2NTVkOGYzMjI3N2Q4ZTdlMTZkMTczY2U5ZTZhZThlNThmZmNjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODRlNDIwOGNkNmZmYjhjNGEzNTQ3YjJmNTRhZGExOTk3OGMzZjM2NWU3OGY5NTAyZWY1MTQ1Y2RkMmFhODU0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTFiMTVlMDdmMzczYTNiNGRlZjUyMWM3OWFkNDg1ZjUyYjhjYjdlYTJjZmZhNjEzMzRhNzQ3ZWJjMGM3NDYzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJmYmQxNjY4OTRiNmU1NTI5OGQxMGQxOGM0OWQyYmNjMmNiNWVlNjA4ODg5NTlhYWRlZTQ0NjVjNDMyZDc1OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_653e0a5e045c4f43a8bd2179d0f52a30",
+      "statement": "Every other /.well-known path answers a JSON 404 rather than the app's HTML.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L193-L210",
+          "version": "repo-lines-v1:sha256:752fa9253e8bf59105af5b2635cc9cdd8ebca07e2fc7939376af2cb0db7b25e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YmFjOTYxZTBlMGE5ZmE2OGUyNzU0M2YyYmRhMTg2MGNjN2JlM2EzMGM3Y2I2Y2I3ZGQyMGU0NGQ0ZTY1MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MTE2N2JlOWI5NDRjMDdkYjVmMWY2ZGY2YmU1OWM5NGE4YWYzNWM1NGJhN2IwMzkzN2FjNGQ2NjZhMGEzYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1MjY5YzcwODI5Nzg3Zjc4MWRjMjljZGI4MmI0Mzg4NWRiYjViNTRlMTQ2MzQ3ZDEwNGUyNzMzYzY3NjEyN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MzE4MTgzYzJjZGI2MzE3NWQ5NTM1YjVmMTgyZWIwYjk5YjRmMzdlNjlhYTBlZjhlNzYxMjc1MmIxOWJjOGMifQ"
+        },
+        {
+          "resource": "repo://test/server/assetlinks.test.js#L57-L75",
+          "version": "repo-lines-v1:sha256:8e189abdbdfef4fb7d76ba50054a01a7eb60a177483e5fc71b347f1dbaef4c98:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMDQwYmVjNGE4ZjRjM2Q1ZjgzODgwNzI4Mzc4NzcxYWE4ZWY0NDU4ODA0MWZkYTI4MDUxMzRmYjE3ZTdiNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxN2MwYWRhY2RhNjEyNjIxZTBjMjdiYjhkM2U2NzQ2ZDY4YmZkYTNkYWJjOGM1YmQxZjg5NDU4ZjBlOTVjMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0YTQyY2JiZmMxYjk2Y2UxZDMwZmI3ZDdiZDcwZjNjMzEwZmY5MjM3NmMyMzk1MDQ1NGEwMjhiMDQwNzE0NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOGFmYjFjYmIwNWJiMWI5MmMzMzJlY2UyNjAxZjYxNzM5MjA5ZTM5NjhjMjlkMjJmY2RlMWIyYjEyZDc1YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_feda9659c4e1451fb45b55fa7d74e77f",
+      "statement": "The sidebar becomes an off-screen drawer at 900px and below, and at 640px and below a bottom bar appears and the task drawer fills the screen.",
+      "evidence": [
+        {
+          "resource": "repo://src/shell/layout.js#L114-L123",
+          "version": "repo-lines-v1:sha256:aee6ca90b0f14f9d002d2a7f2fb7640d39ccc5434cf604c9fe7a1a65e53b8546:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNWQ3N2IxMzM0ZDZhZDNmZjAwNWZkOGYwMGM0YjBmZGI4OTk3ZWVjMzM3ZmU2YjI0MDczOWMwMmFhMTVlMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkNmIxZWUzNDcwMDYxOGNkMDY1ODc5MzQ4MTdkNmUyNTZmMTVjY2NmZTVmN2EwNTUwOTEyMjM5ZGZiNDlkZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/styles/responsive.css#L101-L116",
+          "version": "repo-lines-v1:sha256:390fc6158a1b7579058b445f9a41bc1f4426bfba83794d5a8184f20ce5b49c73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1N2U1MzdlY2QwM2ZhZmUxMjU3YzM1MWM4MGY5MTQ5NmJmYzAyNzZhMGU1MzhkYjdiN2FjY2QzZjVmOTQ1MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZTVmOWMwMGFjOTMzOTZhYjA2YjAwYjU1YmJmYWI4MDk2NDYwYWNmZjhhZDRmMGYwYjRjOThhZDNlN2FjOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljOTBhZmU0NzI2YzY1MDg1YjM0OWYwOWFmM2NjNjIyZTY3NDZiNjdhNWYyN2Q1YmRjNzllNTcyZGMyZjRhMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjY2RhZmI5YzQ1NmY0ODc4ZGI1YzlkZTU2NzllZmZjNWU0NDE3Mzc4YzY2OThiNTQxM2U2ZmM5MTJjMWQ0OTcifQ"
+        },
+        {
+          "resource": "repo://src/styles/responsive.css#L16-L45",
+          "version": "repo-lines-v1:sha256:c30f06022771c2818556762e27c0eebcb134fc1ba1a3f952d4447e6f6af3b523:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZTI0NmY1ZTg2MjJkNGUyYWFiNDUzOWExYTM5ZTk1ZTFhMDQ2MGIwYTgwMjM5YTI4MDk0MzUyNmQzMzc3MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlODg0YWNiMGM4OTk0OWQwZmRiYzNlNGJiODRmZjM4MmRmNmUwYmE5ODNjMDBjMzdhNTVmZmFlM2I4ZmE3N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MTJlNTY5ZTU2ZWM2YTE0ZDQ0MjIzNjJhMmY3ZWQ2NDUxNWYzYzk2NGU4YWMyNzQxMTY5OWViN2NlOWRlNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODhlMjQzMjQ0MTkyNmExZmQ2NTM4NDg0NGVkYWNmZWI0ZDMzMTUxYzkxNTcxYzg0YTQzZTM4NmY4YWFiNjIifQ"
+        },
+        {
+          "resource": "repo://src/styles/responsive.css#L255-L266",
+          "version": "repo-lines-v1:sha256:96937cf6edcb84d0d98d0c60b3d8e499f67b9b199601432347c45d50f0707aba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZTJmNDg1ZWU3NmZhNWUwZmE4MDYxNDJiMTk3NWE2MjM0NDdlYTFlOTNmYTIxN2VjNDYzYjA4NGExYzZiYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MjAzN2U3MDcxOTgyYzBlZjcxYThlMjJkYTZmYjE5ZjM0YTY0ZjU0OTBiYjRhZmVlYzllOTQ0Mzk3MzJmNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzODVlOTA5YWVkMGE0ZDNlOWM3MTViOGQ5YjM0MWViZDU5MmNjY2RjZDVmNThhMGQwMjA5MWFkMTE5MDVlYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a9f81dd1953401b89f7e1a4988f9075",
+      "statement": "On devices without hover, Back closes the topmost open layer before leaving the page; desktop Back remains plain navigation.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/back.js#L1-L22",
+          "version": "repo-lines-v1:sha256:eb4176c8edd250fec58aec9fbe1033a4cc87b91b81a761ee2dd2797bb0ef8732:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjQxODQ3MDRiZmE2MWNjNTBhNzViNzdjOWJkZGM0OTQ3ODUwY2VjZmFiZDkyYTM1NjQ5ODU0ZWMyYjhiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliM2U1ZWU5ZDU5MzAyNmY4ZTIyYmZiZjlkNTAzMWVlZjhhZTI5OTZjZGIxNjJiY2ZiMGYyZTBkMzFhOWE0ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMjk5ZjExNGM1MjkyZWRkYWNkMmI5Mzg4YzgxZjNjYTJhMTgxZTQxZmQ5NWJkNDcxYTMyNzQwMjA3YTk2ODAifQ"
+        },
+        {
+          "resource": "repo://src/actions/back.js#L61-L112",
+          "version": "repo-lines-v1:sha256:18335b1382f69b30d0ee4e4566c3de3193699796b6e3a1afd8ae58f18b39fb92:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NDcyYjk3Y2EyMWVmNDU5ZTJmZDcwNDBkNGI5YjJmMzA1OWUxNDgwYTcxOTk0MzllY2ZlMmZiOWMxYmJiMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MmM0ZmZlZGM1NzYzNTZmYzllZGE5N2E2NTY3MzU1YTFiOTZkNzQ3NTk0MTEyMWM0ZTcxMDY5ODYyZDQ4NjYifQ"
+        },
+        {
+          "resource": "repo://src/core/utils.js#L28-L28",
+          "version": "repo-lines-v1:sha256:c2f7db59ae841183f80fe990701f66ffb6bd73d6597ca5c7f89fadf5a02041bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJmN2RiNTlhZTg0MTE4M2Y4MGZlOTkwNzAxZjY2ZmZiNmJkNzNkNjU5N2NhNWM3Zjg5ZmFkZjVhMDIwNDFiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJmN2RiNTlhZTg0MTE4M2Y4MGZlOTkwNzAxZjY2ZmZiNmJkNzNkNjU5N2NhNWM3Zjg5ZmFkZjVhMDIwNDFiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYxMTNkNTRjYzZmNzZmOTQ3ZDJlOWE2N2ViNDA0MDIzODA1NDFiNDJmNGQ2ODg0OGE3NjhhZGE2MmQ3YTQxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQwZjlkYWZjNzgyYzgxN2U0YTRiNWUyZDI0Y2UzZjdmY2QyZTk4ZTUyOWEyMmVlNjVhZDYwNTkwNTdmNTdkZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_954e73e7e1f9478f8fb1461333d5057f",
+      "statement": "Layer history entries are added only in a tap, one per tap and never while Back is handled, because Chrome skips entries added without a tap.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/back.js#L13-L21",
+          "version": "repo-lines-v1:sha256:642fc61a7672a32a131089939260cc25d6d8d7cee16b165d258ec833ef147eb9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2UyMGNiZGNkNDAwMDI0Nzc2MjAyZWJlYzFkZTQyNzBhZDE3NGM0ODg2YjViYjk5MTVhZDA2ZTIyMzMwNDJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUyN2Q0NjQxYzNmMTFmNjdlMGYzMjlkZDk3OTcxYzhkYTA3ZmQwNjI5YzIyNzFhYzhmNTZhZDNlODNhODU1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJjMzEzNGJlMTNjMTU5MDUwMDVjMTY4OTg2NmE0NWY5NTI4NGU5ZDFhNDZjNjU4M2ZlZjY2ODg5NWRkNDNmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA1ZGVjZWU1NjQ3NjEzYzUyZTUwOTA1NjNmOTdlMjdjN2ZmY2U3Y2IyODIxOTIwNjg2YzBmYmUyYTYzZjgyOCJ9"
+        },
+        {
+          "resource": "repo://src/actions/back.js#L143-L181",
+          "version": "repo-lines-v1:sha256:697edd59b1d19f7fa8f5a9ad1d2806c076e3c7a5fcf01ccc6cf24af4fd108507:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNWQ0YjIyZmI0NzhhMmQ1OGZiYmIzNTQxMTRkMjY2MTM1MmMxNDQ5YTI5N2ZiMGVjNjJhN2U2MTgwMzkyYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMTBlNTg1YmIxN2E3ZGVjNjU0YzM1ODE4MjIzYzdkYjE0Mjk3YTk0MTRmNWVjMTNjOTQ4MDBjMDZiMzgwNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxN2E4NzQ0YTJhNjY0NmI0OTMyMTE3N2FiNTI5MWQ1YjlmZWFhYjg4ZWFmOWY5MjEzZjZiNmRiZDEzOTZkZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4acd07f2eeec4de3b52c87a58071ba2f",
+      "statement": "Closing a layer by another route steps back over its history entry.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/back.js#L165-L181",
+          "version": "repo-lines-v1:sha256:48534c5cb452e7393232005e1b8c72602332b95b65f39854aa7f7ee0b274ded0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzYTY2OTVlMGQxYmJkNDczZGFjMTJjODI5NzAwYzI0YmJkMDE1MDJhYjM0YmFmZDA5YjVhZjRiNDEwMjM0NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwY2QzMjMwNmViMjcyYTAzZGNjMjUxYzcxMWVlMDkwZGRkYmIyOGNiOGYwMjYxZmY5M2IzNGI0MDU4NWY5MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxN2E4NzQ0YTJhNjY0NmI0OTMyMTE3N2FiNTI5MWQ1YjlmZWFhYjg4ZWFmOWY5MjEzZjZiNmRiZDEzOTZkZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f21e2efa46b4c84a8859d3614756d64",
+      "statement": "Back saves picked dates and fields being edited and keeps text typed in windows or the composer for reopening.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/phone/01-phone.spec.js#L233-L284",
+          "version": "repo-lines-v1:sha256:76cccd701ec25f11d395247f299dd9a3a69ec24a13da7ba7222b36fe2a0eba0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3Zjk1MzUxMDllNjg5ODFiNDU3MDQyMzA4ZjljNDNjZjJkY2E0NDA5OTk0ZDU2N2UxNzJhMzJhZDQ1YjI3ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5M2U0Yjc1NmZmY2EyODZjYWI3OTY2NDc5OGM5MmJlMzgzZjExMzVhZjlmZTE5YzU2YzExMjkyYjQwMTczZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3Zjc1N2VlMWY2YjVkMmZhZTNmY2FkNWNhYTVkNzc0MjYxYTc2NGIwZGFkNzZiY2RjMDQxZjFkZDc5ZmM4ZGQifQ"
+        },
+        {
+          "resource": "repo://src/actions/back.js#L114-L135",
+          "version": "repo-lines-v1:sha256:3091b28565e87cd90663fe06ae0efd0749fdbf348d3c4f813b8953ed2f684079:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5M2MzZTJmNjQzODBjYjk3NzQ2OTUzNGVmZTgyYjA5OTcwZjAxNGY0NDI1NjA2YzU2ZjM5OWNkMzZiZjU4YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZjhlZWM0MGJhYzY3YWViNzYxYTA4MWRjN2MwNDAyMTFjODQyZTdiMjYwNDIxODk1MjI5YmYwMGE0ZGRjZTMifQ"
+        },
+        {
+          "resource": "repo://src/actions/back.js#L6-L12",
+          "version": "repo-lines-v1:sha256:fe7efc2786fd5273c2901f1cc3648d700c7b0bef7a035dccf250fb4a9884e008:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1OWJmMzYxNjkyMjFlN2M5NzgzZjdmNmFkNjIzNDJkOTQ3ZDk5YmQ5MmUzZjk1MDVlMjAwYmM2ODc0NjMyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ4ODM1YTUwYjIzY2ZmNjNlZmExZTIwMWM3ZTQ0ZmVjMTZlZTdjOTAxZWM2NDdlZjA0NjMzZGY0N2JkYWVhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JlM2MzZGFjZWIxZGIzMGE0YzNlMjNkYThhZWUxNDU2MDJmZDNlZjJlZmQ3NzRlZjA4YWJhOTdmM2FmNzFhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9981fc1632a2408ab5daa36161ed5165",
+      "statement": "Links and notifications reaching an open app change only the hash and open in place after saving or keeping current work; they wait while sign-in or setup is showing.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/session.js#L160-L212",
+          "version": "repo-lines-v1:sha256:ed1b8d6f112138c99df8b0af5524898097e7d76b970b6fef431f182b72b0f74a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NGJhMTQ2YjIzMWU2ZGU1MDU0ODQ0ZmY5ZGIxYWQxZGQ2ZThiMjkwNTYwMjdkYTYyNDc0Nzg2N2IxMDkxNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZGUzNjYwMDg3YjMzOWExNGEwM2RiOWE2MTI5NzM3ZjZkOGE1YjA4OGRhZTA2ZmRjNTBiNjFjY2QwZjM2MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MzQzMzEzNGU2ZDU2MzZiMDQwOGVhNTExMTU4ODdjMTk0NTA0YWVhZDk3ZjVmYTRjOTkzOWZmNDMzODc2M2IifQ"
+        },
+        {
+          "resource": "repo://src/actions/session.js#L709-L733",
+          "version": "repo-lines-v1:sha256:2fc0977aee3347abb3f3ccd3b89fae7ee59ccc42d3b1397487988c179f98f4b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMTlhYmNlZTM1YmI2MTU0NGVlY2Q3ZGQzMzg0Yjc1YzM1NTY2N2JmNDk3NDA3YmU0ZDg5NThhMjAwZGVkM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlZTMxN2FjODg1ZGUwNWYxMjRiMjI0MDRmN2ZiNGRkNTk0MDQxY2ZhZGEwNjk3Y2RkMTNjYmZkNzk4NmEzZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6377dfb2e0474c1ab09c4766435d11a6",
+      "statement": "A link that stays on the current page becomes a layer over it, so Back closes what it opened and returns to that page.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/phone/01-phone.spec.js#L413-L456",
+          "version": "repo-lines-v1:sha256:db900b3ea9cb77bde3c71c974d2c6f45184264bfe5a4c9b21df5eaa382efcbfe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NGE0MTM5YzlkNjRlNTUyMTRhZmM1ZmQyYjcyODEwZjY4MDY3NDU2M2YwNmU2MzUzMjZmMTQyOWIzNmYwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZjUzMGY3YjY5NDA0Y2JmMzhjYzM1MzM3ZjM4NDUzOWQxMGEyYjg0M2MzMjIzNTE3NGE2MjdiNzA1MjFiY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5M2U0Yjc1NmZmY2EyODZjYWI3OTY2NDc5OGM5MmJlMzgzZjExMzVhZjlmZTE5YzU2YzExMjkyYjQwMTczZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZDAyODRlYzZmMjZjNTI2MDkwNDAxY2NkODZiMjE2MGYwNjQzNTUyNWE0NTA2ZWQ1Mjg4ZTU1NTUzYWU5MWUifQ"
+        },
+        {
+          "resource": "repo://src/actions/back.js#L211-L216",
+          "version": "repo-lines-v1:sha256:49cc87109be6210b06e0ef48b5964999a9c15cc3a2331552d4e22691ab8c47e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFmMzkzMWQzZWMyNGM1NmM4OTJlZDA3N2IzNjg1MWIwNjI1YWQyYThhNGI3NjFkM2RiOTI0ODEyZGUzOTM1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdhNTA3MzVmZjczZmIxMjEyODQ0NTE1MzNhY2Y1YmE5MGU0ODMxN2FhYThjOWZhODFmZGNmODVkYTdkOThiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTM1NTYzYjhiY2IzNzUzZDI1ODNiOTljYThkNWFmMWFmZDVkMDA3OGQ4ODNmNmE2M2U5Y2ZhMGUwYjc3ZWRkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIzN2M2YjU5ZGRhYmY3YjI4NmQ0YTBkZWUxYmY0ODViNzdmZTlhYjVmZDhlYzdjNjhlZjYxZWNmZWFiYjU5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ca8c49b764949f4ad62471e6103fe54",
+      "statement": "The README contradicts itself on theming: Choices says an in-app theme does not change the bars, while Known limits and the code show theme-color, and so the status bar, follows it.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/README.md#L251-L254",
+          "version": "repo-lines-v1:sha256:65d75d8deec7a209d39d3064fd6f6c127a0639b5dd94e151b41b884bc9c6b790:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA4NTY5ZjAzODA1Zjg3NTdkYjVlM2FlNzA2M2EwZDNlYjk1YTA1ZWNiZWQxMTY1Nzk4MWFhMjlhYTFmOTdkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNjNjEwOWZhZTFjNzBlYzQyNzFmNTY0YzRlMTU4ODdhMGFhNTQzOTRjZTk4NzNiZGY5NTI5MDJmZTIwOGNlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NjMWM5OGZlNGU5ODc5OTJlMzhhZDAwZjg0ODQ1YzBiNThmYTk3ZjRhNWZkZDQ0ZWVlMjc4ZTdhNDJhNDIwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2EyZDMzZTQ1ODhmY2NiNGM5NGQ4NmNmMjRlMzdkY2NlNDI1ZjU5YjNmNjcyYWYwNjE2MDNkZmY4ZjYzNzI1MyJ9"
+        },
+        {
+          "resource": "repo://apps/android/README.md#L35-L36",
+          "version": "repo-lines-v1:sha256:08cd706624893db360223d12bb463432408f56a9e8998d9f4bccd48d82c5d704:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QzZTZmM2EyZGYzNzYxNTkyY2Q4MDkzZGUyNTI3ZjgzY2NjZDI5MTc1NjFlZjM0MTEyMGQ0ODQyNDQxNWM1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYzZmYwMWEzNmJiOWJjMzc5YmQ1MjVlMDA0MTdhMWVlMjYyNWRmYzcxZjI1ZDZmNmM5NzM4NjQ4MDY3NWEzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTg2MGRjZWNkODlkNGIzYTJmNzJmMTU4NTM2NTYwNjJkNmMxMDI0NTQ4YzllNDgzOWRlZGZjNTk4N2MyYjc3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhZjkwYjc3NWRhZDQ5MjUyNjAzZGRkY2FkMmE2ZmM5ZDQ1MjY2ZDdhZTJiYTJmZDQ4NDZkODhjNTI0MzE0NCJ9"
+        },
+        {
+          "resource": "repo://src/core/theme.js#L23-L32",
+          "version": "repo-lines-v1:sha256:cc2ff9f82e4a9911c9e8aa4f7ae22a235ccdc5b9ed3e71365bb90a93732fcf0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZWQ2NjE3MDY2ZWY2MWFmZDAyMjJhMWZiMDk3YTkzNWM3MWQ1OGJkN2Y4ZWM2ODY0Mjg1NjljZGE1OGYxNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4N2ZiYTQ2NzM3MmY0MDQ0ZDA4MzdiMjgxZTJkZGEzZDJmOWJhMDk3NjQzY2YxYmExOGMyZDQ2YTIyY2E4MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMjE5ZWVkMTlkYWRmNTc3MzRjMGExNmM1MzM1MmI3MGI2OTM0ZTE4NWI0Mzc3MGY2M2FiMGI5MTg0YmZhYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff044dd00609446da019af162bed62fa",
+      "statement": "Switching on any push_* toggle saves the account preference and also asks for notification permission if undecided and subscribes this browser.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/actions.js#L2253-L2265",
+          "version": "repo-lines-v1:sha256:f61d8f165d5877d600032c2a682e24f93d1d4b3ee3f8e446667b2b2479827654:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MGZmZjFiOWY4MmFiOGVjYmFkMTk5MjJmMTg0ZmEzZDUyOTJiMDAzOTAyYTExNzU3ZTNmYWJmMDUwNjY0ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOWYzZDZjNzg1NWFlNTRjYmMzYWE2NmQwYzFhNDRhZDdjOWQ4MzMwZDYzZmEzMWRhZTNlM2EyYjhjNmZjNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNzIxODJiNTBlZDg1ZTVlNWI2OGUyZDY4YjE2ZGEzOTNlNDcwNWI4ZGRkNzY4YmJjMWQwZWNjNjA0MTIwNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZjA4YzE2OGU5MmYzZWJiMTllMmE1MDg4YzgyZjc2NjEyYTZkZGJiZDFiMzYyNTk5MzY2MzE2OWMyMzFmNDgifQ"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L110-L149",
+          "version": "repo-lines-v1:sha256:662aa3204eb4d7a032d6788ad97b42ec67ad7ba7c505e9626d95410b8eef4e68:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZWY0YzU4NDc2NDk0NWJlYjhlODViOTM1YzQ2OTcyNjNiYjJiNDZmYzBlMjczMWNmNjNkNGNjNmY5ODBhYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3YWJiMzI4OWM4ZWU5MjlmMWVhNmUyYjYzNjQyYzBlYmMzN2FjZWRjYjVkNzRmMjFiZTk3YjI5ODRjYjY2MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNjJjMzZiNzAyNjJjYzJiZWFkZWE1NDI5NzM0YjUyODJkOGQ4ZjNlOGJlN2E2NmUwNTJkNjUxY2Y2MjIwMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d927b43e1e4148b7a9fd39a25c003015",
+      "statement": "The Inbox offers push only when it is supported, permission is not denied, the account wants push, pushHere.subscribed is false and ss-push-nudge-dismissed is not set in readable localStorage; dismissing it sets that key for this browser.",
+      "evidence": [
+        {
+          "resource": "repo://src/actions/push.js#L17-L17",
+          "version": "repo-lines-v1:sha256:8ad966eeea436feb674b49de203ebac6872233127b35ac116da0fc1819d117cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFkOTY2ZWVlYTQzNmZlYjY3NGI0OWRlMjAzZWJhYzY4NzIyMzMxMjdiMzVhYzExNmRhMGZjMTgxOWQxMTdjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFkOTY2ZWVlYTQzNmZlYjY3NGI0OWRlMjAzZWJhYzY4NzIyMzMxMjdiMzVhYzExNmRhMGZjMTgxOWQxMTdjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc4ZTRhOTVkMDhiYTI1MDk4ZmFkZDk2Mjc2MjMxNTc2ZTFlNGM4NjZjMmMwMTQ1MmFkZGY2OGZkYjk0MjJmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDIyM2RkODRkNjg0MmQ1NmNkYTUwYWYyYTdhNWU3Zjc4YmUzN2E1NmZkZTg2MjNmYTA4NWVmZTM5OTIzMGJhMSJ9"
+        },
+        {
+          "resource": "repo://src/actions/push.js#L184-L202",
+          "version": "repo-lines-v1:sha256:2134e8878ae5ca0fb072715a09d190f437eedfdf71a30da39efaa4133e0b112f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhZTBkYTFmNzgxN2U4YTgyODg2NmUxMjVlMTgwZDYxYjJlOTA4Mzk4ZTU2MTBmOGU0NmI4NzVkOWY1MDJiODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkY2E5NzMzZjk2ZjZlNzkxZTQzMTRjMjYwNWI4ZTU3OTRhMzhlOGUyNGQ1YzllMzZlY2ZiNzQxOGI1MTI4NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzM2FmMWYzNTFlNmRkYjBjNjIyNTI2ODcyY2E2MmI3NGE0ZGY1M2VkMjVjMjFhODg4YmZlOTljMWJhM2FiNzQifQ"
+        },
+        {
+          "resource": "repo://src/pages/inbox.js#L53-L57",
+          "version": "repo-lines-v1:sha256:10a22f1a6b1da7459a5307574bdc1fc2174f40d36a61bde69d7a5af58c6aabec:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVmMmUwYmY5OWUyNTEwNTQ1NTljZjUwZWUzYTZjZDcwZmY1MDhlNzFlZGFjYzFjMDRiNDBhZDk1M2Y2OTY5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM0Njk5MWI2YWE1OGU3Zjg2YzBkNGIwMTMyY2M2YjRlNjUyNzkwMDUwNzRmYTQ5YjBkZjYxYzZkNjIwYWVlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFmNmVhOThhNDEyNDI4YmNkMDliNDg1YWU1YzMzMWEwODIxZmRjNTBmNjRlNTBlZTg5MzQzZjdmMGQ5ZWY2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6dca8d9f99a404f83b45e19113df564",
+      "statement": "create-keystore.sh creates the signing key once, refuses to replace an existing keystore or use a path inside the repository, and prints the certificate fingerprint.",
+      "evidence": [
+        {
+          "resource": "repo://apps/android/create-keystore.sh#L2-L8",
+          "version": "repo-lines-v1:sha256:72902ce9dd9403a1e3aeb51df529ac2a6c4a303566d11a9ef163824508066333:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYwMWI4NjdmZTE3YTkyZGMxOWNmZGM1NDhkNzgzNGFkNjU4NDgwNWYzNWMyOGU5MzkyMWNlMjkyYTc4YmM2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhjMGRkZmI1NzA3YWQ2M2JiMGFkNTg3ODIwZDQ0ZGI5M2MzNTNhNDFhNTAyOTFiY2NkYjU1MTc2ZDkzMWE4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZmZGE3MDgxOTkxYTU0MGJhNjBlNjkyYTNhZDc5NDQwNDU3OWNlYzVhNDE4YzkzMWMxODgxZDU0OGJiNmJmZCJ9"
+        },
+        {
+          "resource": "repo://apps/android/create-keystore.sh#L31-L50",
+          "version": "repo-lines-v1:sha256:a09f7801845644a3fd9a78edd7b7956751aaf81c7ad47956034d575052e7c60f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NTk0NTRhY2U5ZDk1YTA3N2FiZjQ4OTc1NWRhYmI4NjhhMzk4OGFjNGU0Zjc0YjY1NzNlY2VjYTNmMGI4NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZjIyNGEyNjliYTI0ZGRjMWUyNTJkOTYwODA4NzI5MzM3NDFmMTFmZmIxMGUyMDNlYTczMWRmZmVkMDNlODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlOTk5OTExMTJkYjZkNWE4Mjg1NTJlYTYwZjIwOTNjMzdjNTRkNDk2YjM0YjZkNWFjMWM1NWI4YjdkOTViMGMifQ"
+        },
+        {
+          "resource": "repo://apps/android/create-keystore.sh#L55-L73",
+          "version": "repo-lines-v1:sha256:6d733143cbbfc8ffbe76558c0747fe6282f4dd356219a53e28ed6284dbf7fc6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZWRmOTE0NDk5YWY5OTA5N2FiZWZhOTQyNWVjNzJhMTIwMThiZWVjZTk1N2VhNzY2YWJjMWQ1OTkyYzJkMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0YWZlNjMzY2RjNmU5ZTdkYzk5YzNkNTI0YzY0YmUxNTg0NWYyZjA1OTQ3ZGI1N2ZlN2QzN2ZjZGZiYWQwMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NWI4MDRjMWQwNGNlNGI5ZjVmYjJlZjQ2ZGJjZWI4NTVjM2VmMjg4Y2FkOTdkMmY0ZWI5YzU2MmI5ODE3MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c95a08dc32044f1a9f5cc533f2e7e16",
+      "statement": "scripts/monochrome-icon.js draws only the monochrome app icon and the push badge from public/favicon.svg; it does not make the other public icons.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/monochrome-icon.js#L1-L22",
+          "version": "repo-lines-v1:sha256:7751630f85d80fbeb164a2df7c49ae94409bacfe73d6412ae28e9e66788c216b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYzY0ODYwNGM3NWE3Mjc5ZjJlNGQzNjM0MzYyN2VkNWRmZWMwMDFjZGExNmE0ZGE4YTgyOWM4OWYzNTI3MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmE2YmIxYjJiMTNkMTg4NjFmMTYwYjhmZDMyN2RhYmM1MTM1ZGYxMTg0NDlkYTBhY2Q1ODQ3MjJmNDI2OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3OWY3YTE3MGQyNmZlZDk3YjlmODQyNTdlMTBlN2NiZjJkZjU0ZTliYTM5ZWNkNjkwMjg0NWU2NTljOGIxMjAifQ"
+        },
+        {
+          "resource": "repo://scripts/monochrome-icon.js#L27-L40",
+          "version": "repo-lines-v1:sha256:3e5b1604b154cb4129fae541625d69b16bf097e245943c427f359fe514371192:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MmQzZGZkOTk4NGY1ZDhjM2Y0NjU5YWYzYzZmY2JjYWVkMjBlYTJiZWIwMGVjOGE0ZTk1N2QzMDk4YzM2N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNWRhNDAxYmU1MjU0NGNkNmFmODM3MDU5OTQwYWM1OGQxMGMyMmQ3MDFmN2Q0YTMxMTM1NTMwMDdjZmQ2MDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NTcxYTA5MDJiNjUxYjNlZmUyOTljMjkwZTlkMTUzYTdhYWQxZDZhZWI4YTg0YWNhNjdkNGZmZGNhMTRlMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmOWQ1YWNiOTVkMzQ5YWExOTdkOTJkOTcyMDlhNWI4N2ZhODIyZjVhMDUzZmIzYTU1ZTVhMGMzMDk0N2MyNTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:18:17.420Z"
+  }
+}

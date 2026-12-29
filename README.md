@@ -71,6 +71,7 @@ to file tasks, update them or ask about work. It acts as a bot member, within wh
   ([evaluation](docs/api-mcp-cli-eval.md))
 - [Operations](docs/operations.md): backups and restore, logging, scheduled jobs, known limits
 - [CI and releases](docs/ci-and-releases.md): the checks, versioning, the `main` → `prod` rename
+- [Generated wiki](docs/openwiki.md): what `openwiki/` is and how to update it
 - [Android app](apps/android/README.md): the Trusted Web Activity, building and signing the APK, installing it
 - [Changelog](CHANGELOG.md)
 

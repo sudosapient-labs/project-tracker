@@ -7,3 +7,5 @@ CHANGELOG.md
 # be undone on the next regeneration.
 apps/android/app
 apps/android/gradle
+# Written by OpenWiki, which hashes each page (openwiki/.page-manifest.json): reformatting one would mark it as changed.
+openwiki

@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8acf98474c766895954045b84ac928d7151fa4e25f00ee99f42a251fe517dc3d",
+  "claims": [
+    {
+      "id": "claim_2aaed8dbf1604ab2a1c2a29ac7765577",
+      "statement": "The final users table has id TEXT primary key, email TEXT NOT NULL UNIQUE COLLATE NOCASE, password, verification, TOTP and recovery columns, tfa_failed/tfa_failed_since/tfa_locked_until, kind constrained to 'person' or 'bot' (default 'person'), and a nullable clerk_user_id.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/001_init.sql#L4-L13",
+          "version": "repo-lines-v1:sha256:68036014ae27c2a94c57af914eb9a531a18b38bab86dbeb96b63f5f8f1bdad85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYmU2ODY5ZGE0NGVlNDZkZGNkOTYwMWNmODMxNWM3MzdlY2ZlNzY1MWNhNGFlZjYwOTkxYzFmYTM1YzI3Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZTIwODJiZjY3OTc0YWUwYmViM2Y0YzhmZWI1MTFjNzlmYmIzNjIyOGYwYTgzZjFjYzBkOTEzZTBhYTIzNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZDZkZDM5YzRkNWYxZTU1ODUzNmYyZTAxMmY3NzY2NWY1MzYzZTQzZjFmNTljOTlhYTZjZTdkMjYxNDUzNmMifQ"
+        },
+        {
+          "resource": "repo://server/migrations/005_hardening.sql#L16-L17",
+          "version": "repo-lines-v1:sha256:f2b79d47ba6dcbb922b87ef157a38078635205dd80799376be90fa4ce9a38873:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMwOTE5M2U1NGNjNWE4NTk3MTMzZDUxNDAyZTNmNzE4ZGQ0MGUyNmFiYjVhNzk1NmNmMTJlODUwMzU5YzQ1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E4YWMyZjQ4NzUwYWFhOTM0OGJhZGIzYTZiMjQzMmEzZGVlYTdjOTRkOTg4MzNhMzJiN2U4OTI4M2M1ZGRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY0ZWMxZmVkNmY3MTgxNDc3Y2ExNDEwMjc0ZmY1NmY0ZWY4MmRkNzhmNDgzMzc5MTE4NmRkYzAwMWRiMTVlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY1ZTJkNTZiZjU2YzJlZGJjMGFkYjNiMWVhMjc2ODExMzUzMGNlODBlNGQ3ZGNkN2RmNWMwMjQxZmFhZTk5NSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/006_sessions_devices.sql#L9-L11",
+          "version": "repo-lines-v1:sha256:966bbc9f2839a9bfbf95322b22079754e032799a4ff189e3ef50be99c444724c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM2MGNjYzI4MTEzOWZlMDQzY2Q0N2I0ZTI4NThjMGM0ZTYwYWU2M2E2NjYzMDQzZGYzNzJlNDRjN2U5YmRiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY2NTA2MGUxNjI4YzUzYjdkNzRkNzU2NDE1NDA3YzU4YTE1ZDI4ODY0NmExYzQ2ZWM1MmVhODIwYjc1NDM2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU5ZDg0ZDVmMTYwMDA2YjJmMGU1ZDNmNjhiNzJmN2U4OGQyNjgwZjYwYjA1ZTE4YjY3NzEwMzRmMmE4ZTVjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVlNGE2ZmE0ZmM4OWE3YWE1MDJmNmE0Njk1YmY1OTYzNDZkNjYxZTBhYjA2YWI4MThmOGRkNTM3Mzk2YjM2NyJ9"
+        },
+        {
+          "resource": "repo://server/migrations/009_bots.sql#L5-L5",
+          "version": "repo-lines-v1:sha256:1d7e5891ad0cad9e7726621f7f1acd9e0b8e0c83d862ef3fe514aea34564aea9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ3ZTU4OTFhZDBjYWQ5ZTc3MjY2MjFmN2YxYWNkOWUwYjhlMGM4M2Q4NjJlZjNmZTUxNGFlYTM0NTY0YWVhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ3ZTU4OTFhZDBjYWQ5ZTc3MjY2MjFmN2YxYWNkOWUwYjhlMGM4M2Q4NjJlZjNmZTUxNGFlYTM0NTY0YWVhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzdmNDI0MDE3MTU3YzFiZjAyNDkyZjJlZjdmYTM3MWI1NGIyNmZkZjIzOGJjMGEwNGQ3NTQ2YWVlMmU3YmUzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFmM2Y5NzY5OTQwZmE3YjdjODU4ZWZjMmQyZmFkYWViNzlhNDkxODFjN2U1Mzk5MWVhZWJhYmY4MDkyNDdhNSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/018_clerk_identity.sql#L4-L5",
+          "version": "repo-lines-v1:sha256:cfa73712697c8ed87826bfd2aa5536e8e5b5589af654c81e0f9146e3b7e4a060:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM5MTdmM2FhYjM1NjAyMzc3OGIwNmZkMGY4ZGVlODY4ZWU0MDRjYWFiZWU2ZDY0ZjU5NzcxNGYxZDIzMDA4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q5MGNlNDk0MWVkZTQ5MTE3YzczMGZiZGE2Y2Q3NmU2NWYyZTc4ODQ0MThiNjRjYzlkYzI2ZTAwYmY4OTVmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQwMTFmMWE2Mjg1ZTExZjIwYzcyZDllZWI0MjA0ZjVmYjU2ODNhZjYzMjhmNWIwNGE5NDEzNzNkMjM4MmQ5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBkNTNhZjZkM2FkMzgzMWRjMzA2M2E2Y2JiZTdhYjAyNDMyZWU4MGQ0MDVmNjY2ZjZjMWUyNGRkM2M3YTA3MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed920a0c373d4744acbc85c39a43a6bb",
+      "statement": "The partial unique index users_clerk makes users.clerk_user_id unique only when it is not null, and the partial index sessions_clerk covers non-null sessions.clerk_session_id.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/018_clerk_identity.sql#L4-L7",
+          "version": "repo-lines-v1:sha256:e951c1d9e51776541b81f29724204d91aaecea21ba083b73fb3013a7d2b1cfd6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM5MTdmM2FhYjM1NjAyMzc3OGIwNmZkMGY4ZGVlODY4ZWU0MDRjYWFiZWU2ZDY0ZjU5NzcxNGYxZDIzMDA4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y4ZTU0YWZmZmMyNjhmMjVkMDA5ODMyNTQ3ZjNkYzBjYTUyOWQ0MjYzOWU3NWNlMTU1YjU2MTMwMzlkZTg0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQwMTFmMWE2Mjg1ZTExZjIwYzcyZDllZWI0MjA0ZjVmYjU2ODNhZjYzMjhmNWIwNGE5NDEzNzNkMjM4MmQ5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0bf258833be94030b0705001d76c7baa",
+      "statement": "The final sessions table has a unique token_hash, a user_id foreign key to users with ON DELETE CASCADE, an index sessions_user on user_id, and later-added failed_2fa (NOT NULL DEFAULT 0) and clerk_session_id columns.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/001_init.sql#L15-L26",
+          "version": "repo-lines-v1:sha256:d24bf72e00b6fc07539d758175b5550bdaa7a293c0b9e5b6748f853def0abf4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmM0MGIyYzI3MDUxYTk4NzZjN2NmMWRjMjkxMzM2MWVjZDJjZDgwODVkMDdkYjU3NDU4NzRkNjhlYmNlYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYWUzZDM0YmFjMWRjYWNlYTJmODRjNWJhZWFiOTU5NWI1NDU1MTQzOWMzNzAxNDkwY2M1MTY2ZGM5ZmVhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNTk2MGI3NGIwNjY4YzJmMWE2ODg3NzAzOWVmNzc2NzQ1MGY0OGQyMGY4M2E3MjczY2ZhNWQxYWNmYTZjZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1YTM4ZjBhM2Y1Y2JiOGZmZGY4MWEwMjYwZDE3NDJiNDU1ZGEzZjIxODNlNDIzMTEwZmFiZjM0Y2Q4YjRlNTkifQ"
+        },
+        {
+          "resource": "repo://server/migrations/005_hardening.sql#L18-L19",
+          "version": "repo-lines-v1:sha256:d560e9bf7c9d1bf1837baa2e956cc2aee1b93181fa37ddfc94bcb6616782b7ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNlZTNjNjM5MzBhNzYyYWI5ZTU2NzAzNWE5NDM1ZTY4NzQ2OWIyOGUxN2NmZmNkMDFjZWYxOTNlNTkzNDlmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU2OWM1YWFkODljOTgzZGVhMzQwYzU3YjcxY2NlMzcwYjNkYzFmMmMzYmJiNjU5MDhkMzkzZWE4MWRlOTI3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWIzZTA0NWI2ODJiNDYyMjcwYjc3ODQ1ZjA1MWVhYTdhYzlmYzJhZjg2NmIzZWE5ZTU3ZmI5YWNmNGQ1Y2Q2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWU2ODg3OGViYzAzZDgzMmM5NmUyNTdiMTVlZjRmZWU5M2UxOTYxMmY1NDhmMmIzYzUyNjNkNjRjMTI3ZDk0NSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/018_clerk_identity.sql#L6-L7",
+          "version": "repo-lines-v1:sha256:00d53af6d3ad3831dc3063a6cbbe7ab02432ee80d405f666f6c1e24dd3c7a072:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBjZmI3ZTc4ZTU4ZWI1NGE0MWMxZjY5NGZjNzVhNTUyMjkwMDRjMTY4MmUyMmZkZWQ4MGQ5ZWU1M2UwOTAzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y4ZTU0YWZmZmMyNjhmMjVkMDA5ODMyNTQ3ZjNkYzBjYTUyOWQ0MjYzOWU3NWNlMTU1YjU2MTMwMzlkZTg0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRmZTFjMDJlOWE2NzcwODU1ZTgxYTYwNmMzZjMxODZiYjFjNjc5YWJiYzBhNjY3NDM0MWM5M2VjYTJmNTEwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb61f9fc8df74689b4573a0b32ebf517",
+      "statement": "The final auth_tokens table is keyed by token_hash, allows kinds verify, reset, invite, join and email, has a nullable user_id with no foreign key, and is indexed by auth_tokens_email on (email, kind).",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/005_hardening.sql#L2-L14",
+          "version": "repo-lines-v1:sha256:a523f62b0a2acde54c20d311ca6f57d182702bad495610e4d978afed16a82230:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MzYwMTMzZGQ0NGExNDVlNzg2NTc2NzNmODBjOGJhM2JhY2Q4YjVjNzY5NTQzZTI2OGQxYzc4N2Q1Yjg2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOWJmYjkyNjRhM2RiYjlmYjU1MThiNDhmNjVmMDVjYTg3YTMwNTUwYzU2NmMzM2JiZTZhZGM3YjdiNjAxMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhZDMxOTQ4MzdmMTE5OWI0YWFjZTlkYzgyYmUzNTIyYjZhOGU1ZjQyMTRlZjgyYTUzOTAwYWM1OTc0YTY3Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViM2UwNDViNjgyYjQ2MjI3MGI3Nzg0NWYwNTFlYWE3YWM5ZmMyYWY4NjZiM2VhOWU1N2ZiOWFjZjRkNWNkNmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abfe47545d734da093d3f7d30b7be04e",
+      "statement": "The devices table is keyed by token_hash, references users with ON DELETE CASCADE, and is indexed by devices_user on user_id.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/006_sessions_devices.sql#L16-L23",
+          "version": "repo-lines-v1:sha256:744425f16227fefc0d78a323b7858c98f4f2049deb3710c1b9e7bc174a11236e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVhZWNiYjc2M2Q1NjdkMjMwMmVkMmUyNzE0MDkxYzk4Mzk5ZGQ2OGYzOTEzNTZkOTlmN2YzZWVmZDk0ZjE4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNhYWVhYTQ1M2RhMmJlNWMzMDNmMjgxYmNlYmM5MTE0YjA1NmE4NGNkYmQ2ZTMwNGNiMzc1NzQ1OTliZjVjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFlMmExNWZlZjFlY2FjMjhiNjA3ZGRhNzdlMmEzZmJjZGI4NjE5NDZmMmI3YTFhZmUwYTAzZWMwZTNkNmQ2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_de2a852bdceb41a8ae92b5a50ecd1eb0",
+      "statement": "The api_keys table has a unique token_hash, a scope limited to read or write, a user_id foreign key with ON DELETE CASCADE, a created_by foreign key with ON DELETE SET NULL, an acts_for_people flag defaulting to 0, and an index on user_id.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/008_api_keys.sql#L3-L14",
+          "version": "repo-lines-v1:sha256:770e4f2e3a0f7581d88951fe5240b2e84238db72a5d0408e959536ecf410afff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMWFkNzk4MjVlZGFmYmNhNDc5ZDc1MjNiZjdmNGU0NzQ0MmM1NTRhYTBlM2U0MWFjN2E2YmFkNDdhNTMwOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhM2ZlMGEyOTYwZjY1MjAxZTdiMjNhYjEzM2U2YmVmOTUzZTU3NmEyMGUwYTdjYzcxMmI5Y2Y5ZWM4NTA0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNjYzYTQzMGI3MDBmZTEyZjVjZGFlZDJmNzNhM2FlN2UzZTcyZjUwNzBlYmE3YmExMGM0MzAyZDI5NmVhMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MWY2ZDkxZTU3NWVlNDA2NmYwYjE3NGUxN2MwZTlhNGI5YmE2NTNiYzM2NzQ0ZDg0ZWNiZTNkYmUzMDAwMDUifQ"
+        },
+        {
+          "resource": "repo://server/migrations/009_bots.sql#L7-L9",
+          "version": "repo-lines-v1:sha256:935ab35fabae5df34e71410be5a9aff11669ec47eafaa842590230ea98126889:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ1MDQwNWUwNTI3Y2VlNTRiMDBkMzRmYWE4MmQwNzM4MTY4ZTkyOWJmYmEwOWFjY2I4N2M5YmMyMGU4NjhmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDExMzZjOWQwMjkxM2MxN2JmNDc0YjdjZDg4ODlhMTdiNzdkY2I4ODk4M2VkMzAzYmNlYzNmOWFmYmI3M2I0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODAxNWU5Yzc1YTUxYzA4MGFlYjAzOWRhMmJhNTM4M2Y3ZmM1OTMzYjEzOGIyYjNlYTE3MzZiOTQzMDQ5ZWMzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/023_bot_keys_act_for_people.sql#L5-L5",
+          "version": "repo-lines-v1:sha256:d14ba03807c6833b130e007852016e21cdc2e80a9032318ac8d823de1c39160b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE0YmEwMzgwN2M2ODMzYjEzMGUwMDc4NTIwMTZlMjFjZGMyZTgwYTkwMzIzMThhYzhkODIzZGUxYzM5MTYwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE0YmEwMzgwN2M2ODMzYjEzMGUwMDc4NTIwMTZlMjFjZGMyZTgwYTkwMzIzMThhYzhkODIzZGUxYzM5MTYwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFkYzhhMjFmMTNlNGJhMDg0ODg5YzNjZmNjZmEyZDFlZGFiODRjYWJmMjU2MDdiZmFiYTZiZDMzOWY0MDc5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6fd51d876954dbb878e27cf6c84bbab",
+      "statement": "The api_idempotency table has the composite primary key (key_id, idem_key), and its key_id references api_keys with ON DELETE CASCADE.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/008_api_keys.sql#L16-L25",
+          "version": "repo-lines-v1:sha256:26dbfd5cf53455f5eb11962d01361cbe6fbea81ac4030b45329d1356b40e7610:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMmE3MzljODkzNGM1YzkyNDYzODg4YjAxZWEzYzEwZTZjNGQ2OWQ2NDRmMDkxNjFjMDM5MDEyMDI0YjMzMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNTAxYWE3NTAzOGJlN2JlYjBkYmZiMWU0ZTBiM2M0MWJkOWVmMjY0NzVmOTczMzg4ZWZmOWYzNjRjYjE3MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7140ad4fb4ce446f8c6cc46ddbd1ae60",
+      "statement": "Foreign keys are enforced in normal operation but switched off while each migration runs, and a migration that leaves broken references is rolled back.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L15-L22",
+          "version": "repo-lines-v1:sha256:231e33a8b3dd3167cd840c54ccb61736558978b28a2ccbaf411b1d48b60b3b9c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBiNjg1MDBmYmJiYTM4OWJkMzJiMjBhZjJkYjdlYmY5YzY0NDU3ZDgzM2JlN2EzZTBhNDQxMmYzNjgzMjk1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmZjZTIyZGQwY2Y5NTQxZDE2MDJhZDM4ODBjYzdkMjczMGUzNzExYzIxMDNlNTMwN2VjYWQ5Y2I0ODA0YjA2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhlYmQ3NzY2YTJkZWExMjU1NjExYmNhZDlhYmNjNGZlNThlMjBiYWRjYTUxYzc2MWQ0ZjEyMjYxNDMyMjhkYSJ9"
+        },
+        {
+          "resource": "repo://server/db.js#L43-L60",
+          "version": "repo-lines-v1:sha256:33dcd48d24aade2cb470b89e394ef189633975e24b93322051a7d1630524e54c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWQ4NTg1YjMwMzE1ZjI3NjA4ZTlkMThjMmU5YTcyNThmMzc4ZTg3NGM0MDdiOWUxZTA4Mjc0YjE4ODRiNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4ZTZjMGIxY2QwMGQ0MzZmMGVlZWRkMmJkYWM1NDYyYjdlZDg4ZmFiODM0YjY5Njk5MjM3NDViZmRjMGIxZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhN2Y5YTE5NzBmZjk2ODNjNzgxMjQyM2QyYzA5MGI5MmNiMjU5OWNjNGQ0N2M1NTM4ZjZkYTJhMDlkZWUxZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2f03060fb4349cab904fb524d7e4bde",
+      "statement": "Session, emailed-link, device and API key tokens are stored only as SHA-256 hashes, while an API key's first 12 characters are stored readable as its prefix.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/keys.js#L34-L48",
+          "version": "repo-lines-v1:sha256:e5cebb06622760b2b9db0d3eb25020111e04a182a5b5c362e24789f944b09786:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ODk5YTQwYTMyMDE2ZmYwMGRjODJjZDA4MTZjNDM4YTMwZTVmNGRmMzE1MjIwZDY3ZjM0ODkwYTlmNjkxNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNzc4YWJmYzE2ZThiMGUxYjNmOGNjMWI4YjAyNzg3NzQwYjNmNDI2OWE3MWNhMmVlOWQ3MWVlMzY4NzM5ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkNGIxMzc5Y2M2MDI2NTQ5ZDI0NWY1ODk3YzUwMDZjOTEwMWU4NTcwMTAzYzQ2YTA0MTE0NzQxMmMzOTViYmEifQ"
+        },
+        {
+          "resource": "repo://server/auth.js#L17-L33",
+          "version": "repo-lines-v1:sha256:9a80fabd0c63d153ab9275cace477e8ffd7f8f588674b415367371872cc3c858:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNGViODhlZTY5ZmM1MWNkNDY3MzMxNWZmMmI0ZDU4ZjU1OGRjNWE5MzAzMzg2NTJkMThjMTIyZTc5NDM0MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YWU2NzY1MzVkOGNlMDhlZTU2ZmFjZmFiMzdmNGVkMTBiOTUxZjUyYWY5ZWY2ZWQ2YjMyMjRmNTI1MTM0ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZDViOTFiYTU4NzVhMDNjMTk4NWE3NjFiZjdmMjU2MWI2YTQ2MWY1NzdmYzI4Zjg1MTYxYzQwNDVlMTM1ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxMTE2YzA1YzNjNDBlZmIxY2M0NDk1YzJhNGFkMjIyMzQ2YmVkNjJmNTFhNDRhZTgzN2VlMzJkNTE4NTVjYzEifQ"
+        },
+        {
+          "resource": "repo://server/auth.js#L55-L68",
+          "version": "repo-lines-v1:sha256:8b7642b3c17623f5fcd435c952ec490029f58cf482c7a37fad70df14edd8f196:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMWJjMDlkY2I1ZWRhNzFkY2UwY2Y1NTYyMTEwNDA2ZWNlYTVkODhmYmM5YWFiYzE1MDMxYjIxNWY3ZTQ4ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NTJiM2I5ZjZlNjdjYzE0ZWZhN2ExNGJlYTgwZmU4ZDExMzI1MTMwNzY1MDBmYTRiMGQ1NTY3YzZmMjU5ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZmU2YWU5ZDlhNDNiMGU0NTQ0Yzk1OGRmN2RiYTZkMTQ1YzU4ODZiMWYxM2U1NjJmMjYyMDk5OGNhMGU2YmUifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L61-L79",
+          "version": "repo-lines-v1:sha256:378218e9adea5c5a4c7bb3e55223d66041fc44d7e149c9413aa5e09066b04ab0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNDRlNzcyMGI0ZDMyNjRjMTJmZjJiMzBhYWJiZWU4MzFjZTg4NDc0MmU0NTE0YmI4OTgwMTFiOWEyMGQzMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MWI2ODlhMDZjODI2ZTUwZDcyY2FmZTM2Y2Q3MDdiY2Q4MDU2ZDc2ZGViMjc2MjY3ZmI2NjA3ZTkxZGYwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYjdhMjlkZGVjZmMwZWM5YzdkMTdmNzViYTRhMWFjOTUxZWVhMDA0MjcxYjY3ZjczMDI5MmViOTc4ZWE1NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ff4d7f9dd744274be8244b577f4aeab",
+      "statement": "Passwords are stored as salted scrypt hashes, and recovery codes as a JSON array of SHA-256 hashes.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/crypto.js#L5-L13",
+          "version": "repo-lines-v1:sha256:257fbc4cc6903dcb2aa06f07d216199487bafa6fe411d4202b8190de621829cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNkYWJiMmNjZDhjN2FiMTY1ZmQwMjIzYzZjZjZmZmE0YzY3ZmIyNjdlZWZkMDJiOWUwZWY4ODliNGFhZWFmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJlYmMxZWViZGM1OGE5Nzk0Yjc0YjM2ZjgyZTUyMWVhMGM2YTRjMzk2NWE4OTRkMTNiMzQyZDE0OGM4Y2MwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTg4MmFkMWIwM2RiNzYxZTVmYzA1NTRjZTNmMDc5Yjk2OTkyZWVhMzJiMTAyOGRhNjI1MWZmMmQwOWM4ZjU4YSJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L860-L867",
+          "version": "repo-lines-v1:sha256:634f391771c8de8b7e73b980e5a8b525f10b4c1a178c575c2fcf2c7fba203959:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIzZGY2YWRkMWI2YWVhYWEyOTJlY2FkOTk2NDRjNzg2YzYwNDkzNjUzYTNiY2E0ZjU4OTE4ZTBhZDU1MjdjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVmNjkwMDdhN2U3NWNjZGIyYzE5ZWZhOWQ5NWM0M2JmNzg3ZjMzYTJiOWM4MjY1YzRhNWNlNjQyZmU2ZGJlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FiOTU0ZjhiYzkxNTRkMTgxYjVmYjcxZjdjOGQ4Mjc4ZDdmMWI4YzNlMmQ1ZDIzY2RmZTcxMzg1NWY3NjAxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY2NDRhNmJmODllZTIzOGYzMGU5NDBlZDk4ODI3ODg2ZmU1ZGNhYjVhYTgxODM5OGM0Njg0YjQxYmY2ZWU0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_797b5d62600c48b08d9d155ffe14e4c2",
+      "statement": "TOTP secrets are sealed with AES-256-GCM only when SECRET_KEY is set and otherwise remain plaintext; startup seals existing plaintext secrets when the key is set and logs an error if sealed secrets exist without it.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L82-L87",
+          "version": "repo-lines-v1:sha256:986aa684db19c925ab0a2ee7d1e9f65f01473a195c1440a557354d62462fc286:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFhMWFjMThiN2M1OGJhOTk5NzI1NDgwZTlhNmE4MTdjMzZjMjE5NWIyYmQ4YzJmYWIxNGUzNzE4ODhhZmU4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFmYmI0NjYzYjhjMTFkOWM1MDk4NWNiYjEzMTJjMmU1Y2Y2ODE2NjM2MGE3MTUzNGQxNjQ5NmYwYzRhNTcyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY3Y2EwMjg3ZWU5NDRkNDA0NzhmY2M1MDNkMWQ0OTJmNTVkMGFmYmYzOGQ3ZTQyY2ZkZWJiZDIzYzAyZmMwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlkNGMwOTE2Mjk0NDAyODhmODA5ZDhhOTA0MjI5NWJkYTZhMzlhMTBiYTQxNmQ1ZTcyZGE3NjI0YjFmOWI2MCJ9"
+        },
+        {
+          "resource": "repo://server/lib/crypto.js#L92-L107",
+          "version": "repo-lines-v1:sha256:1ef1cd9e05c05a8a86f101f744830836d81e73e15c41189f02369383b4c8ebae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NDU1ZWQ2YzhkNDM0ZmMzNGI5YjQ5Y2E4ZmYzZjVlOGRiZjU1Yzg0YTk4YjhhNGM5ODZhMGZmMGFhYTE0NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZDI5ZjRlMTliZjQxZmIxODNmYmFjNGVkZGI1ODdiYzVmYTk0MjFiODJhZGVmYjc5M2ZlOWYzMzg2MzI4ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMzE4MDZmMDhlMDVmMmU0MjA0ZWE1NWViNzNkOWQyNDU0YzE5NGMwZmUwOGU1OTRjMjYyYWI2ZWE0ZjI1MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ZmRjOGI5MjE3MDIyNTFjZWI5OGUyYWQ3YzdmNjU5N2M0YmUyYjZkZDNmOTUzOTJiMjkxMDIxMTQ3MGRlMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f49620e24bd74ec6a31745f799ec1b92",
+      "statement": "TOTP setup stores totp_secret before two-factor is enabled, and totp_last_step stores the last accepted time step so a code cannot be reused.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/005_hardening.sql#L16-L17",
+          "version": "repo-lines-v1:sha256:f2b79d47ba6dcbb922b87ef157a38078635205dd80799376be90fa4ce9a38873:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMwOTE5M2U1NGNjNWE4NTk3MTMzZDUxNDAyZTNmNzE4ZGQ0MGUyNmFiYjVhNzk1NmNmMTJlODUwMzU5YzQ1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E4YWMyZjQ4NzUwYWFhOTM0OGJhZGIzYTZiMjQzMmEzZGVlYTdjOTRkOTg4MzNhMzJiN2U4OTI4M2M1ZGRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY0ZWMxZmVkNmY3MTgxNDc3Y2ExNDEwMjc0ZmY1NmY0ZWY4MmRkNzhmNDgzMzc5MTE4NmRkYzAwMWRiMTVlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY1ZTJkNTZiZjU2YzJlZGJjMGFkYjNiMWVhMjc2ODExMzUzMGNlODBlNGQ3ZGNkN2RmNWMwMjQxZmFhZTk5NSJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L843-L845",
+          "version": "repo-lines-v1:sha256:a2616f91963de3f768ac8c01746507d2c306e59d7e9cfcd1573b5d231e019028:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcyYWJkMDU2YzViZWVmYWQ0YTA0OWM2ZDg2MjU0M2EwZWZmZGM4MWM3MWIyZWMxOTI3MzkzOTdmYzBmM2YyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU2N2Y5NzgyNGRkYjM5NzcwMzIwMmYxMjQ4MTczODdhZDFmNjIzMGI3ZWQwOTA5NzgyN2RlMjhkNTM2OGM0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWI5MmU4ZWUyNmViMDFjZTlhYTI3ZGU3MGU2N2U1ZGUyYzI5ZWY4YzlmZDlhZmY1ZWVlYzNjZDFiMWVhZTY3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjI2YWExZjExNzJkYTY3OThhOTQ0MTM4ODExOGU1ZDBkZTY1ZDFjYTAxNTRkMmU3ZDUxMzJkNmJmM2FlY2FmNSJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L95-L104",
+          "version": "repo-lines-v1:sha256:355815028b73dcf5b13ba8a0ae9173e1308af85f576be1c8e033e76ce6511419:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZjdjYWZkZDg3NzA5ZDFiZDYwNDBhYzZjMmRlNDc4NjE0Y2NhNTUwMzc3ZWZjYTI2NWU4NTgyZjA2OTA0MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYmEwZGVjNmE2NDJkNWEyMGMxMWEzN2Y2NmY3ODJiYjk4ZWRkMzFlNjk0YjNhNzU5NWZmMzJhMGQ0OWNiZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5MTk0ZjAyODIzMjE1ZjAzNmNlMTUwY2I0MGJjYjkzMzM3OTNhMzM1ZDBmYTMyYWVlMmE1N2U3YjU1NDFmMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMzdlNjQ2NDNmMzIxZDVjOWFmYzQ2OWM3NDE3N2YxODliNTkxYmVlYTRlZTc5NDZhODBhYTExYTRjZDQ3ZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9433253013634b1b99ff25ae7589963a",
+      "statement": "Ten wrong two-factor codes for an account within 15 minutes pause its two-factor sign-in for 15 minutes, and five wrong codes in one pending session delete that session.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L124-L136",
+          "version": "repo-lines-v1:sha256:53ad710e214db56aa1955a783bc52f81f1ee4cc52f9f76efe42f714d26ecb641:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgzMTI2M2JlNjllNDVkMzlmYjQ0YjE2OTljNWY0NmY0ZjI5OGUwMTg0YzQ0N2ViYWVmNmZiMDczNjM0YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZTc5NDI0ZWY5YThlY2Y1ZGIwMzIxZmIwNTcwN2MzMDlhYjhjNzE4OWE1ZjRmZGYwOTI3MGNiNmE3MTcyMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNzA3NjBjNGE1NWYzY2I0NzE5NTNlNjc2NzZlNzdjYmFlMjQ0ZmVmYjVjNjgwMWJiMWViYjUyMGM0MWFlYWMifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L55-L57",
+          "version": "repo-lines-v1:sha256:766f5212e550f1c7ab8bf994c1e9bf842115fb9d08e07eb945a70c87d4478e0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU1NzYyODA2MjI5ZWE3MDA1NjgzNzM3ZTM2MTRlYzVmYTdjODNjNTFmNDkzNGNhYjU2YzE0NjlmMDQ5ZDhjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZiMTc4ZDAwNDBkYmU0MzJhODhhYmJkZTk3ZTIyYzM1MjE2MzE5MTYzNzI1ODEyN2FjMzc2N2ZkYjRlMjBkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTlkZGQyZDlmOWE2ZjkxZWM5OTE1ZWU1MzU3M2M3NDUyOGMyZjM4MzZhZThjNDZiMjA3NmMxZGJmOGY2MDdjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQxYjY4OWEwNmM4MjZlNTBkNzJjYWZlMzZjZDcwN2JjZDgwNTZkNzZkZWIyNzYyNjdmYjY2MDdlOTFkZjBmMiJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L600-L604",
+          "version": "repo-lines-v1:sha256:3e93ff1428c22d3a3d9bf6d13c2422acc8f4356e70a09d6c5bc70fd0871e7e57:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYzMmU4OTRlZDA5OGUyNzI1MjRlZDNhZTk5MDEzMzk0MWE5MjFjY2ViY2VjYmQ5YTA1YmY0ZTFhM2UxODFjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThiZmQzYTc3ZGMyYWU0YTYxZjdhYmQ0ZDQ0MGM3NTU2OGZlYjk2MDZhNWQwOWJmNTgxZjBjYjk2NzM0MjcyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM1MTZlMmUwYTQ4MjBjMjExMmI3MmE2N2E3Mjk2YjNhMjVhOGZhZTFkM2JjNzYzZTE4MWVhNTZiMGU0MDJiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RiYzAxY2VlYWM5Zjg1NTkxMjM4NmJjOTU5M2U2MmJjYWViNzZjM2M0NDQzZGI5NGYyNDRjOGIwMDkzNDE1YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6ea959f25d3496fabb6e45dd806f262",
+      "statement": "Bots are users rows with kind 'bot', no password hash, no verified email and an undeliverable bot.invalid address, and email-based person lookups exclude them.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/bots.js#L15-L17",
+          "version": "repo-lines-v1:sha256:ba3388c79c9a5872d52eb4d9855a5a6a8620c989a1c99d39e033988c5e1bf4bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNlMzY2ZDk5ZGMyZGEwMDk0MjY4ODYxY2M1MTNlMmQ2ODFmZDY5OWIwYjUxNTEzZWMxNzJiNmQxMzU3NzdiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJjYTVkZDRjN2IwYmUyYjc3ZmFhYzZiY2U3YzNiMTgwM2UzOWYyOGI0MWUwZGI1ZjcwNTY3ZWRiNDcwYWQzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VlMmVmMzQ5YjkxYTNlNWViODU3YmZiZTkxMWJkOTZiMjg4ZDMyZDRiZjhjZjA1NjQ0OWEwZDZlMWEzNDQ1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZmMWQ2NGM2MjVjYWQwZDU2ZWNmNWVkYjdiNTUwOGFlNzNhNDljMWU1ZmJiN2QxYThjZDAxYjAxZjZkODk5NCJ9"
+        },
+        {
+          "resource": "repo://server/api/bots.js#L64-L69",
+          "version": "repo-lines-v1:sha256:ebf424da567ba4f0b43d2a35a9446f3d70d84953f352fafe25e760689c59db10:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODk4ZDczODEyMDc0N2JhZTAxNmM1OGNjNGNhN2FjZWZiMmRkYWJiN2EzNDI5NGUzNmVlNzc0ZDE2ZTYxNjNjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJkY2QzNjA3YjhkMTJmNzU5OTNkMWE2ODYyYWQxYTkwMzkxMWQ4NzgyOWFkYmRmNTMzY2U1YmQ1NmQ4ZTE2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk5NjcwNTBiNzRjOWJlYzYxYWJiM2UzYzZkMmU5ZWFkZmJlZjNmZDI3MWEyYzQ4ZTVjNDkwMTA1NGZjOTkwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M3MjA4NjJiNmNhMmEzYzdlZmYwYzMyMzlmNjYxNDBhYzhhNzJmNWViOTZhMjVkYTEyOTc5OGQwZmQzMmY4ZiJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L145-L147",
+          "version": "repo-lines-v1:sha256:048b54b4d991194b8fe490e205d8ea48ae768e6a9c702fa12ca62a8d69f898cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3N2YyMzA0Y2ZlNGI4NzExYmE5ZDZjZjdjMzEyM2ZmYjc0YjA3OWQwY2M0NWFlZTg5OTkwYzdhYTNmN2Y1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NjY2E4NjJlNWI0NTAxMzYwNjQzZmEyZDIzMzBlYjE1Nzc4ZDMzZTg3NGRiMGE1YWVhNjM1MWY3YTEzOWFkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNlZjI3MDAxNzU3ZjI1NzIzZjVkNzk0OWM1OTI3MDUyNzE1ZmU4MjQwMzBlNDBkOTUyYWFmMzgxMDQ0ZGFlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRjODI3ZjNlYWI5ZmE3YWQzMjY0YWZmMjc0ZDMxNzc5NWM5YTJkNGZlNGYwMGMzOTYzMDQ3MDc2NjZiOTY1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c13fa1961d34ac691a051eb47267e68",
+      "statement": "Sessions expire 30 days after creation when remembered and after 1 day otherwise; use refreshes last_seen_at at most about once a minute without extending expires_at.",
+      "evidence": [
+        {
+          "resource": "repo://server/auth.js#L11-L33",
+          "version": "repo-lines-v1:sha256:6fe42b908f35bfd63d22b6b9dc48479ff6064f19e562f3d17bfc3b5ce53a9a48:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NGY2YmE2ZGUxZTUxOGRlNWEzYmZhMzE1MzZjMWMwNTk2NWNmMzAwNWE2NGIzNmE4YjI5M2RhMTBhNjdlNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YWU2NzY1MzVkOGNlMDhlZTU2ZmFjZmFiMzdmNGVkMTBiOTUxZjUyYWY5ZWY2ZWQ2YjMyMjRmNTI1MTM0ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MjE1ODRiMTIyNGNjNDNjMjM1NWVhYzBkYzFkMGJiYmZjNTlmNTkxMzI4N2VkZjU3M2YwMThjZDcyYmViMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxMTE2YzA1YzNjNDBlZmIxY2M0NDk1YzJhNGFkMjIyMzQ2YmVkNjJmNTFhNDRhZTgzN2VlMzJkNTE4NTVjYzEifQ"
+        },
+        {
+          "resource": "repo://server/auth.js#L86-L97",
+          "version": "repo-lines-v1:sha256:9a1efe2b7d79ba6d353b6b13e6eb441384da9d82d9d5f06f8ca2843fb47432fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YzM1MDJkMTA4MmRhNjE1NGI2ZTcwMTc1YTAxOGVlNGIwMjg4NDExMzE1NDkwOTFlMWFhZjA2ZTdiMzQyYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNTM1N2M2ZTA0YzJjYjM2MWI2MTBjZTA4YmIxNzM5ZjVmOWVkZjg5N2M0MzFkZjk4Mzg1OGY2MDk4ZDMzNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ODU4ZDFmZmY1ZGQ0ZjQ1OTM0OTU3ODAxZjg0Mjk1ZGY5ZmNiMTgzN2JiOWJiNmQ3Yjk1YzI4MDMxY2ZkNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YmIwYTBmNTNlOTRkNWQyMzZjNzMxNGRiYmQ3YWVkZDlkZGEwZGM5NTFjYWVlMTk1NjNhN2Q0YWY3NDllM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0e85f61f2c94d86beb237ac638fe54a",
+      "statement": "When Clerk is configured, startup deletes every session that has no clerk_session_id.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L89-L96",
+          "version": "repo-lines-v1:sha256:b821792b52450922424d0f6c95ccb89928220282a1d082ca403d994ac7263a4d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU3ZjM4Y2JmNzU5ODBlM2U2NDY0MGJmMGRkM2QzYzRkMTRhNDcxODhmZDJiNWVlZjNjMjg4NDg2NTBjZGUzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFkYTQxOTI1OWM5MjM0OGQ3YTk2NGI3YTVlZTg4ZTFmMGIxZjhjMWY1N2NkNWYxYzJhYWZlNDhlN2I3MzIyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTlmOTg0NDYxM2IzZjk2YjRiMzA0ZGJhZjJiOGY4NTc5MDIxMmMzZDg2MmFhOTllZmQ4ZGViYWFlMjIyOGQ5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f6861ea3954422d8bb8addcf37ef618",
+      "statement": "Deleting a session also deletes its push subscriptions through push_subscriptions.session_id ON DELETE CASCADE.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/006_sessions_devices.sql#L1-L5",
+          "version": "repo-lines-v1:sha256:fe90428ddd60533f5246abb43a1c3410c0cd9dfb63da6169854fb05c3c1c777b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdjYmNjZDkzZGIwOTAzMjZlNTBkYTJkMTNlYmQ0MWY2M2I5YmE1NzZmMzhhNjExNmZkODQ0MDY4MjVlZDQxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU0OTc0NDFiNzU3NzdhOGUwMzkwM2E0NTljNzUxZDRmYzc1NzhlNWJkYTEyZDE5NTlkMjcwNjU4ZWQ3YjU1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU5ZDg0ZDVmMTYwMDA2YjJmMGU1ZDNmNjhiNzJmN2U4OGQyNjgwZjYwYjA1ZTE4YjY3NzEwMzRmMmE4ZTVjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdfab189e47f48d69730e7b9d7b18528",
+      "statement": "Token lifetimes are 48 hours for verify, 30 minutes for reset, 14 days for invite, 30 days for join and 24 hours for email.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L49-L50",
+          "version": "repo-lines-v1:sha256:c8eadf81937fb53f23cfd30caf0fe06dcf5bd1fa8cf1637561e75380bfbc699c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMxYWVlZDRmZGQxYjM5ZmYyNjg5NTYzMmExNjdhYWI0YWE2Y2ZkODQ0YmJiM2QwNjY5YTg5NGIxMmE0ZDQ3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E0ODJhMDM5YWEzNGQwOTE4OWJjZGFhYjljNGE0ZWY4Njg1YzdlYmJjODc2MGRhMzQ5MzQ0M2FlYmNkODdhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU5OTViMGQ5OTQ2NjI2NmQ1NGIwOWQyMjNjYmYyOTM3ZDdlYmZjMjk5N2ExMjM4MjY4MDk4NjdlZjg0OWY0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkyNDFiNGE5YzdiN2Q1OGMwYzk3YzlmMmRiNDg2YjBhYjgyNTllODI0M2UzMGI4YjEzODYwYzczMTg2YjIzNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea774cb1aa8e448f8494c03841158e45",
+      "statement": "Invite tokens are issued with no user_id, while join tokens carry the maker's id and the placeholder email '*'.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L61-L79",
+          "version": "repo-lines-v1:sha256:378218e9adea5c5a4c7bb3e55223d66041fc44d7e149c9413aa5e09066b04ab0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNDRlNzcyMGI0ZDMyNjRjMTJmZjJiMzBhYWJiZWU4MzFjZTg4NDc0MmU0NTE0YmI4OTgwMTFiOWEyMGQzMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MWI2ODlhMDZjODI2ZTUwZDcyY2FmZTM2Y2Q3MDdiY2Q4MDU2ZDc2ZGViMjc2MjY3ZmI2NjA3ZTkxZGYwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYjdhMjlkZGVjZmMwZWM5YzdkMTdmNzViYTRhMWFjOTUxZWVhMDA0MjcxYjY3ZjczMDI5MmViOTc4ZWE1NDQifQ"
+        },
+        {
+          "resource": "repo://server/routes/workspace.js#L17-L35",
+          "version": "repo-lines-v1:sha256:315052f1588c4bd5306ae5179714fc9c23f45636a1fade026c38118cd14cbe06:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYzYzODZkYTE1MmVkMjgxY2JlY2ZlZWU3NjYxNDU2MDExMDE3N2MwNGRlM2Y3NjEzZTA3ZjRmZTcwYzNiMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDExZGVmZGZmOWRiYmU0NjU3ZWE0MDJiZjZiMGU1ZjMwNjBhMjdjYmQ2ZWVjZjdlODU5MGQ3OGM0NjNmOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkOGM4YmY5ZTZhNTFiNGZkNzc2NGNhMWYyZjdlM2UyY2VlNzUxYTZmMWM1N2I5Y2Y3MGY1NmQ3ZTc0ODE5YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3OTEwMTUxYTA1NmIwYTVlNjA1NjNjZWNhNDg1OTc5Y2RjYWU4OWNiMzZmYzU1MzIxODdmNGIyOTY4YWJlZTQifQ"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L545-L545",
+          "version": "repo-lines-v1:sha256:66d49b561018b840785d29be45d182060269671e10962e1cfdaae3168c94bb4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZkNDliNTYxMDE4Yjg0MDc4NWQyOWJlNDVkMTgyMDYwMjY5NjcxZTEwOTYyZTFjZmRhYWUzMTY4Yzk0YmI0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZkNDliNTYxMDE4Yjg0MDc4NWQyOWJlNDVkMTgyMDYwMjY5NjcxZTEwOTYyZTFjZmRhYWUzMTY4Yzk0YmI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFkMjAyYjBhOGVjYzFmYTZjMTMyZjE4NDY0OGU4NGM5NTFiYjYzYWUyNWQzZGZiMTg2YTM4NGVlYzJhZTEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdjNzRiNmY3NzQ5Y2M0YjYwMTk4MWJjOTZkNzczNTNjODQ5YWY3N2YwNTZmODlmM2Y1MDQxZDhmNzNkN2YyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9fbaeecb0254fbc9e20c4b2d88b2a21",
+      "statement": "issueToken refuses to create a token for a bot.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L61-L63",
+          "version": "repo-lines-v1:sha256:dd5f26164a2a6fdd5dd73845156545470a4897c2fa194a18f048395e81e859c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y0NGU3NzIwYjRkMzI2NGMxMmZmMmIzMGFhYmJlZTgzMWNlODg0NzQyZTQ1MTRiYjg5ODAxMWI5YTIwZDMxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhiYTgwNzQ0MDlkM2RhYmJkNDdiYjg1MDRhNGM4ZWE1ZDY3NjhiNzA3NjEwNDE1YTMwZjY2YzM0ZGJmNzEzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQxYjY4OWEwNmM4MjZlNTBkNzJjYWZlMzZjZDcwN2JjZDgwNTZkNzZkZWIyNzYyNjdmYjY2MDdlOTFkZjBmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGJmNzIzNmRkNzFiYjlmNGYzYmIzN2QzZTc4N2MyZTgwMDZlZGUyYmE4NWU1YWNlMGY3ZDkyMmI3ZDU4MTZhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5bf0d43d8e44fa1b353342faff3ec55",
+      "statement": "A join link works only while its maker is still an Owner or Admin; making a new link or demoting the maker retires existing ones by setting used_at.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L86-L91",
+          "version": "repo-lines-v1:sha256:7ee2b305e61f04b479240e7ad79d3a23981165b4d6d620488f0fbfa4869f1918:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM4Mjc1ZDgwZTkxM2M3ZGFiMjI0OTUwOTMyY2VmYjBhNTA0YWYzZmFkMzEwY2VmYTVjYzIxOWNiY2JjMDYxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Y4ZjdiNzRhMzcwZjRhZGMzMWNlMWI4MWQ4ZTljMDlmYjg5N2ZlYjdjNzA4YzI1NWVhMzgwMmRmYzg1MTUyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTkxOTRmMDI4MjMyMTVmMDM2Y2UxNTBjYjQwYmNiOTMzMzc5M2EzMzVkMGZhMzJhZWUyYTU3ZTdiNTU0MWYyMyJ9"
+        },
+        {
+          "resource": "repo://server/routes/workspace.js#L17-L22",
+          "version": "repo-lines-v1:sha256:8cd4cfe3411340050b8704f67044694fbc77a336ffb6c5ad7124ada8ddb9d6b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVjNjM4NmRhMTUyZWQyODFjYmVjZmVlZTc2NjE0NTYwMTEwMTc3YzA0ZGUzZjc2MTNlMDdmNGZlNzBjM2IxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ4YzhiZjllNmE1MWI0ZmQ3NzY0Y2ExZjJmN2UzZTJjZWU3NTFhNmYxYzU3YjljZjcwZjU2ZDdlNzQ4MTljMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM1MDA5MDU2MzZlOGJkMmYyMzZiMjJlZTdlNTIwOWUyYjZiMDE5ZWNlYzcwODE1NTk5MmY4ZTQ2ODEyNTg1YSJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L577-L582",
+          "version": "repo-lines-v1:sha256:09f6e70e2251146d49ca7303866ce3767f788a706a6af286dda1c955f02cead0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlmZjA5ZDllZjMxMTEwYTY0MTViOTI2MWQyNWIwNWQwNGQ1NGIxNjQyN2FlMjliOTQyZGJlYjdmMjk1MDc4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQwMTgxYmEzYWIxZTBlOWIxNGM4ODkwZDhmZjcwMzk4MDUyMDYzZjk0NDEwMmMzOTUwY2JlZWU3NzBlYjgzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQxMWM5MjNhYTU5NTAxZjM0YjBlMTc2Mzc4MWZiMWRlYjZiYjY2NWZhNGU2MDk2NGY2NTRlOGFkMzg5YjZjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_40a9301034454899941ccada6b1db10f",
+      "statement": "Device rows last 365 days and are renewed at each password sign-in after any second factor; a valid device cookie gives sign-in a separate failure budget from the per-email one.",
+      "evidence": [
+        {
+          "resource": "repo://server/auth.js#L12-L12",
+          "version": "repo-lines-v1:sha256:d29d8ec204006b847b0148bfcf1e2147d6a658010c0b8f807035862958de7606:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI5ZDhlYzIwNDAwNmI4NDdiMDE0OGJmY2YxZTIxNDdkNmE2NTgwMTBjMGI4ZjgwNzAzNTg2Mjk1OGRlNzYwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI5ZDhlYzIwNDAwNmI4NDdiMDE0OGJmY2YxZTIxNDdkNmE2NTgwMTBjMGI4ZjgwNzAzNTg2Mjk1OGRlNzYwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY2MTI5MWRlYzUyNmJlOWJiZmI4N2M3ZTI0NDFiMmEyZTNlZTVmZDRmOTA1MDIwZTkwYWM5YTQ5ZWExOTljOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE4NzA0Mzg0ZTgzOTg0ODM3YmE4YTlhYWRjZDI4MTFmMWZlYWIwNTFiNTZhYWNkNmZlNDViYmM5MzA2M2I5MiJ9"
+        },
+        {
+          "resource": "repo://server/auth.js#L46-L70",
+          "version": "repo-lines-v1:sha256:68049a437b1b06366bf41f0dbbea006db9579a5aafd9c0547490f8b5dd0db092:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NWEwNmMxNzQxNjMxYTFlNzVlM2MyYTU4ZTkwMTk2MzE2ZGU1MGYxMjE1ZTkyMzIwMDE1MWIwZjkwNDZkMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMzAyOWM1ZGFlYTkxYTg0NTI0OTM4NDE5NWI3ZjRmN2NlODEyMTc4OTUyZTMxNzcyMTdhNGQyOWJkODMyOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMWMxMmE5MTE4ZWM5YjUyYWM0YWRmYzdiMGVmMWQ3N2M3OTYzNTQ2ZmUxNjBjMzRiMzY2YzAwZjc4YzM3NzAifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L411-L436",
+          "version": "repo-lines-v1:sha256:2425f41de81ab23216cd5eafb42796f6a22f8debcb35f49e684055691b4da35a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMzZiMGI5ZjBjNjNmMGYxOWJhZDdlNTUxOWM2M2YwYWJkMTBhOTdiMzI0MDNiMGY5M2Y2OGJlNjdkNmQ3NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NmE3NmZkZjI3ZGUxOGU3OWRjNWU2MDYwOWIxOTg2MTg4ZDc5N2VmZWQ0MGJjMDUxMTlkMDM3MTlkNWZhM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5MDNlZjAyM2M4MTZmMjI4MDgwYTFlMmIzYzQ0NTQwMGI4MWM3YWZkODlhY2U2MjZhNzU4ZTRmOGRhNWVmYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1YzNlYThlZTYyM2Q2ZDYzMjA0Yzg5YWJhZDI5Zjg2M2ZkY2VlZTU1ZmZhNDhmMjU0MThiNzEzMTczNWM2MDcifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L609-L615",
+          "version": "repo-lines-v1:sha256:79d45c428e0eaf2b8d0c6a7a0ee1b7666867fe833c893a1ad1fabca01ea36803:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE5ZWMzYjBjN2UyMjUxYjM0OWRlZmJiMzYxYmFjY2U2ZGY1N2RlOWJmMmJjZDZlZTNkNTBhODcxZWMzZDA1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBmMjE1M2QyZDVhYTYyOThjNWE4OTBmYWRiNTYxMjc0ODIxMjllN2Q3OTAyMjI0YTY3NDdiMTkwZTY4MzRlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdjMGUzODdkM2FjNTU0NTUwNzg5ODk0NTk5NjVkOGVmMmU5ZDIzNmM0MmYzNWM5ODdjYzJlMzQxNTQ2NmNkMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f221fb2e5644e1aa1e60c9f458538f6",
+      "statement": "Password change and password reset forget all of the account's devices and delete both the person's API keys and the bot keys they created.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L674-L684",
+          "version": "repo-lines-v1:sha256:20363891f8f7eb1460127ac256d0d64443eb7fef5d568054d9f523dc75c17e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMTQyNmJlYzJkZTEwNWQyNWM2MjUwZGQ0MDUwNDA1MzUzODE4YzRkZGM4MjUzMDk1OGRiY2E2Yzg3ZmI2YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDIxZDQxODMyNzYyYTRkYzNmZjIzZmRjMTgyNzU2M2M0MDQyMDYyNzEwOTUyZDY2NTU1ODk4ODk2NTliZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMDkxMGZjNDUwMDNkMThiOTA3NzI3ODU5ZGQzMzBjY2MwOGU0M2IwNzM5NGVmODg0MWQ5YWJjMmIyOGVlMjgifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L706-L716",
+          "version": "repo-lines-v1:sha256:457e1a5e141a0543c9b189441bcfdf91a5a6997dc2e47deaaeccd04e74b33898:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MjgwNmI1MmE0OWU5Mjg1YTU5OGY2MWRkMWQ3YzI5OTZmYTNkNzM4MWQwNDE4ZjQxYWE2ZTU0NDk1ZDFjM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZjU3ZjNmZGYyNzQ2ODJjYzkyYzU3OGUxOTA0ZTU2N2Y2YTdmZmI4MDhhODIxOGEwNjIxYzNmZTUzMDA4MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5YTFlOTFmZTYzZWFlNjM2YzYzNzQzMWM4ODdkY2Y0MDY2NDIyNDQxZmM3MjA4ZGIyMjIxNmI3ZmU5ZGQwODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZTcxMDUxNzc0ODkxNTY5OWQ4ODNlNzViMjg5OGVhMDFiYWIzNzhkMjFlZTA3OWRiZjVlMGIwZWZhYTI0YjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3284e33d73794ff19f267d942042104b",
+      "statement": "Although created_by is ON DELETE SET NULL, application code deletes the bot keys a person made when that person is removed or stops being an Owner or Admin.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/009_bots.sql#L7-L9",
+          "version": "repo-lines-v1:sha256:935ab35fabae5df34e71410be5a9aff11669ec47eafaa842590230ea98126889:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ1MDQwNWUwNTI3Y2VlNTRiMDBkMzRmYWE4MmQwNzM4MTY4ZTkyOWJmYmEwOWFjY2I4N2M5YmMyMGU4NjhmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDExMzZjOWQwMjkxM2MxN2JmNDc0YjdjZDg4ODlhMTdiNzdkY2I4ODk4M2VkMzAzYmNlYzNmOWFmYmI3M2I0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODAxNWU5Yzc1YTUxYzA4MGFlYjAzOWRhMmJhNTM4M2Y3ZmM1OTMzYjEzOGIyYjNlYTE3MzZiOTQzMDQ5ZWMzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L287-L291",
+          "version": "repo-lines-v1:sha256:02bc4c69f461cd07475c12151420ba58ab3e97c08d0eaa4d088bd6ae7175216f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU0MDU5YTQwZTE4NmE4MDc0ODZjNDkzNzIwMTBhZDNiYmFkN2YwMTliYjA5MWZjZDdjZDE3N2JlYmQ1ZDhlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdhMDgxYThiYjYzYTFlZDk3ZmM4NzBlYjRhMTE0NWZlMTgxYTYxMmU5NTRjOTMxYjNhZTgwMWMzYjc3ODBjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNjYWNjNjI3YWZlMjcxMzI5ZjhjYzk4OTgxOGNlYmIwNTdmNDY5ZThlNTQzOGEzMjkxMWQ3Y2Y2NzUzMjlhMCJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L317-L318",
+          "version": "repo-lines-v1:sha256:ea904c145a3700a342ccd5a4fa60fee700562e08ebd806cc259b20582dc1f375:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOThiYmJiODQ3ZjUxNjhlNzExODIyNTMwMzExOTljYjU2NmY0YWRhOWZmNDdhZTkwNWU3NGJkN2ViMzNkYjM3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE4NGJjMGZhYjI1MDY0YjgxZGJiYjY4YmVlZDcwMDAyMDQ5ZDk5MGZhNDgxNTdlYzIxZDA5YmIzOWU4YTYwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JjYTdmMGE4NzNkNmU5MDZjZTQ2YjQzZWI1OGFmYjczY2FhMmJmM2Y2ZmYwYzdmMjc1MTQ0YTk0MjI5YzU4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRiZTdkMDllM2Q2NTk0NTVkMzJhZTllMTMyNTBkNTVlYjgzNjRmMDY1YWFiYTQyZjZjYTA0MDZlNThkMmYxMCJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L577-L582",
+          "version": "repo-lines-v1:sha256:09f6e70e2251146d49ca7303866ce3767f788a706a6af286dda1c955f02cead0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlmZjA5ZDllZjMxMTEwYTY0MTViOTI2MWQyNWIwNWQwNGQ1NGIxNjQyN2FlMjliOTQyZGJlYjdmMjk1MDc4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQwMTgxYmEzYWIxZTBlOWIxNGM4ODkwZDhmZjcwMzk4MDUyMDYzZjk0NDEwMmMzOTUwY2JlZWU3NzBlYjgzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQxMWM5MjNhYTU5NTAxZjM0YjBlMTc2Mzc4MWZiMWRlYjZiYjY2NWZhNGU2MDk2NGY2NTRlOGFkMzg5YjZjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fadc2c6c1e1c46f98404373d119bfd43",
+      "statement": "A key with acts_for_people works for other people only while its maker is an active Owner, checked at request arrival and again by currentAuth in write transactions.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/keys.js#L83-L106",
+          "version": "repo-lines-v1:sha256:cc9e313e6c0106d4dd303168e54d3e60e8839e7b20bbfe6fb066553fd7ae316c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZGEwNDgzNjE3YzIyM2QzM2QxMTU3ODNlMTkyYWVjODgxODNiOWYyYmE0MjFiNDQ5MTU4YWViYmJjYjVhMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkOGRiMTY0YWY1ODgwNjYyYmNiMzU1MGFlNDA0MjIwYmU0ZjYyYWFiNzZmYWFmYmZiN2U2Y2JjYmM1NTM0NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://server/api/middleware.js#L73-L81",
+          "version": "repo-lines-v1:sha256:a490df3d221e3b99950c194dac5b908a638d4bdbcee77d686b5fc83cab07cbfe:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRlYWU4OTUyMzFlYTIxNTQ2Y2E4M2VhYjkzMTI4YzZmMWJlODk2N2Y5MTJlMTc2MTUxOTQ4NDNkNTBmOGZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NhODgxNWJlYTMzNjViZGFlMjJkNzhlYmNmNmYyZTI2ZmVmNzgzNWJkMjA1YWY5NjgxOGUzY2E1ZjVjNjBiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDUzZWI3NTIxMzI1MDdlNGE5OWFlNjZkZDY5ZmUzZjJiMWJlZjZmMzM3MzgwZTYwYmU2OGMwZDJhMzU3Y2QyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmEyMmVjZmQwY2Q1MTU4M2ZiYWE3YTg2NGM0ODRhMzY5OWI4MzFkNmMxY2IyYjE4ZmM2MmNjOTFhMDMxMGUzNiJ9"
+        },
+        {
+          "resource": "repo://server/auth.js#L100-L127",
+          "version": "repo-lines-v1:sha256:1e4a3b22669a2f178e4752b5359f0ac3961d01c6c52525184eec75d4558650b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNWZjN2U2OTUyZDM3MmI3Y2YyNWNlYzJjYzFhN2ZjMGRmNGY1YzdmMDY1Njk5MTJkN2E0N2Q3YzFkNzhkM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlZjQyY2EzOGIxMDVhZDQzMGUxMDU1ODZmNjk5NzI5ZmE0ZTdhNjRlY2I1ZDIwMDdlNDk5MjUyZTU0NzYzNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNWY4NTBkY2U0NTI2YzA1Mzg3MGYzNGM3NWU3MmEwMDMwNjliYjU2OGIwNjY0YmNiMDU3NmE0Mzg3YTIwNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09444dbce292480892f5a42eaef35869",
+      "statement": "The idempotent middleware fingerprints method, path, represented person and body, replays a matching saved response, answers 422 on a mismatch, and tracks in-progress requests only in process memory.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/middleware.js#L103-L135",
+          "version": "repo-lines-v1:sha256:964d93efef94d225bbafd1dc3912cca0822a71af87e2b9d884648deb5855a3d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxODljNzY4YjM2YTVhOWMwMGJmNWZiNWEwMjA5ZTNkMDg0NjlhNDhlNjY5NWRiYmZkZjA2OWIxOWRmZDMxYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZWEzMDk5ZjgzMzA1MmFkZDFjOWQ2YzgwZTk3ZGRhMzEwNjlkNjQyZTE0MDQyZmMwZjMwZWFmYzc3NmI4OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3OWZjZjFkMDdjNmJhMjQ3OTA5NWMyMWI4YjY4NGJlZmM2NmJkYjNmMDY0MmNlZTI4OTBhMWViY2NhMGJiMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZWFmNWQ4MzA1NzNhM2EyYTI2Zjc3ODQ4MjdhMzFkYzRhMTVhZjYxYTJiYjgyMTUzMjg4Y2YwMzMyMjVmYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbec2a9a7f3744b3b7f2e00ed07acc60",
+      "statement": "Idempotent responses are saved unless they are server errors without a committed write, or the request's own key no longer exists.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/middleware.js#L133-L146",
+          "version": "repo-lines-v1:sha256:9fe4ea1d0cc7754fbd895fc66d0287916d4b6b0306b101f8452a25383aa1b09e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMmZjOTVlMDA5YzY4NTcyMjUxZWNhMGFiYjBiNjI3NDRmZDhmYmViNmY2NmJhNmNiNzYwNmQwMzM1ZGI4ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYTc4NjRhY2E3OGU1OWVhNGU5YmVlMzkyZmQxYWY1ZmJkYjVlYmFiOTEzYjliMTU3NWVjNGQ3ZjUyMWE5ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_480971df3ffd4ce9af6618f7d87aecec",
+      "statement": "users.id and members.id share a value without a foreign key; bot creation writes both, sign-up writes both in one transaction, and session and key resolution reject a user without a member row.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/bots.js#L63-L69",
+          "version": "repo-lines-v1:sha256:3211cf595e7db007ea941e04cb5d8ba65b933235cee20087fcf415b258ab7972:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljZTMzMTlhNzAzOGU1Y2NiZTg0ZjU2ZTYyZWM0ZTQzMmY2ZWQwZDcwYmQ0OWY5MjlhYmMwYzMzNDNjOTBjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJkY2QzNjA3YjhkMTJmNzU5OTNkMWE2ODYyYWQxYTkwMzkxMWQ4NzgyOWFkYmRmNTMzY2U1YmQ1NmQ4ZTE2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFhNjFmYzM1ZjU0YTk3NGQzN2U5MjI2ODJiYjQyZTBhNDcyNTYyZjBiOTg3NDgxOTM4OGNjNDNmNWYxNGJiYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M3MjA4NjJiNmNhMmEzYzdlZmYwYzMyMzlmNjYxNDBhYzhhNzJmNWViOTZhMjVkYTEyOTc5OGQwZmQzMmY4ZiJ9"
+        },
+        {
+          "resource": "repo://server/api/keys.js#L73-L75",
+          "version": "repo-lines-v1:sha256:c8712b56f2b0c101fb92229479b296c51122b0cde10a41f9230a16a3a1c12747:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODVjYzZiZTRlYjQyN2ZiN2EwNDA4NjE0ZDQxNDM1MDE1NWU0YTFmN2Y1ZjMyYzU2YzcxODc4YjA0MmUyOWEyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE2YzNjYWEzMGVkNDZhMjM1ZWYwZDE5YzhhODBlNzkwYjA4NjkzNWM0YTYwYTg1ZmJjMTc1MzdjNjc1NjdiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWUzZjI1N2E5NmY4NmY3ZGIxMzY4NDUyYTYxZTA4ZWY2NmE5YTdmZjk3NTNmNDdjNDhlM2Q2N2YzMzk3YzdjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdkMDI3MmNlNjRjOWY1NjQ5NGI1MzBmMjQ3NTE2ZDdmZTQ2ZjkxNDU5MDQ1NTc0MjJjMjI0MThhMDc4NGM3YyJ9"
+        },
+        {
+          "resource": "repo://server/auth.js#L91-L93",
+          "version": "repo-lines-v1:sha256:26577f372581b0b184618c4dec4c0fa174443e4a744ace6cd799d2c0dd528864:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBiYzE0MzJiNGExNzVhYzY5NTI2YTk4YTc1N2VlNGIwMjM3Mjk4MGJiMWRlNWFiYmFmOTkwMDI5ZjU1NzNlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRlZjgyNWNhOTc1MGIxMTYyZWY4ODE2ZjY1OTkxMmFjNDZlNjZhZTcxYmFkN2ZhNmUyZGFkM2JmOWRhZjgyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGMyMTJkOWQ3MWQ1NWYyOTgzZjZhYTU5N2E4MjhlMGExNGY2NzA4NWY4ZGQyZGM0ZDRhNzNhZTZkMDMyMzdiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY2MThjOWFkMWJlMWNiOGZkNDk4MzNiZjQ4NDc4ZGQwYzRmZTAxMmEwZTFhNzg3MTc0MmUwMGEyZTcxMzQwNSJ9"
+        },
+        {
+          "resource": "repo://server/migrations/001_init.sql#L3-L5",
+          "version": "repo-lines-v1:sha256:261bcf9ead5a8cd4c378caa31b6a861247e62127647ea55db8335e08796a58b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFlZTk3ZjdkMTk4ODI5NjYwMGQzMDVmMTYzODk0NDI5MzViNjhjNGJhY2VmMzdiN2RmMTIxODFlN2Q5ODA2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAxMDhhMzFiM2IzNzEyY2IyOWEwNjMxZjljZDBlNmExZWUxNGE1M2ZjNjYwYWQ0NzUyZjZjZmIxZDgwMDI4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU3ODg3YTliM2EwNWNiYzU2ZmQ4NzA4Y2U1ZGI0ZmE5NWYyNDQ3MmE4ZmNkNGY4MTI4NGQ1YjY2NzIyMDczZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQzMTZkNDcyNDBiNDE1N2M4ZGIxNTkxYjA1MjllMDkwZTdhZDhhYzZmODBkNjNkMmI0NWI1OWMzNjNhM2ZjZiJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L325-L336",
+          "version": "repo-lines-v1:sha256:49f7f98bfe2fbcee8947d82144cf8f55ac8dac2e7ce993c6ec20bdffa1a16222:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhYjY5Nzk4NDJlNzFmZjlmNjk5ZTc4MjRhM2Q5MjRhYmU2NWEwMmViYmRhZWQ5ZWE3OWZkZTljMDlhNGEzYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ODc5NDhkMDUzZTA0N2MxZTlmMjBlN2I5MzA0MjlkZWJlZTZkY2EwOWRiODA0YzU3NGI0ZDYwMDkxZDk0NTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a64d6515d7994ad8b3114887ba4a95da",
+      "statement": "Removing a member deletes the users row and retires unused auth_tokens that match the member's email or user id, since auth_tokens has no foreign key to cascade.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/005_hardening.sql#L2-L10",
+          "version": "repo-lines-v1:sha256:f56120f874f30963b3a922f758be86db6b1fc23150ec52da085fb107a13ff0ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYzNjAxMzNkZDQ0YTE0NWU3ODY1NzY3M2Y4MGM4YmEzYmFjZDhiNWM3Njk1NDNlMjY4ZDFjNzg3ZDViODY3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFkMzE5NDgzN2YxMTk5YjRhYWNlOWRjODJiZTM1MjJiNmE4ZTVmNDIxNGVmODJhNTM5MDBhYzU5NzRhNjdjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGU3NTg0M2RlZWFkYTAzZTg1ZWU1MDFhNDYzNDBhOGMxYzI0YzFhNTUxZmI5ZTViYjNiZGI4ZWEyMmU4OTM1YSJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L317-L320",
+          "version": "repo-lines-v1:sha256:aeb054fe2c7d4f22b475c8c6bb6858f174e1b4b8c1503a358d73de106d233aea:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOThiYmJiODQ3ZjUxNjhlNzExODIyNTMwMzExOTljYjU2NmY0YWRhOWZmNDdhZTkwNWU3NGJkN2ViMzNkYjM3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZiMDI4MzkwMTAwNGFhNzA4ODlkYzBlMzVkMmM2NjBjMjM3NGEyNTRmYjk0MmQwYTAzZTFiNjdmOTJkMmM2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JjYTdmMGE4NzNkNmU5MDZjZTQ2YjQzZWI1OGFmYjczY2FhMmJmM2Y2ZmYwYzdmMjc1MTQ0YTk0MjI5YzU4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFmMjc2NmJlNDlmYjE0ZmE3NmY2YzI1NjkxYmI2NjlmZDM0NWZmZmY5NmM0YzE5N2Q0YTNlNzQ0M2FmNWNhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a2af55f09c24340b712271fda3347fd",
+      "statement": "Housekeeping runs at startup and every minute, deleting expired sessions and devices, auth_tokens more than 7 days past expiry, and api_idempotency rows older than 24 hours; it does not delete expired API keys.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L38-L49",
+          "version": "repo-lines-v1:sha256:fb429270fc3adf8b323dac6beb73eaf4945ebf601267a3c3a77cf53323a8a3a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOWM2YTJmOWViNTFhZGRjYzBmZjNjYWE5NzkwOTJiNTEwNDM0OWI0YmMzZjk5NThkZGI5NWE1N2Q1MTJjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyZjc3OTQ0ODc2NDU3OTMwMWI4ZTI4MzljY2RhYjk4MmMxZWM0ZmE1YWZlZjYzYzVkZmE1ZGJjYjJhYmUwYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5MjUxNWI0NGYyMjFmMWI2NmVlODhiNzFlMjBlMTQwMjk3ZWJhZDY5Zjg2NGVkY2Q1NmZhODZlMmNiZDRiMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMmU1YjBiMmExNGU2MDMwZDNmZDUyMDBkYjg3NGYyM2FkZTA3YWVlOTFiZDlhNzE3ZTE1ZjBlZGNmNWYxMWEifQ"
+        },
+        {
+          "resource": "repo://server/jobs.js#L88-L101",
+          "version": "repo-lines-v1:sha256:76296ef6e0011489254ebad6e5f4845ea17678c6e84a1f5c087a21dbc666d1ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MzMyYzMxYWEyMzIyMjI3NDk1Zjg0OTMwOTFjZTQzOWQ5MTc1YzcxZGE2NjcwODI3ZDQ3YjA3NDY5ZTM0OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwZGI5ZGQ2MzQxMTYyYzg1Y2UxYmQ1MTI3YTYwNzU3NjI2MWViYWMyODRiZGE1ZjBhMTc1ZjRkNWRiMzc1N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3bcaae82be04dc6b1de658722bf4646",
+      "statement": "Migration 019 changed only data, deleting bot keys whose creator was gone or no longer an Owner or Admin along with their saved idempotent replies.",
+      "evidence": [
+        {
+          "resource": "repo://server/migrations/019_bot_keys_follow_admin.sql#L1-L14",
+          "version": "repo-lines-v1:sha256:092afd42d8354d8da6e4e8686e58e371a2a0d7ece39b417baf7b2eeb1a905e39:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZGJiNDA2ZjE0MjM5NTIyNWJjOWY2NWUwMjUyM2U4OGNlZjNkMGM2MzcyNTFhYjEzYTdkMTFiMDAzZGVlYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhOTMzNGM3ZWE0YWMyZTU3MTFkNzBjZjZhM2Q0YTY3ZDM0MWIyZWQyNTdjN2NlNDg4NTNkN2FiYmExN2RiMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1227c4d8d5b741b2a0e07bfad4067578",
+      "statement": "When Clerk sign-in matches an unlinked account whose email was never verified, one transaction clears its password hash, TOTP state and recovery codes, deletes its sessions and its own API keys but not bot keys it made, and retires its unused reset, verify and email tokens before linking it.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L499-L515",
+          "version": "repo-lines-v1:sha256:cbbce324e8676733c6d3fccb7c09e61839d6c922dbac8ee928ad096a83e897d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYzNhYTI0YzExYzJkYTVhNjAxZjRhMmY1ODJlMmFjYmRhYTQ5ZTU5NDhmZjUyNDBmZDgxOTc0YTFlNWJiODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjU2MzU0NWJlZjRhNDFjOTdiMzA3ZjYzZmMxYzZmM2YyNGMzNTYzNGM5ZjZlYjA2MTRmNzc3MzM0Mjg2YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZTIwMGM0YzFhNmUxNzIzMGI2Nzc3ZDc3NmNlNDVkNDZhMmE0YjU1YTU4MGRjNGMxZmU2ZWU1NjI5YWM4ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4Y2RiNjA5YzRiNGM5ZmZiNDY4ZjQ0MzY0OWExM2FjYTk3YWJlNzNlYThiZWJiZGIzMGRlZjE5MGY3MmIwMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19fecad270854222933939d43e70fa73",
+      "statement": "An Owner's two-factor reset (POST /api/members/:id/reset-2fa) clears the person's totp_*, recovery_codes and tfa_* values, retires their unused email-change tokens and deletes all their sessions.",
+      "evidence": [
+        {
+          "resource": "repo://server/routes/auth.js#L113-L122",
+          "version": "repo-lines-v1:sha256:d0895bf961253dfaf5fbda0300d9695599f49fd5c4715bfbedbf92053ef5b723:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZThjM2E5YjEwYmQzZjRjODlmMWRlNzMwZDMwZGQ4ZjViZDk1YWNiY2IwMGE5NTFmNzZhNGFmNGViM2RmYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MDUwM2M4NTY4MzNhMGNmZmYxYjQ1ZDlhZjkwOTEyYzFkYTMxZjk4MDI2MDFjNjAwMWFjNTZmZTNmNTcyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZjk5ZDVkNWIzMmFjZjBjMzdkOWZkZjc2MmZmZTMwZDc2NGJiOTE1NmY5YWI0YTViNjgzNTFiNzdlZTc2MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4YzhkZmE4ODEzNjkzNmQzNzU1NDQ4MDI2MTJkMDAyNTY5MDJiN2VjNzY3NGVjNmE1OTRhMDYwNmNiNjc1ZjMifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L139-L143",
+          "version": "repo-lines-v1:sha256:334cd4f3eb708cf3844560dd7d1e163b04fe2ce45a5cdbdc860ffdd662cd9948:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQyZjJkNjZiZDNkNDczNmQ3ODM5ZGEzZTYzZmNiY2YwN2Q1M2Q4NDBkZDI5ZmE5ODFjNTYxYWE4Y2IxNjZhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUzYzQzMWM2Y2E3OWYwZWI0NDM0ZjhkNmY2YzQ1YzZhMDA0ZjIxNjRmMDVlODU4NjBkN2EyZWQ1ZmEzZmNmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQwYzViODIxM2Y0MDMxZGVhOTk2ZjNhMDJmZGJhZjZmNGVmNGY3MGM0MzcxM2UxYTUwYjM5Yjg4ZjI4ZjM0MyJ9"
+        },
+        {
+          "resource": "repo://server/routes/workspace.js#L116-L147",
+          "version": "repo-lines-v1:sha256:61384f6c2c508b4a16c0753bb8da5d110ab242a4208f989859f3299151bf0c9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZTEyOWMzMjMxZGZjODVhN2JjYTllYzU5ZGM5ZmQ3NDc1OTI0Mzg4ZmRiN2E0NGZlNDkyNjA1ZWE4ZmMxMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYWI0NzczMzhmZjFiMzg2NjMxZWEzYjg0MDM4ZGVkMjc2YWEzYzkwNDZkMTU3ZjQzZmVhNmI0Yjk4YTU3NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4OTIzMTU4NGYzMWZiZDFhNTFiN2QzYmVmYTY0YTZlNmMyYjhlNmQzMDRjZGE5ZGI3MDdlOTUyMTI2OTA4ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f79e0c30df714ffcb8240260098c3801",
+      "statement": "Device rows are created only by a completed password sign-in, after any second factor, or by a password change; sign-up and Clerk sign-in create a session without a device row.",
+      "evidence": [
+        {
+          "resource": "repo://server/auth.js#L55-L70",
+          "version": "repo-lines-v1:sha256:1b464c87516a6e4a698d7b8a7d7ffe72a92c64afd232d27c37e3ddf515f0ac08:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMWJjMDlkY2I1ZWRhNzFkY2UwY2Y1NTYyMTEwNDA2ZWNlYTVkODhmYmM5YWFiYzE1MDMxYjIxNWY3ZTQ4ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NTJiM2I5ZjZlNjdjYzE0ZWZhN2ExNGJlYTgwZmU4ZDExMzI1MTMwNzY1MDBmYTRiMGQ1NTY3YzZmMjU5ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMWMxMmE5MTE4ZWM5YjUyYWM0YWRmYzdiMGVmMWQ3N2M3OTYzNTQ2ZmUxNjBjMzRiMzY2YzAwZjc4YzM3NzAifQ"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L358-L358",
+          "version": "repo-lines-v1:sha256:9122b2795da4411edd91b891f9b6a208bc1f9286641d6574aab6f1113d93980a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEyMmIyNzk1ZGE0NDExZWRkOTFiODkxZjliNmEyMDhiYzFmOTI4NjY0MWQ2NTc0YWFiNmYxMTEzZDkzOTgwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEyMmIyNzk1ZGE0NDExZWRkOTFiODkxZjliNmEyMDhiYzFmOTI4NjY0MWQ2NTc0YWFiNmYxMTEzZDkzOTgwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE1N2IxNWQ2NTgyNzFkNGUyNzM2MDg4YWUxNDJkYmM2MzZhMTkxZWI4ZjZjYzdkZGY0MmZmOTkzYWUxM2NkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzE0NmI5ZTI3MzkwMzlmZGJmYzRjMTJmYjhmZGVhZWEyZGVlZWY3ZTY1NWIyODY4ODkzMmUzN2E2YTgzMDg3MyJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L432-L437",
+          "version": "repo-lines-v1:sha256:3b3706ebf167e6946d8136344f797428f831720dc5de69fe2c2c2fdfc5e95f6c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMyOTI5NzkwMDU5ZTA1MDk5NmVjYmJkNDJkMzlhMTQ3NTAxNzBiN2RkMWY5MTkwZDU1MWNjMWIwMWM0YjBlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQyYmYxMzdjZWI4ZTY0MGM2OWU1NDE2MzhjODM1ZmU1ZDNjOTU3N2ZmMjI5NzdkNjIwMjE5NDc2N2E0N2NjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkxYjQ2MmIyZWI0YThlNTNjMTFhZjEyZGEwODRjYmQyNTc4M2M1YzU2Y2Y0OWRiZTY1YTY3MDIzMWUxODc4ZSJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L530-L532",
+          "version": "repo-lines-v1:sha256:02b4e24bf65707985da4967f50353b3e5170bbd3f74e810175b441373f20e6c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmYTFhMWIzYWEzNGJmMjZkMDMyZTdlN2MxZWFhYzUwNWU5NmIwNmZjM2ZiYzVjMzRiZjk5Y2Y2OWI2NDBmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAxZmI3YmU3Mjg1MzAxZGM3NjdiYWU0NmIwM2YxYzAwNTRkYjllMjYwNGM3YWM1NzhjMWY4ODI3OWQwNzc4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM0ZGY0ZTk4NDk1ZmRjZDA1YmQyNTZiYzY3MWU1N2E4YWEzMmFiY2E0NmE4NTZiYmJiYWY3MDhkNzFhNDhhMSJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L608-L615",
+          "version": "repo-lines-v1:sha256:6320af1dff58cd89d4e875f65b84e80aa02c1836ce9cff8741c66d35cfe7b264:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZiNjRlNDRiZDUxMDAzZWU3MzQ0NmQ3ODQ2YzYwZjIzYjJlYWNmY2E4MzM0YjA0MmY2OWQyNTgzOGNjZmYwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RiYzAxY2VlYWM5Zjg1NTkxMjM4NmJjOTU5M2U2MmJjYWViNzZjM2M0NDQzZGI5NGYyNDRjOGIwMDkzNDE1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdjMGUzODdkM2FjNTU0NTUwNzg5ODk0NTk5NjVkOGVmMmU5ZDIzNmM0MmYzNWM5ODdjYzJlMzQxNTQ2NmNkMiJ9"
+        },
+        {
+          "resource": "repo://server/routes/auth.js#L716-L716",
+          "version": "repo-lines-v1:sha256:92f57f3fdf274682cc92c578e1904e567f6a7ffb808a8218a0621c3fe5300822:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJmNTdmM2ZkZjI3NDY4MmNjOTJjNTc4ZTE5MDRlNTY3ZjZhN2ZmYjgwOGE4MjE4YTA2MjFjM2ZlNTMwMDgyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJmNTdmM2ZkZjI3NDY4MmNjOTJjNTc4ZTE5MDRlNTY3ZjZhN2ZmYjgwOGE4MjE4YTA2MjFjM2ZlNTMwMDgyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZmMWU4ZWFkYjJhYjhkMDc4OGVmZDE3NjVjZDcyMGMyZTFkNDI2ZGFkMTBjNmI0NGRiYjc3ZmMyODg4ZDczYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGJlNzEwNTE3NzQ4OTE1Njk5ZDg4M2U3NWIyODk4ZWEwMWJhYjM3OGQyMWVlMDc5ZGJmNWUwYjBlZmFhMjRiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ca5c931c4a5492dab7bae196ed4b9a8",
+      "statement": "Bot keys can also be revoked through the public API: DELETE /api/v1/bots/{id}/keys/{keyId} calls revokeKey, which deletes the api_keys row.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/keys.js#L65-L65",
+          "version": "repo-lines-v1:sha256:22a5dce0cdb9a093c2d225b17aaf6fa2c20aaf9d4ea4edf73384ecedd26ebb98:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJhNWRjZTBjZGI5YTA5M2MyZDIyNWIxN2FhZjZmYTJjMjBhYWY5ZDRlYTRlZGY3MzM4NGVjZWRkMjZlYmI5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJhNWRjZTBjZGI5YTA5M2MyZDIyNWIxN2FhZjZmYTJjMjBhYWY5ZDRlYTRlZGY3MzM4NGVjZWRkMjZlYmI5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTU4MDNkNDU1YWNlMDI0ZDZiZGJiYzQ3OGM1ZWY2YWJjN2ZiMDBmMTA3MjdiOWYyNTQ5YTEyZTYyYWQ1YWM3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVkMWQ5NTJlMmJhNTg4OGEyODg5NzdkZWIzMjgyMWI3ZDMxZjA3NjUxNTI4MmQ0MDY5OTU4NGQzNDg5ZmEyYSJ9"
+        },
+        {
+          "resource": "repo://server/api/v1-more.js#L1010-L1023",
+          "version": "repo-lines-v1:sha256:1c9b5d7cbb8279109752cf6c347258acdfaa53510c972b19a419298b3b047e0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNWM3NWZhZTQyMGFjOTkxYmQ5NWQwY2FmZGM4YzA0YjAyMzRlNTg2MDI0Nzc0ODAxNTcyZTcyMzNiMTBmZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MzNjNzYxMDE2MTdhZjJjZDM0N2ExY2M2NWQ1M2U4MzdkZDBjN2FlMDgwOTkyODQ4ZmRhMmUwYzE2MTcxYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MjE5YTAwODA3M2YyMTlhODZjNDkzOTkyYmVmNzgzNDRhMzZjNzE4MzY5ZWY2ZmIyNzI3MjFjZGIyZTM4ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_811aa2edddda41d9ab7a551cf89b45b8",
+      "statement": "A person or bot can have at most 25 API keys, enforced by the key routes counting existing api_keys rows before inserting rather than by the schema.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/keys.js#L13-L13",
+          "version": "repo-lines-v1:sha256:3cb54dfd84784d5479f24b865f7613edc9d1735ca07cd8ee16b75bdd023f9cfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NiNTRkZmQ4NDc4NGQ1NDc5ZjI0Yjg2NWY3NjEzZWRjOWQxNzM1Y2EwN2NkOGVlMTZiNzViZGQwMjNmOWNmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NiNTRkZmQ4NDc4NGQ1NDc5ZjI0Yjg2NWY3NjEzZWRjOWQxNzM1Y2EwN2NkOGVlMTZiNzViZGQwMjNmOWNmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTgwNTBmOTk4NzQyNjM3OGVkODg1MWJjYzllNmM4NjliZTRmYjg4YzA3NmI5MjBmN2QwMmJhNTFhMjg0OGFjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhhMGQ1MGY2OGRhMmJjZDI2MTUzZjRlMzZmZWFmYTE3OWM3ZjIzZmQ5MTQ2MmJjNzgyMzUzYmNjNDE5YjNjZSJ9"
+        },
+        {
+          "resource": "repo://server/routes/bots.js#L83-L84",
+          "version": "repo-lines-v1:sha256:49b13be7bd5bb038db94ca26ac6b4a88b769da35ef420d59a9f4c251f8ab1d27:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ5NWVmOTIzZjU2NDAzM2NmNDAwNGI5MTg3MTIyMGNhMmRmZGVhMDZlNjI5YzI0MjcwY2MyM2RlYmUyYjNmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDIyYTdmZTBmMzUzMTQ4MjMyNjE4ZjZiM2I3YWVhZWI1NDQ4ODY5YzRiZjJjNTMwZDhmYTI1MWFkMjhhZTc4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg2OTU0NzAzNTVkNzE5YjRmYWFmYTkwOGZiNmZmZTllMmQ0NDJlM2JlZWNjZmNlMDEyNjUxY2UxNGQyN2EzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVkZGQ1MmVhMWNhMmM5NTZmZGMxMGFkOTljNTI5MDU0ZjdhM2I0MDU3NGRhMGQyYmQwY2FlNzk3MTUyNTc4YSJ9"
+        },
+        {
+          "resource": "repo://server/routes/keys.js#L40-L44",
+          "version": "repo-lines-v1:sha256:7091efd197f4feb6bd060063d14edeb1dc9b62f32f2a9fe8454adf29cad45c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFiZDIzNDBmODA4ODc1NzE0YjFjNzU3Nzk3MjcyNTI1MDk2NTAxYTBlYTk0MDgzOGY1NzU4OGM3ZWY1ODQ2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhlNDA4ODI4MTc2ODM4ZjkxYmM3YzM2YzJjMGQ2ZTFlMWRkNzU0M2QxNTAyZjM3M2YyNDMzMGFlODM4MjYzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGExYzAwZjE0NWY5NmYyN2UwZjAwN2NmOWQxMjU1MDg5ZDUzMTI4YjYzMzRlZTFhNTNjYWI2ZTA1ZTQ5NTBmYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a48bd93c136a45859f084c9a6dc29f19",
+      "statement": "A workspace can have at most 50 bots, enforced by the app and public API routes counting users rows of kind 'bot' before creating one rather than by the schema.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/bots.js#L13-L13",
+          "version": "repo-lines-v1:sha256:d901ec247ceca0552e4a7cae9df8dd9c9c11cff501c3f1a57a6b457a0b6c761d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkwMWVjMjQ3Y2VjYTA1NTJlNGE3Y2FlOWRmOGRkOWM5YzExY2ZmNTAxYzNmMWE1N2E2YjQ1N2EwYjZjNzYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkwMWVjMjQ3Y2VjYTA1NTJlNGE3Y2FlOWRmOGRkOWM5YzExY2ZmNTAxYzNmMWE1N2E2YjQ1N2EwYjZjNzYxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMxMTYxYzI2ZDE2MTVkMWQ3MmU5ZTVmZWVkODgwMjRjMzA2YjEzMTE3MWJjZTgxOGM0MjE0YjY2ZTAxOGRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTcyYzZlYmYwN2Q3ZGFjMjMyNTJhNWE0OTc2Y2Q1OTAyNTZkOTY2ODE1MzBhMzViZjllYjdlMjIwNTcyYTNmMyJ9"
+        },
+        {
+          "resource": "repo://server/api/v1-more.js#L970-L972",
+          "version": "repo-lines-v1:sha256:dbf4f0619a63973eff0211fce79841e05442c20531fc8815e9cfbb20a1c851e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRkMDc4Yjk3ODFjNDQwYTZmNDMyMTkyMDc3NzczNzU5YzQyNzU3MjVmZWVjODZkMDNmNjY5ODIxNTRiOTI1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJlNmRkODJkZDhhMGZjYWYwZTVhMWY1NDIwNjIxOTE5ZWFhNTc1NDgyZDQ3OWFmNThjOGI5ZWY0YjY0YjE2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJlMGQzOWFhYTVlYjVkNjI2NGNiYzVjNzk2NjMzN2Q3ZDI2ZGI4ZmE3M2I4ZDZlY2EwNjJjZDYzZTVlOWM5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQ4MGNhZWM4MjUxM2Y5OGFjNDZiZDVmNjI1ODNjNmNhM2RkOTIwZTg5Y2JjZDk1YWNiNjYzZjM3NjRkNWJhZiJ9"
+        },
+        {
+          "resource": "repo://server/routes/bots.js#L97-L97",
+          "version": "repo-lines-v1:sha256:872d0e3212e6bd4c3974e887de0fa10f22c15de9698899699a57af885e6e1c01:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODcyZDBlMzIxMmU2YmQ0YzM5NzRlODg3ZGUwZmExMGYyMmMxNWRlOTY5ODg5OTY5OWE1N2FmODg1ZTZlMWMwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODcyZDBlMzIxMmU2YmQ0YzM5NzRlODg3ZGUwZmExMGYyMmMxNWRlOTY5ODg5OTY5OWE1N2FmODg1ZTZlMWMwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkyNzU0YTA1MDUxZjA5NzlhNDNiMTY3NDNmZTEwNjVlYTM0MDM1N2NhNDg0YjI5NjY3MzJjYjE2ZDNiZTUxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjUxZmNlNWU3ZjZlZWYyNWZkMTJhZTk5OTg0YjAyYTI1NDlkZjE3YzY1MzUzMjc2ZmJiM2Q1YWY1MzE4NTYxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b47996a990014f81b2bd329bff744935",
+      "statement": "The api_idempotency lookup has no age check, so a saved reply keeps being replayed until housekeeping deletes the row, which it does once the row is older than 24 hours.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/middleware.js#L119-L124",
+          "version": "repo-lines-v1:sha256:0264f477a78b71f23ab852eb147643e238d159b50559c34b8170d54a8821061e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmOWQ2NDU3MmJlODlmYWRhNzY4ZDczNjNkODg3NmI3YjllYjk3MGI3MTVkNDY1MTJmYmJmMzM0OGIzOGVmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EwMGQyZjc3NzJhZjY3MjA3NDlmZjBkZGM0YjU4YTg5YzAxYzBlMWMzN2NhZTYxMDNlMGM5MmY0Zjc2Y2NjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE5ZTI1Y2RjZGNjNjAzMjY2OTUyMGE0NzJiYTI5NmI5YmQ2MjZlNTcxZmJlMTA4NjljMTNlM2I5MjFiY2U3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWU2MGFmZDZjMGUxYjU4ZWE3MzZlOWZmMzk4NTNiYjA5NWQxYmE5NjU5M2JkOWNmYTg5ZjRkOTY3Y2YxYzNmNiJ9"
+        },
+        {
+          "resource": "repo://server/jobs.js#L88-L98",
+          "version": "repo-lines-v1:sha256:a227a462f77be926f437bb20fdb61457b67b7b3b114274977e502bf13e74738e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MzMyYzMxYWEyMzIyMjI3NDk1Zjg0OTMwOTFjZTQzOWQ5MTc1YzcxZGE2NjcwODI3ZDQ3YjA3NDY5ZTM0OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNDdmZTEzOGJlZTc3NWU2NGFlOTY0NzQxMjhhYjM1Njg3OGQ1OTVjNzBhZjFhNjA5OWExZTFiY2ZhMDdhYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwZGI5ZGQ2MzQxMTYyYzg1Y2UxYmQ1MTI3YTYwNzU3NjI2MWViYWMyODRiZGE1ZjBhMTc1ZjRkNWRiMzc1N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZjM4YzIyZTBlMzMxN2RmNjE4MzI0YzdmM2QxY2ZkNjE2ZjRjYzk0MzBkZTRmYTgyMWFmMmEyODIyNGZiYTEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:18:17.420Z"
+  }
+}

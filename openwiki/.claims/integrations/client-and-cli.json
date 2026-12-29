@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6ae2732b178af3316685b1e9712d78c2f0598302e5388a273e300e310af532c7",
+  "claims": [
+    {
+      "id": "claim_5840769b035a4a04995ac66b096c8c53",
+      "statement": "@sudosapient/client exposes six entry points (root, config, dates, values, access, templates) and requires Node 22 or later.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/package.json#L13-L32",
+          "version": "repo-lines-v1:sha256:d41384b7c619ca44e449f7c61da2236130d4cb683db9ae2f444d4074f5539a2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMDViYjlmNGE4Yjk4NDUxMGY4MTVhNWZjNDA3OGQ3N2M1YTIwZTkzZjMzNzNkYzVkZGU0YTM0MWQxYjQwYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4MWFiZDUzZmVhNmQ1OTg5NTE0NWNhYmZlZTY5ZDc3ODgzZTg3NDIyMjZmNmQxZTkwYjA0YzBkMjgxOTNhOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ODQxODQwZGJmOTY4MjcyMjBiMjA2MmRkY2ViZGMyODg5ZmM2YzQyZDY5ZDIzMTQ5MWQxN2E5ZWRkNjk5NTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59b7c407d26f4d1aadba64823ea2e04c",
+      "statement": "@sudosapient/cli installs the sudo-cli binary and depends on @sudosapient/client; the unscoped sudo-cli npm package belongs to someone else.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/README.md#L16-L16",
+          "version": "repo-lines-v1:sha256:9dd61c7cf3eb419d17a6e10755e4dfede998cad46fb9634c7b269a64c7c82b05:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRkNjFjN2NmM2ViNDE5ZDE3YTZlMTA3NTVlNGRmZWRlOTk4Y2FkNDZmYjk2MzRjN2IyNjlhNjRjN2M4MmIwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRkNjFjN2NmM2ViNDE5ZDE3YTZlMTA3NTVlNGRmZWRlOTk4Y2FkNDZmYjk2MzRjN2IyNjlhNjRjN2M4MmIwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJiM2QwOWRjMTkxZmY0MmNjNDcwYmE0ZjQxNmEwODgxNDI3ODJiYmExMzI1Njk2MGQzMzRhZTRlOTI2MTBkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNhNTkyZDY0MjE5N2VkYTM1NDZhZGIxM2YxYzJhMzk2NWRmZDRkY2U1YTFlZDI0MGVjOTI0YzQ5MmYwNjgxNiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/package.json#L2-L24",
+          "version": "repo-lines-v1:sha256:70ef1c18bd5aebf74c67fa6bdbad8c64c97b4c553a8bdf869cf63d16b2d3d32d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YTI3ZjJlM2YzNDgxMWNkZTJiZGZlMzVlYmE0ZWNiNmM5YjQ1ZWE2ODMwYzQ5OGZmOGQ0MGI1OWY3MzQxYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNjAxNTU0MTIyZWZlODU1ZDU2ZTEwY2M5YmFmMjAzMWNhM2Y0YWIxMWNkYmEyMmYxZWJjNWQzOWE3NTU4MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MmNlYmQzNDM2MTJmYzU4NDU4NzY2OWU1ODRkNDJjOWMzNTI3YTUxY2U4MTlhNGI1NGE3ZGRkNjc1ZWVlOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ca9b65fb8fd45cba23e201a78d12724",
+      "statement": "The server and web app import shared client modules by relative path rather than by package name, and both reach the permission rules through the src/core/access.js re-export.",
+      "evidence": [
+        {
+          "resource": "repo://server/api/schemas.js#L7-L12",
+          "version": "repo-lines-v1:sha256:118e580359f6d9fcebdb1c0eeacf8dd8aea6cff38ec2cb578e24d4e28ab53e67:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIyYzY5NzkwYWZlZjJhZjM4Y2IyOWRkZDQ5YzEwZGQyYjhmMzI2YTdiNDVjYTMwMzBhZTM1ZmQ2NzQ2NDhkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAxMzYxMTc4ODcxMjE0MTJjMTliOTEyNjE3MzE0YTM2YzEwYzlkYTYyNzExYzc5MjczMGJiMzhkZDZmY2VjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUzNzFhMDAxZWEzZDYyODM3MmVlMzI5Nzg5N2Q1NjQwM2UxNjc4MDVmMzdmYmNhMzliMDQ4Y2E4ODk4ZDYyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVkMzc3YjcxYmRiNjFkZjljZDAwMjMxYTAwYWVmMTFmZmZmZDc5NDVmZTZhYTNhNzY3MjkzZTM2OWY5YWYwNiJ9"
+        },
+        {
+          "resource": "repo://server/sync/rules.js#L6-L16",
+          "version": "repo-lines-v1:sha256:afad1eb481c92a3eaef699a5f6a6551089b1d187390edba55515660a66204362:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5M2YxYTk3MGU3MDBkZjgyYzg2MzFkZTcwODAzNTYzZDcwYTlkYzcxYWZkMzc3MzIyODRiMTZlNjgzMmFiYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2Yzg1ZGQ4ODU2N2NjYTUwODI0MWNiM2I0NmNlOTdhMzY4MTljYWYxZjU5YmRiNWQzMDdkOTlmMDQ3MzFjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMDEwZWY4NWNlZDM3YzY3MjlhYmQ2NGIzODU2ZGJhNmQ4YjQ1ZTI4MTE1ZDY0MmM4ZWQzZWU0NGE2NGJkZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2MzBjMDBmMTkwMDMyNGMzOTBhMmY2ODU1MTljZmNmNGY1ODlmYWMzYmM3MDZjMGRkNjZiMTM1NzEyZjZkNWEifQ"
+        },
+        {
+          "resource": "repo://src/core/access.js#L2-L3",
+          "version": "repo-lines-v1:sha256:218585317ae0b02478cb94aa42769faddad377943cd4100d50d8542f2d977260:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFmZGRiZjlkYTZiOTQ4ZTkzYzNiZmU3NTVlMmFiOGFhN2FhMjMwMWVhZmMzNTM4OTk2MTY2MDY3YjFiNjMxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ2MTI5ZDVhMGRkMTZmNDgyZjdmZTliZjY3YzdmMzdjMjU0NmQyZTc4NzJlODA5YjZjNjk4YjcwNjNjMWNjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDMwNTI0ZGM0MjIxYjE1MmE2MjVmNTk1ZWMxMmE3OGZjYzE3YTAyMWY0Y2VkYmI3ZmQxMzZmMDQ5ZDUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/core/constants.js#L2-L3",
+          "version": "repo-lines-v1:sha256:f36b336fa58ed3e72a0ca5ebcc637ef9e66e70d14aaa712860c74f102e5b968f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdmODQ3MmIyY2ExMGEwZDQxZTBjNzIxYzZiMDcwNjM0OTcwNjEyYWY3MmYyYjI2ZDNjOTJhNGE2YTNkYWM0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFmM2Y5ZDQ2ZTIzYjFlMzYyZGNkMTcwY2I1NWQzNzNkYTY5OGY4NDYzY2ZhNDVjZTQ2NzdkMzllNjFhNjA4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDMwNTI0ZGM0MjIxYjE1MmE2MjVmNTk1ZWMxMmE3OGZjYzE3YTAyMWY0Y2VkYmI3ZmQxMzZmMDQ5ZDUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVhNDU3YjRhMmRkZjU2ZDZhNTQ5MzgyMzZmYWFiMDM2YjU4YWY2ZDYyOWE5NWE3MGU4ZTUxODU3Nzg4M2ExYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_63bf7d08dff04f7dba29b385b6f893e6",
+      "statement": "The Slack bot uses the shared client, dates, values and access modules.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/people.js#L18-L20",
+          "version": "repo-lines-v1:sha256:899cd28b6b78870cdc787f64b05729a2307184a96837f59a7b7b766bb6ace66f:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBjM2U4MjFhZmQ5NmNlYmNhMjk2NzJjNjczNjhkYTMzZjQyODUwNTg4ODBkNTc1MjdmNThiNDQ0MTU1ZTg4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVjNjMzNjUwMTMxOGVmOTNiNDE0YmM3YTAzYmM3Mjg0YzJkZjIyMTc2MTk1NjNjNDdkOTc0OTdhM2E0ZjY4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWUwZWIxZDViMjhjMTFkMDczZWI4MDUzMDRlZjQ5M2RiNDFiOGM2YjA2NTZlNjA0YWU1NWVhZGVkZWM4M2FiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg5MzAxMWZmYzFiZjNkY2U5MjU1NzAzZTIwMDFhNTI2NTBhZGFjZjEyNjY3MmNjMTc4MjIwYzRmYTA0ZjI3MCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tools.js#L30-L33",
+          "version": "repo-lines-v1:sha256:17ce1fe386a3f4324cdfcc80974b36ecfda34c43be73ade563a6faf7baa01bbc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmI4MzkwZjA4ZDgxZjY5MzZiMjkyNDJmM2I2ZDY2ZmRhYWY2NjNmNGMzOWNmOGUyZTI1YTNhY2JmY2FiMGEyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc0ZTE0NzU1MWI0ZjZiNmY2NzM3MTIwNGUyYzYyZjVhYjQxM2ZmMGZmZmE0MzkxZGIyMjFhYmQ4MWFjN2VkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg5MjEyNGJmMzI2MzU0ZTJiMzkwMGFmMjllMzZjMTE5ODljNTlkYmJiMjVmZjlhODg3Y2JiN2MyMWEwZTJhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTgwMGJlYjg4ZmZkOWNmYWFlN2NiMGFlMjU4MzUwYTNmYTczYmM2YTYzMjlhZDQ4N2ZlMjc4MTI5N2VjYWQ0ZSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/tracker.js#L11-L11",
+          "version": "repo-lines-v1:sha256:6b098e7825682e413cc1cd2a0f939a82a5bd5cda077d9e189f79ab8b3e2cfe27:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIwOThlNzgyNTY4MmU0MTNjYzFjZDJhMGY5MzlhODJhNWJkNWNkYTA3N2Q5ZTE4OWY3OWFiOGIzZTJjZmUyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIwOThlNzgyNTY4MmU0MTNjYzFjZDJhMGY5MzlhODJhNWJkNWNkYTA3N2Q5ZTE4OWY3OWFiOGIzZTJjZmUyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA3MWMxYmQxYzNlMGE3ODcyM2RkYjEyOWEyOTMxMTQ2ZmQ1OWQ1MjAzNGRjOTQ0ZTMyNGFjODE0ZDRiNGVlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTExMmUyYjA5MmUxOGZlODViY2UxM2EyYjA1Y2I2ZTg2YzM2NmJjODUxNTQxOWJmN2VlMDBkOWFkZTdhMjE3NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0c942a1840c40398c2aa5678903e9f2",
+      "statement": "Project templates are shared by the server, app, CLI and MCP server, so changing them affects template choices and starter tasks across those surfaces.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L11-L11",
+          "version": "repo-lines-v1:sha256:3f72dbb8dbfb7b191a185e5862b4054aa728f7148ae93e1fe67cc3d73c89192a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y3MmRiYjhkYmZiN2IxOTFhMTg1ZTU4NjJiNDA1NGFhNzI4ZjcxNDhhZTkzZTFmZTY3Y2MzZDczYzg5MTkyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y3MmRiYjhkYmZiN2IxOTFhMTg1ZTU4NjJiNDA1NGFhNzI4ZjcxNDhhZTkzZTFmZTY3Y2MzZDczYzg5MTkyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTMyNGQxMDVlNWVjYmNhNDIyZTM2ZjA2OWQ1NGQzMTNhZTY0YmRkMTQ0YjVmYjdkZDYzNjEzZDVhNjc1MzMwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNlYmVhNmM0MWNkN2RmOWNjYzEzMmJlMzY0Y2JhYTYxZTM1N2M5ZWNmNmUzNTYzOTNjNmFkYmQ3OWJjMWU1YyJ9"
+        },
+        {
+          "resource": "repo://packages/client/templates.js#L2-L3",
+          "version": "repo-lines-v1:sha256:0983b393fe3496a4f9255ec2bb0e0d46dd76909697fe53b6d2473f5ead066a47:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY3MDU0Yzc3YTk1YmQ0NzU1NTU2ZDhlOGFmNmQwMTdmNDhjMWE4Nzc3OTVmZGZiMWIzYzJmY2Q4OWQxY2ZhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc5YzQ0ZDQ4NDgwNjI5YzBmZmMzNjFjMTQzZGRhYzkzOGQ0YzU0ZmZmOTlhNDE0MWIyNzQ0OWIyYzBjMzY3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDMwNTI0ZGM0MjIxYjE1MmE2MjVmNTk1ZWMxMmE3OGZjYzE3YTAyMWY0Y2VkYmI3ZmQxMzZmMDQ5ZDUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNlOGY4ZWNlYWQ1NWFjYzExYmNmNzM2NmIwZDViM2IwYTZjYTMzMTI1NDk2MzRmNjI2ZjExZTI2NWU3MGY3NyJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/src/tools.js#L21-L21",
+          "version": "repo-lines-v1:sha256:3f72dbb8dbfb7b191a185e5862b4054aa728f7148ae93e1fe67cc3d73c89192a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y3MmRiYjhkYmZiN2IxOTFhMTg1ZTU4NjJiNDA1NGFhNzI4ZjcxNDhhZTkzZTFmZTY3Y2MzZDczYzg5MTkyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y3MmRiYjhkYmZiN2IxOTFhMTg1ZTU4NjJiNDA1NGFhNzI4ZjcxNDhhZTkzZTFmZTY3Y2MzZDczYzg5MTkyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Y1N2ZjNGZhYTE4NTgzZDczN2UyNDgwYmQ1YzAxNDY5NjJhZjljZmY5ODc3NDVhODg3ZjE2OThkMTVlYWVlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI0MzRhYWVlZTFmODExYzljZDgyOTAzYzVkZDdmOWUzNDM3N2RjZTNkODcxZjhhMGEzZGQ3N2UyZGU4MGE2MCJ9"
+        },
+        {
+          "resource": "repo://server/api/v1-more.js#L25-L25",
+          "version": "repo-lines-v1:sha256:f56b6c8e0413aa1bc358dd735ea3e9f28cb748fce553dcb34a8112d3d7b138a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2YjZjOGUwNDEzYWExYmMzNThkZDczNWVhM2U5ZjI4Y2I3NDhmY2U1NTNkY2IzNGE4MTEyZDNkN2IxMzhhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2YjZjOGUwNDEzYWExYmMzNThkZDczNWVhM2U5ZjI4Y2I3NDhmY2U1NTNkY2IzNGE4MTEyZDNkN2IxMzhhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTljZDM4YTc4NGFiNzA3Y2VmMGU0NmYzNDg0ZjkxODE1Zjk2ZDJiYmVhMTIxYmMzOTcyMDA2NDVhMzVkZDFhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUxMzAwYjI0MjYxYmM0YzdlNzlmNWNiOWRjMDdjYWYwY2MzNjJkZDU3ZTczNGQ5NmNiNmYxY2M2ZDIzMmQzNCJ9"
+        },
+        {
+          "resource": "repo://src/actions/actions.js#L41-L41",
+          "version": "repo-lines-v1:sha256:372cb48a32a6a93213dbf490eb22953de3d9ac3359938a595c331d8c2e077add:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzcyY2I0OGEzMmE2YTkzMjEzZGJmNDkwZWIyMjk1M2RlM2Q5YWMzMzU5OTM4YTU5NWMzMzFkOGMyZTA3N2FkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzcyY2I0OGEzMmE2YTkzMjEzZGJmNDkwZWIyMjk1M2RlM2Q5YWMzMzU5OTM4YTU5NWMzMzFkOGMyZTA3N2FkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZlN2NjODI2NjhkZTg3OTE0YTk2OTU2MjU0ZjY1ZGIwMTgzMzdiNjY3MjExZDZkZGIxYzFjN2RiOGY3OTYyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQyYzNkOTQ5ZDVjMGZlZWMwMDdlNDdmY2QwZjcxYTJjOTVlOTM2YTc4NjIzYzcwY2Y1MzQyMTYwNmE0YmZhOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c31aaf8b7b74a9ebb8f6b6efe134a56",
+      "statement": "The hosted MCP route uses createClient in-process against the API with shorter retry limits than the client defaults.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L22-L22",
+          "version": "repo-lines-v1:sha256:6b209e7b79b47478d085c7d1658d8497c9f996da032bb93b7611d7f7ad5eebdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIyMDllN2I3OWI0NzQ3OGQwODVjN2QxNjU4ZDg0OTdjOWY5OTZkYTAzMmJiOTNiNzYxMWQ3ZjdhZDVlZWJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIyMDllN2I3OWI0NzQ3OGQwODVjN2QxNjU4ZDg0OTdjOWY5OTZkYTAzMmJiOTNiNzYxMWQ3ZjdhZDVlZWJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDQ3N2EyNmU5ZjQ1MDg2MzhkYzkwNWRiM2E2YzE0OWE3MGFkNzM0MGJmYmMyYzQyOGIwODRiMmVmZGQwNjEzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg0M2RiOTlkYTlmNDIwY2NmYWM2NDJhYzI4OGRkN2FiNGNiMjVkNTQ2NjQxYjhlYTkzMTFiNzYzZTQzOTkyNSJ9"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L13-L13",
+          "version": "repo-lines-v1:sha256:c0f3c4117b6757743cdd13df9dff4088d889302d57c136423efd3b0236ba23ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBmM2M0MTE3YjY3NTc3NDNjZGQxM2RmOWRmZjQwODhkODg5MzAyZDU3YzEzNjQyM2VmZDNiMDIzNmJhMjNmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBmM2M0MTE3YjY3NTc3NDNjZGQxM2RmOWRmZjQwODhkODg5MzAyZDU3YzEzNjQyM2VmZDNiMDIzNmJhMjNmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjIxMGJiNjg0Nzg5MmZlODYwZTVmNGY5ODViNzUyNjgwMzI1YjEzNjA0MmM3Y2Q5YWIwYjdlMjViMzk2MTIzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA0Mzg4ZjAwODFkYWFhNTllYzNkNjgxZDlmZGFjYTc5NGM5NjA1YTBiYTNjZWIzNzMxYzc2ODc5YzcxMWJhZSJ9"
+        },
+        {
+          "resource": "repo://server/routes/mcp.js#L48-L52",
+          "version": "repo-lines-v1:sha256:20b0490cae11697474c87eab395bd0d81b95fdd43c95498156b7f070744bc2e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRmZWFhNWM2MDBiOTZkNjRiOGE5NjQxZTc5ZjczNGQxMDllNGFjYTRiZWNlOGYxNWY5MTU1NTMwNmFjYzUyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YyYjJlMTcyNDk0Y2ZkNWYzNTRmODAyYjdlZTQ4Y2JkZjAwYjRkZjBjZWE0MzYzMDQ4NDJiYTZmMTY2Nzc2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMwMmUwOTVhN2ZlMmNmOWJiOWIzNjVjMTkzNTlmMDcxNmU2MDJkY2JjNTQ4ZTRlNzdkMGQ3MzVmZTc2OTU5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc3YzA2ODZiZmFjMTg2NjczMzE2Y2RhM2NjZTNmNWVhNWI2MTQ5NzljZTJhMmM3MjQwZWJhNjQyNTBhMDI1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7ab64746f3b4d9488e06950aaa8361c",
+      "statement": "createClient targets /api/v1 with a bearer key and client label, and can send Sudo-Time-Zone and Sudo-Acting-For to change whose clock or identity a request uses.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L36-L45",
+          "version": "repo-lines-v1:sha256:106f057fc948c356e036b0f5b5b83ec35c2d84b21a211fc600d887e993233742:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOTg3MDFiMWIzZWFlZThlYTdmMGFmZmU0YTg1MTI5OWQyMWM0ZDcyNDlmOWI5ODczMjViYzhlNmIwMzk0MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NTU1Mjc1M2I5MzQ5MDA2ZGZkZGU4YWU2ZDcxYTE0MzRmYjVhZWE1ZWMwMjM4ZDBkZmIxMGQwNGU3OTRiYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5OTY4ZmQ2N2FhNjU2ZmU1MzZlYmM5MDQzYTZiNDQ4ZWU3NmJhZTczMTYzODdjZWRhYzA1OTQ3OGE1YmU0ZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZDE2ZDQ0ZmY1N2UwNzQxYzJkNDI5MmY3YWMwYmQ3ZDNmNDI4NzgxZDRlNmVlZjA2MzQ5MzI3YWY4MjM0MzMifQ"
+        },
+        {
+          "resource": "repo://packages/client/index.js#L57-L79",
+          "version": "repo-lines-v1:sha256:a735fb7c336fc65cbe3a8da9c756387f0f5d81f11041f05544670d998bdc8d89:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNjU4M2VjZDkyZTQ5YjUzNTA1NTRmZmNjYjc4OTk0NDY4ODExOTYwNTE2ZTQxOWNlNWI4MGFkYmJjNTQ1NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZGNlYzI4ZWZiMjgzODg1ZTI1NmFkMDMxN2MwZTRhZTdhZDRmMGY0Y2FjZTQzMGMwNGVmMjc0YWFjMzZlOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5YTZjMjFkYTI0NjViYzZkNDgyNGQ0YWU1ZGM0NDY3MzdiN2VhYWM5ZjExYjZjMTE3N2FmOGE3M2NiNzhlYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YTYxMjMxMzE4MGJlMmRiZTU2NGVlYmFlNWRhMzQ0OWEyNmQyNWJmZTNhNmZhNjM5YmY4MTUzZDI2NDMzZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c3ff1d435e84a7297d5674458ec5efc",
+      "statement": "The client retries a 429 for every method only when Retry-After is present, by default up to 3 times, 60 seconds per wait and 120 seconds in total per request.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L16-L24",
+          "version": "repo-lines-v1:sha256:3e0ae8cd01e6ceb78a3c851d69216135b5fa339c4c1c187d2244cad6f8822d0a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUxOGJhNDA1ODhjNWFjMDJhMjE2MzBhNzJmMTgwYzZjYTNkMGI4OGM4ZGU1OWE2ZGU4M2NmYzg4NzQ5ODg2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzE2OTYzOTlkZDg0ZjZiMzNlZGQxNDc2MjliNWQyODVmNzZjM2UxM2JiMzRjNzcwMGY0ODU1NTllOGVmYzQzNSJ9"
+        },
+        {
+          "resource": "repo://packages/client/index.js#L92-L102",
+          "version": "repo-lines-v1:sha256:4ae0515cd1e50676c773cf8139f992dc95281cbc7465e7367b25afbefcba629a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOWE3N2FlYzFiODE5MjBiY2Q5NTFiZThhYjJjZGRiMjY3ZTRmMjViZGYzMTdjMjYyMGZiNTlmYTZiNjJhODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlY2JmNzRiMzhhN2ZhMjFjZjVmODhmZDI3MjVhMzc2MDQxZDk1YTdkOTJkY2FlNjRlOWIzZWJlMDBmYWM0YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMWYzZmQzZjFmYzRhMmM4NzVlN2IwMGYxYzYzZTYwNjMxNDNhZjBkMmJiMmIyOTIwMTU4MTBkOTEwMTcyZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZjdmOGY4ZTUyNDg4ZDc4NTRkMjJlNmVhNjIwYmQ0ODczZDY2OTcxNjk1NzI2MjQzOWMwOGVmMDZhODEzZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84727230aa8e4ef6813077b3ed807004",
+      "statement": "Network failures are not retried by the client and surface as an ApiError with status 0 and code offline.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L7-L12",
+          "version": "repo-lines-v1:sha256:673864f8522a8a797da4eb8740743f73d2070d584ac38672288070272eb28966:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU0NzhlMjQ3ZjhiZGY1MjBhMzA3YzM5MWIxYTBlZmE5MWJlMjE5ZDk3ODhkOGI1YmRlN2M1OTYyZDRiMmU3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE5MzBjNjFmODRiOTIyNjRhNmNmMzEwMTkzNDY3ZTllYTE1ZDYxMzFjZDcxYmJkNzAzMGNmYWVmOGY3MzI0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjgwMDdhYWJmZmIzOWIyMTk5MzE2NzhjYzgxNjczZmM0NmUxYWVhZjE5ZjU5MmQ5YWNmYjYwZWUxM2YwZGNhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSJ9"
+        },
+        {
+          "resource": "repo://packages/client/index.js#L84-L88",
+          "version": "repo-lines-v1:sha256:8eaa7ba903fceb57f7c9ed0315d23be31069f995f4232557ea612649d0b3412e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY2MDg0NzE5ZmIwM2M1MTIxMWE0ZTY3ZTQzNDFhNWJjYmE2Y2ExODU2ZDk5NzAzODAwMzYzYmJkZTY4ZjJkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q5YmVkZGJjMjJhZWM5ZWUzZTgzOWU1N2ZiZDVmN2M5NDY5Y2U3ZDQ4Mzk2Y2MyNzJjNDc5MWRlYjk0NmM4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg5ZGNmZTliNTk2ZjBkOWJjYzA5ZTM2N2YxZTBkMTYwNmE5MTE5OGQyY2Y1YjU4ODk5OWQ5OGRmNDIzMDA2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAxZjNmZDNmMWZjNGEyYzg3NWU3YjAwZjFjNjNlNjA2MzE0M2FmMGQyYmIyYjI5MjAxNTgxMGQ5MTAxNzJmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cc82dcf172144db9bdc4b5bb9912a82",
+      "statement": "The client's all() reads pages up to 500 items by default, while latest() returns the newest 1 to 100 items oldest first with an older count and falls back to paging when the server gives no total.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/index.js#L105-L143",
+          "version": "repo-lines-v1:sha256:f5880a80e593de41bd8e67fa2ac858d213c904a7120de7b282a00a9ac35f6cb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MjExZjIxMjMyYWE5NmJiN2U2YzMzMDliYjY3ZTAxYmZjYTRmNGRlM2JlMWMyYjFmNWEwNWI3MjRjNjIyNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZGFkMjhmMDhiYzdkYTQ4ZTA5YmRhZThkZGMwN2FhYzI5MjJhNmM4NzM2NDk5NTkyNjdmZTM0MWI0ZDVjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NjgwNmYzNGFlN2IyZDI5ZDUwYjAxOTQzODg3N2Y0NWQ1ZmI5OGQ0MjAyN2MxZmVhNmFjMDMzNWJhNTIyNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YjZkZTQ0NjFmYzk3NDU2MmY5MDM4MWFkNGIzN2RjMzJhYmMyNTdhMTM3ZTdkY2ZlNzhiYTliOTU0ZWZlNjgifQ"
+        },
+        {
+          "resource": "repo://packages/client/index.js#L154-L164",
+          "version": "repo-lines-v1:sha256:332b1f912b3388857ac93939f432d1452ba8fb2293f68943b527c405945c3795:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YWQ4MmYxZGQ0NjEzOTQ2Y2Y4YTUzYTk3NzhiMThmNDFmNzdiNDRjNzNhNjk4OTZkZDk5Nzg4YWViNjNjZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYjAyYjRiMThkNDQ3YWQ3OTI2YTcxOTdkNzM1OGUwZDZmMDg2Yjc4MTQ1M2Y1NTU0NTRkMmM4MjE0NTBlYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5M2U0OTFiMDRmMjA2ZGRjMzI4MzdjMTdjNzcwMjI1ZjVlMDNmZmFhMTk4MGYyMmRlZWU3YzRlYjE0ZjQ5ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28aff1465ab541fb9ad52034cb33cddb",
+      "statement": "Stored dates are either an all-day YYYY-MM-DD, which counts as the end of its day for overdue and ordering, or a UTC timestamp; API date-times without a zone are refused.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/dates.js#L46-L61",
+          "version": "repo-lines-v1:sha256:807cfe686282d23b65fbe314bbe88436d34d66a8495b669bfaa13b39f94940f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZjY5NzI1MjgxNjhlYzMyODlkOWE4YWM2MjFhYjcxMjFmZTU0ZTQ2Mjc2OWE4OTYwMTlkNTI5NGZjY2MwZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMDU2NTc4ZjQwYTZlNWJmZjM5MzYwODEzNGZlMjU1NjBmYjNlZjU1ZGJmZmFmMjcwYjRkMmY2MWY1NWYwNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyYmE1YjE3Mjg0ZWUyMTc0MGFkZmJkYzYyNjY1MjExZTY2NzNkZDE2MjhkMzAzZWFmZDUxY2NmNDNkZjlkODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNDhlODA4MjIxODQ4NjFiZmRmNGEyMjQ3MjA2YjU5MzU2YjJjNjVmZTA4ZjkwYmZmZjllYzE1ZmU2NWEyODUifQ"
+        },
+        {
+          "resource": "repo://packages/client/dates.js#L5-L18",
+          "version": "repo-lines-v1:sha256:47374773faca71344ba4ef49654eafcaa737cd57b7c4405e7ea91b91431c4963:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMDljMDcyMDQ1Zjk5YzIzMmRiMzEzZjQ1MDBiNzJiNmEwOGU0NTk2OGU1NzlmMjM2MmVmYTIwOWU2NjVkODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMjUyOGZmZTNkMDcxM2Y2Y2M1Y2Y4MzZmMTQzNjMwYmRlMzMzNDgyMjIzODUyNjI0YTNiMDQwZTdlMjIxNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhOWY3Yzc4NTBhYWY1N2E2Mjg1ZTQ2MWIwZjA2ZjU2ODIwN2VjZGM4MWQ0YTU0NTE1MzhkYTUyYzg3YjhmOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1ZTE5YWUyZDQ1MjllNTQwMDM2MDI1NTM5MjljYzFmZGJkNWU2OWY1YzNkOGYyMmYwMWZmMTEzYTJiZmM2YTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66187e54d0f344fd83e529d1ecfd947a",
+      "statement": "The CLI derives most value checks from the shared values module but keeps separate reaction, filter-field and invite-role lists that must be updated separately.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L14-L23",
+          "version": "repo-lines-v1:sha256:4d3a6ee4e02924120f73c7084be26793bce71d7e3bbe237c1d062cb00e1c4af1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3YzcxZjQ0ZjQ2ZjMyZWExNTM2M2M1MGEyYThhOGM5MDhhNDhhYjExN2M4NDhiZmFiZTYwOTAzOGFlYjUzNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYTdlMDMzYWU4NzFkY2VlNjFjNzJiNjlhYmE3NzliZWZmY2JmNmYyYWI3YTExNDExZDQzNTdhMTdjMmI4ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMzJmNGFiM2RmNzgzNDYyYjM2NDQ0NzFhZmI3YmJjZTVjYjVjYjExMjUwNzNkODU0NDA2ODRkNmJmYWQzMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzY2RkMDcxOTY0MDc5YzBmYTNlZDQ2OWJmMWRlZmFmMGUyYzM4M2I2NGMyMzBmMjQyOTU0YmUzZTU1YTJjNWMifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L611-L617",
+          "version": "repo-lines-v1:sha256:adca5a791725d76119d62414e8b2e1d70def0b5c2f9ccb9bda3978ef949bee04:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYzM2JjMmU1N2ZhODk0NzZiYjIxNDBhYjFmMzIwODk3MmJlMzAxZjlkNjRlN2VmZGE4YWY1OTcwZDVkZTFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y0ZmRlMGYwNjE1MWU5OTlkNDc4N2QwNGU2YmM1YzM0MTNjZjliN2VmMmZkMjk3Mjk3ZTdhNWNiMDE3N2Y1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVjMDNkYTEwMjY5NjgyZjI2NTU2ZDBkYTdmMDQxYmIxMDlkYTIxMjgyNjI4ZTlkY2NlMzNlNDA5NTlmYjczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVhMWFjZWE4Zjc3MDJiZTY3MDM1N2M4MDU5ZTk1MTQ5M2YwYjVkOTJhZmQ4MGE4ZWZmZDdmZTAwZTllODRjMiJ9"
+        },
+        {
+          "resource": "repo://packages/client/values.js#L81-L93",
+          "version": "repo-lines-v1:sha256:6f99d5511e46549c5d5348ee5ef15663835a3120f4108752014468e20b7c1e44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjY2IyMmU4MzY1NTk1NTUwYzhmOTg0YTljYWZjNmZhZjQ1ZTMyYzFlZWQwOTJhMTdhNjQ5NWM2ODMyYWEyOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0ZjBhZjg3NWQ3OTY2NzBhNDJiMWI3NjA1YTIzOThjNDdlNWRiMTdjZmRkNWQzN2JiOWI0Mjk0NDJiODQ1MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMzhjYzkzM2FmZGIwZDE3YjQ4ZWVlNmZkZDU5YjEwYWQ4ZTZiMGMxYTkxMmNlODQwOTAxNGM1ZmFiYjYwZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0766d1028ec0402ab27dd6e4dd42a3ac",
+      "statement": "Project leads have full access; listed people are held to their set level, defaulting to comment for Guests and edit for others, even when the project is open to the workspace; unlisted non-Guests can edit open projects.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/access.js#L15-L25",
+          "version": "repo-lines-v1:sha256:44d7942841c07887c29e5173e66314d912e47bc5a5c21ea43d0794e28d22da80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ODJiNTY4YWRlZWExYWNhMDk0YmRhMTBjYTFiNTg2OTc3YzI3MDY0ZTRiZjQwZjJmOTU4YzJjNDdhNGQyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMTlkODBmN2NiMjE1ZTJjM2EwNjliMzQ0N2Y5Yjc3MGE1YjM4ZDEyNmViOTZhNGE4MTNlYzY2YTk0ODhjNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3OTk3ODA2ZGJjODliM2NiMzBiMTJlMzliYTkzNjc3ODM4NWUxMTNjMzcwMTVhNzUxYzYwMDc0YmZjNzE0OTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ce732d01dbf496daa0e10c994c4a46b",
+      "statement": "Owners and Admins can manage a private project's settings even when they cannot open its work.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/access.js#L27-L29",
+          "version": "repo-lines-v1:sha256:e33aa1422cc3bfcb07f39cccf25ac7f66147569000ceeb1381a3fed93ad7f442:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmNzE3MmFhM2JmZjdmMDFmZDkxZDczNGE0ODQwMjc2Y2YxYTZjZWI4NGI2YzgxNjMwOTUzOWZiNjcwYjY5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTljMjVhOTkxMzg2NGZkN2NjZTBhY2Y3OGVkMWI5ZTMwYmVhMjZhNjM5MzQwZWQ2NTQ1NWQ2MmY2NjlmNTUwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIzMmQyOGZiMTRjYjUzNzQ0OTRlY2M5NTJhZjRmNmJjM2UxYWRlYzU5Mjc0Zjk5MDhhM2MxZjlmMTVjNGU3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3658a68777d8443390afaee49109c051",
+      "statement": "Template starter tasks are staggered by 5 days; the first is To Do, high priority and assigned to the creator, and the rest are unassigned medium-priority Backlog tasks.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/templates.js#L62-L80",
+          "version": "repo-lines-v1:sha256:e30fa1fd7588358acd67434464c02cbd3fcf69e222888e474e5b051dcd3d5d78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MDZiM2M5YzU0MDI4Y2Q2YjJkZWE1NTI0ZmQzMWU5ZGNhNTY1NzdmZjEzNWQzZWY3NjA4OTNjYWI1MGYzMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfa2d5a7099e4915bcc1fc17b2a18d15",
+      "statement": "The CLI and MCP server share a config file at $XDG_CONFIG_HOME/sudo-sapient/config.json, defaulting to ~/.config, that stores the URL and unencrypted API key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/config.js#L2-L11",
+          "version": "repo-lines-v1:sha256:374c6126a46c7a256405f22ddf1d6b23898bc0300901705deb53c69dee1f9d8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMDVhOWY2NzMwNDAxNjg0NGE4YTVlMWJjMzVmYWY3YWEyNDY4NWIyMDdmZWFkOTFiYTJjZjIxNGJmZWNkODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmODZmM2Q4OGJhMzBjYjQ3YmEzOGQ4MDQyZmZjOTBhNzgwN2ZmZWIzOGQ2Mzc4ODQwNWM3ZmFiYjA3ODFhZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNzJmZjYwYjAyMWYxZjAzYzI2Mzg1MTQ4OTQ1YTBmZjIyYzM0N2JkMGY1NDMxZjE3ZGM3NDQ1OTMyNWQyNGQifQ"
+        },
+        {
+          "resource": "repo://packages/client/config.js#L26-L38",
+          "version": "repo-lines-v1:sha256:e78ff9726c25061fb6c9bf3b2a6113068ca39dd1061998cb10791982d306d174:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YjUxYTgzZTZjMGUwYjE4ODExZmYyNDM2M2I4NDJkM2VjYTFhNmUyNjYwNjZmNTZiMjRjNGExZmVmZGFmMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZWI3MDcyOWFiODVhYzg1NWE0NTg5N2RhYmZmM2MyZDNlZGEzOWE3NWUxY2I0MTRkYmIwMDM0NGYzMWMyZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNTE2ZWViZjFiYTcwMWNkODdiMjI5NGViNTM4OGYwNmRjNjQ1MWM0N2IzZDQxNjY1NzZjNGYzOWZiMDYyNzYifQ"
+        },
+        {
+          "resource": "repo://packages/mcp/bin/sudo-mcp.js#L48-L49",
+          "version": "repo-lines-v1:sha256:e19e4104e023fd80db2370518df0eb5c3e14f3ed00880045b0a55f1b699a4fbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY4ZjA3NjNiMWU3NjBmYzJiNzhkZGE5YjM0MmMwYTc1OTUzY2I2YjAzOTc3MzZmNjJiYjI0OGU0MzA4YWE1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlkMDhhNmU4MjliODY4NTVlNzA2YWJmMGJhZGYzNjEzYmI2YjRhMzI4NTMzMzRlNzE4NmRiZDk2ZDM0NWVhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMwZGQyMTc0Mzc4MDM2Y2Q2ZDMzNzdkY2I0MDExMjFkN2YyOGYyYmI5MWIxNjBmN2M1NTFmMTkyMWRjYzcyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBjZmQ2YTg0MTA3NmNjYmUwZmIxYmExMzY0OGY1OGJmZGRhODM0NzAyODAzZTA2NGFmNWNlM2UzOTk3MzBhNSJ9"
+        },
+        {
+          "resource": "repo://packages/mcp/bin/sudo-mcp.js#L7-L7",
+          "version": "repo-lines-v1:sha256:f1c9f79cd17d178f77e45fd568d96d7f4d6d59575edfa8e338afe078f6bd5c07:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFjOWY3OWNkMTdkMTc4Zjc3ZTQ1ZmQ1NjhkOTZkN2Y0ZDZkNTk1NzVlZGZhOGUzMzhhZmUwNzhmNmJkNWMwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFjOWY3OWNkMTdkMTc4Zjc3ZTQ1ZmQ1NjhkOTZkN2Y0ZDZkNTk1NzVlZGZhOGUzMzhhZmUwNzhmNmJkNWMwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRlZWY0MTkzNzdkNmYyYzEzNWUxZTI4YzE5YWQ2YjM0Zjk3NDZiZGE0ZGZkOTU1NjRhYTlhODc3NDBiZjk1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE3YjRmNTliYzM4MzBlZjg5NDkxYTA2NTY3ZjJmYjEzZjg2ODg1YWI3YTY0YzNjNGYzMDkzZWY2MzY5MTI5YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c62e6169402e4457985972e91f72a177",
+      "statement": "saveConfig makes the directory 0700 and atomically replaces the config through a new 0600 temporary file.",
+      "evidence": [
+        {
+          "resource": "repo://packages/client/config.js#L23-L46",
+          "version": "repo-lines-v1:sha256:6031842218b424b2d6c84aa9964589035fef9eb3420b390720fdcb3a6a70281e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NGUwYTExNzhiODQyZmJhZmFkYjcyYjhhM2NhMTRmYTlkNzUzMDQ2NjJlN2YyNTZlNmRhN2ExNTAwMjY2YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZjVhZGJiYWNkZmM1ZThlMDk1MzY3NWZhOTNkYWNmNjA5NWUyZGY2NzMxMDk5MzhiNTVkMmYyYzhkMTcwNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MTFhMDc5MDc0MDRiMjAyN2Q2ZWMxMzdlZTUxNDM5NGY2NWQwMDE1MWIyMzFkZmM4ZGI4NjIyZjNkMzk1MWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be8958e95b6a48f8982b1567c7ce2b50",
+      "statement": "SUDO_URL and SUDO_API_KEY override saved values independently, so overriding only the URL by variable or --url uses the saved key with that URL.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L200-L202",
+          "version": "repo-lines-v1:sha256:5d5663cacf079b7a9d2742d59d475148398e840ca0a0cbff4bd490b4189d7eb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA0ZGUzYTYyYzYwZGY0MzE2MGY5NWY3MTBiODQ0ZjI2NTY2NjQxMWZmNmMxZWYwZmEzYzRkOWFlMWVhYjBmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFhNTU3NTdkMWIxYjVjMzE4MmQ2ZWY5OWZhNDUxYjcxOWIwZjkyMWM0ZjFmYzI1YzRmNDBjNjFlZTM1NjhlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRlNGUwYzhhYjE5YmIwMjUxM2I2NGFhMGJkMWVmMGFkYmVjNjgzMDUzNTQ2ODQ0OTc0YzcxNDM5MmUwMDg3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI0ZGZhNTE0YTk2ZDUwZWU4YmU3ODM1YTMxZTIxZDE5N2IzNDhmYmZhYWY4ZjQ5ZDZjOGM4OTkwZTRkMTU1YiJ9"
+        },
+        {
+          "resource": "repo://packages/client/config.js#L13-L21",
+          "version": "repo-lines-v1:sha256:e0d98cc9852bb549705393763f7ef369e0e865da1a1d5e76351d0d385a516b16:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNlYmY0MjRmNGUzYWFkNDU1NmU3YjE2ZjE2NzI5N2UyOTcwNGExYzFhNjY4MzAyZDljYTcwOGY2NWQ1NmRiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2MzODIxNzg2MzZkYzM3ZDI1MGNhMzNiOTMxODZkNzlkYWYwNmFmNDEwMTg0NmIwN2E3NjNlM2U5NjIwYmQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q5OGQyN2NhODk0ZmE4ZmY5MGNhMTk4ZTllNDE4YTA0Yzc1MmZlNjIzYTRiYjQ1OWIzMzI5MDYyYTkxOGEzMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae25ff9101ad45d3a2e19194926a273c",
+      "statement": "The CLI refuses plain HTTP to another machine without --insecure, and saved consent does not apply to a URL given by SUDO_URL or --url.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L205-L210",
+          "version": "repo-lines-v1:sha256:dab76ce437000b4a0e50c280795e75e286af4d27d94086c2be7dc37e661cab0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIwOGQ5M2M0NjIxY2FlYmIwMzg3ZDAzNmY2MDBkMWQ2NmE0ZmQzYzJiMTI0MmE4ODUyMzJlMjNjYzRlNWVmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVkZWRjNTM2NWU2ODMwZjU2ZTYwMWQyOWEwMGM5ZGVmNzUyNTU3MWFjODA5YzBkZmZkNThiMTcxMzBmMWFiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGMzYzhmYTZlZjBiOGJkODE0ZjVkOTdjNzM2YjIzYmY5NGQ0ODM0ZmM4MTQxYTZkZmEyNDc3OWE4OTVhNmFjNyJ9"
+        },
+        {
+          "resource": "repo://packages/client/config.js#L20-L20",
+          "version": "repo-lines-v1:sha256:ca98b1d4a011a6c0c078036fe208257de8f3750a3d0d7374669e2e5422a228e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E5OGIxZDRhMDExYTZjMGMwNzgwMzZmZTIwODI1N2RlOGYzNzUwYTNkMGQ3Mzc0NjY5ZTJlNTQyMmEyMjhlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E5OGIxZDRhMDExYTZjMGMwNzgwMzZmZTIwODI1N2RlOGYzNzUwYTNkMGQ3Mzc0NjY5ZTJlNTQyMmEyMjhlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdlNWEyYWM0OGVlYmRiYTE4M2JmYThlMzgzMzU2MTA0MzAxNmY5NTQwOTI1NjM4ZWJlZmQzMTVhOGE5OGM4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE1MGRjYzkxMjkwYTUyNGJkMGQ0NjU2OWQxMDdmNjkyOTQ0ZGI2OTk1MzZkMDM0NDljZTQxOTNhZmEyNDBkZCJ9"
+        },
+        {
+          "resource": "repo://packages/client/index.js#L181-L193",
+          "version": "repo-lines-v1:sha256:cf1ea25f58762cafa4622680959c70542cb40008892693eb12e673c2ec983112:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YzE4YTNkZTgzNmI4YzI2NDVjZGU2MDQ0YzkyNWI4ZWQxMjM0MGM2YTE0YjhiNGQ2OTI2MTJlMjFkYjE4ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6a3c527fb844b77a54bc07e3e43baee",
+      "statement": "sudo-cli login takes the key from --key, the hidden prompt or piped input, never from SUDO_API_KEY, and validates it against /me before saving; --key triggers an exposure warning.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L200-L204",
+          "version": "repo-lines-v1:sha256:52dad62d371a2a75ae6e48c263c1b0ac9a09842076f657e7f55f0025f2bc139e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA0ZGUzYTYyYzYwZGY0MzE2MGY5NWY3MTBiODQ0ZjI2NTY2NjQxMWZmNmMxZWYwZmEzYzRkOWFlMWVhYjBmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNhMGJlMzkxNmI1ZDRlNTc5MzhmYWQwNTU4MDg4N2U3ZGU2NzRiNWQ2NzlkY2VhMTVmZTRjMjNhOTdlZDIxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRlNGUwYzhhYjE5YmIwMjUxM2I2NGFhMGJkMWVmMGFkYmVjNjgzMDUzNTQ2ODQ0OTc0YzcxNDM5MmUwMDg3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzcxNzU5MDdhMmZkN2M1NWY4NDdlMTE0YTcxYzg5ZTBjNzRiOGIxMTFkNmI0MDcyN2I1YTNlNTU0YTk0NDI4OSJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L295-L307",
+          "version": "repo-lines-v1:sha256:3713aabbd8c7dbf4da08d89658bca1b02711b7743e07c044ad02b10768c07ca4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZWRmZDA1NDVkOTA2OTc0M2NiZjExZDhkZGZhMWQwOTU3ZGVjZGVkNzE4MTJjODZjYzk2YjdhOTEzYzY2MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkOTEyZDMzMzdmMGQyNjBiMjY4M2U2NzY4YzgzZjkxY2Y3N2JkYTEyYzc5OTU0YjRjYTEzZTQ0YzgyMzIzN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNjVjYzYzZmQ3YmEyZTc0ZDcwNDMxM2Y0ZjVmY2ZlOWFmMzU2NDJmNjYzODY4OTYzMmRmMzYwMDhjNjk1YTkifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L528-L548",
+          "version": "repo-lines-v1:sha256:3f0f45f5956162f7ed696678005f894cd477d6ec71f70326f848d012f4578bcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMzEyNzRmNzNkNmUwNzNhNjYyZDk5ODNlMmZjMDExMzRlZjNjMWQwODAwZTYzNDhmZTkzYTRjYzMxMWMwYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MGFiNGVjMWJhMWM5MDFiMTJiZjFlNWRkNjJkMTMyNGI1ZTg5MGE1MmU1YjhhNjg0NWYwZTNkMzMxY2M2YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cdeba76af8b492e93a9d8d4438da63c",
+      "statement": "sudo-cli logout removes the local config but leaves the key valid on the server unless revocation is requested with --revoke or accepted at a prompt that appears only at a terminal without --json.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L308-L332",
+          "version": "repo-lines-v1:sha256:1fd0e7f24c6529c7b93e133b06a66967725db9f4b4aa03e35e9fb7f5302cba33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNGQzYTU2NDY5Y2YxNzJlOTVmNjQxNzVlMjA4OTIzN2I2OTJkMDk2ZGY4ZmU0OGZjYjExYzQ2ZGU4MzkyNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMDY4ZmExZGU2NTJlYTg4MDY2OWVhNmM5NDE5ODEwOGIwZmMxMjM5YTBiMjM3ZTZlZDY0ODk3NTBjYWY4MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ODc3YTA3MWE4NjlmMGNmNzQyZDkzYjk1OThlZDJmYWVhNmY0YmZhZWQzMmE2MTRhMTcwOTAzMjFmMTcxZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fcfbbacd7a945d6965e375bee403e7f",
+      "statement": "CLI commands are split between a switch in cli.js for everyday commands and the NOUNS table in commands.js, which also generates noun help.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L177-L210",
+          "version": "repo-lines-v1:sha256:3f5e137f37032776c82d4693e5da123a25c521016aef9df36d3d3e042a7ee054:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZDYyMTJiYTVlYWE2YjdmZWQyYzg0MjMzZTU1Y2Y5NDI3NmJjMGRiYWI5MTczNzczNjgxOTk0ODk1ZjI1YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNGQ1ODkwOWQ2OWZhNTNkYjY0M2QyZmFiOTQwZWYwODc1OGYwMmY0YjgxNWYzNjIxYTI3NGQyYmY3NjZiNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjM2M4ZmE2ZWYwYjhiZDgxNGY1ZDk3YzczNmIyM2JmOTRkNDgzNGZjODE0MWE2ZGZhMjQ3NzlhODk1YTZhYzcifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L290-L294",
+          "version": "repo-lines-v1:sha256:40b6bdd1fd6bb02036aec4cf73d2322bb2f718a1770d303d1aead6d665d5d020:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU3Y2I1NjEwMWFiMGRjZWYxZDk5NjY4NjAwNzZiYmE4ZDI1ZGMyM2RiZDM2MTlhMjUzODM2ZGUzZGI3NmQzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk3OTk5YjcwMjg1NzRiODkzOTk1MDQ4NGRkYjgyMmJlNDNmMzc3ZDgzNmNmOTliNWI3YWZmMjc5YzFjMTJhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RjYmQ2YjkyZGM1MzYzMzhiNDdmMGQ1MmUxMDgwYjliMWEwYzJmNDZkYzgyOTY3OWUzZDM5M2QzNWEyNjM0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2U4YTU2ZmMxYzA3NjViMDczNmI4OWNjMjdhMTkwYTE5Mzg0OWFiZmI3MmQ4NDgxNTQ0NTI0NmExOTU3NzIzNiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L306-L311",
+          "version": "repo-lines-v1:sha256:fd9419dd649a39b697a384da1f19d50b65cb135b4cf7e0b2d8677ca9b91daa8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAwNmFlMzNhMzZmYmM2ODZjMzMzMTM2YzEwYjdjNDFlZDBhZTQwYTVlOGVhYjkyYjkzYTEzYTQwMDk4ZDVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDljZDAwYTM0YmNkMGE2MjJkMDAyZWE1ZTg0ZDYxNTM5NWM0ZmE1YTEwYmM3Njc0NDk1YzgwNWNiMDlkNjU5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE2YTg0NzMwZjM5Yjg4Yjk3ZGY2ODI0MmE3MDZjMTViOWMwYzhkNTAwMWE0N2U3MzMxNjQwOWEwZjk0OTBjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY2MmJjYjMyMWU1OGE3MGFhYzdjMjNjN2YxNjBjY2RhMTM4NTA2ODY2MGUwNzExN2MxNzYxNTFlNzlhMjQyOCJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L1157-L1162",
+          "version": "repo-lines-v1:sha256:77dcef12f1379b309b5affd08f4337fc62a2559be07318419b565a0dee186344:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdkY2Y1ZWE3NzBjMWNjMWU0YTllNjRhYjJkOTZhNTA2ZGFlM2U4MDg4YWQ2MTU1ZTZjZGEyNzA3OGVkZmVmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZmZTgzMDJlY2JiZTRmMmQ3ZmRjNDEwY2IwYWQ4OGYzZjIzNmE5ZGVhOGY5ZTdjNGE3MmYzNmI3MTk1NTI4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJjYjRjM2YyM2ZjNDg5YjIzMmIxNDYwNTFlZDgzZTM3YzllMzkwMWNlOGIyM2QzZDAzNDNjMDllZTc4MjczNiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L192-L193",
+          "version": "repo-lines-v1:sha256:35713ff93cdbac38b994472929a06307d15caa5c647f5c2061001986660d14e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTczNWQyNDJjYjA5NmRkNjIxMDVhNmEwYTE0YTA1ZjA2NzRhNmVkMDBmY2YyOTdiMGI2MGY5ZDY0MzI5NjdmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhmMmUyYjExZTM2ZmFkYjFiMWI5Njg2YjEwOTAwYTlkMzRlZTZkZGZkNWM3ZjA5N2MzNmY3MmZmNjNlOWZmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODczNzhiNDU5NzY1YTgxM2Q1MzM5MmFjMDdkMjU1YzcwZDgyZWU0NjZkYWE1NjBiYjAwNjA3MjAyYzViMmYxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q4OTk1NGNiMWM3ODA0MTRiYTM5NTk1ZDRhMGU4Njk3ODNlMzAzZTA0OWFiZWUwZTBjYjlhMDY3MDc2NmY1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_399e68b48b8c4cabb1a5b04d9b39ab8a",
+      "statement": "Unrecognised words after tasks, projects or comment are not rejected as unknown subcommands: tasks and projects fall back to listing, and comment treats the word as a task key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L180-L190",
+          "version": "repo-lines-v1:sha256:3d1943980d933643a781997f987c5873c4504838dcf373a1d36e9105fa63e91b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MTI4ODkzNzQ4ZTY2YzNiODM3YjBlZGNhNTk0MWZlYWIxZTA3Mjk4NmNjODYyNTY2MDU1ZDE0OWE3ODlhMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YWI3NTYzY2NlY2IwM2YxOTM3Mjg2NTNhMDdmNzRmYjVlN2ZhYzViYzE2Mzc0ZjBkYzhiYWE0YzI3NTdkYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YmMwNWI1Yjg1ZWEzNTVmY2UxOTMyMzFkNjFiZjI4NjAxOTAwYjg2Y2MxMGYwNzI5ODA3NGU3Y2NjMDhjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMzdhOTFiZjY4YWExZjBiNzA3NTRkYTVjOWE2MzJkYzQ2MTEyNGNmZGFjMzU3ODg3ZWJiMWM0YTY5ZTIyNTMifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L434-L438",
+          "version": "repo-lines-v1:sha256:328e1ff73058ac6807e770517d59257b6722b21b7d71ac1086d7cd53bc9ce04a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYyNzIwOWVlZWM1MWY1NzdlY2E4YjQwZGUxOTMwZjIxZDlhZDc3NTdmNjE1YTFmNWZkNTk5YzA4MjRiMWE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmZjJlZDA2NzdhOTgxNTRmNDllNmZiMzgzODI1OTk0NDgxZTZlZWQ1ZGJmZGJkMjdiNGVhZWZkM2U1ODM2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJiZmU1ZmZiYWNlMzVjYzdlMzcxZjRjNzZmN2E1NmY2NTk2NGZlZDIzYWVkZTJiYzZkMzdiZTMwMzhkODA2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjUwNzNjMjg4NWM5ODU4MjE2Y2VmZmI1MWViMzZhMjBjNWIwNTdjMGE2NzMyZDZiYjkwYjI0YjBjZjQ1MTRjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ac25e9390354e74b8176395461e74cf",
+      "statement": "SUDO_PROJECT supplies the default project when listing and creating tasks, and listing without a project shows the key owner's own open tasks.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L340-L346",
+          "version": "repo-lines-v1:sha256:a5e507435fb768ca5bc9db7034b03f9b8e482e857b630d6b11d62fbfe6bb68e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRhMDRmMWEzZDNjMDA1YzQ2YmViMzlmYzFjZjkwZTgzZTg2N2E3ODcxZWQwOGI1MDliNWJjOTE2MmM1MjlkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRlNGU3NmQwODQ2NTZiMjcwOGFmYzc0ZmE2YTJmNGYyYzQwMGE0YWExY2Y3MTY0ZDRmMTA1ZTc0YWYyNjBjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQxOTQ4ODY2ZTExNjRjYmI1ZmFkOTMxM2FkM2NjZWU0MTBhY2VmNWRjYTdlZDMwMjdmNGQ0N2YxMTYyN2U4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJlNDk4ZTBlM2I3Yjk2ZTg3MWNhYTgzMWVlMTI0Mzk3NWE5OTNkNTc1YjRjMDA5MmMxNzk5OTFhNTE0M2Q4ZiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L356-L358",
+          "version": "repo-lines-v1:sha256:2ac789dba6066d482540cba65cbd966a0c59426b004bdd62d02da6602ac00a6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFkNDcxY2ZiYjIyZGRlNzRmYzQyMTQwYTQzYTk4M2NlMDJhNjc0NzU3MzNmYmZiZDcyZTE2YTFjMzg2YWNiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDlmYzA4NzIwODk1YWQ0MWM4NjQ0YmNjOTI2Y2IwMWMyMGRjNmRlMTQ5NzljOTkwNDFhMWM5ZDZiYTkyMzMyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA4MjlmN2Q4MDYzMGQ0YTUxNjIwMWEyN2FmNzVlNGJjNjQ2N2I0NGU3OGIyYzY3NmY5ZGExYzM3ZmQzZmIyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFjMGE4MTViZGUzMTkzZTkwNTk3OGM5YTM3MzcwOGE5MGUyMGIxNjNlNWQwNzI4MjNkZDg4OTg2YjJmMDFhMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_47f6e3f655334b14a22c5324eb2a1ad6",
+      "statement": "sudo-cli exits 0 on success; 1 on an API refusal, unreachable server, incomplete bulk run, declined confirmation or open refusing a foreign link; and 2 on usage errors, including not being logged in, plain HTTP without consent, a missing --yes without a terminal and an existing download target.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L205-L215",
+          "version": "repo-lines-v1:sha256:ceb601348d5c74c4f203afaa6748865ee8eb0c8d297e0137e3ea65b88f6dcf04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMDhkOTNjNDYyMWNhZWJiMDM4N2QwMzZmNjAwZDFkNjZhNGZkM2MyYjEyNDJhODg1MjMyZTIzY2M0ZTVlZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ODZlMDhkNDNhM2M1ZGZkODJlYTMyYjg0YjUwOWI2MzNiN2M5NTY2Yzk2YmY2YWY2MDEwZWQ4MzEzY2JkZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZGVkYzUzNjVlNjgzMGY1NmU2MDFkMjlhMDBjOWRlZjc1MjU1NzFhYzgwOWMwZGZmZDU4YjE3MTMwZjFhYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiOWUyMmQ4ZTA0NmY1NDk5Njg3MGM4MGY0YjVjZWYzOWFiMjk0ZTRjZTdmMmJiNzFhOTUxY2ZiMDlkMWYxN2UifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L274-L284",
+          "version": "repo-lines-v1:sha256:319f017c27d441eaf69bdae932ea713b5c2f29714ccadc598f39a42f6e62429d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwN2I4YmI5ZjNkOGY2ZjFjMzUwMWM3MTg2MTNlZmFkZmNmYTIxMDFlNjk2NGJjMGM2OGM3Mzc0Y2I4MzQ0NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMDA1MjQxNjlmMzE0NzkzYzYzOGI5Zjc1ZGU3NWFiOTFkYTRhNGFhMzU3MmRlZmQyODJhM2VkZGEwNjc1MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiOTBkZjJmMjk4OTQ1ZTI2OGQxMmYwYzMyMWQwYzBiMzY2YmU1MTczODYzNzliMzk5MWNkNTBkZWI5NzJlZDUifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L455-L467",
+          "version": "repo-lines-v1:sha256:6a5318c8e103e50264f425ee72f938d8f32a31b255b3c016fe06138166589ff3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYmQ2MDIwYzVhMjdlODRjYTFkMTAwOTJmZGQ5ZDQ5YmI5N2EwMWJiNTM1MjRkNWJhZTJiNmUzMTVjYTFjNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YmI2NDExMzE4OGVkNmQwNzE1NjAxYWUzM2RjNzA3MDhkOTRmM2NkNTQ5Y2YxMWRkZTk5NTZhNmE1NjY2NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MjJmZjlkNGYxNThhMTBkNWIzMTJlZmRmMTllM2RjY2ExMDUzZWFmYmRmY2IwMGFmZGY1NGYyNjA5ZjYzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZGU4ZTkxZTZjZWQ0NmJjNDNiNzcwOWVkYjZlNmE5NjAxYmJjZDdmOGJjMTViOWJkMzA5MWRjMjM3NjUzNzUifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L510-L526",
+          "version": "repo-lines-v1:sha256:010f92f2bbd154a1c08d9521671eaef738d00fa12a2c545322c90b6ee4910f24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczODEyMTJmNmNmYjRiNWE1YmMzNzcwMDYwMmY3NTE1NmFmNWE2OTFmMzZhYzRiNmVmMzY0YTczYTk1M2Q0NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGExM2MwYjg4MjUwY2FkYTJhNzdjZDgyMGI1NzVkNzQ4MTYzM2I0NGJkODUxZTNhYzEyZDY5MjJhNDk4YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZGZhODA4ZTM2MWRmYTRjM2NhZGFhYzBhMjZmMjMwMjM5ZTNlZDYwZGU5ODY3OTdiNGEzYWNhMDM5MjE4ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjYzI5M2RmNDgwNDk3MTI4N2ExOTRhNWYzMjYzMzNhODM3NWYwMWJkNmI5YjJlY2FiZGRhMTc2MDJhZTE4YzcifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L1158-L1212",
+          "version": "repo-lines-v1:sha256:e0b37b486610fa83e8dbe58e9016ddcd8d823bcf43a43af4fecfe68a27d2881c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NjQyYmVlODk1ZTQ1NjhiYjk5OTNhY2E5YWU5ZGYxYmMzOWM5YWUwMGNhYWJhZDI0MzI2MjE2ZTRiODllMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYTc4ZmI1NGQ4NGMzNDU3NmU4MzllYTYwNDFiMWM5NGY4MmQ4MmEzYWQzNmExZjEwNTk5MmZkYzE5MTM5MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NDc0MTAwNGEyY2UyNzk3Y2JmZmYwMjhiYmI4Yjc4ZmNlZTExMjQ0NTg0YTI2YjA5ODI0MzdiNTcxM2IwNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmYWE3ZGVjOTY5MDRlYWRiM2Y4OWRmMmE2NTUwYzE0NWE3YjkzZDAxNzU4NjczY2NlY2VlYTdjMTcyMWMyZDEifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L782-L802",
+          "version": "repo-lines-v1:sha256:9abd9cdfe5081d8c3e510d08717718aadbad4f3ed56bbaca0564229dd8e39b81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMmFjOWIwNmZhNGZhNjQwYWFkZDI0ODc3Zjg4ZmRhNjhhM2Y3MTViNWJkZTE0NjhkZmU1ZDU4M2ExMTg0NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjM2Y4MTUxMWZjNTZjNWU3ZDQ0MjRkNWJhMThmYWUxNDI1NWY4YmJjN2U1ZGUwMmM5MDg1NDA0MjI3NDdmZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMDFkY2VmMjY1NzE5NzczYmRhZTZkYzg2NWRkNGUzMzc4ZjZlMzA1MGRhNGFiN2M4ZTg1ZmFiZjY3NGU1NjIifQ"
+        },
+        {
+          "resource": "repo://packages/client/index.js#L84-L88",
+          "version": "repo-lines-v1:sha256:8eaa7ba903fceb57f7c9ed0315d23be31069f995f4232557ea612649d0b3412e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY2MDg0NzE5ZmIwM2M1MTIxMWE0ZTY3ZTQzNDFhNWJjYmE2Y2ExODU2ZDk5NzAzODAwMzYzYmJkZTY4ZjJkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q5YmVkZGJjMjJhZWM5ZWUzZTgzOWU1N2ZiZDVmN2M5NDY5Y2U3ZDQ4Mzk2Y2MyNzJjNDc5MWRlYjk0NmM4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg5ZGNmZTliNTk2ZjBkOWJjYzA5ZTM2N2YxZTBkMTYwNmE5MTE5OGQyY2Y1YjU4ODk5OWQ5OGRmNDIzMDA2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAxZjNmZDNmMWZjNGEyYzg3NWU3YjAwZjFjNjNlNjA2MzE0M2FmMGQyYmIyYjI5MjAxNTgxMGQ5MTAxNzJmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bfea0ea1d22468da325126760aa0edb",
+      "statement": "Except in search output, the CLI reads and shows dates in the zone from /me/preferences, falling back to the computer's zone when it is missing or the lookup fails, while --json keeps API times in UTC.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L238-L246",
+          "version": "repo-lines-v1:sha256:15659a3be63def16af4982a66e9b8a6ca77159b6a211f1d59e83efdf281f2160:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EwMWNiMTU1OWVmNGY0OWM0MjNmZDUzNzRlOTMyMWQyNjY5MWJlNTc5MGE3NGQ1ODNjNjVjODczZjU2NGUwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhjMjkzNWM3Yzk4MzY4MWIwNGYyMjEyZThmNGRmYjc1YTJhNzA2Yjk3MGRlNzZhOWJkNWYzZjVmZGZhNmQ3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg5NGU0YjU5MjJiNDVmZWYyZDE2N2VjYjlmZWUwZjJjZmFmMGFjNWZiODZjODA5NTg1ZWM5YzA0OTUyYjk0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE1ZmNjYTEzMzRjNTMwMjUwMTJmZWM4MDExZTY0YTMxZDBkYmNmYWZjYmJiNWQyNDAzNGVlOWMyMDRlY2NjYiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/clock.js#L2-L20",
+          "version": "repo-lines-v1:sha256:08b9b31104ecf108e825ee97e5129ec1b750a86513fd30a9eb469f4443b73f12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YzQ4N2FmNWY2ZmU4YTIxNzE3NDEwMTM5YWE2ZTkzMmY3NTY5YTZlZWQzMGVhMzMzYTc3NDMzZDIzZDU3OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZGJjYTczOTAzYzc3Yjc2ZWZmZmFlZTk0Nzg0N2YwZmFkYjM2N2U2NWRkNzY5ZjgzM2VmMjQwYmE3N2QzMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTQzMDUyNGRjNDIyMWIxNTJhNjI1ZjU5NWVjMTJhNzhmY2MxN2EwMjFmNGNlZGJiN2ZkMTM2ZjA0OWQ1MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_407c75b3adb649a482499a4c6b98b5f8",
+      "statement": "The CLI strips control characters from server text in human output and refuses to open links outside the workspace origin.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L121-L145",
+          "version": "repo-lines-v1:sha256:16be657b23e748123906155f88bfc502bf6453e56093d59d903125b22a26fe4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MGNlZTVhYzU0N2ZlYjRlOTFhMjNhZjdmMmIyOTM1ZjNhMDk2MWU2NmUzMjUzNDMzY2VjMDAzZjIxOTEwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZGIzNmQwMmIwZGNmZTJkN2Q4NTY0ODNjYzIxZDJmMmRmMjZlMDE1NjU3NThmZmRmMTU2YzdiOGU2ODcyODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNmYwZjBiNTE4YzRjODk0YWU3YzczZDQwYTNiNjc0NTFmNjNkNjcyODJjMjQxYzYyZTlhNGU0NDliMjQ4NmIifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L455-L465",
+          "version": "repo-lines-v1:sha256:09fb368035e6327f44d924100db9cf373f035c75336dcf7b86975788e76e25a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYmQ2MDIwYzVhMjdlODRjYTFkMTAwOTJmZGQ5ZDQ5YmI5N2EwMWJiNTM1MjRkNWJhZTJiNmUzMTVjYTFjNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MjJmZjlkNGYxNThhMTBkNWIzMTJlZmRmMTllM2RjY2ExMDUzZWFmYmRmY2IwMGFmZGY1NGYyNjA5ZjYzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwNTU4MDcwNDc5ZDg1OWIyZjQ1NThhY2U4NzkxODc0OGVhMTc4N2YzMzBmYzVlMDBlMmMwNzA3ZmU2Y2E5MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d2d5a4ccc8f4b2c9f6e01346e3ac0c3",
+      "statement": "Bulk CLI commands send one request per item in order, stop at the first failure, report done and untried items, and warn that an item may have gone through after a connection or server error.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L1158-L1212",
+          "version": "repo-lines-v1:sha256:e0b37b486610fa83e8dbe58e9016ddcd8d823bcf43a43af4fecfe68a27d2881c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NjQyYmVlODk1ZTQ1NjhiYjk5OTNhY2E5YWU5ZGYxYmMzOWM5YWUwMGNhYWJhZDI0MzI2MjE2ZTRiODllMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYTc4ZmI1NGQ4NGMzNDU3NmU4MzllYTYwNDFiMWM5NGY4MmQ4MmEzYWQzNmExZjEwNTk5MmZkYzE5MTM5MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NDc0MTAwNGEyY2UyNzk3Y2JmZmYwMjhiYmI4Yjc4ZmNlZTExMjQ0NTg0YTI2YjA5ODI0MzdiNTcxM2IwNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmYWE3ZGVjOTY5MDRlYWRiM2Y4OWRmMmE2NTUwYzE0NWE3YjkzZDAxNzU4NjczY2NlY2VlYTdjMTcyMWMyZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_841b4dc80717417da6fc0a6f14fb0500",
+      "statement": "The CLI sends an idempotency key when creating a task with new or adding a comment.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L370-L371",
+          "version": "repo-lines-v1:sha256:da386c3311dbf1354196e19b56bf966f627c95e6d7db5b74989ded4f33336efc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ4ZGQ5MDYzM2NkNWYyNjM4MWU1ZDBjNGQ4NjYxMDRkZDQyNjMxNzE2NDdmODM4NTI5ODdlNmY1ODM1NTVlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmYjZmZDJlYmY0NDQ5MDczNTg3MzFmNjJhYjVhYjRmYjBlMWFlMDkyYjA4NDUwY2NkMmUzNzUxNjZkYWNkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYwZmM0YWU3NDA5NzM3Y2VmYTgzZTQ3Y2U5NGJmNzBiZWViYTE2ZjJkNzdkNjliNTQ3ODc1NDEwYjU4ZDA1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA3ZTQ5YmIyNjg0ZTU3Yjc2ZDQ1Y2VhMzg1YmZlYTQ3NzdjZmI1NGU3OWRhY2IwZmYyM2U3ODVkZDdmZWI3MyJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L438-L438",
+          "version": "repo-lines-v1:sha256:8bff2ed0677a98154f49e6fb383825994481e6eed5dbfdbd27b4eaefd3e58363:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmZjJlZDA2NzdhOTgxNTRmNDllNmZiMzgzODI1OTk0NDgxZTZlZWQ1ZGJmZGJkMjdiNGVhZWZkM2U1ODM2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmZjJlZDA2NzdhOTgxNTRmNDllNmZiMzgzODI1OTk0NDgxZTZlZWQ1ZGJmZGJkMjdiNGVhZWZkM2U1ODM2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDVhYmNmMjRkMTBjNTMxMjZhMTRjMDhkZjg2ZTI1OTYzMzlhYzAzMjk4NGU1YzZjYTBjMmY1MTc0Y2E0YmIxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjUwNzNjMjg4NWM5ODU4MjE2Y2VmZmI1MWViMzZhMjBjNWIwNTdjMGE2NzMyZDZiYjkwYjI0YjBjZjQ1MTRjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2148aca8436b48eabe5677edea38ce6e",
+      "statement": "Deleting projects, people, bots, teams or files asks for confirmation and requires --yes without a terminal, whereas tasks and comments are deleted without asking and can be undeleted for 10 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/README.md#L95-L97",
+          "version": "repo-lines-v1:sha256:49ebda245a49472a8bb06255a000f0b2d93bf224c2dcd3306fc98c9d2005df02:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMyNTY0NzFhNWFmZjBkNjcxYzAzNDExZDY1ZjgxOGFjMzI5YzM2MTc4ZmFkMjQxMTk0NDJjMjM4NGEzZDljNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIwNDJjYWRkZDUzZWJiODVkMTg0MDlmNTY3MDU0NDQxMTJlMjU4NWFlYzQ4ZWNjMjA0ZGFlNjI5YjRiZTg3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU0Nzg4ODBhNjliZGIzODdhNWU3NmE4NmMwNThmZTBkNWRkYTI0Njk2MTZiNmNmN2ZjYTQ3MjBjZmVhY2IxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFlYmY2OTk3Y2UzNDFmMjFkYWI1Yjc0MzM5M2E4YjUzNGZjNjFiOGM3Y2ZiYzgzNmZiY2FkNzQ1NmIzMzFkNSJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L277-L282",
+          "version": "repo-lines-v1:sha256:dd4d952d71fd9785535d43e23482252e324ea45cb7024729075e91d76078dad0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQwNDAyZTM1ZGIyNjgwYjIyZTk1MzZjOWVmM2M0NjVmM2U0YzBjYzMzZjRjODhjYjA3ODhlZDY3MWNiNGI2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzkzMmY5YjE3YjQ4M2E2NGMwMjQzZmJjNTRhZWQxMGY2NGIyYjBjNzBjMzI2YmUyZjdmYzg2N2JjNDMzNDNkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTc1OTUzZGRiZWZiOWNkODBhYjA4Mjc0NmI4M2RhYTA2ODI5ZDJjYjVmZTdmZDZjZTFiNzUyNzFlY2MzYjZlYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9ec0d8ea4ad424595db766c0d5e1b93",
+      "statement": "File downloads never overwrite an existing file without --force, and server-supplied names are reduced to a safe file name.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L42-L54",
+          "version": "repo-lines-v1:sha256:db5ae9deb92174dc9c6d713a215ba0e10da8298b273ffea78d2b14165719669f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YzA1ZDEzNDg3YWEzZjQxZWRmMzZmMjRkYzllZDFjYjM2MTI3ZWI2ODM2OThhMjNjZjQ1MDNjZDY0OTYyM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NDhiMDIwMWU5ZjA2ZjcxMGE3MTA4ODNmMjdhOTcwZTRjNDZmOGUwZjYwNGE4ODg3OTg1NTIyM2U5ZGNlMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwNDJhZmUxYWU5ZTljMzVkY2NiYTk0YWY1NDVjNjBiYmE0NGFmZjcyNGE2YTZjMDczZmJmOGNlNmY5ZmVjN2YifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L782-L802",
+          "version": "repo-lines-v1:sha256:9abd9cdfe5081d8c3e510d08717718aadbad4f3ed56bbaca0564229dd8e39b81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMmFjOWIwNmZhNGZhNjQwYWFkZDI0ODc3Zjg4ZmRhNjhhM2Y3MTViNWJkZTE0NjhkZmU1ZDU4M2ExMTg0NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjM2Y4MTUxMWZjNTZjNWU3ZDQ0MjRkNWJhMThmYWUxNDI1NWY4YmJjN2U1ZGUwMmM5MDg1NDA0MjI3NDdmZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMDFkY2VmMjY1NzE5NzczYmRhZTZkYzg2NWRkNGUzMzc4ZjZlMzA1MGRhNGFiN2M4ZTg1ZmFiZjY3NGU1NjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7828145d56eb470a8a6ca3b0576f710e",
+      "statement": "The CLI VERSION constant must match its package.json version, and release-please is configured to update src/cli.js alongside it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L15-L16",
+          "version": "repo-lines-v1:sha256:76b03a32308f30b2cd7b59aa938773c80c7f9e36a9e5c3612806c12acb96300d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjMxZTNlODk2MzI5YWMxMTI5ZGE2N2JmYzA4MmUyYjU4YTYxOGEzZGJmYTNkZGY0NWVmYjU1MmIyNTY3MmM1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZiY2EzYTcxMWYwODI3ZmI4Zjc4NTI5OWQ1Zjk3MTBkMmMyYTdmNGIwMjMyZjY3MGExZWMyNmJkYjg5OGI0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNlZTRiMjIwZmFjMzNjZThlYTViODJlMzdjMzExMDdjZjEyOTgyOWViM2UxNjZjNDYzZWI4ZWU1NDVhOGE3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MzM2IwYTQ1OWZiMmQxM2M2YzczMTUxYzUxNGFlZjE3NmMzZGE2ZTMzNmVjNWQ2YjAwYTY1ZmE2NWUxNjA2MCJ9"
+        },
+        {
+          "resource": "repo://packages/cli/test/cli.test.js#L425-L434",
+          "version": "repo-lines-v1:sha256:8284502beaa875a4847ae1e3d3ac7e3580cdff155da85532ffbee3f584945201:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMDk3OWUyNGM0M2FiYjAzYjk1MTRjMWM0OWI1NjFhZTdmZWQ1ZjE1MDAwNzc5Y2QyYmYxNzc0YTFjNjcwZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMzIyODM0ZGY4NzA2YzI3ZWRjZmE4ZDYyODNmZTBlYjkzZmY4YzIyYTEyOGZjMWY0ZjVmZTFhN2FjODI2ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZjBkZDQzZGIwYjllMWQyNThhNjdlMjYyNmMyM2QxMDNlYWQxOWVhYTY3ZTExMWFkZmQxNzU0ZWFmNWQ1MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0Y2QyYmYwMTU2NTI0MDc2ZDljMjU2MjVlZjVkNjk3Yzc0NTRiNzMwNjI4MzhiZWE1ZGRkY2QzMDFjNWRiZjIifQ"
+        },
+        {
+          "resource": "repo://release-please-config.json#L21-L29",
+          "version": "repo-lines-v1:sha256:9ae1ba39e30fabc12d8cedb3cb4d55858991f7a9eb358300c30357de7006cd58:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJhN2M5YjAzYzFlNWEyMTBhNjUwOWNkZjMzODBlMTZlZDFmMzk0MjNkNzIzYWI4MzU4ZTQwZWI3OTFjODVkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FmMmE3MzIyMmMyOTY0Nzc4MDk0NzA3NDlhMGE2ODc5NTM5ZjA0Mzg2MTBjMDM5YzUxYmQ5YTI5NzY5ZDEwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGViNTU2YjI0MjQ3ZTZkY2UzZTYyYWFhYTcyY2MyNTUwMmFjYTMyZmUzMGNiM2Y0MjJiOTJkODBmNzk0MTYyNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a92db9040cb4974a010a2703f435e81",
+      "statement": "logout revokes the key in effect (--key, else SUDO_API_KEY, else the saved key); a 401 counts as already revoked, and any other revocation failure leaves the config file in place.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L200-L202",
+          "version": "repo-lines-v1:sha256:5d5663cacf079b7a9d2742d59d475148398e840ca0a0cbff4bd490b4189d7eb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA0ZGUzYTYyYzYwZGY0MzE2MGY5NWY3MTBiODQ0ZjI2NTY2NjQxMWZmNmMxZWYwZmEzYzRkOWFlMWVhYjBmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFhNTU3NTdkMWIxYjVjMzE4MmQ2ZWY5OWZhNDUxYjcxOWIwZjkyMWM0ZjFmYzI1YzRmNDBjNjFlZTM1NjhlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRlNGUwYzhhYjE5YmIwMjUxM2I2NGFhMGJkMWVmMGFkYmVjNjgzMDUzNTQ2ODQ0OTc0YzcxNDM5MmUwMDg3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI0ZGZhNTE0YTk2ZDUwZWU4YmU3ODM1YTMxZTIxZDE5N2IzNDhmYmZhYWY4ZjQ5ZDZjOGM4OTkwZTRkMTU1YiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L308-L332",
+          "version": "repo-lines-v1:sha256:1fd0e7f24c6529c7b93e133b06a66967725db9f4b4aa03e35e9fb7f5302cba33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNGQzYTU2NDY5Y2YxNzJlOTVmNjQxNzVlMjA4OTIzN2I2OTJkMDk2ZGY4ZmU0OGZjYjExYzQ2ZGU4MzkyNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMDY4ZmExZGU2NTJlYTg4MDY2OWVhNmM5NDE5ODEwOGIwZmMxMjM5YTBiMjM3ZTZlZDY0ODk3NTBjYWY4MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ODc3YTA3MWE4NjlmMGNmNzQyZDkzYjk1OThlZDJmYWVhNmY0YmZhZWQzMmE2MTRhMTcwOTAzMjFmMTcxZmIifQ"
+        },
+        {
+          "resource": "repo://packages/client/config.js#L13-L21",
+          "version": "repo-lines-v1:sha256:e0d98cc9852bb549705393763f7ef369e0e865da1a1d5e76351d0d385a516b16:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNlYmY0MjRmNGUzYWFkNDU1NmU3YjE2ZjE2NzI5N2UyOTcwNGExYzFhNjY4MzAyZDljYTcwOGY2NWQ1NmRiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2MzODIxNzg2MzZkYzM3ZDI1MGNhMzNiOTMxODZkNzlkYWYwNmFmNDEwMTg0NmIwN2E3NjNlM2U5NjIwYmQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q5OGQyN2NhODk0ZmE4ZmY5MGNhMTk4ZTllNDE4YTA0Yzc1MmZlNjIzYTRiYjQ1OWIzMzI5MDYyYTkxOGEzMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4877041c148a44e6badb02da5b077145",
+      "statement": "sudo-cli search passes no time zone when printing tasks, so timed due dates appear on the computer's clock rather than the person's.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L238-L239",
+          "version": "repo-lines-v1:sha256:9ab33fd2c1696ebb3b7a7db7678a6f1ecac22701370ec9c35cb87a954162371b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EwMWNiMTU1OWVmNGY0OWM0MjNmZDUzNzRlOTMyMWQyNjY5MWJlNTc5MGE3NGQ1ODNjNjVjODczZjU2NGUwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU1MDI4MDljODU5OGQyOGRmOWE3YjVjZGQ2MjI3ODAwYWUxNGNlMzY3NmM4NTYwYTk1Mzk2NWE2OTYyZDQ1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg5NGU0YjU5MjJiNDVmZWYyZDE2N2VjYjlmZWUwZjJjZmFmMGFjNWZiODZjODA5NTg1ZWM5YzA0OTUyYjk0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThhMzA1ZDMxOWQzMTRmYWRhMDE2OGJlM2E5ZWU0NGE4YjZjYTYzNWJmZWY5Y2YxOGM0YTIwZDAwMzJhOTQyMyJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/cli.js#L489-L502",
+          "version": "repo-lines-v1:sha256:3d504d77e0d1705a2e8383621eb100bcac39e75fa1395833be3c3979d98a4369:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YjVlMDQ3YTM0Mjg1Y2IxZGE4MzA4OWU5YzY1ZGVhNWY4ZTNlMzlkMjFlODk0YmYyMTAwYWY0YmU3OTFhMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZDRiYWUyNmZhYTlkNzhhOGQyMDViY2NlNGYxMmNlYjNiNmZiMzFiZDhkODY4NjUzZWIyNWI5MDkzZjU5OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjMGQxYWRiZjViODMwN2IwZThhZjI5ZmJhZWE0M2ZlMmNiMGMwM2RkMmRjYTFjZTZjMjk1ODE3ZDNjOTM5OWYifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/clock.js#L19-L20",
+          "version": "repo-lines-v1:sha256:bb4157937a85dfbcdab2507d61b8779a190886a26ca3234cefdb580fe94c7475:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JiN2EyMjMxYmRiZjg3OTY5MTZmNzRlMmI5ZWQwMzQxYjBlZTIxYzRjOTdhODMxZWZjYzMzZTk1ODEzYjVmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVkYmNhNzM5MDNjNzdiNzZlZmZmYWVlOTQ3ODQ3ZjBmYWRiMzY3ZTY1ZGQ3NjlmODMzZWYyNDBiYTc3ZDMxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFhZDdkM2Y2MmFkYzFjMTgzY2MxNDViNDVmNjM2N2ZhMDMwNmZmNDI4ZTdmYThiNzkyOWFiOTJmOTMxYjljNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/client/dates.js#L132-L146",
+          "version": "repo-lines-v1:sha256:4f7b9de4c1b7e6dcd639a64f04822f699034d4a867dc6b4cf1026fce3148c4ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMGI1NjQ5YjFhZjBhNGM1OWY4YWU4Y2FmZDRlZmUyZGE5NjUyNjBkYzEzNTM5YzY3NzU4YzcyZjE2NTAwNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMTQ5ZGY3NDgzYjM0MTg4MmYzNjBhNGM4NTZkNDI0MzNmOTMzNTU1ZmM5ZDY4NTExYjgxODkxMjc1ZjQyNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YTI4ODYyOGIwZmVmOWU1YWFkZGI0N2MwZDQxM2UzOGJmOWExYTRjNDViNDc0MjNmN2VjODgyNDkwNmM0ODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_411dd4f5ec6d4da6b88dc8b10a12fd52",
+      "statement": "bots revoke-key, projects unshare and workspace invite-link run without a confirmation prompt; invite-link disables the previous link.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L1056-L1062",
+          "version": "repo-lines-v1:sha256:97f50342272ebec8d2e69334b7c6fc0bc3d97ebc733c7ed27c99303c293df68e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYwZmQxMWNlOTU0NDAzZTNiYmRjMzU0NDYzMjkzYjIwNDNkMmU0NWQ1ZjFmN2NlZThjNThjZDQ0YzM4NWQxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTlhNzUwOWEwNTdkZTcwZmJlMjMxYzQwZmY3YzBjZTdmODgzYjUwYjBkNGIzMWIwODA1OTRmM2Y2NGVlODE0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRmODFhMWMxYTU3YTM2N2ZkNzAzMGRkYTdkYjM3MzFhMzAwYTVmOTAwMmU2ZmRlNDkyMmM0ODU3OWUxNjhkOCJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L483-L492",
+          "version": "repo-lines-v1:sha256:9a7aa38de467129cb78e55e023b1d704353304be680ae90c943a7f07f5e6b891:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZTc2NTA3MGFiZTFmOWJjYjg2NDIwYjMwMGExYjk0ZDI1YjM4M2M4OTRhMTYzZTA3YTc4Y2ZlYmIxMjlmZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZDMxMGRlZjBhY2U2YmE0NDFiNzRhM2JjYTAzZWJjZWVjNWNmNTk4ZGQ3NzkzMTk3NTVlMjlkNTU2ZTA4NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NmI2OGU1OGU3MTU4NGRhNmRjM2ZlOGRlZWQ2OTEyNDlmNTIwYWIwZjI5ZTA3NzY2MWY1NzJiZmNlNGUyNmIifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L731-L741",
+          "version": "repo-lines-v1:sha256:af7c7624a9cf16801d1ee12e754e7a0b20efc089b1b0595924ba07985538cf05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyZmI1ZWFlNWU4ZjYxYjkwMGYwNWQwYmVjMTQ4MDg0Y2E3NjJjYjZjMGQwMzYwODJiNGMxZjg0ZTQ4MzgwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NzIzZjdhYTdiMjQ5MDc3Yjg2MWQxOGVhMDNjOTgyOTUzZjBmMTM4MGNmMTFkMWNlZjYxM2M5ZTYyZGNmYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZjgxYTFjMWE1N2EzNjdmZDcwMzBkZGE3ZGIzNzMxYTMwMGE1ZjkwMDJlNmZkZTQ5MjJjNDg1NzllMTY4ZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff5ab263fd684e959b7892be4efb8813",
+      "statement": "Task listing defaults to 50 items and inbox and activity listing to 30, each capped at 500 through -n; task listing shows only open tasks unless --all or a status is given.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/cli.js#L340-L355",
+          "version": "repo-lines-v1:sha256:4e4d7070d603658a93ee1b2e47c716a1f15e506d48e9abdd88344322a23c816b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0YTA0ZjFhM2QzYzAwNWM0NmJlYjM5ZmMxY2Y5MGU4M2U4NjdhNzg3MWVkMDhiNTA5YjViYzkxNjJjNTI5ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MTk0ODg2NmUxMTY0Y2JiNWZhZDkzMTNhZDNjY2VlNDEwYWNlZjVkY2E3ZWQzMDI3ZjRkNDdmMTE2MjdlODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYzc4OWRiYTYwNjZkNDgyNTQwY2JhNjVjYmQ5NjZhMGM1OTQyNmIwMDRiZGQ2MmQwMmRhNjYwMmFjMDBhNmMifQ"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L1006-L1011",
+          "version": "repo-lines-v1:sha256:1c98ffccb5faa38d16ef048ec335375dbd67e64410d87742a9698fcd3541baab:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzYTJmN2Y3YmQ2MWVjZmExMWNhMjgwYmM5NDRjY2QzYThjNmU1MDYyMGMxODJkN2E2ZGQ5Njc0YzQ4YmFhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYxYjk4MDEwNDlkZDg1YzM4OTY0YTI2MjIzMzc1NzViOTMxOWRkNjk1MDU3N2JiN2YxYjNkMWU5YjU3NzY4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTcxYzQyYmNhMDgwODMwMWY1ZDMxNmM5NTY2ZjQwMDBmZjMyMTFiYTA3YmEyODRmYjJhNWI3Nzk2MmM3Y2U1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNlNzc2OTE1MGE4ZmRhMTkwOWIwYTAzODgyMjJkOGNlNmIwMzQ1NGFkOWNkNWVlMjc2ZTgxYTljZWIzN2Y5NiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L960-L966",
+          "version": "repo-lines-v1:sha256:6fef3bb0d24bde25020f5368768a29dc0759b2c2fe610986961a22497494a5ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzYTJmN2Y3YmQ2MWVjZmExMWNhMjgwYmM5NDRjY2QzYThjNmU1MDYyMGMxODJkN2E2ZGQ5Njc0YzQ4YmFhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU4ZTY2NzNlOWQyYzc1ZGM5MmIyMjczYWY0NzZlYTMyN2I5ZDU1MTkzODRkZTdjN2I1NzYyYzg0MGRlMzI4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ1MDcxNTk4NzYzZWMzMzlkN2QxMTA4NWY5Y2FlMGNjMWJhMmExMGExNWM2ZThlNDZjOGNmZmU0MDJmYTcxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZmOTU1NGJiYmZiYmJiNGY5YWM3MWE4MzM3MWNiNjU5NTg4MWZhNjY4OTIzM2ZlMDIxOWZkNzIxMDY2MDU5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_66e70ce7171e4e79b8cc20bee83b78f0",
+      "statement": "Edit commands replace whole lists rather than appending: task labels, team members, bot projects and view filters.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L201-L206",
+          "version": "repo-lines-v1:sha256:4d9c3a739d2e488cce70f62f048ecf908b64e1d9950d1367252b4f574bad9f08:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM3YTBjY2M2M2ViNjBjMDZmZDJmNjQ0ZjFiNzg2ZjM5NjkwNWU2NzFjMzBkODlhM2U4ZDNiNzZlOTMwYzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzYzBhYWI0ZDc3YmY5MjBmYmRmMDdjNmY2ODcxN2ZiNWUyMmFhYjBmNGU5ZjRkMzQzY2VjMWU3NDI2YzE3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2FkMTU1YThhNjI3NDU1MDY5ZTFlNDU4ZDk5NmMwNzcxYjA2OWI4NzZhNzZhODI5NDkyMWVkZTliMGRiNjc4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YyODhkMmRjODIxODdlN2Q4MDUwNTVlZThjYTg2MDZjZGQzMTljMDEwNmQ5OWE2MzA5NzM5ZDE1Yzg3OTlhZCJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L552-L554",
+          "version": "repo-lines-v1:sha256:d1df9532fbc0b83d4119e80c436cb47214ab5b13d5986fd6699a3825952a954e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM3YTBjY2M2M2ViNjBjMDZmZDJmNjQ0ZjFiNzg2ZjM5NjkwNWU2NzFjMzBkODlhM2U4ZDNiNzZlOTMwYzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzYzBhYWI0ZDc3YmY5MjBmYmRmMDdjNmY2ODcxN2ZiNWUyMmFhYjBmNGU5ZjRkMzQzY2VjMWU3NDI2YzE3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmMxZDlhNmE0MzFhZTJiY2I4ZDc1ZmUyNTE3M2JiZmY0N2I0ZjM3YTU3MjFkZGM0MGY4YTE0MjI5NjBjMTBkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU1NWFjYmQ4YzJlNDlhNDIwM2Y3MWFmMDM1MjlmMjgwZmIwNzdkZTk3ODA5ODI3ZTMxYTQ3NjcwZTg1NTA1OSJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L709-L711",
+          "version": "repo-lines-v1:sha256:5c606bd8d9f6c70728e33f8fb8e0c1769f4cedc8894a0e5acc2fa06bd978ddc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM3YTBjY2M2M2ViNjBjMDZmZDJmNjQ0ZjFiNzg2ZjM5NjkwNWU2NzFjMzBkODlhM2U4ZDNiNzZlOTMwYzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzYzBhYWI0ZDc3YmY5MjBmYmRmMDdjNmY2ODcxN2ZiNWUyMmFhYjBmNGU5ZjRkMzQzY2VjMWU3NDI2YzE3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFlMjFkYTcwNzNjM2VkODE0NThkMWY5ODhmOTJkMDU0ZmIxOTdkYTczNTAxYjU4NmQzNWJjYTdkOTc1ZTZhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzViZGQyY2IzY2E1ZmY2ZDJhNTRmYTg1NjdjZDQ1YTAzOTgyOTkyYTFmZDI5ZGM2ZTk1ZjgwYWQ5MjNmYzAxYiJ9"
+        },
+        {
+          "resource": "repo://packages/cli/src/commands.js#L934-L942",
+          "version": "repo-lines-v1:sha256:77f6735d98e4d1bd826542233b2f7a845f5a64a2f8521e2338b3ab6153ee6995:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM3YTBjY2M2M2ViNjBjMDZmZDJmNjQ0ZjFiNzg2ZjM5NjkwNWU2NzFjMzBkODlhM2U4ZDNiNzZlOTMwYzMyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNmNWQ5MDcyNjcxMjQ2MGNjMmE4ODE2MTMwYTFmMDhmMWQ4NjI1NjRlYmM0OWI1YmJlNmExZmE5NzRlYjg0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQ5MTU5YzE2Y2YxMDE4MDRjNTM4ZDAzN2ZjM2FhZTViYmQ4ODU5YmNkNTdkNGE3NmI4NTdmODBlYWUyZWNmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY2ZDQ1YTMxNmZhYTE4MTBlMzNjMzQ1ZWE0MDQ3ZDY4NmFkOTZkOGQ4ZThjYTMyYjBiY2YyYjYwMTVjN2M2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_15096d617f384094bc5cfc133adec170",
+      "statement": "sudo-cli api takes a JSON body with --data, string fields with -f and typed fields with -F, sending fields in the query for GET and DELETE and in the body otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://packages/cli/src/commands.js#L1256-L1298",
+          "version": "repo-lines-v1:sha256:a2187a42b26e463a4ac2348a7b6a7c46fc254110e357f970162554f66b9662cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNzM0MGM4YTNmOGI2ODRmMDQ0YTk1OGE0ZmU3NTUxYTZkM2M1MjMwNzYyMjczNThkM2JlYjNkNDc5YjEzYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:26:59.156Z"
+  }
+}

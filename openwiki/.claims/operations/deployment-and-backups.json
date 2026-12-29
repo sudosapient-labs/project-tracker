@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f66659847b2eacc8a5ba004198677c6e18cc201758af3a7e7c44ec49e49e2e2d",
+  "claims": [
+    {
+      "id": "claim_a8413680b3cd404e86b98e82eb3e2c22",
+      "statement": "The production image is a two-stage build on a digest-pinned node:24-slim that ships production dependencies, the built client, the server, src/core and the client and MCP package code, and defaults to port 8787 with the database and uploads under /data.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L4-L26",
+          "version": "repo-lines-v1:sha256:7d1d56108af9fd397632a3c925b366db5fe4807a3a13bca54358b107bbc115f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMTM0MTc5MGIyYWVlYjg0OWIwYzgxMDcxMTcxM2NmNWU5ODIxYjBlMTI1OGExZDE3MGE1MDVkMDc3NjQyYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYTdmNGZhMGFmM2U5N2JiMWEyMzFlNzYzZWNlZjAyMDYyZmM1MTY4YTcyYmZjZjVkNDMxNjQ5NDk3OTE2ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwODgwOWRkZmI3MTk5OWIwZDJjMzQzOTY4ZTc2OGY5NzcwMTBhMjc5YTJhNGNkNzcyYjgxZjFhNjU5NTZjMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0OThlZTEwNWU1YjhmMWZjZjhhYzRlNzI0Njk0MmE1MGRkZGZmZmY2NmNmODJiM2I4NTIxZGMyZmU5OTIxZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3e40f4f84a043b99c76b16df2bf4192",
+      "statement": "The image declares no VOLUME, so persistent storage must be mounted at /data; it also creates a node-owned /backups directory but does not set BACKUP_DIR.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L17-L33",
+          "version": "repo-lines-v1:sha256:f55bd42a8501451b5204703c07acfd3696bd8d0cc32f1de6299f77a678850d07:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NzNmNWFlNTdkZmFkNGU3ZWZjMDg2ZGZmZTVhYjVlZTg4OGZmOThjYjgwZGVlOGJlYWY5ZDFiNzlhNmM4NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NTUyZGU5ZjAxZGQxYmQ1Njc0MjhhMDVlNzljZWExMjA2ZWU1ZDE2MjgwMTQzNTFlZWY4NDgxNmRmNzM5MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYTU4MTk5YzYzYjBkMjg0NjU4ZDU3ZjcyMTg5MmQxYzcyNDI0YjQ0OGVjMzE0YmM0YTAzYjIzNzA3YmM1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YjllYzNmNDY1OWY5MDU1NjlmZTUwNDRhY2FhYTlmY2U5ZDEzZGNmNmQyM2JhYTNkMWY5ZGMyOTY5ZTQ0N2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce935d3126964c2a9395945f3807f649",
+      "statement": "When started as root, the entrypoint resolves symlinks and refuses to start if the database directory or UPLOAD_DIR is outside /data and BACKUP_DIR, or if BACKUP_DIR is a system directory, checking every path before changing any.",
+      "evidence": [
+        {
+          "resource": "repo://docker-entrypoint.sh#L20-L37",
+          "version": "repo-lines-v1:sha256:1de23087def12e45a683793d2af8aad556a1bd0b78dc4ba7580f05f8edb608cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NWU0ZGE2ZDhkZDZmODRlYjY3ODZmZWFkNjZjYjVkZTQ4ZWRjNDZkNGIyNTQ3YWM5ZGUxYTY3MmNjMzg4MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ODRjNDNkMzk5MWE1OWQ5NDQ0YWUxOWQ3MjYwZDg3NzA3MGU1NjgyNDlhYmVmMzBjZWQ1MDQ2YjhmM2QwNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNTU0MjkyYWIxMGJkYzNiNGYwMDc5ZjY3YjU2MDJkNDllZWM3MmFjMjdiZjgxZmFiZGExNGVjYTUyNTFkZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YjAyNTcyNDBiZDdjZjBjMWU3YmU5YmI2OWQ4OTUxOWRlNTQyNTM3YjRiYWQ5MjdiNTE1N2E3OWVhYmI1NzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fba586670ea9420eba8b70b21dbe68e3",
+      "statement": "When started as root, the entrypoint gives every entry in the data directories not owned by node to node and then runs the command as node; started as another user it runs the command unchanged without those checks.",
+      "evidence": [
+        {
+          "resource": "repo://docker-entrypoint.sh#L20-L48",
+          "version": "repo-lines-v1:sha256:1c1a0fea11dbdc5ef9e62f19b6693506e32bc76b20757a8c9b88cb5a770809b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NWU0ZGE2ZDhkZDZmODRlYjY3ODZmZWFkNjZjYjVkZTQ4ZWRjNDZkNGIyNTQ3YWM5ZGUxYTY3MmNjMzg4MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMTI0YjMwMTEzZGQyYWJiZTY4NGQ5MjJjMDk3YWE0OThjZTVhOGE1ZjIyNTVhOTQxZmYyYzFlMDVkNGUxOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNTU0MjkyYWIxMGJkYzNiNGYwMDc5ZjY3YjU2MDJkNDllZWM3MmFjMjdiZjgxZmFiZGExNGVjYTUyNTFkZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22c7863f564e449596d5dc86e04ed847",
+      "statement": "Pending migrations are applied while the database is opened, before the HTTP server starts listening, so a failed migration prevents startup.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L14-L21",
+          "version": "repo-lines-v1:sha256:f195708c0f41f9b7c61c19c951cfb3ce5ac0ceaacc0512113e87da340c00fc0e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhkODdlOWQwNjQwNGNiY2E2YjQ3Y2IwMmJiNzliZDAwZWZlZGEzNWQ4NTI0YzcxZWVjOTQ1ZGRkNDRhYjhmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzYyZTQzMjQwMDA3Yjg2Njg3MGM0M2VjMzZjNjkyOTcyY2U1OTUxYzA3YzMxODE3OWU2ZmU5MDRhNGJjMjZhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI4ZjI4YmUzNWJiYTdjMGZiMzk5M2M2OTI2YjNjNDA5N2I5ZmNjYWYxYTI4NGQ5MTRhZWMwOWFiYzNmNDUyNiJ9"
+        },
+        {
+          "resource": "repo://server/db.js#L42-L59",
+          "version": "repo-lines-v1:sha256:ea208815a4675b1504002fda3b4c53dcb74b68eae057d05283e0ce92b806dc4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYzE2YzQ0OTk2NTRlMGQxYWQyNTI5MzI3MjQ2Y2E3NjM4Nzc3MmFmM2MyNGQzN2NjNmYzMmIxMTI1NDAyYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0Y2ZkZjYwYzE1YTM3MTNhMjA3OTkxNTM1Njk1NWNmZDc4MTU3Y2I0NDNmZWYyYmI5OTY0MTk1YzUzOGJjZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5N2NlM2U5OGQ0OTk5N2NkMTEzY2VhNTk2MGEwMGNiMDA2ZDM4YTc4M2MyODQxOGEyN2IyZDAwZWFlNjAzYzkifQ"
+        },
+        {
+          "resource": "repo://server/index.js#L17-L24",
+          "version": "repo-lines-v1:sha256:62061e589a1ccfb262b8035256f0cd942291b972b050330607d92fc0967110a4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZjYmIxZTFhNTM3ZmZlMmFhZTJhZjQwYzE0YWRiNDg4YmU3YmVmOTEwOGVlYzkzYzk5MDY5ZjY0ZWE1MjYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFmMDQxNGMzMzM4NDA3NDAwMGRkNzAwYjRlYTFjODVkYTI1Yjk1MWQ5M2ExZDczZWNlMzY5YzFkZTRmNTQwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJjYjE3ZTY1MTdhZDU5ZWI1MjE5NjU2YzRmOTBiMzlhYjgxNGYyMzYzNmVjNjFlNTFjYTg5MWZlZDU4ZGYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM1YzU3ZmZmMWJjZjQ4OGIxY2NjMjNiZDIwYjkwYzhiZjM0Y2ZlZWQ4ZDQzYzFiN2MzMWJiNjVmY2M0NDgyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cddb180811474d91a28b529638ab223f",
+      "statement": "Each migration runs in its own transaction, so a failure rolls back only that migration and leaves earlier ones applied; the runner has no down-migration path.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L23-L61",
+          "version": "repo-lines-v1:sha256:54446f07346f398f02877e5a4153d253402d918bb3bba4f5c8f465de96a974a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYjNmYTJhYjkyOGE0ZWI4ZDk0MDNlZGExMjhmZTgxNzllNjUwZTFhNTkxNjI4Y2Y1NzU2Y2ExMThiMjY1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5YTBlYzk4YWY1YjU2Njk5MTFkYTcyMGQ5NTQ4ZjQ0M2NiZjA0OTA0YzRkODI0MzM3ZjI0ZGM5NWQ2NzU5OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5ODExN2RjYWVkYzQ5ZDc2YTc3MmZkY2ZjZmJkNzQ5ZTIxMmZhZGM1NDA4NmE3ZTA3OTJlNmQ1ZGY1MjNhMmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_18549cf0a7284d398b6877ba83785908",
+      "statement": "The app must run as a single process because rate limits and live-update connections are held in process memory.",
+      "evidence": [
+        {
+          "resource": "repo://docs/operations.md#L93-L96",
+          "version": "repo-lines-v1:sha256:ec424c5f774727ebac777f7e80f20f3f7d002510664b55acfefd3b0f6146662e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY2NWI3ZGY5OTc3ZGQyZmQxYTA1YTk4ODEwY2NmODMyNTc2ZDc5Y2MyOGRiNTEyZjQ1YTM5NzhlMmEyZjUwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYxMzFiZGNlZTA4NmMyZGViNThiZDJhMWY2MGMzM2Q3YTQ3NjlmODdmN2M5Nzc4ZTNkMjA5NGRhNTg0YjQzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMzMjk2ZWVhOWEwOGVjZjEwNTNjNTVmZWUyOWFjY2QyNTY1ZGQxN2Q1OWY4NTI5MDBiNjhkNjBiYTlmN2ZiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNkYThiMTBmMGY1MGQxMDY5MDhiZmZlYWE3MTg3ZmUyODMzNjRkMjg5NGYwZjVmYjY3Mjk1YTA3Yzk3NTJjOSJ9"
+        },
+        {
+          "resource": "repo://server/lib/rate-limit.js#L2-L3",
+          "version": "repo-lines-v1:sha256:41433afa04294694e0261ec078bba66358875b4fc883a2bbfcf3ac0583aec776:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdiZmMyZGJkNjExZDY2ZWFhYTcyMWMyOWZhNjRkNTI2YmM0NWY4YjI3YWY3ODk5NTViYTllMzY5OTYxNTEwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwMDZiZjFjYjY1ZWY4ZWVkZTIyYjRjYjhhOWE5MzNhNDQ1NTEzODA5M2JjMzIwMzNiNzdhYWM0NTBhNWEwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDMwNTI0ZGM0MjIxYjE1MmE2MjVmNTk1ZWMxMmE3OGZjYzE3YTAyMWY0Y2VkYmI3ZmQxMzZmMDQ5ZDUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y0N2MxMDQ3YzI0YTQ0ODI4YTQwZDQ4YzQzNGQxOGRmY2Y0NTdhZTg0YmQwZDM1Nzk2ZWUwODJjZWNlNzExYyJ9"
+        },
+        {
+          "resource": "repo://server/lib/rate-limit.js#L23-L24",
+          "version": "repo-lines-v1:sha256:5ba7c4145b7578e16dc47337a741e74efaf0becb6e394bb75025e1f0d98fd0a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU1MzQ2YjI0MTFhNjYzYzI4MjE3ODgxZDBiYjk3MDdjZGZkZjRkNzQ0N2RiMjY2ZTJmZTM4NjA3NGEzZmJiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU1NDc3YTNhOTRjMzk1N2NlMTEwYzhiNDQ1YTA5ZjJlZGE3MGIzOWU3MWZhZmVlMTZiZGY5YzEzZjYyOTRjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U0ZGUwMTg3N2VmMGVjZDI0M2Q4YjUyNGRiNGFjNTFmZTU2NzUxYjQxYzQ4ZDA5Zjc4MjhjY2E3MzgwZjgzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFjNDQzZjY1YzVlNzU5YTBiNDlmYjNkNjA5YTNiOTk2OGI1NzYxZDRhMjAxN2JkYjRkYTE3OWI3YzMxNzk4YyJ9"
+        },
+        {
+          "resource": "repo://server/sync/engine.js#L49-L49",
+          "version": "repo-lines-v1:sha256:31ea246c1f94ec7ae40767657292895cb3eef5af2b2b8823c24104e0e7a06a32:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFlYTI0NmMxZjk0ZWM3YWU0MDc2NzY1NzI5Mjg5NWNiM2VlZjVhZjJiMmI4ODIzYzI0MTA0ZTBlN2EwNmEzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFlYTI0NmMxZjk0ZWM3YWU0MDc2NzY1NzI5Mjg5NWNiM2VlZjVhZjJiMmI4ODIzYzI0MTA0ZTBlN2EwNmEzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmU1NDE1NjQ1ZGM5N2IwMmQ4ZGMwNWJmNzlhZWMzYjQ4NDk3ZDBhNjM2OWUxMjFiMTQ4YjJmMzVjOTdmY2JmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhiMjAwOWQ1OTQ3YjRlMjM1Zjg0ODA5NDM5YTEzZDQ5Y2M0YWE2M2U2YjcxOTAzZDJhYmI4OWY4ZWEyMmVjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_66f8946865154cfa9fe9cb51c5ee8171",
+      "statement": "Housekeeping, reminders, digests and daily backups run on timers inside the server process, so every running instance would run its own.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L38-L78",
+          "version": "repo-lines-v1:sha256:a9667f46f0e8251306e1145b9911268ece7b0084e1fda0a375954af1ccc18a69:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOWM2YTJmOWViNTFhZGRjYzBmZjNjYWE5NzkwOTJiNTEwNDM0OWI0YmMzZjk5NThkZGI5NWE1N2Q1MTJjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5MjUxNWI0NGYyMjFmMWI2NmVlODhiNzFlMjBlMTQwMjk3ZWJhZDY5Zjg2NGVkY2Q1NmZhODZlMmNiZDRiMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MmI4NTVlOGMzODA3OTYwYzA5MGMzNGM4YTNmYzQ2M2MxMjY5ZGU2NDExODYzM2JlOWNhZTRhMzIyMmE5ODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bc73b62fc1a4b84ac6da9082757aada",
+      "statement": "The server opens one SQLite connection in WAL mode with a 5-second busy timeout, and SQLite serialises writes.",
+      "evidence": [
+        {
+          "resource": "repo://server/db.js#L14-L21",
+          "version": "repo-lines-v1:sha256:f195708c0f41f9b7c61c19c951cfb3ce5ac0ceaacc0512113e87da340c00fc0e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhkODdlOWQwNjQwNGNiY2E2YjQ3Y2IwMmJiNzliZDAwZWZlZGEzNWQ4NTI0YzcxZWVjOTQ1ZGRkNDRhYjhmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzYyZTQzMjQwMDA3Yjg2Njg3MGM0M2VjMzZjNjkyOTcyY2U1OTUxYzA3YzMxODE3OWU2ZmU5MDRhNGJjMjZhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI4ZjI4YmUzNWJiYTdjMGZiMzk5M2M2OTI2YjNjNDA5N2I5ZmNjYWYxYTI4NGQ5MTRhZWMwOWFiYzNmNDUyNiJ9"
+        },
+        {
+          "resource": "repo://server/db.js#L2-L3",
+          "version": "repo-lines-v1:sha256:b239a7014411c165ffe7036140c2a2a7c4e995d02c9d70a82b104d235a99ae6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc5YmYxZTUyMmU5NWUxNzA5NjVjMTM3NWUxMzc5NDY4MzQzZDE4NDAxZGEyZDRhMDc0ZGQ1MDEwYjBiMGNhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkxN2ViMjc0ZmE5ZTNlN2VjNjgxYTkxODc0YzNlZGViZTBiZjA3ZmQzNThjNThmNzllOWExOWNhNmNhMGQwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY5NDMwNTI0ZGM0MjIxYjE1MmE2MjVmNTk1ZWMxMmE3OGZjYzE3YTAyMWY0Y2VkYmI3ZmQxMzZmMDQ5ZDUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBmZTM4OTcxNDIzNDZkOWE1MzgxY2M3YzMxMzBhOTc3MWVhMDI0ZTFiYzRmODQ4N2Y5NTgzYmUxNTJmOWJkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e6606171aca43599c419cd361d6d0ee",
+      "statement": "GET /api/health runs a database query and answers 200 when it succeeds or 503 when it fails.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L180-L189",
+          "version": "repo-lines-v1:sha256:00dc2f1d45d470b5f73f20a3bdf0f599717b0740e0d8b0884c08bb1d0aa235b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NzEzMzYzNjRkODFkN2NkMTQyYWJmOGViN2JjMzRmOWQ0MjE4NGEwYWI0NGRlODFkM2UyYTE4MmVjNDc5ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOTdjNWUxZDFhZWE5M2U4MjlkMDVkODk1MjNmNDRiODc5OTQ2ODQ2YjdjYThhNTFiOGZiMDcwZWUzZGM4ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MjY5YzcwODI5Nzg3Zjc4MWRjMjljZGI4MmI0Mzg4NWRiYjViNTRlMTQ2MzQ3ZDEwNGUyNzMzYzY3NjEyN2MifQ"
+        },
+        {
+          "resource": "repo://test/server/ops.test.js#L13-L22",
+          "version": "repo-lines-v1:sha256:52558e0b1d48e9cbdcd29baa0e1a0b82f6d1c97889d0fa048e1a66ac48e4f3a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNTEyOTQxYmU0YTJiNjY4MjM4OTYxNTA3MWJjZjgwMzc1ZjgxOWRhNWZhYmMyOTdiMmZlZjRkNGYzZjczNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxNzk4MDhiM2U0M2Y4ZDUyZjIwYmZkNWY3Yjg0MDA3MDU3ZjJiMWNkZmZkODVhNzU5MzkyODUzM2FkOTlkMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MDYyZDNjNjhiZGJjMDRjZmU3MDExY2FiYzljZmM2ZGMzYTI1MzdmMzcxNzkzZTk5ZmI5OTc1ZTBlZjlkYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a37d0d9012b44f5a4bc802d407938f1",
+      "statement": "The image health check requests /api/health every 30 seconds with a 5-second timeout, a 20-second start period and 3 retries.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L35-L37",
+          "version": "repo-lines-v1:sha256:14c09d6b3d6149713b0fb7e9a7093f63d6129722e84890373e2c4cbb1b4f4bfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdlNmRmNmIzNTQ2NzNkM2Y0OWQxNGZhMWQ2NDVjZmVmMjI4ZTM0Y2JjNjU3NThhYmNlNmQyMWJlZjIyYzlkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYwYzExOTlmNzlkZGE0MzNjMzU0NGUxNTQzZTI0YzljNTgxMTQ2YzhmNmRjYmZkZjc0MjQ0YzFiYWM3ZWEwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA0NjNlNWE1MGUzNzU3YzYwZTc0YjQwMDcwZjkxYmY4MGYzOTNmMWVhOGNhZWI1ZDAwOWFjYjY0ZWQ4NzYyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMzMjk0NjVlZmRmMGYzMDU0N2QzMmY2OGUwZjZiNGNkZGMwMjdiZmJhZDNkOGNiMGY3NmQxMjNjYjY0MzA0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74b5b892f0d14be28c0cba74578ec5f6",
+      "statement": "Production request logs contain method, path, status and duration, omit bodies, cookies and query strings, and mask tokens in reset, invite and join paths.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L110-L120",
+          "version": "repo-lines-v1:sha256:ce8d79086e4e5c99bcfb5499721c029326f6db44fbfbff58de926e968da68ea3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDBkOTgzZmRmMDMwYzE2MDFjM2MxYjE4ZmVjMjE1NmNiMWJhM2I4NDMyMWM0YTVjNjdkY2E0M2M5YTRhZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmODFiMjIzYjJjYzA0MmM2MjVkZWViM2NmZmI5NzMxNjQ4MDUyNWMyOTc5YmQ0Njc4ZjI2MzQ3MjViOTBiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOGYxMGZhNTMwOTQwYjRkNzY5NmE5ZDJmZTZlN2ZkNDVhYTY2NzI1ZjVhMmI0ODQyNDEwZDhmOGE5YTdkYjIifQ"
+        },
+        {
+          "resource": "repo://test/server/ops.test.js#L46-L63",
+          "version": "repo-lines-v1:sha256:67c9a2cade65468527832d2b8d952aa8b7d580c0efab8fc65c7979dc4a57650d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZWQ1OWY1YTA3ZTgwOGNkODBiYTM4Y2Q4MDBjZjBjYmNhMTk4YTdkOWVlNDAwNzgyMTZlNzczOTkzMzAxNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkOWRjODhiZDRmMjgyMmYxYzczOGJiODE0YmE0MGM1MzVjODJkNmNiYTZhZmI4YWVjNWQ4ZmMxNWNmYzdmMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZGUyMWE1OTAwMzlhMDFiZTgwY2Q1ZjM3NWUxMmFhYzhjODdjNDY0OTFkYzU1ZmU3NjY4OTliOWZhMGYwYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMTExNzBiOWJmYjIyMGU0NDFmZDUzMDVkMWYwMjM3NjhmOTIyZDQzYzlmMWE1Y2NlYTliZTdiMWUzNTY5MDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d96bd002fec2438db6b77ad85e73a730",
+      "statement": "In production with no workspace and no SETUP_TOKEN, the server generates a setup token for that run and logs the owner setup link.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L73-L80",
+          "version": "repo-lines-v1:sha256:3c191bc334082a424adc0becb769c730f8e1d95a46425ce37bafc219e6f5a67b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk3ZGZhNzc4NGEwZGRmYzhhZmFhOGQzZTM1MzMyYmU4ZWM5ZWE0MGVhNTQzMzcwMDNkZmJjNWQ3MThjNWRmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE1MWVkZmJhOWIyOTkyMzVkMjRjZTdlMWU0MTA5OTc5YzY3NjA1N2Q4MzY2M2FiODlkMTZiZTQ4YWMzNmU0ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7efc7ebf4cae48919d64f6ebe98b415c",
+      "statement": "On SIGTERM or SIGINT the server stops timers, closes live-update streams, lets open requests finish, closes the database and exits 0, or exits 1 if this takes more than 3 seconds.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L80-L104",
+          "version": "repo-lines-v1:sha256:6d939d878dee1269d904102fbe5711d52c76419f241670f7fd319e6a05fc85fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZDkzOWNkNjc3NzY5ODY1Mjk1NTdiY2JmNTA3ZjFkMDBmZWJmOWNkMzM5NGUwY2E3ZjgyNWQ2NmQwNGMwZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMGE5ZGM5NDUxNjQxYTFlNTlkNTAzZjBiMGE4OWM1MDE4YmI0ODZiM2Y5MmI1ZGVkOTA0YWY1MjFkMDMzODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5MzFlMzcyMDRlMjM4ZDMwMDNiZDhjMjQ4NmZhYzc0NGQyYzU5MWYwYzA4YzY4YjY3NWFkYTA0OTg3MDQ3ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b32484887864ba39bdac689e84e874b",
+      "statement": "An uncaught exception is logged and exits the process with code 1, leaving the restart to the host.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L9-L15",
+          "version": "repo-lines-v1:sha256:99fb08558318c61a3c669ceb28a067f472d31cb3385bc3f7159603c7a5169ee0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMDhmOWEwMzU0ZWNhMTJmNDgyMTk0MTc0NGZjODBiZWVmODkxMTBhMmM5OTgwNTUxN2VlOGMwZTQ5MGVjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTVjMWVkYzlkY2M0NzliMDhmNzU4ODhmMDkxMGM5ZTZiNmU2MDg1NjZmM2U3NDczNTgyMDExMjg1OWVlZTA1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM4NzAxMmFmODI3YzRmNmI4YTM0NDk0YjQ1ZmM5YTE4ODAzOTIzZTQ1ZjlhZGFjZGZlNjMxNDA3N2UwMzA1ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_906baa7af11a46a797249d8e02d10576",
+      "statement": "According to the docs, Railway settings live on the service rather than in a repository file: it deploys prod with the root Dockerfile, checks /api/health with a 120-second timeout, and restarts on failure with 5 retries.",
+      "evidence": [
+        {
+          "resource": "repo://docs/deployment.md#L31-L38",
+          "version": "repo-lines-v1:sha256:e81b3e3e48deb715a871b284caf782d3e8b72431291bc97197a72a5dfc1fffe0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQzMGY4YjE4MDkyOWU4Yzc5MmMzNDQxNWU1ZGNhZWY1YWZiMjhhMGM4MDNiYzNhNWEwNmQ3ZTdlOTIxNjk5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRhMjZjYTI4MjhiNTU2ZjA3Y2YyNGFjMDRhMjVhNDJiYjgxN2U3YjBiMzBmNzA3NWZhZTM4MzgzOTFjN2M5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZiMzZkZGVkMmY1ZWU0ZDdlYTUyNDZlMjVmODJiZTZlNTk4ZmE3NzNhZTcwNzRmMTJlYTk3YTZiNzI3MTlkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFjNTliYWY0ZDU2NzhkMzJlYzYzY2I2Yjk1YWJmZmY2MThhMjlhOWJkOGI5OGQ4M2RkMTBhMmY3MTQ0MmM5ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ede3051984b8460195756ed9875729c4",
+      "statement": "According to the docs, a Railway service has a single volume, must keep one replica, and has a short downtime on each deploy because the volume is not mounted on two deployments at once.",
+      "evidence": [
+        {
+          "resource": "repo://docs/deployment.md#L102-L103",
+          "version": "repo-lines-v1:sha256:f53fa196a6152065d866a1bc00a6ddcf8f622632bae52b5e356e6543adae861b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZhN2Y5NjRmNzcwZjA2NWFiZjdkYjc5ODM4MDEyNWNkMWRjOGY3NWIwMWZmNDQ1MDRkM2JjMGQyZDE1NzFlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUxZjM4NjkyNGM1MDU1YTY4MGY3NzRmOGJjOWUyMTM4ZDNjYjAzMDJkZjExNWEyNjVlM2QxZjNhODczMDMxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M5NjEzNGE5N2UwYmQxMGQ3OTc4MGM0MzY5Mjc1MTM4YjNmNTY3MjVhNmZlMTQ3YjU2YThiNmE5MDQ2ZGMwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTkyYzExYjRjZjNkMGJjMGE4N2M1YmNhNjIxZTE4NjU4YWFkYjhjYTI4ZjY5MTJlNWE3ZWUzYmZiMjk3MjM0YyJ9"
+        },
+        {
+          "resource": "repo://docs/deployment.md#L118-L121",
+          "version": "repo-lines-v1:sha256:aac733e004f48df9f1e474b178b27050b6dac89d19fe30506f737729a356ef25:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJlMmRmZTIwMGRhNmJiMWY5ZTIzMWMzMWZkODE3YzlkMzkxZDdiMDY1ZmFkNjEyYmZjNjQwMDNkMjkxNzM2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU3ODU0NzI2YmZhZGY4Mzk5YmViZDUxOTk2MDc3N2NiODk3MWU5MTBjMmJhNDA3Y2I3ZDQxNDdkMjNjNjljNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA4NGRiNTBiNWJlOGMzMzJmNWQ3OWViODkxYWNhN2FmYTVmZDg2ODJlN2QwN2EyYWJmZmNkNzI0YjdhYTEwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZhYjc2ZDcwMjljNTZkZTI0MTc2ZGRmMjU1YjIzMzQxNDE2NWJhMjVjYTJlZjI0YWZkYzQ0ZDJlODA5NmY0NSJ9"
+        },
+        {
+          "resource": "repo://docs/deployment.md#L39-L40",
+          "version": "repo-lines-v1:sha256:b7ba41acb840371469a1c19a2a9ba93879d879af00cf3e4a5d2c52697720c911:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQxNGQyN2YyMjMxODE2N2Y0OGM4M2Y4OWRmOTlmZTA1NGM2NDNiZmNlOWJhODk2NmNiOGMxYzhlZGEyNjJiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEyZGNlNzIxMTQyYmRlM2U2NGU0MTdkNzk3M2VkYjVhMWQ3MjZlZjU3N2UxMWE0NzY0NWM1ZWVhYzZiMWZiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzJlMWMzM2U3NTBlNGJmOTU4N2IzMWQ1ZjA0MGNkNDE1Zjc0YTAzNTVhNmIxYTZiNTA4NDAxNWM3MzA5M2Y3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY1ZDE0YzAzZTI3NmJkMTFkM2ViMzQxYTY5ZWU1Zjg0MTVhNzE1M2I4Yjk3YzI3MDJmNWVlM2QwYjUwNWMxMCJ9"
+        },
+        {
+          "resource": "repo://docs/deployment.md#L58-L58",
+          "version": "repo-lines-v1:sha256:dc2bb0256e13973fa8598aa8a4b796eb4631bde7aec000fe22463e4e7cc180a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMyYmIwMjU2ZTEzOTczZmE4NTk4YWE4YTRiNzk2ZWI0NjMxYmRlN2FlYzAwMGZlMjI0NjNlNGU3Y2MxODBhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMyYmIwMjU2ZTEzOTczZmE4NTk4YWE4YTRiNzk2ZWI0NjMxYmRlN2FlYzAwMGZlMjI0NjNlNGU3Y2MxODBhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RkMzlkNDUxMDI5YmQxMzMzZjhmODY3OTY2OTg5NTUyYWQ1YzBjY2U4YmJiMWNjMTRkNzZlOGVjZGRiMzNmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTE2MmRmNjYyZmJiYTZjOWRkZWVkZjhjMDEwZDk1ZDFlN2YzMjhjOWY2OWQ3MzE4MTdmMzY5MTdiNjNmYjgwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba697337f34e4b00b70e03a98247ae45",
+      "statement": "For Railway, the docs recommend BACKUP_DIR=/data/backups combined with Railway volume backups and a regular off-host copy.",
+      "evidence": [
+        {
+          "resource": "repo://docs/deployment.md#L100-L111",
+          "version": "repo-lines-v1:sha256:21627df44a0be888c1d5873d5af15713640318741bda8ab5280bb1de021bf774:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YmNlOTBmZTZmYzdiNmNjYTkyZWU3NzRlYmUyYWFhZDhkMDQxMzgzZDUyZWZlZWUxZDY5NmI4YzQzYmYyMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZTkzNDE4M2VlMGVkYmRlMmQwM2RjMGFjMjE2MDJlZTAzMjViMzVlMzhmOTJlZDhiNGVlZDhmMWIyMTliY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNjRjZjQ5YmU3MmU0ZjViMjViYjcwYzdjY2VhODQzNDYxZGZmOWJlMjliMWZlOGUzMGNhYmM0OWI3ZTBlZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjYWVjNzQ3OGIyMzNkM2YyN2ZlM2RjNDE5NDIwMDcyOTcwM2M0OTVhZDhhOTg3YWY2MWUyNWViMjkxODljMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b82d15674d9140c5a84464fcc3e14b6e",
+      "statement": "Database backups use VACUUM INTO to write a consistent timestamped copy while the app runs, keeping only the newest BACKUP_KEEP copies, which defaults to 14 with a minimum of 1.",
+      "evidence": [
+        {
+          "resource": "repo://server/config.js#L102-L102",
+          "version": "repo-lines-v1:sha256:fca816a8930ecd9e7843580a8c23229a9b53309af20eb86727a2cfb7d0b49b95:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNhODE2YTg5MzBlY2Q5ZTc4NDM1ODBhOGMyMzIyOWE5YjUzMzA5YWYyMGViODY3MjdhMmNmYjdkMGI0OWI5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNhODE2YTg5MzBlY2Q5ZTc4NDM1ODBhOGMyMzIyOWE5YjUzMzA5YWYyMGViODY3MjdhMmNmYjdkMGI0OWI5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ4OWM4NzI0YjhhZDRjZmVkYzhlZDU3MWI3Y2JlNzc3NTU4ZTQzMzNlZWVhMjkyYWVhYzQ5ZTIxNWNhN2JkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTlhNzNkZWY1ODY1ODY2OTY4MzcyZGQ0OTQyMGFiMDYwYmMwYWNmYjZmY2VjMWQwMWM5OTJmN2I4NDNjNjQ0NiJ9"
+        },
+        {
+          "resource": "repo://server/lib/backup.js#L1-L29",
+          "version": "repo-lines-v1:sha256:e869f21d20aa3cc3df38fe6f2472174971b6757433f695d98d10bb34cd164b26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYTRjZWJhNThhNTc4N2Q4NTBhYTM0Nzk4MTBjZmYzMTZjYzU5ZWUxYjVkYTRkMGMxMWJlOGViY2EwNzQxZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMGMxMzU3ZWFlMWJiMGJhNjVhZmFlOGVlMjhiZDU3NTY1Y2IxOTZjNjY0Y2FjOGFhYjgwMzgxN2UyYmY3ZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e39aabc8602a4d3897f6061348ace401",
+      "statement": "Upload backups copy only new or size-changed files into the backup's uploads directory, skip unfinished .part files, and never remove files from the mirror.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/backup.js#L3-L5",
+          "version": "repo-lines-v1:sha256:010e3a9837f766404b471f43e2c75f2cb94a83416f004c544ea28d7f98b946b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRmNGM3MzUwYWVkMWEzMWU4ZmZmZWNhYjU1MDIyNWUwMTNjNDE2YTExMjFjNjZiZWM3NmUyZGY5ODAxYzZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRkMTk1OGFlZTA2YTExYmJiNmU1NmU3ODEwMjgwNDBhZjBhNWE0ODljYWI1ZTA2OWRkYjI5N2E4NjZlNzhiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZiNWFkZTgxMzUzYWQ4YjIyNWFiMjNkNWE2MGM4OTAzYmUwZWY1ZDc5YzAxNDI5N2YzNWQ3NzExYjg4Y2IzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM5NDg2NzYwMmYzOTY0ZGM1YTYyOTAwZDlkMWJlODc5ZjFmYTA2NzdkOWJlNzc1ZDliZTk4OThmMDRmOGY2YyJ9"
+        },
+        {
+          "resource": "repo://server/lib/backup.js#L37-L54",
+          "version": "repo-lines-v1:sha256:572d345757eddfc214e43429b7516e1d24c62c8f92577177454e42ecf5d7ba98:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZGMxY2IwMWU2MGVlNjRjMzI2MDM0NTQwODg5YmVkNmNhNmY4YjFhOTJmOGJhYjExMGIwMTFjODI5M2JjYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExM2JjY2E5NDY4OWQ1NTE3NDI5ODBlNDEzYWNkMTAwNGI4MmEwNDU4OTIxNjZkNmM5ZTNlMjYyZTg4MjE5N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNmY4NTVlZDMxOWMyZjViOTNhOTk2MjcwODI3ZWI1MWI3Y2JhODlkMWU5NjQ5NGI1MmM2N2MyOWEzNGVhOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42b1ede7502444118b4a88f7edd6ccd4",
+      "statement": "The server takes automatic backups only when BACKUP_DIR is set, checking at startup and hourly and running when the newest database copy is at least a day old.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L63-L78",
+          "version": "repo-lines-v1:sha256:61addb57e1aa8a575b6a0d637ad53d8eb82b64a7e64a3a8d9f79d20a71647aff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNTk0NzhkN2NhYTFmN2NmMDczNGMyZTAwODc2ZDUwOWEwNDlmZDAxZmVlYzZhYmU0Y2RmYjFkYjdjMmYxM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNjUzMmMwMjQyNjNlOWNiOGY2MmNhNTdiYzNhZGYyZGE3OTBmMDQ5MWNmYTRmYWNiNjcyZGEyZGYwMzI3MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MmI4NTVlOGMzODA3OTYwYzA5MGMzNGM4YTNmYzQ2M2MxMjY5ZGU2NDExODYzM2JlOWNhZTRhMzIyMmE5ODUifQ"
+        },
+        {
+          "resource": "repo://server/lib/backup.js#L31-L35",
+          "version": "repo-lines-v1:sha256:53eff943572a918e5e1c9cea8f71242e26e9312df84ec15b1700aa4fcbb9c92e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2QwYWY4MjdhNDEwMWI2M2YzYTZhYTljY2U5ZjYxZTA3OThlZTg0ZjEwZjgyZTMyMWYyNjBmYjdiOWZiMjE3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU0MmE5NDQxZDcwMDNiOWZmMDYxZjk0NTNlMDkzYzk1YzNjMTBhNTE5ZWE1NmUxNzVlMWIyNDg0MjVhYmYzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjI1M2Q3OTdjYzNjM2UzMDAxODYyYmE2MDRjZmUxYWZjNTRiZDNlZDA4OGFhMWM0NGQ5OGZkMDYxMzYxMzYzNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62202400e1f945ceb200c06e3ff5f763",
+      "statement": "If the daily database copy succeeds but copying uploads fails, the server does not retry the uploads until the next daily run, because only the newest database copy's age decides whether a backup is due.",
+      "evidence": [
+        {
+          "resource": "repo://server/index.js#L64-L72",
+          "version": "repo-lines-v1:sha256:01832ff7bc94fc96f04d53ee8f785a5a914e755be09ecbc14d5c857ec6468376:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkzMTg3NDZiODI2NTM5NTRmMjlmMDY4YWRjN2Q1MDhjNWNhOGI1MWQ3MGZlMWI0ZDFmNjQyNzM0ZDM3NmQzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ5ZjQ2YTJhNzU5MGNkMTQwMjNhMTYyYmUzY2RkNzRjMzg4OTY3N2Y2ZDI0NDU0MWFhZGQ2N2U0OGFkZWY3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBmZWY2MDQ2OTQ5ZmM5MjJkNTIyZmVmZTQ4M2Q4NzJiNWY0MTM3MjY2MDFjMDg2MzAyMmRiOTNhZDIzNGQ3OSJ9"
+        },
+        {
+          "resource": "repo://server/lib/backup.js#L31-L35",
+          "version": "repo-lines-v1:sha256:53eff943572a918e5e1c9cea8f71242e26e9312df84ec15b1700aa4fcbb9c92e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2QwYWY4MjdhNDEwMWI2M2YzYTZhYTljY2U5ZjYxZTA3OThlZTg0ZjEwZjgyZTMyMWYyNjBmYjdiOWZiMjE3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU0MmE5NDQxZDcwMDNiOWZmMDYxZjk0NTNlMDkzYzk1YzNjMTBhNTE5ZWE1NmUxNzVlMWIyNDg0MjVhYmYzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjI1M2Q3OTdjYzNjM2UzMDAxODYyYmE2MDRjZmUxYWZjNTRiZDNlZDA4OGFhMWM0NGQ5OGZkMDYxMzYxMzYzNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_961d7e15a2e549d98c79deaeaaa50cfa",
+      "statement": "The on-demand backup script opens the database read-only and writes to BACKUP_DIR, or to a backups directory beside the database when it is unset.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/backup.js#L56-L59",
+          "version": "repo-lines-v1:sha256:cf3a48d772a0f11a202159e447433b091221680863ab257c6254f0bc61dc573b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwMjU3MTBiN2E5Mzk3NmQwNGIwYzYyNTE3ZmRlOWM1YmMzMjNmZTExMjRhNjA3MGI3MzIzNDM1MDNhYWY3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE2NmE0Yjk1ODQ1Yzc1MTRiYjEwZjQzYjNkNGRkOTQxZWMyNzcyMjFjNjBhNjcyMDM3ZGZiNjE5OTdiZGZkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg4YTJhMWU4ZmU3MWU5NjdmMGM4ZDhlMTk3N2Q4ODQzODc3NTExMTk0NTgyMmFlODk5OWVmZmI5N2MzZDg3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://server/scripts/backup.js#L9-L17",
+          "version": "repo-lines-v1:sha256:93f4d2ddda9d0de54f0102e63b680941c566467d128fca0c21b0091900c904e5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZjYmIxZTFhNTM3ZmZlMmFhZTJhZjQwYzE0YWRiNDg4YmU3YmVmOTEwOGVlYzkzYzk5MDY5ZjY0ZWE1MjYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU5NjVhMzBjYWU3YTg2Y2FhN2UwZjA0ZGE5NDUxYWE1MGQzOWIxYjE5ZDBjMDg3ZjBkOGQ5YzFmZTBiMmRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzhhNWNlNzc3NDFjOTE3NGU5YTBlMDRjZWZhN2ZmMmE1YTAwOTMzNzVjY2JmM2EyMmFiMjExOGUwZDFmYjA0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7c55fc76ab54a43b9cffca309bf3ebc",
+      "statement": "SECRET_KEY comes from the environment and is not part of a backup; without it, encrypted two-factor secrets in a restored database cannot be used.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L82-L87",
+          "version": "repo-lines-v1:sha256:986aa684db19c925ab0a2ee7d1e9f65f01473a195c1440a557354d62462fc286:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFhMWFjMThiN2M1OGJhOTk5NzI1NDgwZTlhNmE4MTdjMzZjMjE5NWIyYmQ4YzJmYWIxNGUzNzE4ODhhZmU4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFmYmI0NjYzYjhjMTFkOWM1MDk4NWNiYjEzMTJjMmU1Y2Y2ODE2NjM2MGE3MTUzNGQxNjQ5NmYwYzRhNTcyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY3Y2EwMjg3ZWU5NDRkNDA0NzhmY2M1MDNkMWQ0OTJmNTVkMGFmYmYzOGQ3ZTQyY2ZkZWJiZDIzYzAyZmMwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlkNGMwOTE2Mjk0NDAyODhmODA5ZDhhOTA0MjI5NWJkYTZhMzlhMTBiYTQxNmQ1ZTcyZGE3NjI0YjFmOWI2MCJ9"
+        },
+        {
+          "resource": "repo://server/config.js#L78-L79",
+          "version": "repo-lines-v1:sha256:49eb5223a5eb43f8e73307b953c57bf3d82cf8749e7d0936b0fb8aebcec2269f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDAwYTllM2MxMjQ0MmIyNWUyMTQxNjk3MzAxOWI4OTQ1MWZmZTU0MmRiNjk0ZGExMjMzZWUwODc1Njg3ZTdkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk1ZmEwZjExMTdiNWVhNDA0MzQxNDBkZGUxYTM0MGM3MjBkZGJmMzI2MjEyZTE5MTgzOGQ0YjE1NmQzMTZiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI4YWI0MTBmYmYzNjM0ZGUzYWE0YzhlMDVmMWQ2ZWRiMmE1NTBiNzBkMmE2NzJiNWI2N2NiYzJmOGM0NGM1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWMwYjgyMTM1ZjRmYzM0NmZkMDE5YWNjNzdkMGJiZjlkZWJlZTJkYTRiNzJkNWVhMTAwZDI2NDRhMGI3YjNlOSJ9"
+        },
+        {
+          "resource": "repo://server/scripts/backup.js#L9-L17",
+          "version": "repo-lines-v1:sha256:93f4d2ddda9d0de54f0102e63b680941c566467d128fca0c21b0091900c904e5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZjYmIxZTFhNTM3ZmZlMmFhZTJhZjQwYzE0YWRiNDg4YmU3YmVmOTEwOGVlYzkzYzk5MDY5ZjY0ZWE1MjYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU5NjVhMzBjYWU3YTg2Y2FhN2UwZjA0ZGE5NDUxYWE1MGQzOWIxYjE5ZDBjMDg3ZjBkOGQ5YzFmZTBiMmRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzhhNWNlNzc3NDFjOTE3NGU5YTBlMDRjZWZhN2ZmMmE1YTAwOTMzNzVjY2JmM2EyMmFiMjExOGUwZDFmYjA0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef765205bbcf4e6aa3ae411201b10fb6",
+      "statement": "The Slack bot has its own image and /data volume holding its own databases, which the app's backup script does not copy.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/Dockerfile#L20-L24",
+          "version": "repo-lines-v1:sha256:0402ac37096430f7d0e5d515e1c53e348d5f4d50496d701931d715a91cbc7984:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzMDQ0ZDZiZDA1Y2M1Y2IyZmRiNzA5ZGE3ODdhZWQ0MWIxMDRkYzNkOWQxN2U0YzM0NTViZDAxOTk4Y2FhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkwMjVjMDEyZTgyZTg5ODUyY2MxOWJkOWEwZWIwMWU4MmZiOWRhYzA3M2QxZGIzY2U3ZTIwNWU5NjBmZTVkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJhNTgxOTljNjNiMGQyODQ2NThkNTdmNzIxODkyZDFjNzI0MjRiNDQ4ZWMzMTRiYzRhMDNiMjM3MDdiYzVlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQxOTUwZGEyZDg3MDQ2YzRiNjdlZTg1OTIzYzFlMzU0MDA1ZGIxMzIwYWU2NDIzZmVkMDI3OWY5OTkzNDUwYiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/README.md#L203-L203",
+          "version": "repo-lines-v1:sha256:8336ba6d5765cfb78b8555d8e941eb7969c6a1ad1a80f752e15dfdb88f30a702:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODMzNmJhNmQ1NzY1Y2ZiNzhiODU1NWQ4ZTk0MWViNzk2OWM2YTFhZDFhODBmNzUyZTE1ZGZkYjg4ZjMwYTcwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMzNmJhNmQ1NzY1Y2ZiNzhiODU1NWQ4ZTk0MWViNzk2OWM2YTFhZDFhODBmNzUyZTE1ZGZkYjg4ZjMwYTcwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2JhYWEwYzVjMzQyMWY1NDBiMzk5YjczZjlmY2FiZmM2ZDJlNTcwNTBhNDU0NWVkYTlkZThlYTg1Y2U3ODc5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTZmMzBlNjNjNTAzMGQzMTQzMDgxYTRjZjM5OGM0MDMxNjJiNWE5NDU4NGRlOWQ2NGNmNzI5ZjBlN2QzMmUxYyJ9"
+        },
+        {
+          "resource": "repo://server/scripts/backup.js#L9-L17",
+          "version": "repo-lines-v1:sha256:93f4d2ddda9d0de54f0102e63b680941c566467d128fca0c21b0091900c904e5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDZjYmIxZTFhNTM3ZmZlMmFhZTJhZjQwYzE0YWRiNDg4YmU3YmVmOTEwOGVlYzkzYzk5MDY5ZjY0ZWE1MjYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU5NjVhMzBjYWU3YTg2Y2FhN2UwZjA0ZGE5NDUxYWE1MGQzOWIxYjE5ZDBjMDg3ZjBkOGQ5YzFmZTBiMmRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzhhNWNlNzc3NDFjOTE3NGU5YTBlMDRjZWZhN2ZmMmE1YTAwOTMzNzVjY2JmM2EyMmFiMjExOGUwZDFmYjA0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_974ef7801025422585513872c084dec4",
+      "statement": "Restore is a manual procedure: stop the app, replace the database file and delete its -wal and -shm files, copy the uploads back, and start the app, which applies migrations newer than the backup.",
+      "evidence": [
+        {
+          "resource": "repo://docs/operations.md#L36-L42",
+          "version": "repo-lines-v1:sha256:dcf6471f1f2938118d2c707db5e5ba653857a7ba18b708aae9ee26b97592c3b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzlmODhkZTZiMmU4MGI3ZjZiYzJmNDdiOGI3ZmU5NTY2ZDAwNWQwYmJhOTc5ZDc2ZTgwZTJkYmM3Y2NiZjJhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVhOGViMzQzODJkN2FlODgyNjU1NGZkODk0NzFjYzMzMGExN2U1NTFlNzk0M2Q5YzI4MjJkMmY0ZmU3MjgwYSJ9"
+        },
+        {
+          "resource": "repo://server/db.js#L29-L43",
+          "version": "repo-lines-v1:sha256:9314270ce737a2ffaa2ee28274538cc3f41aa48db896b37e98c171dc28daed48:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1Yzc4YzBiZWMwYTRhMzcxOWNkNmU2ODA3YjA4NjczOGQyMDE4MTY1MmRmMmE1NzE5NDE2YjU1ZmQ4NDBmODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWQ4NTg1YjMwMzE1ZjI3NjA4ZTlkMThjMmU5YTcyNThmMzc4ZTg3NGM0MDdiOWUxZTA4Mjc0YjE4ODRiNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YmNmMmUwZTI1N2EwMWFlNjZiOTRjN2JhOWM5YjA3YTdmOGNhYTZjMzU4NTkzY2ZhMGVmODZlNmIyZjVjNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NWJiOGRhMDBkZDE0NDZkZGNjODg1NmI1ZWZhNzhlNDZlYzY0MjNlNzcyZDY0MzI2YzMyYTNjNTA3Y2RjMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b176eec24a144828a5b853cbac0a542",
+      "statement": "The backup script's comment directs readers to the README for restore steps, while the procedure is in docs/operations.md.",
+      "evidence": [
+        {
+          "resource": "repo://docs/operations.md#L36-L42",
+          "version": "repo-lines-v1:sha256:dcf6471f1f2938118d2c707db5e5ba653857a7ba18b708aae9ee26b97592c3b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzlmODhkZTZiMmU4MGI3ZjZiYzJmNDdiOGI3ZmU5NTY2ZDAwNWQwYmJhOTc5ZDc2ZTgwZTJkYmM3Y2NiZjJhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVhOGViMzQzODJkN2FlODgyNjU1NGZkODk0NzFjYzMzMGExN2U1NTFlNzk0M2Q5YzI4MjJkMmY0ZmU3MjgwYSJ9"
+        },
+        {
+          "resource": "repo://server/scripts/backup.js#L4-L4",
+          "version": "repo-lines-v1:sha256:8c08e25fc06f9239554fc1257c1a01f69b47c5a7caafb7bbee3dc5f9c859fff5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMwOGUyNWZjMDZmOTIzOTU1NGZjMTI1N2MxYTAxZjY5YjQ3YzVhN2NhYWZiN2JiZWUzZGM1ZjljODU5ZmZmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMwOGUyNWZjMDZmOTIzOTU1NGZjMTI1N2MxYTAxZjY5YjQ3YzVhN2NhYWZiN2JiZWUzZGM1ZjljODU5ZmZmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VmZDRlYjVjMWRhZDVlOTk2OWQ2MTU1MjdkYzE0NjEyYjdhMzY2MDlkMTcwZjk5NTM5MzJiMTBlYzU3YTE1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Y2YTUyZTYyMmIyMzJmY2Q1ZTZjNzVmMTQ1OGUwN2NhMGM4NjUyMGMwNWI0YzU2OTE3NTMxZWUwNjFiZjAxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd0746e37dec48dea4aeca670be056df",
+      "statement": "The server itself imports packages/client, so the image needs it to start; only packages/mcp/src is copied solely for the hosted /api/mcp endpoint.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L22-L25",
+          "version": "repo-lines-v1:sha256:a8d8269d3b1b2c2fec770fb2d9d4c972685bcfe71a0b1d4071e41d55af11eeba:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1N2NlMDZkYzY5NGUyMzM0MzhlYjVkZGRiNDZkMzA5ZGVkZDQyNjE3ODk4NzNjZDhhNjZmMmY1ODRkNGM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2UxNTMyYmVkYmM3ZmMyMmNjOGFmODExZjQ3MGRmMDZjNmM4YTg2YzE5NzUwZjZlMjc2YTYzN2NlZWIyMTk1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNiNGQwYWI5ODUyNTBmNTgxMDA4MzBkNTQ4ZTZiYWExMjU1NDhhN2JhMGViYjg0ZTFhZTY0YjE3ODBlZjIwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UxNTE2Y2IzMzk3YjI0ZmY5NGMyNjdmZDdlYzgwOWFkYTdkMzBjMGViOGExMmFiNmI2ODIwMTg4ODU5NWM0ZSJ9"
+        },
+        {
+          "resource": "repo://server/config.js#L7-L9",
+          "version": "repo-lines-v1:sha256:f0f3924917cab7e65426258e1fd93d252282112ba0bfd58254446c376f021ee2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJiMzcxMWNjZmRmYTg4NTA1YzMyNWM5NTAxMDdlMjhlZjZlN2RmOWIxNTk4OGIwZjQ5YzQ2M2ZjZGU4ZmNkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFiMmYyYjRiODMzZTY0YTJkZWY4ZjE2NTE4YTVkMzc1ZWUyMmMxNDE3MzY0ZDk4NDczZDQ4ODM4MTcwZmJhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI4ZjFmOGQ0MTNhOGI5OWE4MDlhMGFjYTQyYzA0YjcxMTA5OWVhODBjYTRiYzFjZjRlMWQwZDA0OTJmYzMxNiJ9"
+        },
+        {
+          "resource": "repo://server/jobs.js#L4-L11",
+          "version": "repo-lines-v1:sha256:d5f270f6f6ffa2fa4dbe9312a581212e64f42bd3ef052be304a2b29f40912db1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkNDcyZjNmYWY4Yjc4MDU1ZWFjNDg4Yzg0YzE3MzM5ZmI3MTMyZjFlYmZlNDE1MWZhOGJlMzkzY2M5OTcyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjliODM2M2IzNzk3MDBlMjQyODU4NGVhZGJjZTE1ZWM1MzFlYjM0YjZmYmYyZTEyNzA1ZmQ0MTRhMDE5YWYyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlkOTUyMmY0NmUzYWU0Y2FhNjgxODVmODE4YTRhNWQ4M2Q5OTA5MjcyZjg0M2JjYTFhMzVhYzI5MzJlYTExMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_696f88839a1e4ee49adc0ae55a1355e9",
+      "statement": "The build context excludes only the root test and e2e directories; package tests still enter it, and packages/client is copied whole into the image.",
+      "evidence": [
+        {
+          "resource": "repo://.dockerignore#L7-L10",
+          "version": "repo-lines-v1:sha256:a87132ee33926e88e0c246876fb6ecac725fd01b016bdf494d53847ffe800c13:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJjYTFiYjZjN2U5MDdkMDZkYWZlNDY4N2U1NzlmY2U3NmIzN2U0ZTkzYjc2MDUwMjJkYTUyZTZjY2MyNmZkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU1YmM5MTlmOTBjNGJlMTM3YzdkYTA4ODFkMmRkZThkOGY1ZThiZDdhMjQ4ZDcwOGFkYTQ0ZTkzNjY1MDkwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTYxMmY1ZmM4MzMzNjFkYjIwMWNkODIxOTRjOWNhODRkOWZiY2RjMzk3MzcxMmQyMGQ4NDk3OTg5YzBjOTBhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI0NzQ3MDZmMTA5ODRmMzE2NTI1NzFjYjgzNjQ0Zjg3MzE4YmUyMmYxNzQyYjhlZmI2ZmMwOWMzOGU3YzRhZCJ9"
+        },
+        {
+          "resource": "repo://Dockerfile#L12-L12",
+          "version": "repo-lines-v1:sha256:808bce7f80b28adfb96b645ebd3f363ab955bf17728e535612f77d926dc123a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODA4YmNlN2Y4MGIyOGFkZmI5NmI2NDVlYmQzZjM2M2FiOTU1YmYxNzcyOGU1MzU2MTJmNzdkOTI2ZGMxMjNhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA4YmNlN2Y4MGIyOGFkZmI5NmI2NDVlYmQzZjM2M2FiOTU1YmYxNzcyOGU1MzU2MTJmNzdkOTI2ZGMxMjNhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDhmNGVjMzQyMGMyNjg3NzZkMTY3ZGM0YjM4N2QyYThhYjU0MWY5MzY1OWE4MTNjMmJhZWYwYmE3YzVmNzQwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk3ZGE3NTY0MDlmOWJiZGVlMjhkMTRmYjczZWRiNDY4YmY2M2UyNzNmOThlMTc2ZmQzYjdlNjA5NTczNDliNSJ9"
+        },
+        {
+          "resource": "repo://Dockerfile#L24-L24",
+          "version": "repo-lines-v1:sha256:8ed3f6be0cf33174517fafb6179704e9f423cb458b8ad9899da9f260ced802cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGVkM2Y2YmUwY2YzMzE3NDUxN2ZhZmI2MTc5NzA0ZTlmNDIzY2I0NThiOGFkOTg5OWRhOWYyNjBjZWQ4MDJjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGVkM2Y2YmUwY2YzMzE3NDUxN2ZhZmI2MTc5NzA0ZTlmNDIzY2I0NThiOGFkOTg5OWRhOWYyNjBjZWQ4MDJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY2MTA3ZmUwMTJkZGU0NjIwMDg0MGU1NzM3ZGIyYzA0ZTljNGI0NWNiZjA0ZGQ5OGZlMDc5MzkwNTJkZDcwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjg0NzhhNmFhMzY2OTBmNDhiNjgxOGJkMTliOTI2ZWUzYzIyNWJhMjZjNzg4ZjU0MGM1OTA1OGY0Yzk4ZWZjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e62fdb7485ee4bac9aa3fdc04033c24c",
+      "statement": "Without APP_URL, the app URL used in emailed links and the logged owner setup link defaults to http://localhost:5173.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L73-L80",
+          "version": "repo-lines-v1:sha256:3c191bc334082a424adc0becb769c730f8e1d95a46425ce37bafc219e6f5a67b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk3ZGZhNzc4NGEwZGRmYzhhZmFhOGQzZTM1MzMyYmU4ZWM5ZWE0MGVhNTQzMzcwMDNkZmJjNWQ3MThjNWRmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE1MWVkZmJhOWIyOTkyMzVkMjRjZTdlMWU0MTA5OTc5YzY3NjA1N2Q4MzY2M2FiODlkMTZiZTQ4YWMzNmU0ZSJ9"
+        },
+        {
+          "resource": "repo://server/config.js#L90-L90",
+          "version": "repo-lines-v1:sha256:e2e5aedc09e66e4f3da1c4412ed5b581e23b3fe385731c1e48326b70b555d11e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJlNWFlZGMwOWU2NmU0ZjNkYTFjNDQxMmVkNWI1ODFlMjNiM2ZlMzg1NzMxYzFlNDgzMjZiNzBiNTU1ZDExZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJlNWFlZGMwOWU2NmU0ZjNkYTFjNDQxMmVkNWI1ODFlMjNiM2ZlMzg1NzMxYzFlNDgzMjZiNzBiNTU1ZDExZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNhOWZhMjZhM2RjYTMwYWFjYTA1NzBlZDc3MjEyMWZkZTkyZTY4ZjQxMzliNTI5ZjQ5NTU3NmNiZWNlOTY1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTljOTZkNTliODVhM2E2OWFmZGM4YTUzYzBhOGEyYjA0ZWU5NzAxYzFiZjI2MGYzZTE5MzhiMzNiM2RmY2RjMiJ9"
+        },
+        {
+          "resource": "repo://server/jobs.js#L74-L81",
+          "version": "repo-lines-v1:sha256:5915219d3f8f0a48131263458470adb98b914a9715b236fc30b918cb06dcdbb8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNkMTFkZWZkZmY5ZGJiZTQ2NTdlYTQwMmJmNmIwZTVmMzA2MGEyN2NiZDZlZWNmN2U4NTkwZDc4YzQ2M2Y4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgwNjBjNGE4YmQzOGFiZjNkZTgxMDU3ZmFiYWZlMjgxNTVhMmRlMTc0ZWNjNzAzMWE2ZjQwMWVhODI2ZDFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRmNTE4ODc3NTA0MjdkNDM3ODBmZDVjYzhjYzQwNTk2ZTYyMDBlODI5MGY0OGZmZWM4NmZhMDYyZGU3ZTQxMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa172a8e9b4e4bf2a427ed66417b2f2a",
+      "statement": "Behind a proxy without TRUST_PROXY, all clients share one rate-limit budget and the production server logs one warning; TRUST_PROXY is the number of proxies, with true meaning one.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L32-L43",
+          "version": "repo-lines-v1:sha256:7d283f792193e1d49c681d4112e238586b36988a29c1ce8199978c521085904d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MDA3MjcyNzVlNGQ2NzgwMWI2NWRjNWIzOWY2Y2ZlODZmYmY4Nzc3ZGI2ZGI2ODQzM2I0YjkxMzYzZTM2NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ZWVhZmM3MzVlOTYyN2FlYjE5NTRjMmUxNmQ1ZDBjNzZmZmI5OTk5MDMxMWM4NDIwYzI1MjU0NGI1NWQ2NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZWI3MDJiZTg2ZWFiMzRlYmEwMjcwYjM3NGU1YzEyNzAyNTBkNWE0YmZhYWU1ZWM5YWE5MGEzZTNlMjQ3NjEifQ"
+        },
+        {
+          "resource": "repo://server/app.js#L98-L112",
+          "version": "repo-lines-v1:sha256:e5c1c3697a90f16b582d0f221d2534899fbd3778aae46f863829bd12614b2618:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZjAzOWRjYzU5MWZlNjBhMGQ2YTdkZWY4OWY1MmRlZjk4NWNiZDQ5ZTU1OTk4MjU2MDQ0NTkzZTljZWI3ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3OWUwMDIwYmI0MjBjYmQ3ZjZmZTVjODJiOWNmZTkyZTcxMzI2OTNmZTZkZDcyZDg0NDQxZjg0MjVkNzJmNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxN2Y5OWUwNDI2MWEwMTIzODBkYmU2YTM2MDMxNWM2NTc1ZDVlY2I4NjI3MDc5Yjk2MTNhMjlkOTlkNDllZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmN2RlZDFlN2ZlMmQ2YWNlNjM3ZGE4YWFmNzc1YTgwODM1MmI4MTEwZDJkMGNiMGI3NjkwNGRkMjIxMjQxMjMifQ"
+        },
+        {
+          "resource": "repo://server/config.js#L96-L97",
+          "version": "repo-lines-v1:sha256:e6cb0e7ca41d235bb7cb6eb4e3eb67ab80cdb550787ccf825671cfbd72ce3574:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwZWJhZGIzMjJkODE1NDViOGVmYjczNTYwZTVlZjFlNzRmZjc1MWUxNTNlMDVlNzdjYWYyOTgyYWI5NDEzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU1NTg1YjU1ZGY2YTkzODMwMTlmYWYyNDI5ZGEwNTkzY2YwZmU1YmM4ZjBiYWU5ZWVmNzBhYTVjMDlmY2YxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmYxNDRiYzI5MjZhM2YzYjA0NDQyOWViNGNmMjM5NDQ5MjZhZDA4ZjZiNjU0MjNhYTZhYzk0MzY2N2VjOWE0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI1YjE3Zjg0MDkyZjQyODlhM2FhYzQ5Y2M1MzY4MWE4OWQ5NGZlYWQzMDU0MzEzZDUxODRlZTZmMzJlOGIzMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_18a3dc4598ed47b8a4bd90c09ea8cc48",
+      "statement": "In production without RESEND_API_KEY, each email is logged as a [mail] line with recipient and subject instead of being sent, and LOG_EMAIL_LINKS=true adds its link, which can carry a live sign-in, reset or invite token.",
+      "evidence": [
+        {
+          "resource": "repo://server/config.js#L117-L118",
+          "version": "repo-lines-v1:sha256:ab439d52dbdcccf1f3019f89092043e4c5cf8fa85fa685a98ecda315c1f1d254:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4Y2YyNzg4MjhmMDFjMWUxMjI0YTRjY2Q4Yzg5M2M3MzExODRkMzRiMDBmNTI0MjY3YmUyMjYxMzZmODdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA0ZjdkYWViYTRlNmQwZDFiZWUyODkxMWIxMDg4ZTY3Mzg0NThmM2EzY2U3YzUwZWViMDMyYzgxYzAxNjk1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmEzNTg4ZDM1MmM5YzJiYjgzMDc4MjVmN2U5M2FhMTJhMDAxNzc0M2I3MDY2ZjllOTg5NzY4MzBiMGNmNmFmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VkZjRkOWIyNGI5YTc0YjYwYzVmNWY4MTQ0YTVlMjQxN2Q5NTVmY2EwMDdhNmUyZmYxYTdkOGRmZGM3Mzc3MSJ9"
+        },
+        {
+          "resource": "repo://server/lib/mailer.js#L1-L7",
+          "version": "repo-lines-v1:sha256:de1657686128c8d7b423b740437713dc81d07651851018816ad32a1bb561be9f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGUyNjhhNjQyNGY2YzA4NmUyYTZjYzhmMWRjNDk1OWYzN2I3Yzg5ZTg5Mjc1ZWQwMjI3MDE5MGUzZThlNzUwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI1ZmFkZWQ2MzQ0YzAwMGQzNzVhZWM1MWUyMmUyZTUwZjQ4NTQ3ODFiNTdkNGVmNTExN2VhNDBjZDIyOTk4OSJ9"
+        },
+        {
+          "resource": "repo://server/lib/mailer.js#L64-L70",
+          "version": "repo-lines-v1:sha256:aaad5dedfb299dad58d5a47407e1c229470012543cfc7fcd1d30ca779d6fddb3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjZjlmNzgwZjFhYzczNmMxMGFjYWI1NGU5MmQ3MWM0MTRkNzU0NWRkNjhmZDMxMjcwZjdkODI4NTRhNzEwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNiMDU5Nzg5NjIxYzRiMmFhOTY1OTdkYmQ1NDQxZjUyMTA2ZTQ5ZjViZmI3YWJmNWU3N2M4OWE0NDQzZWMwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDlmMzMxZWI5NzZkMzU5ZGMzOWY2MjlmZWY3NDNmODJkMjZhYWNkODQ1YzM3MGIzNzczNjZiOGQxMWVhNmNjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzYzZGVlZmE3ZjliZTllNDQ5MTAyMzIwZTY0MDdkMzQ1MGMxZDk1ZTRiYWUwODE0NjBlZmRiNDZmOThiNDUxMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_97331167987e41aeb1c8efbfc6a81a16",
+      "statement": "Each failed email send logs the recipient's address and the error.",
+      "evidence": [
+        {
+          "resource": "repo://server/lib/mailer.js#L71-L75",
+          "version": "repo-lines-v1:sha256:73cabbaa2a617e3d839d23f66db98fd98ae506764ff4ac105443343f85ed0d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJiMTQxMWFkNWQwMDNkZDk2ODcxODMwNzdjYTE0OGUwOWZlNGRjNmE5NmQwY2E1NzRlNmQ2ZWIwN2I4NTc3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVkYjRlNGY4YmEyOWQ3MWI5YmI3MmYxMWEwMTBkYTU0MzhmNDVhZjk5Yzk5Y2I2NWU1Y2IyZmEyMTZkMmExMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNjMmNjNTgwMGYzYTczYzUyMjc4ZDgxN2E4NjgzYmZmNDNiMmY1MzMxYzllYzQ1NzM5OWVhZDRkYmI1ZDJmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDhkNWIzMDNmMGQ2MDFmOTZlZWIwMThhZjRkZTAwMzkwYThhODcxMDk1NzFhY2E4ZTIxZjExNDJiYWMzMzc2MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_573ac9b10acf4aa4a47e74ee6aaf367c",
+      "statement": "The error line logged for an unhandled request error contains the request path without the token masking applied to normal request lines.",
+      "evidence": [
+        {
+          "resource": "repo://server/app.js#L113-L123",
+          "version": "repo-lines-v1:sha256:e8b968437ff397733df488e8f042266e49eac366ae7620d7d2b9f36771420b97:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MzgxZGE4YjNlNWVlZDhmYTkxMzk3MTE0OTFiOTNkMDI3ZDcyMDcyMzMxOGFkYmEyYWNkMTQ2YjUwYmZmN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMGJmNzFiM2JlOWU3NWNmODM0NmFiNTUyOGQ3N2ZhZmY0MmYxZTFmYzg5YTdhMzEwOGQwMWI3NjdmNjk2ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyZGE1YjYyZjcxYTgyZjhhNGQwZDhkOTg1OGE3NjQ0NzYwNmI1ODRlNDI1NDEyOWE2YzBhODY0YjYyMDA1ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZDRmNzkzMjRiMDIyMGQ0YjhlNWI4NjAxMWRkZDNiMTUwNWMyYmY5NDM0OWVmOGUyNDk2NDAwZTYxMDgyMzYifQ"
+        },
+        {
+          "resource": "repo://server/app.js#L211-L214",
+          "version": "repo-lines-v1:sha256:5bbe05a3bb1d3d5b8502721269ee55e34b1c63dbdea362ec01395df3d267ccd3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI5YzZmMDMzMGUyYTgxMTY0OWNlMGUzODlhNDg3ZmEzODY0MTA4NGZiZmYwODA0MWQ1YjZmODBmZDFlOTI3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmUyMzNlZTVmZTA3NjJiOTVmMmIxMGM1OGU1NmNjMmM1OTUwMDE2NGQ3ODFkYjc4NjliNGE5NmU4OTJkNTlmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgzNTg1M2VmOWI2MzIxZTM0NzMwYzA2OGI0ZDQ2YjAwMjRlNGFlMzMzZTkxN2JlMmJmNmJmNDc0OWJhMzYzYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e12f9b257f549c383db80f669d296a8",
+      "statement": "According to the docs, each push to dev deploys to a separate Railway staging environment with its own volume, database and secrets, which logs email links instead of sending email and does not require email verification.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ci-and-releases.md#L14-L25",
+          "version": "repo-lines-v1:sha256:4fa196cad2d055ee8d4840213c389d3fad16414a7197a16aee20e9d4ca7a9fc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMWI3MzMzM2QzODA0M2M4MjQ4ZTQ2OGE3MGNjOTFkOGI2YjY4ZjQwOTA5NjkxMDY5NzgwZTcyNDUyYThmNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNGRmMmVlZjNlZDQ1NmMxODVkZjE0ZjUxM2ZiOWY0ZTk2NGE2MjE4M2M2NmEyYTdlOWY3NmRjZTljNTg4MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2YzI4YzAwZjg3N2VlNjczYzkzNmI2MzlmMTM2NmNlY2IzYTY5MWYwNDEzN2Y0ZGRlNDM5YzVhMTk3YmMxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MTA4NmJjMWNmYTYyNDljZGU5YThhYWQ5Y2Q3OGYwNjhjODUzYmJkMzliOGE5MjNhMDI2Y2UwNzg0MmNlZTkifQ"
+        },
+        {
+          "resource": "repo://docs/ci-and-releases.md#L5-L10",
+          "version": "repo-lines-v1:sha256:1fc516fd8ac4981f45509040e88191aab40bfdb3cc0589e2f9472004e71c14fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJmYWFjZmU4Yjc4ZTdiMTkzNTVkZWU2Nzg4ZjM3MjE5OTU2YTU0ZWJmZGNhZjFiMDU3ZjBjNGQ4NTMwY2VjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFhZWJkOTU2Njc5NmUyMGEwOTgyYjQzN2Q5NDgwYWE3MGNiMmYzOWJjM2Q0ZDVjZThhNzczYjc5MjIwNWY5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTViNjIxODdhZWNkMThmYjc2ZjYxNTJjNzFlMjY5YmU4MTdlOTExN2UyYjRkMGQzNjdlNTQ3ODM3NDAwZGU5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZjMjhjMDBmODc3ZWU2NzNjOTM2YjYzOWYxMzY2Y2VjYjNhNjkxZjA0MTM3ZjRkZGU0MzljNWExOTdiYzE3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd7fd70981824991a02cc51a364be18f",
+      "statement": "The Slack bot image is built from the repository root with -f packages/slack-bot/Dockerfile because it uses the workspace's client and MCP packages.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/Dockerfile#L1-L17",
+          "version": "repo-lines-v1:sha256:7919846928c6383588902b9d3a61d766ff5b9666f0ab6414e016862fda5c4876:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NmU2ZmJmZTZjYzU5NzA2MzRlMmQyYmU1YmU2ZDg0NDMyNTA1NTc0OTI1YzZhOTVjZGVkODk0YmUxNjQyMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNjNiNWVhYjEzZGNhMDRiMmMwNzJlMmMyNzk4ODU1MzNlODEzNjU1YmY5OWMwNWI4YTU5ZDI2YTUxNzZkMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_805e8cea625b4fce938c8711dfa2e7aa",
+      "statement": "The Slack bot must run as one replica, because its conversations and pending confirmations live in its SQLite files and two processes on one app token would split Slack's events.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/README.md#L175-L176",
+          "version": "repo-lines-v1:sha256:13bd3efbdaf4cdb987de566357d5786e56a5b0bceb09cbfc2ff0ef28418738b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI0NDVkZmRjNTFmNjdmYzM2ZjYwMzhjN2E1NTdmMTFjMWU3ZDU5M2Q3MTBlOWQ1MDM3NWQwMGEwMGNiNzM2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM1OWY5N2Q5NWQxNDM0ZGIwZjgwNTRlMDYwZDU5MTZiM2U3ZWVhZWI3NDU4ZmJiYTVhYWNhOWEzNDI0ZGQxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzIyNjE5OTRkMzUxMGZhYWQ5ODhmODdkMWUwYTdmNjJhNWNkYWQ1YmExOTZlM2QzMTNhZWEyNjkxYjMyMWFlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFkM2ZiOWJmMWY4ZGQ2NmE3Y2Q1Y2JjYzA2MzEzZGQ4YTlkYTNhOWYwMzc2ODFiYWVmMGE3ZjczNzU4MWJjZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2777b988b48440f8b92026e4e856583e",
+      "statement": "The Slack bot refuses to start when a required variable is missing or when SUDO_API_KEY cannot act for people.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/bin/sudo-tracker.js#L39-L47",
+          "version": "repo-lines-v1:sha256:4912aba86cc572fbc883588772bbe697e38b5901eaad09d3ad677b9b375bc495:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZhYTVmMTc1MmVkZDk2MmZiMzAyMTEyMTZjNjJjZGE1MDY0NTNkNjNiYjdlODI2M2VkM2JjYzBkOGI2Mjk0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjYyOTBhZmRkODVjMDQyNGVlODBiNTcwZmU5OTUzNzI4OTBlZjk3MzYxMTY5YWIwYzVlYWQ0NTIxMDRlNzZhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFkMGY2ODYyMDk2NmIyMTA0MjJkZjFjMGNhMTdhNmEwOWRkOTQzNGVmYTdjMjI1N2NjMmFiMzA0MTc2ZmY4ZCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L27-L33",
+          "version": "repo-lines-v1:sha256:906a948e026f894d25aa8b61e1beaf8bb73898bd03140c61cddc04807489d68a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI5NTVmYWRkMjAwZTVmMGUwZmIwNDI1OTE4NjQ5YzhjM2Q1MjYzNzA0YTA5MTk5Y2NlODg1YTEwOWM5YmRkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTBiNmY3Mjk5MmYyMjcwNTUzZTdhNjYyYmFiMzNjYjE5YTg3YjZiNDg4MWUxZWViZDdkYmUyMDUyY2I1OGMxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhhNTcyMTJjZDcyNjY2MDdlZjQ0OGY0MDhhNzcyNzhiYmM0M2YwOTMxMWUyYzRjNDFkODY5OTM1ZDJkNGMzNCJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L98-L114",
+          "version": "repo-lines-v1:sha256:9d5d469abc9c07a72add7f96b3e8c5aeccaaa355cf91ec05ddd756a2eacf1cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZDI2NzUxMDQzNmEyZjliY2IzYjZhZTk4OTU4YTZkYzMwZGFhZTJmNDQ5NjI1NTc0NzE2ZmMwMzQ5ZWU2ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b59a72aa2c414c1a8ea736e31779fcfd",
+      "statement": "Started as root, the Slack bot's entrypoint hands only /data to node and drops to node, without path checks; started as another user it runs the command unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/Dockerfile#L21-L24",
+          "version": "repo-lines-v1:sha256:cfbd314d59650860cd1ff3463350a7c97b51e1828bbab7d20b7ea91679c5f0ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBlMDFjYjRkMDc3YmJkZmRiZjRiNzY4ODcxMWVhZDg4ZjI4NTNkY2RkNjQ4NGM0YTRmN2U1NjlkMGZjZGQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkwMjVjMDEyZTgyZTg5ODUyY2MxOWJkOWEwZWIwMWU4MmZiOWRhYzA3M2QxZGIzY2U3ZTIwNWU5NjBmZTVkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY2M2I1ZWFiMTNkY2EwNGIyYzA3MmUyYzI3OTg4NTUzM2U4MTM2NTViZjk5YzA1YjhhNTlkMjZhNTE3NmQxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQxOTUwZGEyZDg3MDQ2YzRiNjdlZTg1OTIzYzFlMzU0MDA1ZGIxMzIwYWU2NDIzZmVkMDI3OWY5OTkzNDUwYiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/docker-entrypoint.sh#L1-L11",
+          "version": "repo-lines-v1:sha256:bc1cead7cf39561ed6525ccb030b4ae6d2dbdfc7e17f4d895b99ccd4a2102b6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MDc2ZDNkMjhkMjFlMDIwMTJiMjBlYWY3ZGJmNzU0MDlhNjI3NzEzNDQzOTAyNWYyODJlMzY4ZTMzMDVhYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMTI0YjMwMTEzZGQyYWJiZTY4NGQ5MjJjMDk3YWE0OThjZTVhOGE1ZjIyNTVhOTQxZmYyYzFlMDVkNGUxOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ecd3356983584285bcb3f226a92ff090",
+      "statement": "In Socket Mode with PORT set, the Slack bot starts GET /health after starting its Slack connection and always answers 200 without rechecking dependencies; the endpoint is not started when Socket Mode is off.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L118-L126",
+          "version": "repo-lines-v1:sha256:26b9b67f86a51718a26cbd1d7d48ea5454f159be4b5f818a40d40907fd78b708:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlOGU2NGVmOTI5NjY5OWM0N2ZjYjlkNjgxNTExMzBkNTc2Nzk5MDk4ZjRjNGIzNDE5YmQ3Mjc1OTMyODE1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L90-L96",
+          "version": "repo-lines-v1:sha256:7cf71abc624712fc4d4d70050962d0a5744a15cea84dbc8778784814a5dac508:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg0MzNlMDFjYzQ0ZDM3MGNhMzE2MTVmZmFiMTg1MWNlMDA0YzFjNTkzNjYzNDRjOGIxMWY1MmYwYjc5NGVhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUzOGEzNzdkMmExZjVhYjlmOGZhNzEyNjRkOTQxM2NjMTAxYjAxZGViOTcyZWMyZjc0MTliMDgxNTZhM2FlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkzMjJmNmYwOTIyMWU5MWJmZTlkNDg2OTA1MGFmNDQyNTAzYWE3OWVmYmQ2NjQ1ODQ1NTM4OWVhMjI1YjRlYyJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/config.js#L61-L67",
+          "version": "repo-lines-v1:sha256:0f4e0067210fc675a04618dbb445f98475714e2399834fff585baac405f76f83:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRjYzg4ZWI1ODU5Njg2MmY5NmRiZTQ5MWJjZmM2NDU1MmI3NTE5NzdhNGRiYWU2MjM2Y2RjYWJjMzU4ZWQwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MwOWNlMTUyMWIzODg5MWU4Yzc3NTc4YzJmMjBhZWM3N2Q5YmE2MzQ5MWI1YTdlY2U1MzE0ZmFlNTFiYTM0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQwYThmMjYyNjMwYzczYTE0MjY2ODMzYzZhNzAwYTVhMWJhZWZjN2YyZTdhNzkzZGY2ZjRiY2M5NjQ4MDJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDljNDBiYjk5YjRiNDAwNDc2ZjM5ZDJlODY0NWVlYWVjNzBlZGU3NjE4MWZhYzVhMzQ2MmExMTNlODY2MzFhYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb669a94982d452e94b317eb5752a376",
+      "statement": "The Slack bot image's health check requests /health on port 3000 by default, every 30 seconds with a 5-second timeout, a 30-second start period and 3 retries.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/Dockerfile#L21-L27",
+          "version": "repo-lines-v1:sha256:74d186c4408e823a7704d31e2f8649cbbd05d8c4f402c199f61cbdfff383276e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBlMDFjYjRkMDc3YmJkZmRiZjRiNzY4ODcxMWVhZDg4ZjI4NTNkY2RkNjQ4NGM0YTRmN2U1NjlkMGZjZGQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE1NTBjZTA3MzZmYjgzYzhjM2Y1ODM3ZmM4YTg4NmUxYTQ0NGNkNmJkYzRiMTJjNTVkN2QzZDg1MmIzYTVkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY2M2I1ZWFiMTNkY2EwNGIyYzA3MmUyYzI3OTg4NTUzM2U4MTM2NTViZjk5YzA1YjhhNTlkMjZhNTE3NmQxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJiODE1MzJjMGUyM2QxOTYyZjIxMDc0OGY3NTA3NzQyOGVkMmUwYjg3ODYyNmI4NjljZTA5YjUwODdlODdlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c068042e4d9c4721ba1e5e11f77be06f",
+      "statement": "On SIGTERM or SIGINT the Slack bot closes its health endpoint, waits for a running alert check, stops Slack events, gives running requests up to 10 seconds, closes its MCP connections and store, and exits 0; interrupted requests are reported on the next start.",
+      "evidence": [
+        {
+          "resource": "repo://packages/slack-bot/bin/sudo-tracker.js#L49-L53",
+          "version": "repo-lines-v1:sha256:c04987cceb66a3b0c29f3233f50e21e3a527ac4101ac6daaaa63928d522b43a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU2N2RhZTQwMjRlZDJmZmIyMzg4NjFjYzlmMjFiZDliNjYzMWY3MDQwNzM4MmEwNzk1ZmM5ZmEwZDNiMWI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjYyOTBhZmRkODVjMDQyNGVlODBiNTcwZmU5OTUzNzI4OTBlZjk3MzYxMTY5YWIwYzVlYWQ0NTIxMDRlNzZhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/alerts.js#L130-L134",
+          "version": "repo-lines-v1:sha256:c4d74f463651a16538f1d82ba59b5abde130c8ab3036b391a035c1af31223b41:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlOTAyMzVlMDYwMmUxZGFkM2M4M2FkNmYwNTc3MzFiMmU0NWQ2ODgzZjU2MWRmMWE3MTEwZDdjNDdiYjg0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTBlYzBjYTBhNGE4MjI3OWM1OWIxYzkwYTEzN2M0OWUwZWRjOTBjMTg1MzM2ZDBiNGZmYWNhNmFhN2JkMTI4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGI0NDYyZDA3MjJmZGZjMDZiYTdiZmU1YzIxMDllOGEzZGVkNjQ3ZTcwY2NhNjgxNTU3MGE5ZTgzMTVkMGQzYiJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L103-L115",
+          "version": "repo-lines-v1:sha256:670ce97e45f4aa39fc271db0133ab73da1983cb9e4a78f498d969921e2fcc11d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzZDkwODcwMzk5Yjg4MzMwZWNmYmY4NDJlMzBhZGE4NTFlODM1YzQ0YmJlOWMyNzFkNDNhMjgxOTBkYTRjNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NGVmODFjNjk0NjQ3MWVmMDUxMWQ2OThhZTBjZDk0MDFjZTJkYzFmOGYxOTNjMDg2NmU0N2I1ZjkxYzYzZjYifQ"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L18-L19",
+          "version": "repo-lines-v1:sha256:3460f0f20045cb07e2ff763ff51b4f656da3b3f0d29078d2f6fc1cfd0bfb339d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJjYmRiZThjODc5NTljYmYzMGNiNDg0MWIxNGM4MTkxMmU4OTBhN2Q2YzE2ZWMwZWZmYTViNTNiZDMxNzAzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNjNTljN2FlOTE3MzhhMjE3YzBmOWI2OTVlNDQxOTMwOTdlMzkxNjkxNjdiZDY4MGZiZGNjMDhiZWU1NGJkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I4ZmVjNjBkZDdhMTgzYmZlMDc4OGQ2NWI4MzIyODRlNDkxZjg4MmEzNzQ0NDZkYTg3YjFiMWRhNzUxZGFmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRmYmY4ZjE3YTI2MmQ3ZjcyMWQ2ZDFiMzc2YzYzODBhMGYzNDI4MTA3ZGYyYTRjZjgwMGY1OGUwYTNkYTI5MyJ9"
+        },
+        {
+          "resource": "repo://packages/slack-bot/src/app.js#L83-L85",
+          "version": "repo-lines-v1:sha256:6e97423f1a30d02a61bd706db5afc31a95d25bc3ee56245b1e6bd642d10a38f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5ZmQ4ODQ0MjJiNmNmODY3YzRmODM0YTAzYjdkNzVlYTAxZDI2YmFmMTU5NTBmMjIyZTYyYjJlZDAxYjVlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkyYThkNTg2NTExODFmMGFiMzQyYWVkODM0YTdlMmVjYWQ2MjY0Zjg2NWQ1OGE4YjQzNzk4NTI2NDI5NTI3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBhMmYwNjdmMmY1MTQ4NWVlOWFiM2VkN2E5MGU5NmIxYmIwNGZkNzkxNjUzZjliZmJlMzY1NjNlYjgwZjc2MyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-23T19:18:17.420Z"
+  }
+}

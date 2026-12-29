@@ -33,3 +33,5 @@ apps/android/store_icon.png
 *.pfx
 *.pass
 *.pass.txt
+# OpenWiki's progress while a run is under way
+openwiki/.run.json
