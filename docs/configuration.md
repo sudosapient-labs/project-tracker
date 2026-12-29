@@ -63,7 +63,10 @@ With Clerk on, `GET /api/auth/session` returns `clerk: { publishableKey }` and t
 sign-up screens are Clerk's (`@clerk/clerk-js`, loaded only then); Settings → Account opens Clerk's
 account screen in place of the password, two-factor, email and sessions panels, and signing out
 signs out of Clerk too. The Content-Security-Policy then also allows the Frontend API the publishable
-key names, `img.clerk.com`, and Cloudflare's bot check (`challenges.cloudflare.com`).
+key names, `img.clerk.com`, Cloudflare's bot check (`challenges.cloudflare.com`) and Clerk Protect
+(`https://*.protect.clerk.com` for scripts, frames and requests, the last on any port:
+`https://*.protect.clerk.com:*`). If a proxy sets its own policy, allow Clerk Protect there too:
+without it Clerk refuses every sign-up.
 
 Clerk then owns passwords, two-factor, email changes and sessions: the app's own endpoints for them
 (`POST /api/auth/signup`, `/login`, `/2fa/verify`, `/forgot`, `/reset`, `/verify`, `/verify/resend`,

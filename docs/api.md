@@ -86,8 +86,8 @@ be made), answering like `POST /api/bots/{id}/keys`.
   **Bot** badge, and comments and tasks have the bot as their author.
 - A bot can't sign in, use the app or `/api/sync`, or be sent sign-in, reset, verify or invite
   email. It gets no notifications, emails or push, and isn't offered in assignee or @mention pickers.
-- Removing a bot revokes its keys. Removing the admin who made a key doesn't; that admin changing or
-  resetting their password does.
+- Removing a bot revokes its keys. A key is also revoked when the admin who made it is removed or
+  leaves, stops being an Owner or Admin, or changes or resets their password.
 - It has its own rate-limit budget, separate from any person's.
 - `GET /me` and `GET /members` report `kind: "bot"` (or `"person"`); a bot's `email` is empty.
 - Owners and Admins manage bots in Settings → API → Bots, or with their own key through
@@ -106,8 +106,9 @@ exactly as their own key would. So a Guest can't edit, someone not on a private 
 it (even if the bot is on it), and only Owners and Admins can use the 🔑 routes. `GET /me` answers
 with the person and `actingFor: true`; their changes show in Activity as theirs, "via" the client.
 
-- The person must be an active person (not a bot, not still invited) and, where the workspace
-  requires it, have verified their email; otherwise `403 cannot_act_for`.
+- The person must be an active person (not a bot, not still invited), otherwise
+  `403 cannot_act_for`, and, where the workspace requires it, have verified their email, otherwise
+  `403 unverified`.
 - The key acts for people only while the Owner who made it is still an active Owner (re-checked on
   every request and inside every write). Other keys, including every key made before, refuse the
   header with `403 cannot_act_for`; without the header, the key acts as its bot.
@@ -225,9 +226,9 @@ a `PATCH` that sends them back is refused the same way, so drop them from the li
 ## Conventions
 
 - **Errors** are `{ "error": "…", "code": "not_found", "field": "title" }`. Codes: `invalid_request`,
-  `unauthenticated`, `invalid_key`, `expired_key`, `insufficient_scope`, `forbidden`, `not_found`,
-  `ambiguous`, `conflict`, `gone`, `too_large`, `storage_full`, `idempotency_mismatch`,
-  `idempotency_in_progress`, `rate_limited`, `server_error`.
+  `unauthenticated`, `invalid_key`, `expired_key`, `insufficient_scope`, `forbidden`,
+  `unverified`, `cannot_act_for`, `not_found`, `ambiguous`, `conflict`, `gone`, `too_large`,
+  `storage_full`, `idempotency_mismatch`, `idempotency_in_progress`, `rate_limited`, `server_error`.
   Anything in a project the key can't open answers `404`, so nothing reveals what exists.
 - **Pagination:** lists return `{ data, nextCursor }`; pass `cursor=<nextCursor>` for the next page
   (`limit` 1–100, default 50). Cursors are opaque.
