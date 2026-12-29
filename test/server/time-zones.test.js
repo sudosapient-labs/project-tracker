@@ -103,7 +103,14 @@ describe('whose clock', () => {
 describe('the workspace time zone', () => {
   it('only Owners and Admins set it, to a zone that exists', async () => {
     const { api, bob, bobApi } = await workspace();
-    expect((await api.get('/workspace')).body).toEqual({ name: expect.any(String), color: expect.any(String), brand: false, timeZone: null });
+    expect((await api.get('/workspace')).body).toEqual({
+      name: expect.any(String),
+      color: expect.any(String),
+      brand: false,
+      timeZone: null,
+      membersCreateProjects: true,
+      membersInvite: true,
+    });
     expect((await bobApi.patch('/workspace', { timeZone: 'Asia/Dubai' })).status).toBe(403);
     const sync = await bob.sync([{ c: 'ws', k: 'patch', v: { tz: 'Asia/Dubai' } }]);
     expect(sync.body.results[0]).toMatchObject({ ok: false });

@@ -979,6 +979,8 @@ describe('everything else the app does', () => {
     expect((await admin.listTools()).tools.map(x => x.name).sort()).toEqual(Object.keys(TOOLS).sort());
     const ws = await ok(admin, 'update_workspace', { name: 'Engines', inviteLink: true });
     expect(ws).toMatchObject({ name: 'Engines', inviteLink: expect.stringMatching(/#join\//) });
+    // A switch that's off is said, though results leave out other things that are false.
+    expect(await ok(admin, 'update_workspace', { membersInvite: false })).toMatchObject({ membersCreateProjects: true, membersInvite: false });
     const b = await ok(admin, 'manage_bot', { action: 'create', name: 'Release Bot', projects: ['WEB'] });
     expect(b).toMatchObject({ name: 'Release Bot', role: 'Member', projects: 1 });
     expect(await ok(admin, 'manage_bot', { action: 'update', bot: b.id, role: 'Guest' })).toMatchObject({ role: 'Guest' });

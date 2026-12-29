@@ -21,7 +21,7 @@ import { MERGED, mergeField } from '../../src/core/merge.js';
 import { RICH_MS_PER_REQUEST, RICH_PER_REQUEST } from './budget.js';
 import { cleanRich } from '../lib/rich-text.js';
 import { RULES, canSee, isAdmin, memberFor, projectFor, removeMemberCascade } from './rules.js';
-import { canManageProject } from '../../src/core/access.js';
+import { MEMBER_SWITCHES, canManageProject } from '../../src/core/access.js';
 
 const PROJECT_SCOPED = new Set(['tasks', 'comments', 'activity', 'files', 'events', 'savedViews']);
 /* How long a deleted record can be restored by Undo (see `restore` in rules.js). */
@@ -123,9 +123,9 @@ export function createEngine({ db, repo, config, mailer, pusher = null, log = co
       const cur = repo.workspace();
       const { onboarded, ...base } = cur;
       const next = k === 'patch' ? { ...base, ...v } : { ...v };
-      // An app from before the workspace had a time zone sends the whole doc without one: that
-      // keeps it (null clears it).
-      if (k === 'put' && isObj(v) && !('tz' in v) && base.tz) next.tz = base.tz;
+      // An app from before the workspace had one of these sends the whole doc without it: that keeps
+      // it (null clears the time zone).
+      if (k === 'put' && isObj(v)) for (const f of ['tz', ...MEMBER_SWITCHES]) if (!(f in v) && base[f] != null) next[f] = base[f];
       const r = DOC_SCHEMAS.ws.safeParse(next);
       if (!r.success) throw new Reject(r.error.issues[0].message, 400);
       repo.saveWorkspace({ ...r.data, onboarded });

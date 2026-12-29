@@ -121,11 +121,11 @@ overdue and next tasks are still the soonest due across all of them.
 
 **Admin** (only listed when the key's person is an Owner or Admin; `list_bots` with a Read only key too):
 
-| Tool               | Does                                                              | Annotations           |
-| ------------------ | ----------------------------------------------------------------- | --------------------- |
-| `list_bots`        | Bots with their projects and keys                                 | read-only, idempotent |
-| `update_workspace` | Name, colour, logo, time zone; `inviteLink` makes a new join link | destructive           |
-| `manage_bot`       | Create, change, remove a bot, or revoke one of its keys           | destructive           |
+| Tool               | Does                                                                                   | Annotations           |
+| ------------------ | -------------------------------------------------------------------------------------- | --------------------- |
+| `list_bots`        | Bots with their projects and keys                                                      | read-only, idempotent |
+| `update_workspace` | Name, colour, logo, time zone, what Members may do; `inviteLink` makes a new join link | destructive           |
+| `manage_bot`       | Create, change, remove a bot, or revoke one of its keys                                | destructive           |
 
 `openWorldHint` is `false` on all of them. Calling a write tool with a Read only key is an
 `insufficient_scope` result, and an admin tool for someone who isn't an Owner or Admin a `forbidden`

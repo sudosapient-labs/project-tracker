@@ -783,6 +783,11 @@ describe('every noun', () => {
     expect(J(await ada('workspace', '--json')).brand).toBe(true);
     expect((await ada('workspace', 'edit', '--brand', 'off')).code).toBe(0);
     expect(J(await ada('workspace', '--json')).brand).toBe(false);
+    expect((await ada('workspace', 'edit', '--members-create-projects', 'maybe')).code).toBe(2);
+    expect((await ada('workspace', 'edit', '--members-create-projects', 'off')).code).toBe(0);
+    expect((await bob('workspace')).out).toContain('\nOnly Owners and Admins can create projects.\n');
+    expect(await bob('projects', 'new', 'Mine')).toMatchObject({ code: 1, err: expect.stringContaining('Only Owners and Admins can create projects') });
+    expect((await ada('workspace', 'edit', '--members-create-projects', 'on')).code).toBe(0);
     expect((await ada('workspace', 'invite-link')).out).toMatch(/#join\//);
     expect((await bob('people', 'role', 'Ada Owner', 'Member')).code).toBe(1);
     expect((await ada('people', 'role', 'Bob Lee', 'Admin')).out).toBe('Bob Lee is now Admin\n');

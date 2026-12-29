@@ -1,7 +1,7 @@
 /* ---------------- CONTEXT MENUS ---------------- */
 import { ic } from '../core/icons.js';
 import { ST } from '../core/constants.js';
-import { isAdminRole } from '../core/access.js';
+import { canCreateProjects, canInvite, isAdminRole } from '../core/access.js';
 import { D, canEdit, canManage, canSee, me, mem, proj, task, visibleProjects } from '../core/store.js';
 
 export function ctxMenu(p) {
@@ -48,7 +48,7 @@ export function ctxMenu(p) {
       (canEdit(pr) ? I('editProject', 'pencil', 'Rename & edit') : '') +
       (see || canManage(pr) ? I('share', 'share-2', see ? 'Share' : 'Manage access') : '') +
       I('copyLink', 'link', 'Copy link') +
-      (see && me()?.role !== 'Guest' ? I('dupProject', 'copy', 'Duplicate') : '') +
+      (see && canCreateProjects(D().ws, me()) ? I('dupProject', 'copy', 'Duplicate') : '') +
       sep +
       (visibleProjects().indexOf(pr) > 0 ? I('projUp', 'arrow-up', 'Move up') : '') +
       (visibleProjects().indexOf(pr) < visibleProjects().length - 1 ? I('projDown', 'arrow-down', 'Move down') : '') +
@@ -83,7 +83,7 @@ export function ctxMenu(p) {
       (m.email ? I('copyEmail', 'mail', 'Copy email') : '') +
       (canRm
         ? I('ctxRole', 'shield', 'Change role…') +
-          (m.status === 'invited' ? I('resendInvite', 'send', 'Resend invite') : '') +
+          (m.status === 'invited' && canInvite(D().ws, me()) ? I('resendInvite', 'send', 'Resend invite') : '') +
           (me()?.role === 'Owner' && m.status === 'active' ? I('reset2fa', 'shield-off', 'Reset two-factor…') : '') +
           sep +
           I('removeMember', 'user-minus', 'Remove from workspace', 'danger')

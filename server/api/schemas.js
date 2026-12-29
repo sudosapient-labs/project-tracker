@@ -447,6 +447,8 @@ export const Workspace = named(
     color: z.string(),
     brand: z.boolean().describe('Show the workspace logo in the sidebar'),
     timeZone: z.string().nullable().describe('IANA time zone for people who haven’t set their own (bots too); null: not set, so they get UTC'),
+    membersCreateProjects: z.boolean().describe('Members can create projects; when false only Owners and Admins can'),
+    membersInvite: z.boolean().describe('Members can invite people, Guests included; when false only Owners and Admins can'),
   }),
   'Workspace settings.',
 );
@@ -627,6 +629,8 @@ export const WorkspaceUpdate = z
     color: z.string().regex(COLOR_RE, 'A colour is #RRGGBB'),
     brand: z.boolean(),
     timeZone: tz.nullable().describe('IANA time zone for people who haven’t set their own; null unsets it'),
+    membersCreateProjects: z.boolean().describe('Whether Members can create projects'),
+    membersInvite: z.boolean().describe('Whether Members can invite people, Guests included'),
   })
   .partial();
 

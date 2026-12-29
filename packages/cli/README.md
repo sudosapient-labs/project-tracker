@@ -85,7 +85,7 @@ sudo-cli events new "Launch" --date 2026-12-01 --time 09:30 -p WEB · events --f
 sudo-cli views new "Urgent" -p WEB --type board --filter priority=urgent,high --filter assignee!=me
 sudo-cli inbox --unread · inbox read <id> · inbox read --all · activity -p WEB · search "login"
 sudo-cli me edit --title Engineer · prefs set theme=dark tz=Europe/Berlin · notify-prefs set email_comment=on
-sudo-cli workspace · favorites
+sudo-cli workspace · favorites · workspace edit --members-create-projects off --members-invite off
 sudo-cli api GET /tasks -f project=WEB      # any endpoint; -f sends strings, -F typed values, --data JSON
 ```
 

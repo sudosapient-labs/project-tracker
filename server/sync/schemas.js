@@ -138,7 +138,15 @@ export const SCHEMAS = {
 
 export const DOC_SCHEMAS = {
   // `tz`: the workspace's time zone, the clock of people who haven't set their own (server/lib/clock.js).
-  ws: z.object({ name: text(80), c: color, brand: z.boolean().optional(), tz: timeZone.nullable().optional() }),
+  // `members…`: what Members may do (packages/client/access.js); on unless it's false.
+  ws: z.object({
+    name: text(80),
+    c: color,
+    brand: z.boolean().optional(),
+    tz: timeZone.nullable().optional(),
+    membersCreateProjects: z.boolean().optional(),
+    membersInvite: z.boolean().optional(),
+  }),
   projOrder: z.array(id).max(5000),
   recentSearches: z.array(text(200)).max(20),
   notifPrefs: z.record(z.string().max(40), z.boolean()),

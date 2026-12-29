@@ -66,6 +66,50 @@ test('the share dialog makes a project private, and people outside it get the lo
   expect(await charlesErrors()).toEqual([]);
 });
 
+/* What Charles is told in the next test. Their page keeps its list of errors, so the tests after it allow these. */
+const REFUSED = ['create projects', 'invite people'].map(what => `Only Owners and Admins can ${what} in this workspace.`);
+test('turning off what Members can do in Settings → Permissions stops them at once, and only admins can change it', async () => {
+  const perms = async page => {
+    await page.locator('.side [data-r="settings"]').first().click();
+    await page.locator('.set-nav [data-sec="permissions"]').click();
+  };
+  const cell = (page, row) => page.locator('.perm-t tr', { hasText: row }).locator('td').nth(3).locator('span');
+  await perms(charles);
+  const theirs = charles.locator('input[data-k="membersCreateProjects"]');
+  await expect(theirs).toBeChecked();
+  await expect(theirs).toBeDisabled();
+  await expect(cell(charles, 'Create projects')).toHaveAttribute('aria-label', 'Allowed');
+
+  await perms(ada);
+  for (const k of ['membersCreateProjects', 'membersInvite']) {
+    await ada.locator(`input[data-k="${k}"]`).uncheck();
+    await synced(ada);
+  }
+  await expect(theirs).not.toBeChecked({ timeout: 15000 });
+  await expect(cell(charles, 'Create projects')).toHaveAttribute('aria-label', 'Not allowed');
+  await expect(cell(charles, 'Invite people')).toHaveAttribute('aria-label', 'Not allowed');
+  await createMenu(charles, 'newProject');
+  await toastWith(charles, 'Only Owners and Admins can create projects in this workspace.');
+  await createMenu(charles, 'invite');
+  await toastWith(charles, 'Only Owners and Admins can invite people in this workspace.');
+  await expect(charles.locator('.modal')).toHaveCount(0);
+  expect(await charlesErrors()).toEqual(REFUSED);
+
+  // It outlives a reload, and an Owner still can.
+  await ada.reload();
+  await expect(ada.locator('input[data-k="membersCreateProjects"]')).not.toBeChecked();
+  await createMenu(ada, 'newProject');
+  await expect(ada.locator('#p-name')).toBeVisible();
+  await closeModal(ada);
+  for (const k of ['membersCreateProjects', 'membersInvite']) {
+    await ada.locator(`input[data-k="${k}"]`).check();
+    await synced(ada);
+  }
+  await expect(theirs).toBeChecked({ timeout: 15000 });
+  await charles.locator('.side [data-r="projects"]').click();
+  await charles.locator('.pcard', { hasText: 'Analytical Engine' }).click();
+});
+
 test('a copy of a private project is private too', async () => {
   await ada.locator('.side [data-r="projects"]').click();
   await ada.locator('.pcard', { hasText: 'Analytical Engine' }).locator('[data-a="ctxBtn"]').click();
@@ -90,7 +134,7 @@ test('a copy of a private project is private too', async () => {
   await expect(charles.getByRole('heading', { name: "You don't have access" })).toBeVisible();
   await openProject(ada, 'Analytical Engine');
   expect(await adaErrors()).toEqual([]);
-  expect(await charlesErrors()).toEqual([]);
+  expect(await charlesErrors(REFUSED)).toEqual([]);
 });
 
 test('someone who can only view gets the project without editing controls', async () => {
@@ -126,7 +170,7 @@ test('someone who can only view gets the project without editing controls', asyn
   });
   const after = (await (await ada.request.get('/api/bootstrap')).json()).data.tasks.find(x => x.id === t.id);
   expect(after.title).toBe(t.title);
-  expect(await charlesErrors()).toEqual([]);
+  expect(await charlesErrors(REFUSED)).toEqual([]);
 });
 
 test('typing a whole email address gives the chosen level, with Enter and with Invite', async () => {
@@ -175,7 +219,7 @@ test('an owner can recover access to a private project they are not in', async (
   await expect(ada.locator('.proj-h')).toContainText('Babbage Notes', { timeout: 15000 });
   await expect(ada.locator('.ro-note')).toHaveCount(0);
   expect(await adaErrors()).toEqual([]);
-  expect(await charlesErrors()).toEqual([]);
+  expect(await charlesErrors(REFUSED)).toEqual([]);
 });
 
 test('account settings: download your data, change your email, delete your account', async () => {
@@ -205,5 +249,5 @@ test('account settings: download your data, change your email, delete your accou
   await expect(charles.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
   await signIn(charles, { email: 'babbage@example.com', password: CHARLES.password });
   await expect(charles.locator('.auth .alert.danger')).toContainText('Incorrect email or password');
-  expect(await charlesErrors(['password is incorrect'])).toEqual([]);
+  expect(await charlesErrors(['password is incorrect', ...REFUSED])).toEqual([]);
 });

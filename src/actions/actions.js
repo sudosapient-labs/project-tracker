@@ -24,6 +24,7 @@ import {
 import { PR, PSTAT, ST, tzCity } from '../core/constants.js';
 import { whenAct } from '../core/activity.js';
 import { projectCopy } from '../core/duplicate.js';
+import { canCreateProjects, canInvite } from '../core/access.js';
 import { D, S, allTasks, canEdit, canManage, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
 import { descMark, fileType, fsize, richHtml } from '../ui/helpers.js';
 import { plainDescText, textToHtml } from '../core/rich-text.js';
@@ -1507,7 +1508,16 @@ A.clearProjFilters = () => {
   S.ui.projStatus = 'all';
   render();
 };
+/* Every way to these (buttons, P, the palette) says why not before a form is filled in; the server refuses too. */
+const allowed = (may, what) => {
+  if (may(D().ws, me())) return true;
+  S.ui.pop = null;
+  render();
+  toast(me()?.role === 'Guest' ? `Guests can't ${what}.` : `Only Owners and Admins can ${what} in this workspace.`, { kind: 'err' });
+  return false;
+};
 A.newProject = () => {
+  if (!allowed(canCreateProjects, 'create projects')) return;
   const kept = takeForm('project');
   S.ui.pform = kept || { name: '', desc: '', icon: 'folder', color: 'indigo', team: me().team, lead: D().me, due: dOff(30), tmpl: 'blank' };
   if (!kept) S.ui.pform.opened = { ...S.ui.pform };
@@ -1840,6 +1850,7 @@ IN.shareAccess = el => {
   });
 };
 A.invite = () => {
+  if (!allowed(canInvite, 'invite people')) return;
   S.ui.inviteForm = takeForm('invite') || { emails: '', role: 'Member', team: me().team };
   S.ui.errors = {};
   S.ui.pop = null;
@@ -2346,6 +2357,13 @@ A.wsColor = el => {
   D().ws.c = el.dataset.v;
   save();
   render();
+};
+IN.wsToggle = async el => {
+  const { k } = el.dataset;
+  const on = el.checked;
+  if (!mutate(() => (D().ws[k] = on))) return;
+  const errs = await commit();
+  toast(errs[0] || 'Workspace permissions saved', errs.length ? { kind: 'err' } : { ms: 1500 });
 };
 IN.wsTz = el => {
   const tz = el.value || null;

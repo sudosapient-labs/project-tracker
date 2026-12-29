@@ -304,6 +304,9 @@ nobody can change their own role.
 - **Admin:** changes people's roles, teams and titles, removes people, creates the reusable invite
   link, and can always manage any project's settings (see Admin recovery).
 - **Member:** creates projects and teams, invites people (as Members or Guests), resends invites.
+  Owners and Admins can turn off creating projects and inviting (Settings → Permissions; stored on the
+  workspace doc as `membersCreateProjects` and `membersInvite`, decided by `canCreateProjects` and
+  `canInvite` in `packages/client/access.js`).
 - **Guest:** sees only projects they've been listed on, can't create projects or teams or invite
   people, and only sees the email addresses of people they share a project with.
 

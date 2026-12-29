@@ -1037,22 +1037,33 @@ export const NOUNS = {
         usage: 'workspace [show]',
         async run(x) {
           const w = await x.api().get('/workspace');
-          x.emit(w, () =>
-            x.print(`${x.bold(w.name || '(no name)')} · ${w.color}${w.brand ? ' · logo in the sidebar' : ''} · time zone ${w.timeZone || 'not set (UTC)'}`),
-          );
+          x.emit(w, () => {
+            x.print(`${x.bold(w.name || '(no name)')} · ${w.color}${w.brand ? ' · logo in the sidebar' : ''} · time zone ${w.timeZone || 'not set (UTC)'}`);
+            if (w.membersCreateProjects === false) x.print('Only Owners and Admins can create projects.');
+            if (w.membersInvite === false) x.print('Only Owners and Admins can invite people.');
+          });
         },
       },
       edit: {
-        usage: 'workspace edit [--name <n>] [--color <#RRGGBB>] [--brand on|off] [--tz <zone|none>]   (Owners and Admins)',
+        usage:
+          'workspace edit [--name <n>] [--color <#RRGGBB>] [--brand on|off] [--tz <zone|none>] [--members-create-projects on|off] [--members-invite on|off]   (Owners and Admins)',
         async run(x) {
           const b = {};
           if (x.o.name != null) b.name = x.o.name;
           if (x.o.color != null) b.color = x.o.color;
           if (x.o.brand != null) b.brand = onOff('', x.o.brand);
           if (b.brand != null && typeof b.brand !== 'boolean') x.usage('--brand is on or off.');
+          for (const [flag, field] of [
+            ['members-create-projects', 'membersCreateProjects'],
+            ['members-invite', 'membersInvite'],
+          ]) {
+            if (x.o[flag] == null) continue;
+            b[field] = onOff('', x.o[flag]);
+            if (typeof b[field] !== 'boolean') x.usage(`--${flag} is on or off.`);
+          }
           // An IANA zone (Asia/Dubai): the clock of people who haven't set their own.
           if (x.o.tz != null) b.timeZone = /^none$/i.test(x.o.tz) ? null : x.o.tz;
-          const w = await x.api().patch('/workspace', nonEmpty(x, b, 'Pass --name, --color, --brand or --tz.'));
+          const w = await x.api().patch('/workspace', nonEmpty(x, b, 'Pass --name, --color, --brand, --tz, --members-create-projects or --members-invite.'));
           x.emit(w, () => x.print(`Updated the workspace: ${w.name}`));
         },
       },
