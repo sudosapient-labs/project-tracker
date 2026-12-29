@@ -12,6 +12,9 @@ export function startOfWeek(d) {
   const diff = (x.getDay() - ws + 7) % 7;
   return addD(x, -diff);
 }
+/* What the calendar on the page holds on a day: its "+N more" lists exactly that (popovers.js). */
+let itemsOf = _ds => [];
+export const dayItems = ds => itemsOf(ds);
 export function calendarHtml(ts, opt = {}) {
   const cur = parse(S.ui.calDate);
   const mode = S.ui.calMode;
@@ -27,6 +30,7 @@ export function calendarHtml(ts, opt = {}) {
       .sort((a, b) => instant(a.due) - instant(b.due))
       .map(t => ({ t })),
   ];
+  itemsOf = itemsOn;
   const wdn = Array.from({ length: 7 }, (_, i) => WD[(i + S.prefs.weekStart) % 7]);
   const chip = it => {
     if (it.ev) {

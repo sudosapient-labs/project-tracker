@@ -130,6 +130,14 @@ export function ago(ts) {
   if (d < 7) return d + 'd ago';
   return fmtDate(dayKey(ts));
 }
+/* An estimate as typed ('30m', '1d', '1h 30m', '2 days') in minutes, to sort by: a day is 8 working
+   hours, a week 5 days. Infinity for none, or one that can't be read. */
+const EST_MIN = { m: 1, h: 60, d: 480, w: 2400 };
+export function estimateMinutes(s) {
+  const parts = [...String(s || '').matchAll(/(\d+(?:\.\d+)?)\s*(m|mins?|minutes?|h|hrs?|hours?|d|days?|w|wks?|weeks?)(?![a-z])/gi)];
+  const rest = parts.reduce((r, p) => r.replace(p[0], ''), String(s || ''));
+  return parts.length && !rest.trim() ? parts.reduce((n, p) => n + +p[1] * EST_MIN[p[2][0].toLowerCase()], 0) : Infinity;
+}
 export const minsAgo = m => Date.now() - m * 6e4;
 function dayBucket(ts) {
   const n = diffD(parse(dayKey(ts)), today());
