@@ -24,7 +24,7 @@ import {
 import { PR, PSTAT, ST, tzCity } from '../core/constants.js';
 import { whenAct } from '../core/activity.js';
 import { projectCopy } from '../core/duplicate.js';
-import { D, S, allTasks, canManage, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
+import { D, S, allTasks, canEdit, canManage, canSee, commentsOf, logAct, me, mem, memName, proj, save, task, tasksOf, visibleProjects } from '../core/store.js';
 import { descMark, fileType, fsize, richHtml } from '../ui/helpers.js';
 import { plainDescText, textToHtml } from '../core/rich-text.js';
 import { effectiveDark } from '../core/theme.js';
@@ -39,7 +39,7 @@ import { viewOf } from '../shell/view-engine.js';
 import { listedIds, rowPlace } from '../components/task-list.js';
 import { closeModal, openModal, popModal } from '../overlays/modals.js';
 import { TEMPLATES, starterTasks, templateIcon, templateOf } from '../../packages/client/templates.js';
-import { closePop, dateDirty, dpHead, openPop, tgt } from '../overlays/popovers.js';
+import { closePop, dateDirty, dpHead, openPop, popGone, popSub, tgt } from '../overlays/popovers.js';
 import { strengthMeter } from '../pages/settings.js';
 import { flushModal, keepComposer, takeComposer, takeForm } from './drafts.js';
 import { projectKey } from '../core/project-key.js';
@@ -290,7 +290,7 @@ A.setPref = el => {
 A.pop = el => {
   const d = el.dataset;
   const p = S.ui.pop;
-  if (p && p.type === d.pop && p.id === d.id && p.key === d.key && p.i == (d.i != null ? +d.i : undefined) && p.field === d.field) {
+  if (p && p.type === d.pop && p.id === d.id && p.key === d.key && p.i == (d.i != null ? +d.i : undefined) && p.sid === d.sid && p.field === d.field) {
     closePop();
     return;
   }
@@ -317,7 +317,7 @@ A.popPick = el => {
   }
   if (p.type === 'subassignee') {
     const t = task(p.id);
-    const sb = t?.subtasks[p.i];
+    const sb = popSub(p);
     if (!sb) return;
     v = v || null;
     S.ui.pop = null;
@@ -370,7 +370,7 @@ function setDate(p, v, keep) {
   if (!keep) S.ui.pop = null;
   if (p.field === 'subdue') {
     const t = task(p.id);
-    const sb = t?.subtasks[p.i];
+    const sb = popSub(p);
     if (!sb) return;
     mutate(() => {
       sb.due = v;
@@ -437,7 +437,7 @@ export function saveDatePop(dismissing) {
     setTimeout(() => $('#pop-time')?.select(), 0);
     return;
   }
-  if (!dateDirty(p)) return dismissing || closePop();
+  if (!dateDirty(p) || popGone(p)) return dismissing || closePop();
   const v = p.draft;
   // When dismissing, the click that dismissed decides what happens to the popover.
   setDate(p, v, dismissing);
@@ -618,7 +618,7 @@ A.delTask = el => {
     const snap = snapshot();
     if (mutate(() => deleteTasks([t.id]))) toast(`Deleted “${t.title}”`, { action: 'Undo', onAction: () => restore(snap) });
   };
-  if (S.prefs.confirmDel === false && !el.dataset.demo) return run();
+  if (S.prefs.confirmDel === false) return run();
   confirmDlg({
     title: 'Delete task?',
     body: `<b>${esc(t.title)}</b>${t.subtasks.length ? `, its ${plural(t.subtasks.length, 'subtask')},` : ''} and ${plural(commentsOf(t.id).length, 'comment')} will be permanently deleted.`,
@@ -629,7 +629,8 @@ A.delTask = el => {
 };
 A.editTask = el => {
   const t = task(el.dataset.id);
-  if (!t) return;
+  // The E key gets here without a click on an edit control, so it's checked here too.
+  if (!t || !canEdit(proj(t.project))) return;
   // A formatted description isn't offered as plain text (the modal links to the drawer editor
   // instead); descOrig is what the textarea starts with, so an untouched one is never rewritten.
   // What was typed here before Back closed it comes back, with where it started (drafts.js).
@@ -1023,7 +1024,7 @@ IN.draft = el => {
   const before = el.value.slice(0, el.selectionStart);
   const m = before.match(/(?:^|\s)@([A-Za-z]*)$/);
   const prev = JSON.stringify(S.ui.mention);
-  S.ui.mention = m ? { tid: id, q: m[1] } : null;
+  S.ui.mention = m ? { tid: id, q: m[1], at: before.length } : null;
   if (S.ui.errors.comment && el.value.trim()) {
     S.ui.errors.comment = null;
     render();
@@ -1033,20 +1034,23 @@ IN.draft = el => {
 A.pickMention = el => {
   const id = el.dataset.id;
   const d = S.ui.drafts[id] || '';
-  S.ui.drafts[id] = d.replace(/@([A-Za-z]*)$/, '@' + el.dataset.name + ' ');
+  // The name goes where it was being typed, which needn't be the end of the draft.
+  const at = S.ui.mention?.at ?? d.length;
+  const before = d.slice(0, at).replace(/@([A-Za-z]*)$/, '@' + el.dataset.name + ' ');
+  S.ui.drafts[id] = before + d.slice(at).replace(/^ /, '');
   S.ui.mention = null;
   render();
   const ta = $('#d-cmt');
   if (ta) {
     ta.focus();
-    ta.setSelectionRange(ta.value.length, ta.value.length);
+    ta.setSelectionRange(before.length, before.length);
   }
 };
 A.insertAt = el => {
   const id = el.dataset.id;
   const d = S.ui.drafts[id] || '';
   S.ui.drafts[id] = d + (d && !d.endsWith(' ') ? ' @' : '@');
-  S.ui.mention = { tid: id, q: '' };
+  S.ui.mention = { tid: id, q: '', at: S.ui.drafts[id].length };
   render();
   const ta = $('#d-cmt');
   if (ta) {
@@ -1537,7 +1541,7 @@ export function createProject(f, tmplId) {
     members: [...new Set([D().me, f.lead])],
     desc: f.desc || 'No description yet.',
     milestones: [],
-    last: 0,
+    last: Date.now(),
   };
   D().projects.push(p);
   D().projOrder.unshift(p.id);
@@ -1608,7 +1612,7 @@ A.dupProject = el => {
       newTaskId: () => uid('t'),
       memberOf: mem,
     });
-    n = copy.project;
+    n = { ...copy.project, last: Date.now() };
     D().projects.push(n);
     D().projOrder.unshift(n.id);
     D().activity.unshift({ id: uid('a'), by: D().me, verb: 'created project', task: null, project: n.id, at: Date.now(), extra: '' });
@@ -2007,7 +2011,7 @@ A.delFile = el => {
       if (
         mutate(() => {
           D().files = D().files.filter(x => x !== f);
-          if (f.task && task(f.task)) task(f.task).attachments = task(f.task).attachments.filter(a => a.name !== f.name);
+          if (f.task && task(f.task)) task(f.task).attachments = task(f.task).attachments.filter(a => a.id !== f.id);
         })
       )
         toast(`Deleted ${f.name}`);
@@ -2113,13 +2117,34 @@ A.demoToast = el => {
     setTimeout(() => toast('Loaded successfully'), 1300);
   } else toast('Moved “Create homepage wireframes” to Review', { action: 'Undo', onAction: () => toast('Undone', { kind: 'info' }) });
 };
-A.demoConfirm = () =>
-  confirmDlg({
+/* Samples for the Design system and System states pages. They act on nothing: those pages are in
+   every workspace, where the names below mean nobody and no project. */
+const DEMO_CONFIRMS = {
+  archiveProject: {
     title: 'Archive Marketing Website?',
     body: 'The project will be hidden from the sidebar. You can restore it any time.',
     ok: 'Archive project',
     icon: 'archive',
-    run: () => toast('This was a preview — nothing was archived', { kind: 'info' }),
+  },
+  delProject: {
+    title: 'Delete Marketing Website?',
+    body: "This permanently deletes the project and its <b>12 tasks</b>, files, and comments for everyone. This can't be undone.",
+    ok: 'Delete project',
+    danger: true,
+  },
+  delTask: { title: 'Delete task?', body: '<b>Create homepage wireframes</b> and 2 comments will be permanently deleted.', ok: 'Delete task', danger: true },
+  removeMember: {
+    title: 'Remove Sarah Chen?',
+    body: "Sarah Chen will lose access to the workspace immediately. This can't be undone: to bring them back, invite them again.",
+    ok: 'Remove member',
+    danger: true,
+    icon: 'user-minus',
+  },
+};
+A.demoConfirm = el =>
+  confirmDlg({
+    ...DEMO_CONFIRMS[el.dataset.v || 'archiveProject'],
+    run: () => toast('This was a preview — nothing was changed', { kind: 'info' }),
   });
 A.demoLoad = el => {
   el.classList.add('is-loading');

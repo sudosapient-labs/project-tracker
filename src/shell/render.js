@@ -12,7 +12,7 @@ import { fillRest, startRows } from './rows.js';
 import { PTABS } from '../pages/project.js';
 import { tlAfter } from '../views/timeline.js';
 import { renderLayer } from '../overlays/drawer.js';
-import { placePop } from '../overlays/popovers.js';
+import { dropGone, placePop } from '../overlays/popovers.js';
 import { renderAuth } from '../pages/auth.js';
 import { placeClerk } from '../actions/clerk.js';
 import { pageView } from '../core/analytics.js';
@@ -212,6 +212,7 @@ export function makeFocusable() {
 }
 export function render() {
   applyPrefs();
+  dropGone();
   const prevOv = render._ov || {};
   const ov = { pop: !!S.ui.pop, modals: S.ui.modals.length, drawer: S.ui.drawer, pal: !!S.ui.palette, sub: !!S.ui.subOpen };
   // Entrances animate only on the render where the surface first appears.

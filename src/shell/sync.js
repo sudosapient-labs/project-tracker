@@ -64,6 +64,19 @@ const fields = o => new Map(Object.keys(o).map(k => [k, JSON.stringify(o[k])]));
    shadow alike, so nothing is sent back for them. */
 const fill = (c, v) =>
   c === 'projects' && v && !('desc' in v) ? Object.assign(v, { members: [], desc: '', milestones: [], team: '', due: null, start: null, ...v }) : v;
+/* `last` (when a person or project was last active) is a moment here, so its age keeps growing in a
+   tab left open. The server's bootstrap gives it as minutes ago (see prime). A record that comes on
+   its own carries only the 0 stored when it was made: for a project, that it changed just now; for a
+   person, nothing (someone edited their record), unless they have just joined. */
+const stampLast = (c, v, had) => {
+  if (!v || v.last == null || (c !== 'members' && c !== 'projects')) return v;
+  const now = Date.now();
+  const joined = v.status === 'active' && (!had || had.status === 'invited');
+  // Within the same minute it reads the same, so it isn't a change to show.
+  if (c === 'projects') v.last = had?.last != null && now - had.last < 6e4 ? had.last : now;
+  else v.last = joined ? now : (had?.last ?? null);
+  return v;
+};
 const clone = v => (v === undefined ? null : JSON.parse(JSON.stringify(v)));
 const keyOf = (c, id) => `${c}:${id}`;
 /* Whose changes these are: the server refuses them if the session now belongs to someone else (a
@@ -75,6 +88,8 @@ const who = () => (S.ui.me?.id ? { 'x-sudo-user': S.ui.me.id } : {});
 export function prime(data, kept = []) {
   shadow = { docs: {} };
   (data.projects || []).forEach(p => fill('projects', p));
+  const now = Date.now();
+  for (const x of [...(data.members || []), ...(data.projects || [])]) if (x.last != null) x.last = now - x.last * 6e4;
   for (const c of COLLS) shadow[c] = new Map((data[c] || []).map(e => [e.id, fields(e)]));
   for (const d of DOCS) shadow.docs[d] = JSON.stringify(data[d] ?? null);
   // They go first: they were made before anything queued since. Each is this person's own change,
@@ -134,7 +149,7 @@ function replay(data, op, saved = false) {
     if (i >= 0) arr.splice(i, 1);
     shadow[op.c].delete(op.id);
   } else if (op.k === 'put') {
-    const v = clone(op.v);
+    const v = saved ? stampLast(op.c, clone(op.v), arr[i]) : clone(op.v);
     if (i >= 0) arr[i] = v;
     else if (NEWEST_FIRST.has(op.c)) arr.unshift(v);
     else arr.push(v);
@@ -351,6 +366,7 @@ function adopt(c, id, v) {
   const i = arr.findIndex(e => e.id === id);
   const pend = pendingKeys(c, id);
   if (pend === ALL) return false;
+  v = stampLast(c, v, arr[i]);
   if (v == null) {
     shadow[c].delete(id);
     if (i < 0) return false;

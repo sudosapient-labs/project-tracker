@@ -267,7 +267,9 @@
   .kcard.fx-moved,
   .cev.fx-moved,
   .wcard.fx-moved,
+  .fx-added,
   .fx-done .check,
+  .fx-done .done-ic,
   .onb.fx-step .ready-row,
   .onb.fx-step .ready-row .ok,
   .onb.fx-step .ready-badge {
@@ -290,19 +292,40 @@
     transform: none;
   }
 }
+/* The same list for Settings → Motion → Reduce motion, whatever the device says: keep the two alike. */
 :root[data-motion='reduce'] .fx-route > .page > *,
+:root[data-motion='reduce'] .fx-route > .fullstate,
+:root[data-motion='reduce'] .fx-route .grid2 > * > *,
+:root[data-motion='reduce'] .fx-route .bar,
 :root[data-motion='reduce'] .pbody.fx-tab > *,
+:root[data-motion='reduce'] .pbody.fx-tab .kcard,
 :root[data-motion='reduce'] .auth-card.fx-auth > *,
 :root[data-motion='reduce'] .onb.fx-step > *,
 :root[data-motion='reduce'] .drawer.enter .drawer-b > *,
-:root[data-motion='reduce'] .kcard.fx-moved {
+:root[data-motion='reduce'] .kcard.fx-moved,
+:root[data-motion='reduce'] .cev.fx-moved,
+:root[data-motion='reduce'] .wcard.fx-moved,
+:root[data-motion='reduce'] .fx-added,
+:root[data-motion='reduce'] .fx-done .check,
+:root[data-motion='reduce'] .fx-done .done-ic,
+:root[data-motion='reduce'] .onb.fx-step .ready-row,
+:root[data-motion='reduce'] .onb.fx-step .ready-row .ok,
+:root[data-motion='reduce'] .onb.fx-step .ready-badge {
   animation: fadeOnly 0.12s both !important;
 }
 :root[data-motion='reduce'] .fx-route .prog > i,
-:root[data-motion='reduce'] .fx-route .stackbar i {
+:root[data-motion='reduce'] .fx-route .stackbar i,
+:root[data-motion='reduce'] .onb.fx-step .steps i.cur {
   animation: none !important;
 }
+:root[data-motion='reduce'] .fx-done .tt,
+:root[data-motion='reduce'] .fx-done .title {
+  animation: none;
+  background: none;
+  text-decoration: line-through !important;
+}
 :root[data-motion='reduce'] .pcard:hover,
-:root[data-motion='reduce'] .kcard:hover {
+:root[data-motion='reduce'] .kcard:hover,
+:root[data-motion='reduce'] .check:active {
   transform: none;
 }
