@@ -285,3 +285,26 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* My Tasks with nothing open: one line instead of empty groups. */
+.mt-clear {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0 12px 26px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.mt-clear .nx-ic {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.mt-clear b {
+  font-weight: 600;
+}
+.mt-clear p {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}

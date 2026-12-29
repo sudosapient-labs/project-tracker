@@ -40,6 +40,15 @@ export function pageMyTasks() {
     },
   ];
   const mode = S.ui.myView;
+  // Empty Overdue and Today groups say nothing: they're left out. Upcoming stays as the place to add a
+  // task. With nothing open at all, one line says so instead of three empty groups.
+  // A group whose Add task is open keeps its place, so a half-typed task isn't lost.
+  const open = groups[0].tasks.length + groups[1].tasks.length + groups[2].tasks.length;
+  const typing = g => S.ui.composer?.ctx === key && S.ui.composer.group === g.key;
+  const shown = groups.filter(g => g.tasks.length || g.key === 'upcoming' || g.key === 'completed' || typing(g));
+  const clear = open
+    ? ''
+    : `<div class="mt-clear"><span class="nx-ic">${ic('circle-check', 16)}</span><div><b>You’re all caught up</b><p>Nothing open is assigned to you${v.filters.length || v.q ? ' that matches these filters' : ''}.</p></div></div>`;
   return `<div class="page flush">
     <div class="ph"><div><h1>My Tasks</h1><p>${groups[1].tasks.length} due today · ${groups[0].tasks.length} overdue · ${groups[2].tasks.length} upcoming</p></div>
       <div class="acts">${tabs(
@@ -52,6 +61,6 @@ export function pageMyTasks() {
       )}
       <button class="btn btn-primary" data-a="newTask" data-assignee="${D().me}">${ic('plus', 14)}New task</button></div></div>
     ${viewToolbar(key, { group: false })}
-    ${mode === 'calendar' ? calendarHtml(mine, { key: 'my' }) : `<div class="list-wrap">${listHtml(groups, key, { cols: ['project', 'status', 'priority', 'due'], complete: true, drag: false, keepEmpty: true })}</div>`}
+    ${mode === 'calendar' ? calendarHtml(mine, { key: 'my' }) : `<div class="list-wrap">${clear}${listHtml(open ? shown : shown.filter(g => g.key === 'completed' || typing(g)), key, { cols: ['project', 'status', 'priority', 'due'], complete: true, drag: false, keepEmpty: true })}</div>`}
   </div>`;
 }

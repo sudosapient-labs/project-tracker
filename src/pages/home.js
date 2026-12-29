@@ -1,10 +1,11 @@
 /* ---------- HOME ---------- */
-import { DAY, diffD, esc, fmtDate, MONL, parse, plural, timeOf, today, WDL } from '../core/utils.js';
+import { DAY, compareDue, esc, MONL, plural, relDate, timeOf, today, WDL } from '../core/utils.js';
 import { ic } from '../core/icons.js';
 import { D, S, allTasks, canSee, isOver, pColor, progressOf, proj, visibleProjects } from '../core/store.js';
-import { av, avStack, empty, pIcon, pStatus, prIcon, progBar, tabs } from '../ui/helpers.js';
+import { dueHtml, empty, emptyLine, pIcon, pStatus, progBar, tabs } from '../ui/helpers.js';
 import { sortTasks } from '../shell/view-engine.js';
 import { actHtml, miniRow } from '../components/task-list.js';
+import { upNext } from '../core/next.js';
 
 // What "My tasks" says when a tab is empty: [icon, title, text].
 const HOME_EMPTY = {
@@ -36,16 +37,6 @@ export function pageHome() {
     ),
   };
   const cur = lists[tab].slice(0, 7);
-  const dl = (lab, a, b) => {
-    const ts = sortTasks(
-      open.filter(t => t.due && diffD(parse(t.due), today()) >= a && diffD(parse(t.due), today()) <= b),
-      { f: 'priority', dir: 1 },
-    );
-    return { lab, ts };
-  };
-  const dls = [dl('Today', 0, 0), dl('Tomorrow', 1, 1), dl('This week', 2, 7)];
-  // Overdue work is the most urgent deadline, so it leads the list when there is any.
-  if (over.length) dls.unshift({ lab: 'Overdue', ts: sortTasks(over, { f: 'due', dir: 1 }) });
   return `<div class="page">
     <div class="ph"><div><h1>${greet}, ${esc(S.prefs.name.split(' ')[0])}</h1><p><span class="num">${WDL[now.getDay()]}, ${MONL[now.getMonth()]} ${now.getDate()}</span> · Here's what's happening across your workspace.</p></div>
       <div class="acts"><button class="btn btn-secondary hide-m" data-a="invite">${ic('user-plus', 14)}Invite member</button><button class="btn btn-secondary hide-m" data-a="newProject">${ic('folder-plus', 14)}New project</button><button class="btn btn-primary" data-a="newTask">${ic('plus', 14)}New task</button></div></div>
@@ -57,6 +48,7 @@ export function pageHome() {
     </div>
     <div class="grid2">
       <div class="stack">
+        ${upNextPanel(all, over)}
         <section class="panel" aria-labelledby="h-mytasks">
           <div class="panel-h"><h2 id="h-mytasks">My tasks</h2>
             <div class="acts">${tabs(
@@ -76,49 +68,81 @@ export function pageHome() {
           ${cur.length ? cur.map(t => miniRow(t, { av: false })).join('') : empty(...HOME_EMPTY[tab], '', 'sm')}
           ${lists[tab].length > 7 ? `<button class="addrow" style="padding-left:14px;border-top:1px solid var(--divider);border-bottom:0" data-a="go" data-r="mytasks">View all ${plural(lists[tab].length, 'task')} ${ic('arrow-right', 13)}</button>` : ''}
         </section>
-        <section class="panel">
-          <div class="panel-h"><h2>Project progress</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="projects">All projects</button></div></div>
-          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Project</th><th>Status</th><th style="width:26%">Progress</th><th>Due</th><th class="end">Team</th></tr></thead><tbody>
-          ${activeP
-            .filter(canSee)
-            .map(p => {
-              const pr = progressOf(p.id);
-              return `<tr data-a="go" data-r="project" data-id="${p.id}" data-tab="overview"><td><span class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></span></td><td>${pStatus(p.status)}</td><td><span class="row">${progBar(pr, p.status === 'risk' ? 'red' : '')}<span class="num faint" style="font-size:11.5px;width:30px">${pr}%</span></span></td><td class="num muted">${fmtDate(p.due)}</td><td class="end">${avStack(p.members, 3)}</td></tr>`;
-            })
-            .join('')}
-          </tbody></table></div>
-        </section>
       </div>
       <div class="stack">
-        <section class="panel">
-          <div class="panel-h"><h2>Upcoming deadlines</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="calendar">${ic('calendar', 13)}Calendar</button></div></div>
-          <div class="panel-b" style="padding-bottom:6px">
-          ${dls
-            .map(
-              g => `<div style="margin-bottom:10px"><div class="row" style="font-size:11.5px;font-weight:600;color:var(--text-2);margin-bottom:4px">${g.lab}<span class="faint" style="font-weight:500">${g.ts.length}</span></div>
-            ${
-              g.ts.length
-                ? g.ts
-                    .slice(0, 4)
-                    .map(
-                      t =>
-                        `<div class="row" style="height:30px;cursor:pointer;gap:8px;font-size:13px" data-a="openTask" data-id="${t.id}"><span class="pdot" style="--c:${pColor(proj(t.project))}"></span><span class="trunc grow">${esc(t.title)}</span>${prIcon(t.priority, 13)}${av(t.assignee, 'sm')}</div>`,
-                    )
-                    .join('') + (g.ts.length > 4 ? `<div class="faint" style="font-size:11.5px;padding-left:16px">+${g.ts.length - 4} more</div>` : '')
-                : `<div class="faint" style="font-size:12.5px;padding:4px 0 2px">Nothing due</div>`
-            }</div>`,
-            )
-            .join('')}
-          </div>
-        </section>
+        ${projectsPanel(activeP)}
         <section class="panel">
           <div class="panel-h"><h2>Recent activity</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="activity">View all</button></div></div>
-          <div class="panel-b feed lined">${D()
-            .activity.slice(0, 7)
-            .map(a => actHtml(a, { proj: true }))
-            .join('')}</div>
+          <div class="panel-b feed lined">${
+            D()
+              .activity.slice(0, 7)
+              .map(a => actHtml(a, { proj: true }))
+              .join('') || emptyLine('No activity yet')
+          }</div>
         </section>
       </div>
     </div>
   </div>`;
+}
+
+/* Up next: what the reader should do now, most pressing first, each with why (core/next.js). The
+   rest of the workspace speaks up only when it needs them: unread Inbox, projects at risk. */
+const NEXT_SHOWN = 5;
+function upNextPanel(all, over) {
+  const list = upNext(all, D().me);
+  const unread = D().notifs.filter(n => !n.read).length;
+  const risk = visibleProjects().filter(p => canSee(p) && p.status === 'risk' && p.members.includes(D().me));
+  const othersOver = over.filter(t => t.assignee !== D().me).length;
+  const nudge = (icon, html, attrs) =>
+    `<button class="nx nx-nudge" ${attrs}><span class="nx-ic">${ic(icon, 15)}</span><span class="nx-t">${html}</span>${ic('chevron-right', 15)}</button>`;
+  const nudges = [
+    unread ? nudge('inbox', `<b>${plural(unread, 'unread update')}</b> in your Inbox`, 'data-a="go" data-r="inbox"') : '',
+    ...risk
+      .slice(0, 2)
+      .map(p => nudge('triangle-alert', `<b>${esc(p.name)}</b> is at risk`, `data-a="go" data-r="project" data-id="${p.id}" data-tab="overview"`)),
+    othersOver ? nudge('clock-alert', `<b>${plural(othersOver, 'task')}</b> overdue across the team`, 'data-a="goTasks" data-f="overdue"') : '',
+  ].join('');
+  const rows = list
+    .slice(0, NEXT_SHOWN)
+    .map(({ t, why }, i) => {
+      const p = proj(t.project);
+      return `<div class="nx${i === 0 ? ' first' : ''}" data-why="${why.key}" data-a="openTask" data-id="${t.id}" role="button" tabindex="0">
+        <span class="nx-ic">${ic(why.icon, 15)}</span>
+        <span class="nx-t"><span class="tt">${esc(t.title)}</span><span class="nx-m"><span class="nx-why">${why.label}</span><span class="pdot" style="--c:${pColor(p)}"></span><span class="trunc">${esc(p?.name || '')}</span></span></span>
+        ${t.due ? dueHtml(t, false) : ''}
+      </div>`;
+    })
+    .join('');
+  const more =
+    list.length > NEXT_SHOWN
+      ? `<button class="addrow nx-more" data-a="go" data-r="mytasks">${plural(list.length - NEXT_SHOWN, 'more task')} in My Tasks ${ic('arrow-right', 13)}</button>`
+      : '';
+  const clear = `<div class="nx-clear"><span class="nx-ic">${ic('circle-check', 16)}</span><div><b>You’re all caught up</b><p>Nothing is assigned to you. Plan what’s next, or pick up open work.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn btn-sm btn-primary" data-a="newTask">${ic('plus', 13)}New task</button><button class="btn btn-sm btn-secondary" data-a="goTasks" data-f="open">${ic('list-checks', 13)}Open tasks</button></div></div></div>`;
+  return `<section class="panel upnext" aria-labelledby="h-next">
+    <div class="panel-h"><h2 id="h-next">Up next</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="mytasks">My Tasks</button></div></div>
+    ${rows || clear}${more}${nudges ? `<div class="nx-nudges">${nudges}</div>` : ''}
+  </section>`;
+}
+
+/* Projects that need a look first: at risk, then the nearest due, then the least done. A few, not
+   every project: All projects has the rest. */
+const PROJ_SHOWN = 5;
+function projectsPanel(activeP) {
+  const ps = activeP.map(p => ({ p, pr: progressOf(p.id) }));
+  ps.sort((a, b) => (b.p.status === 'risk') - (a.p.status === 'risk') || compareDue(a.p.due, b.p.due) || a.pr - b.pr);
+  const rows = ps
+    .slice(0, PROJ_SHOWN)
+    .map(
+      ({ p, pr }) => `<div class="prow" data-a="go" data-r="project" data-id="${p.id}" data-tab="overview" role="button" tabindex="0">
+        ${pIcon(p, '', 14)}
+        <span class="prow-t"><b class="trunc">${esc(p.name)}</b><span class="prow-m">${pStatus(p.status)}</span></span>
+        <span class="prow-p"><span class="prow-bar">${progBar(pr, p.status === 'risk' ? 'red' : '')}<span class="num">${pr}%</span></span>${p.due ? `<span class="prow-due num">Due ${relDate(p.due)}</span>` : ''}</span>
+      </div>`,
+    )
+    .join('');
+  return `<section class="panel" aria-labelledby="h-prog">
+    <div class="panel-h"><h2 id="h-prog">Projects</h2><div class="acts"><button class="btn btn-sm btn-ghost" data-a="go" data-r="projects">All projects${ps.length > PROJ_SHOWN ? ` <span class="faint">${ps.length}</span>` : ''}</button></div></div>
+    ${rows || `<div class="panel-b">${emptyLine('No active projects')}</div>`}
+  </section>`;
 }

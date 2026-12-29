@@ -8,11 +8,30 @@ import { TEMPLATES } from '../../packages/client/templates.js';
 import { errAttrs, fieldErr } from '../ui/helpers.js';
 import { strengthMeter } from './settings.js';
 import { seg } from '../ui/helpers.js';
+import LOADER from '../brand/loader.svg?raw';
+import { reduceMotion } from '../shell/render.js';
 
 export function authShell(inner, topRight = '') {
   return `<div class="auth"><div class="auth-top"><span class="brand">${productLogo(APP_NAME)}</span><div class="row">${topRight}<button class="ibtn" data-a="toggleDark" data-tip="Toggle theme" aria-label="Toggle theme">${ic(effectiveDark() ? 'sun' : 'moon', 16)}</button></div></div>
     <div class="auth-c">${inner}</div>
     <div class="auth-foot" style="padding:18px;font-size:12px" ><span class="faint">© 2026 Sudo Sapient</span></div></div>`;
+}
+/* The first screen while the session loads: the brand's loader, the one approved logo animation.
+   index.html shows the same markup before any script runs, and render() keeps that element rather
+   than redrawing it, so the loop and its one-second delay (styles/states.css) don't restart. */
+export const bootSplash = () => `<div class="boot" role="status" aria-label="Loading">${LOADER}</div>`;
+/* The loader is SVG animation, which CSS can't stop: with reduced motion (the phone's setting, or
+   the app's own in Settings) it rests on its first frame, as the brand guidelines do. Until this has
+   run, styles/states.css keeps it hidden from people who reduce motion on the phone. Called at
+   start-up and after any render that drew it. */
+export function holdBootLoader() {
+  const svg = /** @type {SVGSVGElement | null} */ (document.querySelector('.boot-logo'));
+  if (!svg) return;
+  if (reduceMotion()) {
+    svg.pauseAnimations();
+    svg.setCurrentTime(0);
+  }
+  svg.classList.add('ready');
 }
 export const socialBtns = () => `<div class="social">
   <button class="btn btn-secondary btn-lg" data-a="socialAuth" data-v="Google"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
@@ -28,10 +47,7 @@ export function renderAuth() {
     ? `<div class="alert info">${ic('info', 14)}<span>Email delivery isn't configured on this server. <button type="button" class="link" data-a="openDevLink" id="dev-link">Open the emailed link</button></span></div>`
     : '';
   if (s === 'onboarding') return renderOnboarding();
-  if (s === 'boot')
-    return authShell(
-      `<div class="auth-card" aria-busy="true" aria-label="Loading">${lockup(APP_NAME)}<div class="col" style="gap:10px;align-items:center;padding:8px 0"><span class="sk" style="width:180px;height:14px"></span><span class="sk" style="width:240px;height:10px"></span></div></div>`,
-    );
+  if (s === 'boot') return bootSplash();
   if (s === 'boot-error')
     return authShell(
       `<div class="auth-card"><div style="display:flex;justify-content:center"><span class="ftype" style="--c:var(--red);width:44px;height:44px;border-radius:0">${ic('wifi-off', 20)}</span></div><h1>Can't reach ${APP_NAME}</h1><p class="sub">${esc(S.ui.bootError || 'Check your connection and try again.')}</p><button class="btn btn-primary btn-lg btn-block" data-a="retryBoot">Try again</button></div>`,

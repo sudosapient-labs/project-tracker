@@ -49,10 +49,19 @@ function lucideSubset() {
   };
 }
 
+/* index.html's `<!-- boot-loader -->` becomes the brand loader (src/brand/loader.svg), so it shows
+   before any script runs. The app imports the same file for its own boot screen. */
+function bootLoader() {
+  return {
+    name: 'boot-loader',
+    transformIndexHtml: html => html.replace('<!-- boot-loader -->', fs.readFileSync(path.resolve('src/brand/loader.svg'), 'utf8')),
+  };
+}
+
 const API = { target: `http://127.0.0.1:${process.env.API_PORT || 8787}`, changeOrigin: false };
 
 export default defineConfig({
-  plugins: [lucideSubset()],
+  plugins: [lucideSubset(), bootLoader()],
   // In development the API runs separately (pnpm dev starts both); Vite forwards /api to it, and
   // /.well-known (Android's assetlinks.json), which the server answers as in production. A key
   // starting with ^ is a pattern: a plain one would also match /.well-knownx.
