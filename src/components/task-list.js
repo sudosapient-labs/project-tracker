@@ -139,16 +139,16 @@ export function listHtml(groups, key, opt = {}) {
         ${coll || opt.noAdd ? '' : comp ? `<div>${fieldErr('composer-in', S.ui.errors.composer)}<div class="addrow" style="background:var(--surface-2)">${ic('plus', 14)}<input class="inline-in" id="composer-in" data-in="composer" data-key-enter="commitComposer" placeholder="${touchUI() ? 'Task name' : 'Task name — press Enter to add, Esc to cancel'}" value="${esc(S.ui.composer.text || '')}" aria-label="New task name" ${errAttrs('composer-in', S.ui.errors.composer)}></div></div>` : `<button class="addrow" data-a="startComposer" data-ctx="${key}" data-group="${g.key}" data-gb="${esc(JSON.stringify(g.set || {}))}">${ic('plus', 14)}Add task</button>`}`;
       })
       .join('')}
-  </div>${bulkBar(all)}`;
+  </div>${bulkBar(all, key)}`;
 }
-export function bulkBar(ids) {
+export function bulkBar(ids, key) {
   const n = ids.filter(id => S.ui.sel.has(id)).length;
   if (!n) return '';
   return `<div class="bulkbar${S.ui.fx.bulk ? ' enter' : ''}" role="toolbar" aria-label="Bulk actions"><b style="font-weight:600">${n} selected</b><span class="sep"></span>
-    <button class="btn btn-sm" data-a="pop" data-pop="bulk-status" aria-label="Status">${ic('circle-dot', 14)}<span class="hide-m">Status</span></button>
-    <button class="btn btn-sm" data-a="pop" data-pop="bulk-assignee" aria-label="Assignee">${ic('user', 14)}<span class="hide-m">Assignee</span></button>
-    <button class="btn btn-sm" data-a="pop" data-pop="bulk-priority" aria-label="Priority">${ic('signal-high', 14)}<span class="hide-m">Priority</span></button>
-    <button class="btn btn-sm" data-a="bulkDelete" aria-label="Delete">${ic('trash-2', 14)}<span class="hide-m">Delete</span></button><span class="sep"></span>
+    <button class="btn btn-sm" data-a="pop" data-pop="bulk-status" data-key="${key}" aria-label="Status">${ic('circle-dot', 14)}<span class="hide-m">Status</span></button>
+    <button class="btn btn-sm" data-a="pop" data-pop="bulk-assignee" data-key="${key}" aria-label="Assignee">${ic('user', 14)}<span class="hide-m">Assignee</span></button>
+    <button class="btn btn-sm" data-a="pop" data-pop="bulk-priority" data-key="${key}" aria-label="Priority">${ic('signal-high', 14)}<span class="hide-m">Priority</span></button>
+    <button class="btn btn-sm" data-a="bulkDelete" data-key="${key}" aria-label="Delete">${ic('trash-2', 14)}<span class="hide-m">Delete</span></button><span class="sep"></span>
     <button class="btn btn-sm" data-a="clearSel" aria-label="Clear selection">${ic('x', 14)}</button></div>`;
 }
 
