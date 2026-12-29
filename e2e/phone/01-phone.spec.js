@@ -973,14 +973,15 @@ test('a long task title stays on one line on a phone and ends in an ellipsis, an
   const long = 'A long task title that needs more than one line to read on a small phone screen';
   await newTask(page, long);
   const tt = row(page, long).locator('.ttl .tt');
-  const t = await tt.evaluate(el => ({
-    lines: el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight),
-    cut: el.scrollWidth > el.clientWidth,
-    end: getComputedStyle(el).textOverflow,
-  }));
-  expect(Math.round(t.lines)).toBe(1);
-  expect(t.cut).toBe(true);
-  expect(t.end).toBe('ellipsis');
+  // Again if the list is redrawn meanwhile (the save's answer): a row taken off the page has no size.
+  await expect(async () => {
+    const t = await tt.evaluate(el => ({
+      lines: el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight),
+      cut: el.scrollWidth > el.clientWidth,
+      end: getComputedStyle(el).textOverflow,
+    }));
+    expect({ ...t, lines: Math.round(t.lines) }).toEqual({ lines: 1, cut: true, end: 'ellipsis' });
+  }).toPass({ timeout: 10_000 });
   await visit(page, 'projects');
   await page.locator('[data-a="set"][data-k="projView"][data-v="table"]').tap();
   const tr = page.locator('.ptable tbody tr', { hasText: NAME }).first();
