@@ -94,8 +94,7 @@ remember the result of the check for a while, so after changing the file, reinst
 clear its data) to see the change at once. See [configuration](configuration.md#android-app).
 
 Building, signing and installing the app is in [apps/android](../apps/android/README.md);
-`apps/android/build.sh` prints both values for the APK it builds. A staging build is a separate app,
-`dev.sudosapient.app.staging`, so on the staging service `ANDROID_PACKAGE_NAME` is that.
+`apps/android/build.sh` prints both values for the APK it builds.
 
 ### Backups on Railway
 
