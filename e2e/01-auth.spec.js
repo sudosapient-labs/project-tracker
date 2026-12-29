@@ -75,6 +75,22 @@ test('signing out ends the session; wrong passwords are refused; signing in rest
   expect(await errors()).toEqual([]);
 });
 
+test('a field picked as a sign-in screen opens keeps the focus, so typing goes where it was aimed', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.auth [data-a="auth"][data-v="forgot"]').click();
+  await expect(page.locator('#l-pw')).toHaveCount(0);
+  // Pick the password in the same moment the screen opens, before its first field takes focus.
+  await page.evaluate(() => {
+    document.querySelector('.auth [data-a="auth"][data-v="login"]').click();
+    document.getElementById('l-pw').focus();
+  });
+  await page.keyboard.type('typed-straight-away', { delay: 15 });
+  await page.waitForTimeout(100);
+  await expect(page.locator('#l-pw')).toBeFocused();
+  await expect(page.locator('#l-pw')).toHaveValue('typed-straight-away');
+  await expect(page.locator('#l-email')).toHaveValue('');
+});
+
 test('a forgotten password is reset through the emailed link', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');

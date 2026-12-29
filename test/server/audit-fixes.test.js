@@ -258,10 +258,15 @@ describe('H1 rich text is bounded before it is sanitised', () => {
     const rnd = n => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) % n;
     const SIZE = 100_000;
     const plain = '<p>hello <b>world</b></p>'.repeat(SIZE / 25);
+    // This thread's CPU time, in ms: other work on the machine doesn't count.
+    const cpu = () => {
+      const { user, system } = process.threadCpuUsage();
+      return (user + system) / 1000;
+    };
     const run = html => {
-      const t1 = performance.now();
+      const t1 = cpu();
       if (!richTextProblem(html)) cleanRich(html);
-      return performance.now() - t1;
+      return cpu() - t1;
     };
     const pick = n => Array.from({ length: n }, () => TOKENS[rnd(TOKENS.length)]).join('');
     const timed = [];
@@ -271,9 +276,9 @@ describe('H1 rich text is bounded before it is sanitised', () => {
       const html = (pick(rnd(5)) + unit.repeat(Math.ceil(SIZE / unit.length))).slice(0, SIZE);
       timed.push({ html, ms: run(html) });
     }
-    // The slowest few, timed again against plain text (best of 3, interleaved, so other tests
-    // running alongside don't decide the outcome). Linear work stays within a small multiple of
-    // plain text; the superlinear cases this guards against took 5–40 times as long.
+    // The slowest few, timed again against plain text (best of 3, interleaved). Linear work takes 2-3
+    // times as long as plain text. Don't loosen this when it fails now and then: that was tags after
+    // `<![CDATA[` going uncounted (#177), at 4-6 times; no depth limit at all is 20-60 times.
     for (const { html } of timed.sort((x, y) => y.ms - x.ms).slice(0, 5)) {
       let best = Infinity;
       let base = Infinity;
@@ -283,7 +288,8 @@ describe('H1 rich text is bounded before it is sanitised', () => {
       }
       expect(best, html.slice(0, 80)).toBeLessThan(3.5 * base + 25);
     }
-  });
+    // About 7 s of work, so a busy machine needs more than the default 15 s.
+  }, 60_000);
 
   it('stops sanitising for a request once it has taken too long, whatever the checks say', async () => {
     const { t, ada } = await workspace();

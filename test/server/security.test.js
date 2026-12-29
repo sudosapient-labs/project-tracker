@@ -164,11 +164,13 @@ describe('B11-B13 sessions end when they should', () => {
     const t = setup();
     const { c } = await account(t);
     const secret = (await c.post('/api/auth/2fa/setup', { password: PW })).body.secret;
-    await c.post('/api/auth/2fa/enable', { code: code(secret) });
+    // Kept, not recomputed: once a 30 s step rolls, code(secret) is a new code.
+    const used = code(secret);
+    await c.post('/api/auth/2fa/enable', { code: used });
     const on = () => t.db.get('SELECT totp_enabled FROM users').totp_enabled;
     expect((await c.post('/api/auth/2fa/disable')).status).toBe(400);
     expect((await c.post('/api/auth/2fa/disable', { password: 'wrong-pass-1' })).status).toBe(400);
-    expect((await c.post('/api/auth/2fa/disable', { code: code(secret) })).status).toBe(400); // already used
+    expect((await c.post('/api/auth/2fa/disable', { code: used })).status).toBe(400); // already used
     expect(on()).toBe(1);
     expect((await c.post('/api/auth/2fa/disable', { code: code(secret, 1) })).status).toBe(200);
     expect(on()).toBe(0);

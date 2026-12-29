@@ -571,6 +571,8 @@ describe('L5 what Guests and outsiders learn', () => {
     const fake = await bob.post('/api/projects/nope/request-access');
     expect([real.status, real.body]).toEqual([200, { ok: true }]);
     expect([fake.status, fake.body]).toEqual([200, { ok: true }]);
+    // The real one reached the lead.
+    expect((await boot(ada)).notifs[0]).toMatchObject({ project: 'p1', by: 'mbob', text: expect.stringMatching(/^requested access to /) });
   });
 
   it('deletes in a private project only reach people who could see it', async () => {

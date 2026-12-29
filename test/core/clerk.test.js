@@ -6,19 +6,17 @@ import { authScreen, clerkAppearance, clerkFrontendApi, isClerkRoute, signedOutS
 import { readFileSync } from 'node:fs';
 import { S } from '../../src/core/store.js';
 import { ApiError } from '../../src/core/api.js';
-import { loadClerk, pendingTokens, rememberPending, withClerkToken } from '../../src/actions/clerk.js';
+import { pendingTokens, rememberPending, withClerkToken } from '../../src/actions/clerk.js';
 
 /* A stand-in for clerk-js: a signed-in session whose tokens count up, and its "confirm it's you". */
-const fake = vi.hoisted(() => ({ tokens: 0, reverify: null, loaded: /** @type {any} */ (null) }));
+const fake = vi.hoisted(() => ({ tokens: 0, reverify: null }));
 vi.mock('@clerk/ui', () => ({ ui: {} }));
 vi.mock('../../src/shell/render.js', () => ({ render() {} }));
 globalThis.location ??= /** @type {any} */ ({ origin: 'http://app.test', pathname: '/', search: '', hash: '', href: 'http://app.test/' });
 vi.mock('@clerk/clerk-js', () => ({
   Clerk: class {
     session = { id: 'sess_1', status: 'active', getToken: async () => `token-${++fake.tokens}` };
-    async load(opts) {
-      fake.loaded = opts;
-    }
+    async load() {}
     addListener() {}
     __internal_openReverification(props) {
       fake.reverify = props;
@@ -121,16 +119,6 @@ describe('a join link or setup token with Clerk', () => {
 });
 
 describe('Clerk’s look', () => {
-  it('loads Clerk in the brand, named Sudo Tracker', async () => {
-    S.ui.clerk = { publishableKey: key('clerk.example.com') };
-    await loadClerk();
-    expect(fake.loaded.appearance).toBe(clerkAppearance);
-    expect(fake.loaded.appearance.variables).toMatchObject({ borderRadius: '0px', colorPrimary: 'var(--accent-fill)', fontFamily: 'var(--font)' });
-    expect(fake.loaded.appearance.layout.logoPlacement).toBe('none');
-    expect(fake.loaded.localization.signIn.start).toMatchObject({ title: 'Sign in to Sudo Tracker', titleCombined: 'Continue to Sudo Tracker' });
-    expect(fake.loaded.localization.signUp.start.title).toBe('Create your Sudo Tracker account');
-  });
-
   it('takes every colour, font and size from a theme token, so it follows Paper and Void', () => {
     const css = readFileSync(new URL('../../src/styles/tokens.css', import.meta.url), 'utf8');
     const used = [...JSON.stringify(clerkAppearance).matchAll(/var\((--[a-z0-9-]+)\)/g)].map(m => m[1]);

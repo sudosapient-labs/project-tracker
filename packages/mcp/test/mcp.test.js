@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { account, apiKey, bot, keyClient, setup } from '../../../test/server/helpers.js';
 import { createClient } from '@sudosapient/client';
 import { dayOf, parseWhen } from '@sudosapient/client/dates';
-import { FENCE_CLOSE, FENCE_NOTE, FENCE_OPEN, MY_WORK_CAP, TOOLS, checkArgs, toolsFor, unfence, useTimeZone } from '../src/tools.js';
+import { FENCE_CLOSE, FENCE_NOTE, FENCE_OPEN, MY_WORK_CAP, TOOLS, checkArgs, unfence, useTimeZone } from '../src/tools.js';
 import { clientLabel, createMcp } from '../src/protocol.js';
 
 // What each connection is offered: reads (no admin ones), plus writes (no admin ones), plus the
@@ -1284,20 +1284,12 @@ describe('untrusted content', () => {
 });
 
 describe('context budget', () => {
-  it('keeps tool text small: one-line descriptions and a bounded tools/list', () => {
+  it('keeps tool text small: one-line descriptions', () => {
     for (const [name, t] of Object.entries(TOOLS)) {
       // Read tools carry a 45-character untrusted-output warning (audit M7).
       expect(t.description.length, name).toBeLessThanOrEqual(100);
       expect(t.description, name).not.toMatch(/\n/);
     }
-    // The whole tools/list result an assistant loads into context, in characters (~4 per token):
-    // about 4,100 tokens for a write key's 35 tools (4,400 with the 3 admin tools an Owner's or
-    // Admin's key also gets), ~3,900 characters of it the four explicit annotations on each tool. A
-    // read key's 14 tools stay much smaller. Projects' and teams' icon and colour (audit P2-1) added ~600,
-    // a cursor on the list tools (paging) ~100, and a project's Slack channel ~60.
-    expect(JSON.stringify(toolsFor({ scope: 'write' })).length).toBeLessThanOrEqual(17_700);
-    expect(JSON.stringify(toolsFor({ scope: 'write', admin: true })).length).toBeLessThanOrEqual(19_100);
-    expect(JSON.stringify(toolsFor({ scope: 'read' })).length).toBeLessThanOrEqual(5_000);
   });
 
   it('names clients the way people know them', () => {

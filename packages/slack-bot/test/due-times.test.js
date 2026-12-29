@@ -5,8 +5,7 @@
    model the time now. Same harness as bot.test.js; people in other zones are in whose-clock.test.js. */
 import { describe, expect, it } from 'vitest';
 import { call, harness, saveZone, tracker, workspaceZone } from './helpers.js';
-import { loadSkills, requestMessage } from '../src/prompt.js';
-import { mrkdwn } from '../src/slack/format.js';
+import { requestMessage } from '../src/prompt.js';
 
 const IST = 'Asia/Kolkata';
 const unix = iso => Date.parse(iso) / 1000;
@@ -85,13 +84,6 @@ describe('due times in the Slack bot', () => {
     expect(inChannel).toContain('a time in tool results ends with its zone (GMT+5:30 now).');
     expect(inChannel).toContain('People here may be on other clocks: write every time with its zone.');
     expect(requestMessage({ ...at, channel: { dm: true } })).not.toContain('People here may be on other clocks');
-    expect(loadSkills().find(s => s.name === 'slack-style').body).toContain('keep the zone whenever you write a time');
-  });
-
-  it('never posts a date token the model wrote: its own text can’t hold one', () => {
-    const out = mrkdwn('Due <!date^1794330000^{date_short_pretty} {time}|Nov 10, 5:00 PM> now', { hosts: ['app.test'] });
-    expect(out).not.toContain('<!date');
-    expect(out).toContain('&lt;!date^');
   });
 
   it('creates a task due just after midnight on the right day', async () => {

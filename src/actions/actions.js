@@ -2344,12 +2344,18 @@ IN.pwStrength = el => {
   else if (tmp.firstElementChild) el.after(tmp.firstElementChild);
 };
 /* auth */
+/* Focus the first field of a sign-in or setup screen just shown, unless another field in it was picked
+   first: moving focus then would send what's being typed to the wrong one. */
+export const focusAuth = () =>
+  setTimeout(() => {
+    if (!document.activeElement?.matches('.auth input, .auth textarea')) $('.auth input')?.focus();
+  }, 20);
 A.auth = el => {
   S.ui.auth = el.dataset.v;
   S.ui.errors = {};
   S.ui.pwNew = '';
   render();
-  setTimeout(() => $('.auth input')?.focus(), 20);
+  focusAuth();
 };
 A.toggleShowPw = () => {
   const v = $('#l-pw')?.value;
@@ -2419,7 +2425,7 @@ A.onbNext = el => {
   }
   S.ui.onb++;
   render();
-  setTimeout(() => $('.auth input')?.focus(), 20);
+  focusAuth();
 };
 A.onbExit = () => {
   S.ui.auth = null;

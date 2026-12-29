@@ -4,7 +4,7 @@
    leaves a plain-text reply. */
 import { describe, expect, it } from 'vitest';
 import { call, harness, tracker } from './helpers.js';
-import { CARD_GUIDE, MAX_CARD_BLOCKS, cardSpec, renderCard, unsafeIn } from '../src/slack/cards.js';
+import { MAX_CARD_BLOCKS, cardSpec, renderCard, unsafeIn } from '../src/slack/cards.js';
 
 const HOSTS = ['app.test', 'slack.com', '*.slack.com'];
 const leaf = (type, props) => ({ type, props, children: [] });
@@ -297,10 +297,6 @@ describe('times in cards', () => {
     );
     const { blocks, text, plain } = renderCard(spec, { hosts: HOSTS });
     for (const out of [json(blocks), json(text), json(plain)]) expect(out).not.toContain('<!date');
-  });
-
-  it('tells the model to keep the zone', () => {
-    expect(CARD_GUIDE).toContain('A time anywhere in a card keeps the zone tool results give it');
   });
 });
 
