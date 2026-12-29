@@ -4,6 +4,7 @@ import { ic } from '../core/icons.js';
 import { ROLES } from '../core/constants.js';
 import { isAdminRole } from '../core/access.js';
 import { tone } from '../core/tone.js';
+import { canCreateProjects, canInvite } from '../core/access.js';
 import { D, S, TM, allTasks, canSee, isOver, me, mem, progressOf, team, teamsList, visibleProjects } from '../core/store.js';
 import { av, avStack, botBadge, empty, emptyLine, pIcon, progBar, pStatus, seg, tabs } from '../ui/helpers.js';
 import { sortTasks } from '../shell/view-engine.js';
@@ -64,12 +65,13 @@ export function pageMembers() {
   </div>`;
 }
 export function permsTable() {
+  const may = rule => ROLES.map(role => rule(D().ws, { role }));
   const rows = [
     ['View projects & tasks', 1, 1, 1, 1],
     ['Comment on tasks', 1, 1, 1, 1],
     ['Create and edit tasks', 1, 1, 1, 0],
-    ['Create projects', 1, 1, 1, 0],
-    ['Invite members', 1, 1, 0, 0],
+    ['Create projects', ...may(canCreateProjects)],
+    ['Invite people', ...may(canInvite)],
     ['Manage roles', 1, 1, 0, 0],
     ['Workspace settings', 1, 1, 0, 0],
   ];

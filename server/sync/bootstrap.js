@@ -6,7 +6,7 @@ import { canSee, memberFor, projectFor } from './rules.js';
 import { DEFAULT_NOTIF_PREFS, NOTIF_VISIBLE } from '../notify.js';
 import { listKeys } from '../api/keys.js';
 import { listBots } from '../api/bots.js';
-import { isAdminRole } from '../../src/core/access.js';
+import { MEMBER_SWITCHES, isAdminRole } from '../../src/core/access.js';
 
 const ACTIVITY_LIMIT = 1000;
 const NOTIF_LIMIT = 500;
@@ -49,11 +49,12 @@ export function bootstrap({ db, repo }, auth) {
     .map(p => p.id)
     .reverse();
   const ws = repo.workspace();
+  const switches = Object.fromEntries(MEMBER_SWITCHES.filter(k => ws?.[k] != null).map(k => [k, ws[k]]));
   const user = auth.user;
 
   return {
     data: {
-      ws: { name: ws?.name || '', c: ws?.c || '#5A67D8', ...(ws?.brand ? { brand: true } : {}), ...(ws?.tz ? { tz: ws.tz } : {}) },
+      ws: { name: ws?.name || '', c: ws?.c || '#5A67D8', ...(ws?.brand ? { brand: true } : {}), ...(ws?.tz ? { tz: ws.tz } : {}), ...switches },
       me: uid,
       members,
       teams: repo.all('teams', 'ORDER BY created_at, rowid'),

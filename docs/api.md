@@ -69,7 +69,7 @@ copy its key. There's no role or list of projects to fill in.
 
 A bot is a member, so the same rules apply to it as to a person. One added in Settings is
 **workspace-wide**: a Member, so it works in every project open to the workspace (including ones made
-later) and can create projects. A private project is shared with it like with anyone, from the
+later) and can create projects, unless Members may not (`membersCreateProjects` below). A private project is shared with it like with anyone, from the
 project's share dialog. Through the API (`POST /bots` with `role: "Guest"` and `projects`) a bot can
 instead be made **restricted**: a Guest on chosen projects only, never creating projects, with Can
 view / Can comment as set for it. Settings marks such a bot **Restricted** and can give it workspace
@@ -154,7 +154,7 @@ by id, email, full name, a unique first name, or `me`. 🔑 Owners and Admins on
 | Events        | `GET`, `POST /events`, `PATCH`, `DELETE /events/{id}`                                   | Calendar events (`from`, `to`, `project`); workspace-wide ones 🔑                                |
 | Views         | `GET`, `POST /views`, `PATCH`, `DELETE /views/{id}`                                     | Saved views: named filters shown as a project tab                                                |
 | Notifications | `GET /notifications`, `PATCH /notifications/{id}`, `POST /notifications/read-all`       | Inbox (`unread=true`), mark read or unread, mark all read                                        |
-| Workspace     | `GET /workspace`, `PATCH /workspace` 🔑, `POST /workspace/invite-link` 🔑               | Settings; rename, colour and time zone; the reusable join link                                   |
+| Workspace     | `GET /workspace`, `PATCH /workspace` 🔑, `POST /workspace/invite-link` 🔑               | Settings; rename, colour, time zone, what Members may do; the reusable join link                 |
 |               | `GET /activity`                                                                         | The activity feed (`project`), newest first                                                      |
 | Search        | `GET /search?q=`                                                                        | Tasks, projects and people                                                                       |
 
@@ -175,6 +175,11 @@ machine's zone. `preferences.tz` is only the zone the person saved, so it's miss
 none; set it with `PATCH /me/preferences` (any IANA zone, like `Australia/Sydney`). The workspace's
 is `timeZone` on `GET /workspace` (`null` when unset); Owners and Admins change it with
 `PATCH /workspace` (`null` unsets it).
+
+**What Members may do.** `membersCreateProjects` and `membersInvite` on `GET /workspace` (both `true`
+until changed) say whether Members can create projects and invite people, Guests included. Owners and
+Admins change them with `PATCH /workspace` or in Settings → Permissions, and always may do both
+themselves; Guests never may. While one is off, a Member (a workspace-wide bot is one) gets 403.
 
 **History and events on your clock.** An Activity entry's `extra` ("to Nov 10, 5:00 PM") is worded
 on the key's person's clock, whoever made the change. An entry that set a start or due also has
@@ -322,7 +327,7 @@ the app (select several, a whole column) are one request per task here.
 | Saved views   | Save a view, rename, change its filters, delete                                                                  | `/views…`                                          | `views …`                                     | `list_views`, `manage_view`                                       |
 | Notifications | Inbox, mark read or unread, mark all read                                                                        | `/notifications…`                                  | `inbox …`                                     | `list_notifications`, `mark_notifications_read`                   |
 | Activity      | The workspace, project and task feeds                                                                            | `GET /activity`, `…/activity`                      | `activity`, `show`                            | `list_activity`, `get_task`                                       |
-| Workspace     | Rename, colour, time zone 🔑                                                                                     | `PATCH /workspace`                                 | `workspace edit`                              | `update_workspace`                                                |
+| Workspace     | Rename, colour, time zone, what Members may do 🔑                                                                | `PATCH /workspace`                                 | `workspace edit`                              | `update_workspace`                                                |
 | Preferences   | Display preferences (theme, accent, density, language, time zone, formats, …)                                    | `PATCH /me/preferences`                            | `prefs set`                                   | `update_settings preferences`                                     |
 |               | Notification preferences (email, push and in-app per kind)                                                       | `PATCH /me/preferences`                            | `notify-prefs set`                            | `update_settings notifications`                                   |
 | Keys          | See the key in use; revoke it                                                                                    | `GET /me`, `DELETE /me/key`                        | `whoami`, `logout --revoke`                   | —                                                                 |
@@ -353,8 +358,6 @@ the key's scope:
 - Signing up, in and out, email verification, invite and reset links, and first-run setup
   (onboarding).
 - Copying a link or an email address, the palette, keyboard shortcuts and other navigation.
-- The Settings → Permissions toggles ("Members can create projects", …): they're stored as personal
-  preferences and nothing on the server reads them, so the API doesn't offer them.
 
 ## Not yet
 

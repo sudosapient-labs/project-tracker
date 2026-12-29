@@ -1155,8 +1155,16 @@ export const TOOLS = {
   update_workspace: {
     admin: true,
     annotations: writes({ destructive: true, idempotent: false }),
-    description: 'Rename the workspace or change its colour or time zone; inviteLink makes a new join link (admins).',
-    inputSchema: obj({ name: str(), color: str('#RRGGBB'), brand: BOOL, timeZone: str('IANA zone for people without their own; "" unsets'), inviteLink: BOOL }),
+    description: 'Change the workspace’s name, look, zone or what Members may do; inviteLink: new join link (admins).',
+    inputSchema: obj({
+      name: str(),
+      color: str('#RRGGBB'),
+      brand: BOOL,
+      timeZone: str('IANA zone for people without their own; "" unsets'),
+      membersCreateProjects: BOOL,
+      membersInvite: BOOL,
+      inviteLink: BOOL,
+    }),
     async run(api, { inviteLink, ...a }) {
       if (a.timeZone === '') a.timeZone = null;
       // It may be the person's clock too: read it again next time.
@@ -1169,7 +1177,10 @@ export const TOOLS = {
       ]);
       if (r.ok === false) incomplete(r, compact({ workspace: ws, inviteLink: link }));
       // Nothing changed: read it, failing as any read does. A new link is never lost to a failed read.
-      return compact({ ...(ws || (link ? await after(api.get('/workspace')) : await api.get('/workspace'))), inviteLink: link });
+      ws ||= link ? await after(api.get('/workspace')) : await api.get('/workspace');
+      // compact drops what's false, and these say something when they are.
+      const { membersCreateProjects, membersInvite } = ws || {};
+      return { ...compact({ ...ws, inviteLink: link }), ...(ws ? { membersCreateProjects, membersInvite } : {}) };
     },
   },
   manage_bot: {

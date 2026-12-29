@@ -5,8 +5,8 @@ import { z } from 'zod';
 import { GONE, currentAuthSamePassword, requireAuth } from '../auth.js';
 import { parseBody } from '../lib/http.js';
 import { confirmIdentity, currentPassword, disableTwoFactor, endOtherSessions, issueToken, queueInvite, retireEmailChanges } from './auth.js';
-import { HOUR, INVITES_PER_HOUR, canSee } from '../sync/rules.js';
-import { isAdminRole } from '../../src/core/access.js';
+import { HOUR, INVITES_OFF, INVITES_PER_HOUR, canSee } from '../sync/rules.js';
+import { canInvite, isAdminRole } from '../../src/core/access.js';
 import { notify } from '../notify.js';
 import { validTz } from '../../src/core/constants.js';
 import { APP_NAME } from '../../packages/client/values.js';
@@ -25,6 +25,7 @@ export function makeInviteLink({ db, config }, me) {
 /* Send invited person `m` a fresh invite (the old link stops working). { error, status } or { link }. */
 export function resendInvite({ db, repo, config, mailer }, me, m) {
   if (me.role === 'Guest') return { error: "Guests can't invite people.", status: 403 };
+  if (!canInvite(repo.workspace(), me)) return { error: INVITES_OFF, status: 403 };
   if (!m) return { error: 'That person is no longer in the workspace.', status: 404 };
   if (m.kind === 'bot') return { error: 'Bots can’t be invited: they only use API keys.', status: 400 };
   if (m.status !== 'invited') return { error: `${m.name} has already joined.`, status: 400 };

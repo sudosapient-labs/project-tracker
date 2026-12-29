@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { account, boot, del, joinAs, listen, oks, oldDb, patch, project as baseProject, put, setup, task as baseTask, upload } from './helpers.js';
+import {
+  account,
+  apiKey,
+  boot,
+  del,
+  joinAs,
+  keyClient,
+  listen,
+  oks,
+  oldDb,
+  patch,
+  project as baseProject,
+  put,
+  setup,
+  task as baseTask,
+  upload,
+} from './helpers.js';
 import { openDb } from '../../server/db.js';
 import { runReminders } from '../../server/jobs.js';
 
@@ -271,5 +287,61 @@ describe('A6 moving a task takes its comments, files and activity along', () => 
     ]);
     const r = await bob.sync([patch('tasks', 't1', { project: 'two' })]);
     expect(r.body.results[0]).toMatchObject({ ok: false, error: 'You can only view this project.', v: { project: 'one' } });
+  });
+});
+
+describe('what Members may do (Settings → Permissions)', () => {
+  const invite = (id, role = 'Guest') =>
+    put('members', { id, name: id, email: `${id}@example.com`, role, team: '', title: '', c: '#6B7280', status: 'invited', tz: '' });
+  const only = what => ({ ok: false, status: 403, error: `Only Owners and Admins can ${what} in this workspace.` });
+
+  it('turning off “Members can create projects” stops Members, copies and keys included, but not Admins', async () => {
+    const { t, ada, bob, cat, gus } = await people();
+    const seen = listen(t, 'mbob');
+    await ada.sync([put('projects', project('p1'))]);
+    const keyed = keyClient(t.app, await apiKey(bob));
+    expect((await bob.sync([put('projects', project('p2'))])).body.results[0].ok).toBe(true);
+    expect((await keyed.get('/workspace')).body).toMatchObject({ membersCreateProjects: true, membersInvite: true });
+
+    // Only an Owner or Admin may flip it; everyone's app hears of it.
+    expect((await bob.sync([{ c: 'ws', k: 'patch', v: { membersCreateProjects: false } }])).body.results[0].ok).toBe(false);
+    expect((await cat.sync([{ c: 'ws', k: 'patch', v: { membersCreateProjects: false } }])).body.results[0].ok).toBe(true);
+    expect(seen.mbob.findLast(c => c.c === 'ws').v).toMatchObject({ membersCreateProjects: false });
+    expect((await boot(bob)).ws.membersCreateProjects).toBe(false);
+
+    expect((await bob.sync([put('projects', project('p3'))])).body.results[0]).toMatchObject(only('create projects'));
+    expect((await keyed.post('/projects', { name: 'By key' })).status).toBe(403);
+    expect((await keyed.post('/projects/PB/duplicate', {})).status).toBe(403);
+    expect((await gus.sync([put('projects', project('p4'))])).body.results[0].error).toBe("Guests can't create projects.");
+    expect((await cat.sync([put('projects', project('p5'))])).body.results[0].ok).toBe(true);
+    // What they already have still works, and inviting has its own switch.
+    expect((await bob.sync([patch('projects', 'p2', { name: 'Renamed' }), invite('mnew')])).body.results.map(x => x.ok)).toEqual([true, true]);
+  });
+
+  it('turning off “Members can invite people” stops invites to any role, and resending one', async () => {
+    const { t, ada, bob, cat } = await people();
+    await bob.sync([invite('mone')]);
+    const admin = keyClient(t.app, await apiKey(ada));
+    expect((await admin.patch('/workspace', { membersInvite: false })).body).toMatchObject({ membersCreateProjects: true, membersInvite: false });
+
+    const r = await bob.sync([invite('mtwo'), invite('mthree', 'Member')]);
+    expect(r.body.results).toMatchObject([
+      { ok: false, status: 403, error: 'Only Owners and Admins can invite people to this workspace.' },
+      { ok: false, status: 403 },
+    ]);
+    expect((await bob.post('/api/members/mone/resend-invite')).status).toBe(403);
+    expect((await keyClient(t.app, await apiKey(bob)).post('/members', { email: 'four@example.com' })).status).toBe(403);
+    expect((await cat.sync([invite('mfive')])).body.results[0].ok).toBe(true);
+    expect((await cat.post('/api/members/mone/resend-invite')).status).toBe(200);
+
+    await admin.patch('/workspace', { membersInvite: true });
+    expect((await bob.sync([invite('mtwo')])).body.results[0].ok).toBe(true);
+  });
+
+  it('an app from before the switches that saves the whole workspace leaves them as they are', async () => {
+    const { ada, bob } = await people();
+    await ada.sync([{ c: 'ws', k: 'patch', v: { membersCreateProjects: false } }]);
+    expect((await ada.sync([{ c: 'ws', k: 'put', v: { name: 'Renamed', c: '#5A67D8' } }])).body.results[0].ok).toBe(true);
+    expect((await boot(bob)).ws).toMatchObject({ name: 'Renamed', membersCreateProjects: false });
   });
 });

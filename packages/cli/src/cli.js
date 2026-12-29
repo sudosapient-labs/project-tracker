@@ -103,6 +103,8 @@ const OPTIONS = {
   type: { type: 'string' },
   filter: { type: 'string', multiple: true },
   brand: { type: 'string' },
+  'members-create-projects': { type: 'string' },
+  'members-invite': { type: 'string' },
   tz: { type: 'string' },
   data: { type: 'string' },
   field: { type: 'string', short: 'F', multiple: true },

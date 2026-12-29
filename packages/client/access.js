@@ -11,6 +11,14 @@ export const EDIT = 3;
 export const FULL = 4;
 const RANK = { Owner: 4, Admin: 3, Member: 2, Guest: 1 };
 export const isAdminRole = m => RANK[m?.role] >= RANK.Admin;
+/* What Members may do in the workspace, which Owners and Admins can turn off (Settings →
+   Permissions). `ws` is the workspace, as the app or /api/v1 has it; a switch it doesn't carry is on.
+   Owners and Admins always may, Guests never. Inviting covers every role: a Member who couldn't
+   invite someone as a Guest could otherwise invite them as a Member. */
+export const MEMBER_SWITCHES = /** @type {const} */ (['membersCreateProjects', 'membersInvite']);
+const memberMay = (m, on) => isAdminRole(m) || (m?.role === 'Member' && on !== false);
+export const canCreateProjects = (ws, m) => memberMay(m, ws?.membersCreateProjects);
+export const canInvite = (ws, m) => memberMay(m, ws?.membersInvite);
 
 /* 0 (no access) to FULL for person `m` in project `p`. The lead has full access; listed people get
    their share-dialog permission (by default Guests comment and everyone else edits); on a project

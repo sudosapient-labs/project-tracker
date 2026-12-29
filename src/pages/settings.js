@@ -2,7 +2,7 @@ import { ago, dayKey, dOff, esc, fmtDate, plural } from '../core/utils.js';
 import { ic, wsLogo } from '../core/icons.js';
 import { APP_NAME, timeZones, tzCity } from '../core/constants.js';
 import { tone } from '../core/tone.js';
-import { isAdminRole } from '../core/access.js';
+import { canCreateProjects, isAdminRole } from '../core/access.js';
 import { D, S, canManage, keysRevokedByPasswordChange, me } from '../core/store.js';
 import { av, emptyLine, errAttrs, fieldErr, pIcon, seg } from '../ui/helpers.js';
 import { permsTable, teamsGrid } from './members.js';
@@ -133,7 +133,8 @@ function pushDevice(np) {
     `<button class="btn btn-primary btn-sm" data-a="pushHere" ${pushHere.busy ? 'disabled' : ''}>${ic('bell', 14)}Turn on push on this device</button>`,
   );
 }
-const tog = (k, on, src = 'pref') => `<input type="checkbox" class="toggle" data-in="${src}Toggle" data-k="${k}" ${on ? 'checked' : ''} data-row-label>`;
+const tog = (k, on, src = 'pref', off = false) =>
+  `<input type="checkbox" class="toggle" data-in="${src}Toggle" data-k="${k}" ${on ? 'checked' : ''} ${off ? 'disabled' : ''} data-row-label>`;
 const sel = (k, opts, v) =>
   `<select class="select" style="width:auto;min-width:180px" data-in="prefSel" data-k="${k}" data-row-label>${opts
     .map(o => {
@@ -360,14 +361,23 @@ function settingsBody(sec, title) {
         `<div class="sblock"><h2>Archived projects</h2>${arch.length ? arch.map(p => `<div class="srow"><div class="row">${pIcon(p, '', 14)}<b style="font-weight:500">${esc(p.name)}</b></div><div class="row"><button class="btn btn-secondary btn-sm" data-a="restoreProject" data-id="${p.id}">Restore</button>${canManage(p) ? `<button class="btn btn-danger-ghost btn-sm" data-a="delProject" data-id="${p.id}">Delete</button>` : ''}</div></div>`).join('') : emptyLine('No archived projects. Archived projects are hidden from the sidebar but keep all their tasks.')}<div style="margin-top:12px"><button class="btn btn-secondary btn-sm" data-a="go" data-r="archive">${ic('archive', 13)}Open archive</button></div></div>`
       );
     }
-    case 'permissions':
+    case 'permissions': {
+      const ro = !isAdminRole(me());
       return (
-        H('Control what each role can do.') +
-        srow('Members can create projects', '', tog('permCreate', P.permCreate !== false)) +
-        srow('Members can invite guests', 'Guests only see projects they are added to.', tog('permGuests', P.permGuests !== false)) +
-        srow('Allow public share links', 'Anyone with the link can view a project.', tog('permPublic', !!P.permPublic)) +
+        H(ro ? 'What each role can do. Owners and Admins can change it.' : 'Control what each role can do.') +
+        srow(
+          'Members can create projects',
+          'When off, only Owners and Admins can.',
+          tog('membersCreateProjects', d.ws.membersCreateProjects !== false, 'ws', ro),
+        ) +
+        srow(
+          'Members can invite people',
+          'Guests included. When off, only Owners and Admins can.',
+          tog('membersInvite', d.ws.membersInvite !== false, 'ws', ro),
+        ) +
         `<div class="sblock"><h2>Role permissions</h2><div style="margin-top:12px">${permsTable()}</div></div>`
       );
+    }
     case 'notif-email':
       return (
         H('Choose which emails you receive.') +
@@ -639,7 +649,7 @@ function botsSection() {
       ${
         restricted(b)
           ? `<div class="alert" style="margin-top:12px" id="bot-restricted">${ic('lock', 15)}<span>Restricted: a Guest that only reaches the ${plural(b.projects.length, 'project')} it was put on through the API, and can’t create projects. <button class="link" data-a="botWorkspace" data-id="${esc(b.id)}" id="bot-workspace">Give it workspace access</button></span></div>`
-          : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">Works in every project open to the workspace and can create projects. For a private project, share it with ${esc(b.name)} from that project’s share dialog.</p>`
+          : `<p class="muted" style="font-size:12.5px;margin:10px 0 0">Works in every project open to the workspace${canCreateProjects(D().ws, b) ? ' and can create projects' : ''}. For a private project, share it with ${esc(b.name)} from that project’s share dialog.</p>`
       }
       <h3 style="font-size:13px;margin:16px 0 4px">Keys</h3>${keys}
       <form data-submit="createBotKey" data-id="${esc(b.id)}" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">

@@ -882,13 +882,20 @@ export function registerMore(h) {
   /* ---------- workspace ---------- */
   const wsView = x => {
     const ws = x.repo.workspace() || {};
-    return { name: ws.name || '', color: ws.c || '#5A67D8', brand: !!ws.brand, timeZone: validTz(ws.tz) };
+    return {
+      name: ws.name || '',
+      color: ws.c || '#5A67D8',
+      brand: !!ws.brand,
+      timeZone: validTz(ws.tz),
+      membersCreateProjects: ws.membersCreateProjects !== false,
+      membersInvite: ws.membersInvite !== false,
+    };
   };
   route('get', '/workspace', { id: 'getWorkspace', tag: 'Workspace', summary: 'Workspace settings', ok: ok(S.Workspace), run: wsView });
   route('patch', '/workspace', {
     id: 'updateWorkspace',
     tag: 'Workspace',
-    summary: 'Rename the workspace, or change its colour or time zone',
+    summary: 'Rename the workspace, or change its colour, time zone or what Members may do',
     admin: true,
     body: S.WorkspaceUpdate,
     ok: ok(S.Workspace),
@@ -897,6 +904,8 @@ export function registerMore(h) {
       if (b.name !== undefined) v.name = b.name;
       if (b.color !== undefined) v.c = b.color;
       if (b.brand !== undefined) v.brand = b.brand;
+      if (b.membersCreateProjects !== undefined) v.membersCreateProjects = b.membersCreateProjects;
+      if (b.membersInvite !== undefined) v.membersInvite = b.membersInvite;
       // As the zone database spells it ('asia/dubai' → 'Asia/Dubai'); null unsets it.
       if (b.timeZone !== undefined) v.tz = b.timeZone && validTz(b.timeZone);
       if (Object.keys(v).length) write(x, [{ c: 'ws', k: 'patch', v }]);

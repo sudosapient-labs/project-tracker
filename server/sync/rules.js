@@ -3,7 +3,7 @@
    the server owns, and the side effects (task keys, cascades, notifications, invite emails). Each
    hook receives `ctx` (see engine.js) and throws Reject to refuse a single operation. */
 import { PR, ST } from '../../src/core/constants.js';
-import { COMMENT, EDIT, PERMS, VIEW, canManageProject, canSeeProject, isAdminRole, projectLevel } from '../../src/core/access.js';
+import { COMMENT, EDIT, PERMS, VIEW, canCreateProjects, canInvite, canManageProject, canSeeProject, isAdminRole, projectLevel } from '../../src/core/access.js';
 import { fileType, fsize } from '../../src/core/file-types.js';
 import { keyNumbers } from '../repo.js';
 import { freeKey } from '../../src/core/project-key.js';
@@ -19,6 +19,7 @@ import { LIFECYCLE, createdStatus, settleStatus } from './task-status.js';
 export { projectLevel };
 export const isAdmin = ctx => isAdminRole(ctx.me);
 export const canSee = canSeeProject;
+export const INVITES_OFF = 'Only Owners and Admins can invite people to this workspace.';
 const notGuest = (ctx, what) => {
   if (ctx.me.role === 'Guest') throw new Reject(`Guests can't ${what}.`);
 };
@@ -408,6 +409,7 @@ export const RULES = {
     serverOwned: ['key', 'last', 'seq'],
     create(ctx, p) {
       notGuest(ctx, 'create projects');
+      if (!canCreateProjects(ctx.repo.workspace(), ctx.me)) throw new Reject('Only Owners and Admins can create projects in this workspace.');
       delete p.seq;
       needMember(ctx, p.lead, 'project lead');
       if (typeof p.key === 'string') p.key = freeKey(p.key, k => !!ctx.db.get("SELECT 1 FROM projects WHERE json_extract(data, '$.key') = ?", k));
@@ -534,6 +536,7 @@ export const RULES = {
     serverOwned: ['email', 'status', 'last', 'kind'],
     create(ctx, m) {
       notGuest(ctx, 'invite people');
+      if (!canInvite(ctx.repo.workspace(), ctx.me)) throw new Reject(INVITES_OFF);
       // Someone who left keeps their id on what they wrote; a newcomer with it would inherit that.
       if (ctx.db.get('SELECT 1 FROM retired_members WHERE id = ?', m.id))
         throw new Reject('That id belonged to someone who left. Invite them with a new one.', 409);
