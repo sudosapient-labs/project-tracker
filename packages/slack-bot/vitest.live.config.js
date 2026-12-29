@@ -6,6 +6,7 @@ export default defineConfig({
   test: {
     include: ['test/live/**/*.live.js'],
     environment: 'node',
+    globalSetup: '../../test/tmp-dir.js',
     testTimeout: 240_000,
     hookTimeout: 60_000,
   },

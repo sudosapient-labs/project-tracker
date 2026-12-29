@@ -40,14 +40,15 @@ export async function botHarness(w, { confirm = 'edits' } = {}) {
   const model = await chatModel(config.model);
   const agent = await createSudoAgent({ config, store, model, checkpointer: new MemorySaver() });
   const dir = directory(w.botApi, { ttl: 0 });
+  const who = people({ slack, store, dir, home: { team: 'T1' }, fallbackTz: config.timezone });
   const handlers = createHandlers({
     config,
     store,
     agent,
     dir,
-    people: people({ slack, store, dir, home: { team: 'T1' }, fallbackTz: config.timezone }),
+    people: who,
     slack,
-    reader: slackContext(slack, { botUserId: 'UBOT', botName: config.name }),
+    reader: slackContext(slack, { botUserId: 'UBOT', botName: config.name, memberOf: async u => (await who.resolve(u)).member || null }),
     fetch: w.fetch,
   });
 
@@ -102,7 +103,7 @@ export async function botHarness(w, { confirm = 'edits' } = {}) {
     const msgs = threadId === prior ? (await toolCallsOf(threadId)).slice(priorCount) : await toolCallsOf(threadId);
     const ai = msgs.filter(m => m.getType?.() === 'ai');
     const tools = ai.flatMap(m => (m.tool_calls || []).map(c => ({ name: c.name, args: c.args })));
-    const results = msgs.filter(m => m.getType?.() === 'tool').map(m => ({ name: m.name, content: String(m.content).slice(0, 600) }));
+    const results = msgs.filter(m => m.getType?.() === 'tool').map(m => ({ name: m.name, content: String(m.content) }));
     return { ts, thread: root, reply, tools, results, confirmations, turns: ai.length, ms, slackCalls: calls.map(c => c.method) };
   }
 

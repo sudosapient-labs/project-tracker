@@ -66,13 +66,10 @@ test('Tab reaches the task drawer upload button, shows its focus, and Enter atta
 
   // The comment box's paperclip is named for screen readers and reachable from the Mention button.
   const clip = drawer.getByRole('button', { name: 'Attach file' }).or(drawer.getByLabel('Attach file'));
-  const mention = drawer.locator('[data-a="insertAt"]');
-  if (await mention.count()) {
-    await mention.focus();
-    await page.keyboard.press('Tab');
-    await expect(clip).toBeFocused();
-    expect(await ringOf(clip)).toBe('solid');
-  }
+  await drawer.locator('[data-a="insertAt"]').focus();
+  await page.keyboard.press('Tab');
+  await expect(clip).toBeFocused();
+  expect(await ringOf(clip)).toBe('solid');
   await drawer.locator('[data-a="closeDrawer"]').click();
   expect(await errors()).toEqual([]);
 });
